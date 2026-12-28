@@ -54,6 +54,7 @@ internal static class ErlangErrorRegistrations
     ) => new(reason)
     {
         ExplicitStackTrace = true,
+        HasErrorArguments = true,
         StackTraceTerm = context.CaptureErrorStack(arguments, info)
     };
 

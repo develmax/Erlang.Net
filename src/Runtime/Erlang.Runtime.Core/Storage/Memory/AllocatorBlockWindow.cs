@@ -5,5 +5,7 @@ internal sealed record AllocatorBlockWindow(
     string Allocator,
     string Type,
     Term Identity,
-    ulong Bytes
+    ulong Bytes,
+    NativeBlockCarrier? Carrier = null,
+    int Offset = 0
 );

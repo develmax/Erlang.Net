@@ -1,0 +1,418 @@
+{
+  "Otp": "29.2.1",
+  "Commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "Modules": [
+    {
+      "Application": "sasl",
+      "Module": "alarm_handler",
+      "Source": "src/Otp/Original/Foundation/Erlang.Otp.Sasl.Beam/Otp/src/alarm_handler.erl",
+      "Origin": "lib/sasl/src/alarm_handler.erl",
+      "Sha256": "1EAC972182DBE2C831347D377619A9E1BEC9F55A02F0D370FD7648B7BE173510",
+      "Headers": [],
+      "Image": "src/Otp/Original/Foundation/Erlang.Otp.Sasl.Beam/Otp/ebin/alarm_handler.beam",
+      "ImageSha256": "BC090D76511B56D69DB6577CF3DB5F24D9BA569CA9C085D81ECA500562FD18DD",
+      "Exports": [
+        "add_alarm_handler/1",
+        "add_alarm_handler/2",
+        "clear_alarm/1",
+        "delete_alarm_handler/1",
+        "get_alarms/0",
+        "handle_call/2",
+        "handle_event/2",
+        "handle_info/2",
+        "init/1",
+        "set_alarm/1",
+        "start_link/0",
+        "terminate/2"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "error_logger:info_report/1",
+        "gen_event:add_handler/3",
+        "gen_event:call/3",
+        "gen_event:delete_handler/3",
+        "gen_event:notify/2",
+        "gen_event:start_link/1",
+        "lists:keydelete/3"
+      ],
+      "StackFile": "alarm_handler.erl"
+    },
+    {
+      "Application": "diameter",
+      "Module": "diameter_etcp_sup",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Diameter.Beam/Otp/src/transport/diameter_etcp_sup.erl",
+      "Origin": "lib/diameter/src/transport/diameter_etcp_sup.erl",
+      "Sha256": "D1319535B91828C22DD4A1D6A0FCE01A30915B7E5F76180E2749C71503E472AB",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Diameter.Beam/Otp/ebin/diameter_etcp_sup.beam",
+      "ImageSha256": "AC5A5B14D25EE879C4F460B133AE9680BA197EB1B4E7660B4E6B963014A8F866",
+      "Exports": [
+        "init/1",
+        "start/0",
+        "start_child/1",
+        "start_link/1"
+      ],
+      "Imports": [
+        "diameter_transport_sup:start_child/2",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "supervisor:start_child/2",
+        "supervisor:start_link/3"
+      ],
+      "StackFile": "transport/diameter_etcp_sup.erl"
+    },
+    {
+      "Application": "diameter",
+      "Module": "diameter_sctp_sup",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Diameter.Beam/Otp/src/transport/diameter_sctp_sup.erl",
+      "Origin": "lib/diameter/src/transport/diameter_sctp_sup.erl",
+      "Sha256": "38863F0BAC96FBAB4FBF5FD194A262F7EB926D4B5B7883E38BE4A92A9F7DE63C",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Diameter.Beam/Otp/ebin/diameter_sctp_sup.beam",
+      "ImageSha256": "E20B6E97AD81B3D3B347637706E0BC06358056278D618701141CD4E1FF3F5868",
+      "Exports": [
+        "init/1",
+        "start/0",
+        "start_child/1",
+        "start_link/1"
+      ],
+      "Imports": [
+        "diameter_transport_sup:start_child/2",
+        "erlang:element/2",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "supervisor:start_child/2",
+        "supervisor:start_link/3"
+      ],
+      "StackFile": "transport/diameter_sctp_sup.erl"
+    },
+    {
+      "Application": "diameter",
+      "Module": "diameter_tcp_sup",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Diameter.Beam/Otp/src/transport/diameter_tcp_sup.erl",
+      "Origin": "lib/diameter/src/transport/diameter_tcp_sup.erl",
+      "Sha256": "5BB0A9448F403443BF6770F3B5451D5C44E436D425ADB2143437E01FB49FE5BC",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Diameter.Beam/Otp/ebin/diameter_tcp_sup.beam",
+      "ImageSha256": "2E2C63BCA1289B9E83DC17B5A039D67CDA6804846AA8178299CE752E6F1B9FA9",
+      "Exports": [
+        "init/1",
+        "start/0",
+        "start_child/1",
+        "start_link/1"
+      ],
+      "Imports": [
+        "diameter_transport_sup:start_child/2",
+        "erlang:element/2",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "supervisor:start_child/2",
+        "supervisor:start_link/3"
+      ],
+      "StackFile": "transport/diameter_tcp_sup.erl"
+    },
+    {
+      "Application": "et",
+      "Module": "et",
+      "Source": "src/Otp/Original/Gui/Erlang.Otp.Et.Beam/Otp/src/et.erl",
+      "Origin": "lib/et/src/et.erl",
+      "Sha256": "3059C8522B0F52E3AC140E01C6963A36D2BA5C95F3C62D7CDF8261AA8C3903C5",
+      "Headers": [],
+      "Image": "src/Otp/Original/Gui/Erlang.Otp.Et.Beam/Otp/ebin/et.beam",
+      "ImageSha256": "85378A2BEC824F3DB72E83579F6C3F18E88819861268894FCA79A2D04F3EA367",
+      "Exports": [
+        "phone_home/4",
+        "phone_home/5",
+        "report_event/4",
+        "report_event/5",
+        "trace_me/4",
+        "trace_me/5"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "et:trace_me/5"
+      ],
+      "StackFile": "et.erl"
+    },
+    {
+      "Application": "kernel",
+      "Module": "logger_config",
+      "Source": "src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/src/logger_config.erl",
+      "Origin": "lib/kernel/src/logger_config.erl",
+      "Sha256": "D8DE15E2A3CD7ADCBEE8029A973E042F10AB1DFBD724C6FB8EA8A2FDF3810754",
+      "Headers": [
+        {
+          "Request": "logger_internal.hrl",
+          "Source": "src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/src/logger_internal.hrl",
+          "Origin": "lib/kernel/src/logger_internal.hrl",
+          "Sha256": "C6D35DEC8BCC80CF64F3170CBE202A0EF0567A903E95E6820A96E1527ADF6238"
+        },
+        {
+          "Request": "kernel/include/logger.hrl",
+          "Source": "src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/include/logger.hrl",
+          "Origin": "lib/kernel/include/logger.hrl",
+          "Sha256": "EFF06F416E5A43DCED46E57EEC8D1B2D224180CB3B7042722AF43321BD7E4FE1",
+          "IncludedFrom": "src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/src/logger_internal.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/logger_config.beam",
+      "ImageSha256": "799755218F6C8EA60C3F8AB448AEAE2F81971684411A489B8422A11598933C0B",
+      "Exports": [
+        "allow/1",
+        "allow/2",
+        "create/3",
+        "delete/2",
+        "exist/2",
+        "get/1",
+        "get/2",
+        "get/3",
+        "get_module_level/0",
+        "level_to_int/1",
+        "new/1",
+        "set/3",
+        "set_module_level/2",
+        "unset_module_level/1"
+      ],
+      "Imports": [
+        "erlang:+/2",
+        "erlang:-/2",
+        "erlang:>=/2",
+        "erlang:error/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:map_get/2",
+        "ets:delete/2",
+        "ets:insert/2",
+        "ets:lookup/2",
+        "ets:match/2",
+        "ets:member/2",
+        "ets:new/2",
+        "ets:whereis/1",
+        "lists:flatten/1",
+        "lists:sort/1",
+        "persistent_term:get/0",
+        "persistent_term:get/2",
+        "persistent_term:put/2"
+      ],
+      "StackFile": "logger_config.erl"
+    },
+    {
+      "Application": "megaco",
+      "Module": "megaco_misc_sup",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/src/engine/megaco_misc_sup.erl",
+      "Origin": "lib/megaco/src/engine/megaco_misc_sup.erl",
+      "Sha256": "6ECFDA20148488282C553C1AE5845D5B7EB7DC16598153350ECDBC7BE579AA24",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/ebin/megaco_misc_sup.beam",
+      "ImageSha256": "59626E241CF8F22B894426ECC3A703C52E941472395C25905143036EF33DA9A9",
+      "Exports": [
+        "init/1",
+        "start/0",
+        "start/2",
+        "start_permanent_worker/4",
+        "stop/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "supervisor:start_child/2",
+        "supervisor:start_link/3",
+        "timer:seconds/1"
+      ],
+      "StackFile": "megaco_misc_sup.erl"
+    },
+    {
+      "Application": "megaco",
+      "Module": "megaco_timer",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/src/engine/megaco_timer.erl",
+      "Origin": "lib/megaco/src/engine/megaco_timer.erl",
+      "Sha256": "403D70D487FFEA846B0AB33684E423EDD51C6976F7E7B54176299B029F839CD9",
+      "Headers": [
+        {
+          "Request": "megaco/include/megaco.hrl",
+          "Source": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/include/megaco.hrl",
+          "Origin": "lib/megaco/include/megaco.hrl",
+          "Sha256": "6430150EA394EDBABB621E01BE9AA24310790BEEDF89BDEF23216F2A7BCDC9C6"
+        }
+      ],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/ebin/megaco_timer.beam",
+      "ImageSha256": "9D29C6948C516C5F9DCD505ABC953EE0697598EBDB6F61AF325ED0D6334E4B94",
+      "Exports": [
+        "init/1",
+        "restart/1",
+        "verify/1"
+      ],
+      "Imports": [
+        "erlang:*/2",
+        "erlang:+/2",
+        "erlang:-/2",
+        "erlang:error/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "megaco_config_misc:verify_strict_int/1",
+        "megaco_config_misc:verify_strict_uint/1",
+        "megaco_config_misc:verify_uint/1"
+      ],
+      "StackFile": "megaco_timer.erl"
+    },
+    {
+      "Application": "megaco",
+      "Module": "megaco_trans_sup",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/src/engine/megaco_trans_sup.erl",
+      "Origin": "lib/megaco/src/engine/megaco_trans_sup.erl",
+      "Sha256": "D803A6B2C116CEC37F156FECDAD811DC7CD597A080177766508563231E650AAB",
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Megaco.Beam/Otp/ebin/megaco_trans_sup.beam",
+      "ImageSha256": "F5C007A7411FFDBF400CC78EFEF96327DA966E6CB57075680712F191DA1D3252",
+      "Exports": [
+        "init/1",
+        "start/0",
+        "start_trans_sender/5",
+        "stop/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "supervisor:restart_child/2",
+        "supervisor:start_child/2",
+        "supervisor:start_link/3",
+        "timer:seconds/1"
+      ],
+      "StackFile": "megaco_trans_sup.erl"
+    },
+    {
+      "Application": "mnesia",
+      "Module": "mnesia_ext_sup",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Mnesia.Beam/Otp/src/mnesia_ext_sup.erl",
+      "Origin": "lib/mnesia/src/mnesia_ext_sup.erl",
+      "Sha256": "366ABB59B1062764C7E128552E8BD4DB371516E6A1845AC3645229D122034E50",
+      "Headers": [],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Mnesia.Beam/Otp/ebin/mnesia_ext_sup.beam",
+      "ImageSha256": "C80407A974FC623BCB0C4EFCA17D000F50348C7762C9818D6CC544C7538E8872",
+      "Exports": [
+        "init/1",
+        "start/0",
+        "start_proc/4",
+        "start_proc/5",
+        "stop_proc/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "proplists:get_value/3",
+        "supervisor:restart_child/2",
+        "supervisor:start_child/2",
+        "supervisor:start_link/3",
+        "supervisor:terminate_child/2"
+      ],
+      "StackFile": "mnesia_ext_sup.erl"
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpa_misc_sup",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/agent/snmpa_misc_sup.erl",
+      "Origin": "lib/snmp/src/agent/snmpa_misc_sup.erl",
+      "Sha256": "ED13162AF2CBAD80825D1C238AE2B91D6C77DC20B063FED0985242D8C1BDA1FE",
+      "Headers": [
+        {
+          "Request": "snmp_debug.hrl",
+          "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/misc/snmp_debug.hrl",
+          "Origin": "lib/snmp/src/misc/snmp_debug.hrl",
+          "Sha256": "236314213F0951ED299579313B09C34FB0C29FC891729C0284C847ED034F0F7C"
+        }
+      ],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpa_misc_sup.beam",
+      "ImageSha256": "D7FAACAD3CC5530FC5A784B2D2D5F32239BCCFF9796029C4F660BECEC2205FB8",
+      "Exports": [
+        "init/1",
+        "start_link/0",
+        "start_mib_server/4",
+        "start_net_if/6",
+        "start_note_store/3",
+        "stop_mib_server/1",
+        "stop_net_if/1",
+        "stop_note_store/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:whereis/1",
+        "lists:keysearch/3",
+        "supervisor:delete_child/2",
+        "supervisor:start_child/2",
+        "supervisor:start_link/3",
+        "supervisor:terminate_child/2",
+        "supervisor:which_children/1"
+      ],
+      "StackFile": "snmpa_misc_sup.erl"
+    },
+    {
+      "Application": "snmp",
+      "Module": "snmpm_misc_sup",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/manager/snmpm_misc_sup.erl",
+      "Origin": "lib/snmp/src/manager/snmpm_misc_sup.erl",
+      "Sha256": "38F1BDFE0552F3E8C718220C84C5A83A43A9837BAF4277C711A06A579999BBCB",
+      "Headers": [
+        {
+          "Request": "snmp_debug.hrl",
+          "Source": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/src/misc/snmp_debug.hrl",
+          "Origin": "lib/snmp/src/misc/snmp_debug.hrl",
+          "Sha256": "236314213F0951ED299579313B09C34FB0C29FC891729C0284C847ED034F0F7C"
+        }
+      ],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Snmp.Beam/Otp/ebin/snmpm_misc_sup.beam",
+      "ImageSha256": "8FD8AFE14C5942E773631256D8F096C4BF0C85611EADA3B35F7118E4D7155DD8",
+      "Exports": [
+        "init/1",
+        "start_link/0",
+        "start_net_if/2",
+        "start_note_store/2",
+        "stop_net_if/0",
+        "stop_note_store/0"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:self/0",
+        "erlang:whereis/1",
+        "lists:keysearch/3",
+        "supervisor:delete_child/2",
+        "supervisor:start_child/2",
+        "supervisor:start_link/3",
+        "supervisor:terminate_child/2",
+        "supervisor:which_children/1"
+      ],
+      "StackFile": "snmpm_misc_sup.erl"
+    },
+    {
+      "Application": "ssl",
+      "Module": "ssl_server_session_cache_db",
+      "Source": "src/Otp/Original/Security/Erlang.Otp.Ssl.Beam/Otp/src/ssl_server_session_cache_db.erl",
+      "Origin": "lib/ssl/src/ssl_server_session_cache_db.erl",
+      "Sha256": "A0CCA73ABEDFFC2A8702FF1BEB6E92C8AE84A1DC12224A96D3394BB7FB4CA5DA",
+      "Headers": [],
+      "Image": "src/Otp/Original/Security/Erlang.Otp.Ssl.Beam/Otp/ebin/ssl_server_session_cache_db.beam",
+      "ImageSha256": "EFA93FFFA3EB503F7105763AA51BCE346045C62C0144D7C8923C835DD7964B77",
+      "Exports": [
+        "delete/2",
+        "init/1",
+        "lookup/2",
+        "size/1",
+        "terminate/1",
+        "update/3"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "gb_trees:delete/2",
+        "gb_trees:empty/0",
+        "gb_trees:insert/3",
+        "gb_trees:lookup/2",
+        "gb_trees:size/1"
+      ],
+      "StackFile": "ssl_server_session_cache_db.erl"
+    }
+  ]
+}

@@ -12,6 +12,7 @@ internal sealed unsafe class ProcessOwnedWordArena : IAsyncDisposable
     private readonly long maximumWords;
     private long identity;
     private long reservedWords;
+    internal long ReservedWords => Interlocked.Read(ref reservedWords);
     private long rootedWords;
     private bool closing;
 

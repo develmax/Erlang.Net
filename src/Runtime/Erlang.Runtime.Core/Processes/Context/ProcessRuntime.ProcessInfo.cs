@@ -4,6 +4,17 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
+    internal bool ChangeSensitivity(ProcessContext process, bool value)
+    {
+        lock (gate)
+        {
+            bool previous = process.Sensitive;
+            process.Sensitive = value;
+
+            return previous;
+        }
+    }
+
     internal async ValueTask<Term> QueryProcessInfo(
         ProcessContext requester,
         Pid target,
@@ -12,8 +23,41 @@ public sealed partial class ProcessRuntime
     )
     {
         requester.Cancellation.ThrowIfCancellationRequested();
+        if (target.Equals(requester.Self) && requester.InBeamExecution)
+        {
+            // pi_maybe_flush_signals runs before any self lookup, including
+            // a reductions-only query that would not otherwise inspect mail.
+            AdmitSignals(requester);
+            if (requester.Mailbox.FlushBeamSelfSignals())
+                await requester.ReduceAsync();
+        }
         if (target.Equals(requester.Self) || !keys.Any(key => key.RequiresOwnerSnapshot))
-            return CaptureProcessInfoSnapshot601(target, keys, singleton).CompleteAndDispose(this, requester);
+        {
+            bool self = target.Equals(requester.Self);
+            var snapshot = !self && keys.Any(key => key.Name == ProcessInfoLogicalNames.Reductions)
+                ? await CaptureReductions(
+                    requester,
+                    target,
+                    keys,
+                    singleton
+                )
+                : CaptureProcessInfoSnapshot601(
+                    target,
+                    keys,
+                    singleton,
+                    self ? requester : null
+                );
+            var result = snapshot.CompleteAndDispose(this, requester);
+            if (snapshot.InspectionReductions > 0)
+            {
+                if (requester.InBeamExecution)
+                    await requester.BumpBifReductionsAsync(snapshot.InspectionReductions);
+                else
+                    await requester.ChargeAsync(snapshot.InspectionReductions);
+            }
+
+            return result;
+        }
         var request = new ProcessInfoRequest(
             requester,
             MakeReference(),
@@ -30,7 +74,7 @@ public sealed partial class ProcessRuntime
                 observedTarget601 = process;
                 process.DeferredSignalDrain?.RequireSafeNestedWait();
                 process.PendingInfoRequests.Add(request);
-                if (keys.Any(key => key.Name == ProcessBinaryInfoNames.Binary))
+                if (keys.Any(key => key.RequiresDeferredSnapshot))
                     QueueBinaryInfo823(process, request);
                 else
                 {
@@ -60,7 +104,7 @@ public sealed partial class ProcessRuntime
             }
             request.Snapshot601.RequireSuccess();
 
-            return await requester.ReceiveProcessInfoReply601(request.Id);
+            return await requester.ReceiveProcessInfoReply601(request.Id, request.Snapshot601.RepeatedFields);
         }
         catch (Exception error)
         {

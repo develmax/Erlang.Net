@@ -144,6 +144,7 @@ internal sealed partial class RuntimeDriverFrontend
     )
     {
         cancellation.ThrowIfCancellationRequested();
+        runtime.RequireMixedExecution(ManagedOnlyDiagnostics.ExternalDriver);
         var dispatcher = runtime.AcquireDriverDispatcher422();
         RuntimeOsEnvironmentDriverLease? environment = null;
         ErlDriverHostChild? child = null;

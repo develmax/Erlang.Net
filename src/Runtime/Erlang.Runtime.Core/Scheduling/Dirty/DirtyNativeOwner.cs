@@ -54,20 +54,44 @@ internal sealed partial class DirtyNativeOwner
     }
 
     internal DirtyNativeOwner(int ioWorkerCount, RuntimeMicrostateAccounting? microstates, RuntimeWorkerCreationPolicy? creation)
+        : this(
+            ioWorkerCount,
+            microstates,
+            creation,
+            DirtyNativePoolParameters.DefaultCpuWorkers
+        )
     {
+    }
+
+    internal DirtyNativeOwner(
+        int ioWorkerCount,
+        RuntimeMicrostateAccounting? microstates,
+        RuntimeWorkerCreationPolicy? creation,
+        int cpuWorkerCount
+    )
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(cpuWorkerCount, DirtyNativePoolParameters.MinimumCpuWorkers);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(cpuWorkerCount, DirtyNativePoolParameters.MaximumCpuWorkers);
         ArgumentOutOfRangeException.ThrowIfLessThan(ioWorkerCount, DirtyNativePoolParameters.MinimumIoWorkers);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(ioWorkerCount, DirtyNativePoolParameters.MaximumIoWorkers);
         Microstates = microstates;
-        cpu = new(
-            this,
-            DirtyNativeKind.Cpu,
-            null,
-            creation,
-            1
-        );
+        requestedCpuWorkers = cpuWorkerCount;
+        cpuWorkers = new DirtyNativeWorker[cpuWorkerCount];
         ioWorkers522 = new DirtyNativeWorker[ioWorkerCount];
-        workers522 = new DirtyNativeWorker[checked(ioWorkerCount + 1)];
-        workers522[0] = cpu;
+        workers522 = new DirtyNativeWorker[checked(ioWorkerCount + cpuWorkerCount)];
+        var sharedCpu = new DirtyNativeQueue();
+        for (int index = 0; index < cpuWorkers.Length; index++)
+        {
+            cpuWorkers[index] = new(
+                this,
+                DirtyNativeKind.Cpu,
+                sharedCpu,
+                creation,
+                index + 1
+            );
+            workers522[index] = cpuWorkers[index];
+        }
+        cpu = cpuWorkers[0];
         var sharedIo = new DirtyNativeQueue();
         for (int index = 0; index < ioWorkers522.Length; index++)
         {
@@ -78,7 +102,7 @@ internal sealed partial class DirtyNativeOwner
                 creation,
                 index + 1
             );
-            workers522[index + 1] = ioWorkers522[index];
+            workers522[index + cpuWorkers.Length] = ioWorkers522[index];
         }
         io = ioWorkers522[0];
         // Allocate join bookkeeping before the owner can start/publish work.
@@ -167,6 +191,8 @@ internal sealed partial class DirtyNativeOwner
     {
         lock (gate)
         {
+            if (worker.Kind == DirtyNativeKind.Cpu)
+                WaitForCpuWorkLocked(worker);
             closing = closed;
             if (schedulingPaused && !closed)
             {

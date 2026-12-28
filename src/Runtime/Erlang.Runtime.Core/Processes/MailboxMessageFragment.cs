@@ -6,12 +6,26 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
     private readonly object closeGate = new();
     private readonly ProcessTermHeap heap;
     private readonly bool ownsHeap;
+    private readonly int sequenceSlot;
     private ProcessTermFrame? frame;
     private Task? closing;
     internal ProcessTermHeap HeapOwner => heap;
     internal bool OwnsHeap => ownsHeap;
     internal Term Value { get; private set; }
     internal SequenceTraceToken? Token { get; }
+    internal long CapacityWords => heap.CapacityWords;
+
+    internal void ReleaseRecipientRoots()
+    {
+        if (!ownsHeap) Volatile.Read(ref frame)?.ReleaseRecipientRoots();
+    }
+
+    internal void ReleaseSequenceRoot()
+    {
+        if (!ownsHeap && sequenceSlot >= 0)
+            Volatile.Read(ref frame)?.ReleaseRecipientSequenceRoot(sequenceSlot);
+    }
+
     internal ProcessTermHeapSnapshot StorageSnapshot => heap.Snapshot;
 
     private MailboxMessageFragment(
@@ -19,7 +33,8 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
         ProcessTermFrame frame,
         Term value,
         bool ownsHeap,
-        SequenceTraceToken? token = null
+        SequenceTraceToken? token = null,
+        int sequenceSlot = -1
     )
     {
         this.heap = heap;
@@ -27,6 +42,7 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
         this.frame = frame;
         Value = value;
         Token = token;
+        this.sequenceSlot = sequenceSlot;
     }
 
     internal static async ValueTask<MailboxMessageFragment> RetainSameHeapAsync(ProcessContext context, Term source)
@@ -63,7 +79,7 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
     internal static ValueTask<MailboxMessageFragment> CreateAsync(ProcessRuntime runtime, Term source)
         => CreateAsync(
             runtime,
-            new ProcessTermHeap(runtime),
+            ProcessTermHeap.CreateMessageFragment(runtime),
             source,
             true,
             false
@@ -96,7 +112,7 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
     )
         => CreateFragmentCore801Async(
             runtime,
-            target?.TermHeap506 ?? new ProcessTermHeap(runtime),
+            target?.TermHeap506 ?? ProcessTermHeap.CreateMessageFragment(runtime),
             portable,
             target is null,
             true,
@@ -121,7 +137,7 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
                 portable,
                 carriedLiteral801
             ).ConfigureAwait(false);
-        ProcessTermHeap heap = target?.TermHeap506 ?? new ProcessTermHeap(runtime);
+        ProcessTermHeap heap = target?.TermHeap506 ?? ProcessTermHeap.CreateMessageFragment(runtime);
         bool ownsHeap = target is null;
         ProcessTermFrame? frame = null;
         try
@@ -138,7 +154,8 @@ internal sealed partial class MailboxMessageFragment : IAsyncDisposable
                 frame,
                 frame.Read(valueSlot),
                 ownsHeap,
-                token
+                token,
+                tokenSlot
             );
         }
         catch (Exception original)

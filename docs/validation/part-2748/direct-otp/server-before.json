@@ -1,0 +1,514 @@
+{
+  "otp": "29.2.1",
+  "erts": "17.1.4",
+  "harnessStopMismatch": [
+    {
+      "mode": "Managed",
+      "rawSha256": "48E3DF2A02C15A7A34E119CA90C9BCF2E33E4ED595862682AB6CC12E75A5794F",
+      "firstLine": "Unhandled exception. System.IO.InvalidDataException: Incomplete, inconsistent or unexpected direct OTP fixture.",
+      "operation": "rpc:stop/0",
+      "expectedByHarness": "ok",
+      "sourceResult": "stopped"
+    },
+    {
+      "mode": "Beam",
+      "rawSha256": "48E3DF2A02C15A7A34E119CA90C9BCF2E33E4ED595862682AB6CC12E75A5794F",
+      "firstLine": "Unhandled exception. System.IO.InvalidDataException: Incomplete, inconsistent or unexpected direct OTP fixture.",
+      "operation": "rpc:stop/0",
+      "expectedByHarness": "ok",
+      "sourceResult": "stopped"
+    }
+  ],
+  "before": {
+    "manifestSha256": "6C4E4004259031025B6609CACEE3C1B07782E286084070F1D7FACDAE8B10F02E",
+    "modes": [
+      {
+        "mode": "Managed",
+        "rawSha256": "3268D23C123CAB9627C0F7D01EEC04BFF6707514345284406168D2D2CA19E8D9",
+        "captureSha256": "5C6D35D0BD7E758ED029606AAD244CD0F45D724129CE958A1728337A944879C9",
+        "total": 4354,
+        "passed": 4325,
+        "results": 4353,
+        "exceptions": 2593,
+        "traces": 2565,
+        "mismatchedEntries": [
+          {
+            "module": "dtls_connection_sup",
+            "function": "start_child",
+            "arity": 1,
+            "total": 28,
+            "passed": 26,
+            "results": 28,
+            "exceptions": 22,
+            "traces": 20
+          },
+          {
+            "module": "dtls_connection_sup",
+            "function": "start_child_dist",
+            "arity": 1,
+            "total": 28,
+            "passed": 26,
+            "results": 28,
+            "exceptions": 22,
+            "traces": 20
+          },
+          {
+            "module": "logger_filters",
+            "function": "domain",
+            "arity": 2,
+            "total": 720,
+            "passed": 700,
+            "results": 720,
+            "exceptions": 500,
+            "traces": 480
+          },
+          {
+            "module": "megaco_tcp_sup",
+            "function": "start_link",
+            "arity": 0,
+            "total": 1,
+            "passed": 0,
+            "results": 0,
+            "exceptions": 0,
+            "traces": 0
+          },
+          {
+            "module": "tftp_sup",
+            "function": "init",
+            "arity": 1,
+            "total": 27,
+            "passed": 25,
+            "results": 27,
+            "exceptions": 23,
+            "traces": 21
+          },
+          {
+            "module": "tls_dyn_connection_sup",
+            "function": "start_link",
+            "arity": 2,
+            "total": 23,
+            "passed": 21,
+            "results": 23,
+            "exceptions": 22,
+            "traces": 20
+          }
+        ],
+        "failures": [
+          {
+            "Module": "dtls_connection_sup",
+            "Function": "start_child",
+            "args": "[[client,host,port,socket,{bad,one,two},user,callback]]",
+            "expected": "{exception,error,{badmap,bad},[{dtls_connection_sup,start_child,3,[]}]}",
+            "actual": "{exception,error,{badmap,bad},[{maps,get,3,[]},{dtls_connection_sup,start_child,3,[{file,[100,116,108,115,95,99,111,110,110,101,99,116,105,111,110,95,115,117,112,46,101,114,108]},{line,55}]}]}"
+          },
+          {
+            "Module": "dtls_connection_sup",
+            "Function": "start_child",
+            "args": "[[client,host,port,socket,{[],one,two},user,callback]]",
+            "expected": "{exception,error,{badmap,[]},[{dtls_connection_sup,start_child,3,[]}]}",
+            "actual": "{exception,error,{badmap,[]},[{maps,get,3,[]},{dtls_connection_sup,start_child,3,[{file,[100,116,108,115,95,99,111,110,110,101,99,116,105,111,110,95,115,117,112,46,101,114,108]},{line,55}]}]}"
+          },
+          {
+            "Module": "dtls_connection_sup",
+            "Function": "start_child_dist",
+            "args": "[[client,host,port,socket,{bad,one,two},user,callback]]",
+            "expected": "{exception,error,{badmap,bad},[{dtls_connection_sup,start_child,3,[]}]}",
+            "actual": "{exception,error,{badmap,bad},[{maps,get,3,[]},{dtls_connection_sup,start_child,3,[{file,[100,116,108,115,95,99,111,110,110,101,99,116,105,111,110,95,115,117,112,46,101,114,108]},{line,55}]}]}"
+          },
+          {
+            "Module": "dtls_connection_sup",
+            "Function": "start_child_dist",
+            "args": "[[client,host,port,socket,{[],one,two},user,callback]]",
+            "expected": "{exception,error,{badmap,[]},[{dtls_connection_sup,start_child,3,[]}]}",
+            "actual": "{exception,error,{badmap,[]},[{maps,get,3,[]},{dtls_connection_sup,start_child,3,[{file,[100,116,108,115,95,99,111,110,110,101,99,116,105,111,110,95,115,117,112,46,101,114,108]},{line,55}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp]}},{log,super,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp]}},{log,sub,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp]}},{stop,super,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp]}},{stop,sub,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp,sasl]}},{log,super,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[sasl],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp,sasl],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp,sasl]}},{log,sub,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[sasl]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp,sasl]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp,sasl]}},{stop,super,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[sasl],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp,sasl],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp,sasl]}},{stop,sub,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[sasl]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp,sasl]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{log,super,[otp]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{log,super,[otp,sasl]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[sasl]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp,sasl]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{log,super,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{log,sub,[otp]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{log,sub,[otp,sasl]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[sasl],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp,sasl],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{log,sub,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{stop,super,[otp]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{stop,super,[otp,sasl]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[sasl]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp,sasl]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{stop,super,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{stop,sub,[otp]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{stop,sub,[otp,sasl]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[sasl],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp,sasl],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{stop,sub,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "megaco_tcp_sup",
+            "Function": "start_link",
+            "args": "[]",
+            "expected": "{value,{error,{shutdown,{failed_to_start_child,megaco_tcp_accept_sup,{'EXIT',{undef,[{megaco_tcp_accept_sup,start_link,[],[]},{supervisor,do_start_child_i,3,[{file,[115,117,112,101,114,118,105,115,111,114,46,101,114,108]},{line,1036}]},{supervisor,do_start_child,3,[{file,[115,117,112,101,114,118,105,115,111,114,46,101,114,108]},{line,1021}]},{supervisor,'-start_children/2-fun-0-',3,[{file,[115,117,112,101,114,118,105,115,111,114,46,101,114,108]},{line,1005}]},{supervisor,children_map,4,[{file,[115,117,112,101,114,118,105,115,111,114,46,101,114,108]},{line,1955}]},{supervisor,init_children,2,[{file,[115,117,112,101,114,118,105,115,111,114,46,101,114,108]},{line,971}]},{gen_server,init_it,2,[{file,[103,101,110,95,115,101,114,118,101,114,46,101,114,108]},{line,2276}]},{gen_server,init_it,6,[{file,[103,101,110,95,115,101,114,118,101,114,46,101,114,108]},{line,2236}]}]}}}}}}",
+            "actual": "{value,{error,{shutdown,{failed_to_start_child,megaco_tcp_accept_sup,{'EXIT',{undef,[{megaco_tcp_accept_sup,start_link,[],[]},{supervisor,do_start_child_i,3,[{file,[115,117,112,101,114,118,105,115,111,114,46,101,114,108]},{line,1037}]},{gen_server,init_it,2,[{file,[103,101,110,95,115,101,114,118,101,114,46,101,114,108]},{line,2276}]},{gen_server,init_it,6,[{file,[103,101,110,95,115,101,114,118,101,114,46,101,114,108]},{line,2236}]},{proc_lib,init_p_do_apply,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,333}]}]}}}}}}"
+          },
+          {
+            "Module": "tftp_sup",
+            "Function": "init",
+            "args": "[[[{tftpd,[{port,123}]}|bad]]]",
+            "expected": "{exception,error,{bad_generator,bad},[{tftp_sup,'-init/1-lc$^0/1-0-',2,[{file,[116,102,116,112,95,115,117,112,46,101,114,108]},{line,82}]},{tftp_sup,'-init/1-lc$^0/1-0-',2,[{file,[116,102,116,112,95,115,117,112,46,101,114,108]},{line,82}]},{tftp_sup,init,1,[{file,[116,102,116,112,95,115,117,112,46,101,114,108]},{line,82}]}]}",
+            "actual": "{exception,error,{bad_generator,bad},[{tftp_sup,'-init/1-lc$^0/1-0-',2,[{file,[116,102,116,112,95,115,117,112,46,101,114,108]},{line,82}]},{tftp_sup,init,1,[{file,[116,102,116,112,95,115,117,112,46,101,114,108]},{line,82}]}]}"
+          },
+          {
+            "Module": "tftp_sup",
+            "Function": "init",
+            "args": "[[[{tftpd,[{port,123}]},{tftpd,[{port,123}]}|bad]]]",
+            "expected": "{exception,error,{bad_generator,bad},[{tftp_sup,'-init/1-lc$^0/1-0-',2,[{file,[116,102,116,112,95,115,117,112,46,101,114,108]},{line,82}]},{tftp_sup,'-init/1-lc$^0/1-0-',2,[{file,[116,102,116,112,95,115,117,112,46,101,114,108]},{line,82}]},{tftp_sup,init,1,[{file,[116,102,116,112,95,115,117,112,46,101,114,108]},{line,82}]}]}",
+            "actual": "{exception,error,{bad_generator,bad},[{tftp_sup,'-init/1-lc$^0/1-0-',2,[{file,[116,102,116,112,95,115,117,112,46,101,114,108]},{line,82}]},{tftp_sup,init,1,[{file,[116,102,116,112,95,115,117,112,46,101,114,108]},{line,82}]}]}"
+          },
+          {
+            "Module": "tls_dyn_connection_sup",
+            "Function": "start_link",
+            "args": "[[],[client,host,port,socket,{bad,one,two},user,callback]]",
+            "expected": "{exception,error,{badmap,bad},[{tls_dyn_connection_sup,start_link,2,[]}]}",
+            "actual": "{exception,error,{badmap,bad},[{maps,get,3,[]},{tls_dyn_connection_sup,start_link,2,[{file,[116,108,115,95,100,121,110,95,99,111,110,110,101,99,116,105,111,110,95,115,117,112,46,101,114,108]},{line,47}]}]}"
+          },
+          {
+            "Module": "tls_dyn_connection_sup",
+            "Function": "start_link",
+            "args": "[[],[client,host,port,socket,{[],one,two},user,callback]]",
+            "expected": "{exception,error,{badmap,[]},[{tls_dyn_connection_sup,start_link,2,[]}]}",
+            "actual": "{exception,error,{badmap,[]},[{maps,get,3,[]},{tls_dyn_connection_sup,start_link,2,[{file,[116,108,115,95,100,121,110,95,99,111,110,110,101,99,116,105,111,110,95,115,117,112,46,101,114,108]},{line,47}]}]}"
+          }
+        ]
+      },
+      {
+        "mode": "Beam",
+        "rawSha256": "BCE48257256FD7027C0F4396A3D1C0B57582AD3F43136B27DD70AFC2D790E660",
+        "captureSha256": "5C6D35D0BD7E758ED029606AAD244CD0F45D724129CE958A1728337A944879C9",
+        "total": 4354,
+        "passed": 4333,
+        "results": 4353,
+        "exceptions": 2593,
+        "traces": 2573,
+        "mismatchedEntries": [
+          {
+            "module": "logger_filters",
+            "function": "domain",
+            "arity": 2,
+            "total": 720,
+            "passed": 700,
+            "results": 720,
+            "exceptions": 500,
+            "traces": 480
+          },
+          {
+            "module": "megaco_tcp_sup",
+            "function": "start_link",
+            "arity": 0,
+            "total": 1,
+            "passed": 0,
+            "results": 0,
+            "exceptions": 0,
+            "traces": 0
+          }
+        ],
+        "failures": [
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp]}},{log,super,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp]}},{log,sub,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp]}},{stop,super,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp]}},{stop,sub,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp,sasl]}},{log,super,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[sasl],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp,sasl],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp,sasl]}},{log,sub,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[sasl]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp,sasl]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp,sasl]}},{stop,super,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[sasl],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp,sasl],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp,sasl]}},{stop,sub,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[sasl]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp,sasl]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{log,super,[otp]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{log,super,[otp,sasl]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[sasl]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp,sasl]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{log,super,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{log,sub,[otp]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{log,sub,[otp,sasl]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[sasl],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp,sasl],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{log,sub,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{stop,super,[otp]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{stop,super,[otp,sasl]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,[sasl]],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp,sasl]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{stop,super,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{stop,sub,[otp]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{stop,sub,[otp,sasl]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[[sasl],tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp,sasl],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "logger_filters",
+            "Function": "domain",
+            "args": "[#{meta=>#{domain=>[otp|tail]}},{stop,sub,[otp|tail]}]",
+            "expected": "{exception,error,function_clause,[{lists,prefix,[tail,tail],[{file,[108,105,115,116,115,46,101,114,108]},{line,383}]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}",
+            "actual": "{exception,error,function_clause,[{lists,prefix,[[otp|tail],[otp|tail]],[]},{logger_filters,is_prefix,3,[{file,[108,111,103,103,101,114,95,102,105,108,116,101,114,115,46,101,114,108]},{line,247}]}]}"
+          },
+          {
+            "Module": "megaco_tcp_sup",
+            "Function": "start_link",
+            "args": "[]",
+            "expected": "{value,{error,{shutdown,{failed_to_start_child,megaco_tcp_accept_sup,{'EXIT',{undef,[{megaco_tcp_accept_sup,start_link,[],[]},{supervisor,do_start_child_i,3,[{file,[115,117,112,101,114,118,105,115,111,114,46,101,114,108]},{line,1036}]},{supervisor,do_start_child,3,[{file,[115,117,112,101,114,118,105,115,111,114,46,101,114,108]},{line,1021}]},{supervisor,'-start_children/2-fun-0-',3,[{file,[115,117,112,101,114,118,105,115,111,114,46,101,114,108]},{line,1005}]},{supervisor,children_map,4,[{file,[115,117,112,101,114,118,105,115,111,114,46,101,114,108]},{line,1955}]},{supervisor,init_children,2,[{file,[115,117,112,101,114,118,105,115,111,114,46,101,114,108]},{line,971}]},{gen_server,init_it,2,[{file,[103,101,110,95,115,101,114,118,101,114,46,101,114,108]},{line,2276}]},{gen_server,init_it,6,[{file,[103,101,110,95,115,101,114,118,101,114,46,101,114,108]},{line,2236}]}]}}}}}}",
+            "actual": "{value,{error,{shutdown,{failed_to_start_child,megaco_tcp_accept_sup,{'EXIT',{undef,[{megaco_tcp_accept_sup,start_link,[],[]},{supervisor,do_start_child_i,3,[{file,[115,117,112,101,114,118,105,115,111,114,46,101,114,108]},{line,1037}]},{gen_server,init_it,2,[{file,[103,101,110,95,115,101,114,118,101,114,46,101,114,108]},{line,2276}]},{gen_server,init_it,6,[{file,[103,101,110,95,115,101,114,118,101,114,46,101,114,108]},{line,2236}]},{proc_lib,init_p_do_apply,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,333}]}]}}}}}}"
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "manifestSha256": "5000FD84AB4C5CDC14C354C8B211C29FB7467838F72EA0E37A9BD1F7D5626A3F",
+    "modes": [
+      {
+        "mode": "Managed",
+        "rawSha256": "E942EE1AB6B1756391BBB1FA8CA6C7A3591F567FD31DBF6368C996D8A3C0A75E",
+        "captureSha256": "5C6D35D0BD7E758ED029606AAD244CD0F45D724129CE958A1728337A944879C9",
+        "total": 4354,
+        "passed": 4354,
+        "results": 4354,
+        "exceptions": 2593,
+        "traces": 2593,
+        "mismatchedEntries": [],
+        "failures": []
+      },
+      {
+        "mode": "Beam",
+        "rawSha256": "3C81C11D66F882A9DA6CDEA898F926A20CFFE9F673B077A2B452F7B9685ADE6B",
+        "captureSha256": "5C6D35D0BD7E758ED029606AAD244CD0F45D724129CE958A1728337A944879C9",
+        "total": 4354,
+        "passed": 4354,
+        "results": 4354,
+        "exceptions": 2593,
+        "traces": 2593,
+        "mismatchedEntries": [],
+        "failures": []
+      }
+    ]
+  }
+}

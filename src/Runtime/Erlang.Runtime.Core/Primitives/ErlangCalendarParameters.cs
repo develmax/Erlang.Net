@@ -28,6 +28,7 @@ internal static class ErlangCalendarParameters
     public const int LeapYearInterval = 4;
     public const int GregorianCenturyYears = 100;
     public const int MonthsPerYear = 12;
+    internal const int DaysPerWeek = 7;
     public const int February = 2;
     public const int MarchToJanuaryOffset = 2;
     public const int MaximumHour = 23;

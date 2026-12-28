@@ -38,7 +38,7 @@ internal sealed class NifImageLoadReservation : IAsyncDisposable
         get;
     }
     internal NifImageBindingReservation ResourceBindingReservation527 => bindingReservation;
-    internal ModuleCodeImage Image => Generation.Caller.Image;
+    internal ModuleCodeImage Image => Generation.TargetImage;
     internal NifImageAdmissionOrigin Origin => Generation.Origin;
 
     internal bool HoldsPermission(ModuleCodeModificationPermission owner) => permission.IsActiveFor(owner);

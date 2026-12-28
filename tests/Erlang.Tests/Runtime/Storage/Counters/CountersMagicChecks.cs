@@ -9,6 +9,7 @@ internal static class CountersMagicChecks
 {
     internal static Task PhysicalHeaders() => CountersCustodyChecks.Run(async f =>
     {
+        f.Ensure(131072, 2);
         IDisposable pin = f.Lease(CountersCustodyNames.GuestKind);
         await using var actor = new RuntimeNodeFoundationHostActor(f.Runtime);
         ProcessContext context = await actor.Ready.WaitAsync(Deadline);
@@ -38,6 +39,12 @@ internal static class CountersMagicChecks
             first
         );
         var alias = (ReferenceTerm)Call(frame, Read, aliasSlot)!;
+        // Three physical copies. Binary.orig_size includes the magic payload and the debug ulen word.
+        const ulong words = 3UL * 131072
+            + (CountersPrefixNames.CellsOffset - CountersPrefixNames.DestructorOffset) / sizeof(long);
+        Require((ulong)Property(heap, "BinaryPressureWords") == 2 * words);
+        Require((ulong)Call(heap, "SharedBinaryWords")! == 2 * words);
+        await MagicHeapLimitChecks.Run(f.Runtime, f.Reference, words);
         object firstBlock = Property(first, OwnedStorage);
         object secondBlock = Property(second, OwnedStorage);
         Require(!ReferenceEquals(firstBlock, secondBlock) && ReferenceEquals(firstBlock, Property(alias, OwnedStorage)));
@@ -60,6 +67,7 @@ internal static class CountersMagicChecks
         Call(frame, Clear, firstSlot);
         Call(frame, Clear, aliasSlot);
         Call(heap, Collect);
+        Require((ulong)Call(heap, "SharedBinaryWords")! == words);
         Require((bool)Property(f.Array, CountersCustodyNames.Allocated));
         Call(frame, Clear, secondSlot);
         Call(heap, Collect);

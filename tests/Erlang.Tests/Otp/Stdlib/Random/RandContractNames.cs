@@ -1,0 +1,92 @@
+namespace Erlang.Tests;
+
+internal static class RandContractNames
+{
+    internal const string Module = "rand";
+    internal const string GuestModule = "rand_guest";
+    internal const string GuestRun = "run";
+    internal const string GuestFixture = "rand_guest.etf";
+    internal const string GuestBeamDigest = "F5309830ACD017A0A574387E404B957B5D02C410E946848CC55E7F06A2DF155B";
+    internal const string GuestResultDigest = "614C4ACB9AAE433199D953021B012BE223A5A1FBA21C8BEC6E740BF035EB0D01";
+    internal const string Runtime = "erlang";
+    internal const string Lists = "lists";
+    internal const string MathApi = "math";
+    internal const string Binary = "binary";
+    internal const string Maps = "maps";
+    internal const string UnicodeUtil = "unicode_util";
+    internal const string Unicode = "unicode";
+    internal const string Re = "re";
+    internal const string Network = "net_kernel";
+    internal const string Io = "io";
+    internal const string Library = "io_lib";
+    internal const string Formatter = "io_lib_format";
+    internal const string StringApi = "string";
+    internal const string State = "$state";
+    internal const string Raw = "$raw";
+    internal const string Export = "$export";
+    internal const string Key = "rand_seed";
+    internal const string Error = "error";
+    internal const string Throw = "throw";
+    internal const string Exit = "exit";
+    internal const string ExceptionTag = "exception";
+    internal const string Callback = "callback";
+    internal const string Seed = "seed";
+    internal const string SeedS = "seed_s";
+    internal const string ExportSeed = "export_seed";
+    internal const string ExportSeedS = "export_seed_s";
+    internal const string Uniform = "uniform";
+    internal const string UniformS = "uniform_s";
+    internal const string UniformN = "uniform_n";
+    internal const string RealS = "uniform_real_s";
+    internal const string NormalS = "normal_s";
+    internal const string BytesS = "bytes_s";
+    internal const string Bytes = "bytes";
+    internal const string Jump = "jump";
+    internal const string ShuffleS = "shuffle_s";
+    internal const string FormatJump = "format_jumpconst58";
+    internal const string MwcSeed = "mwc59_seed";
+    internal const string Metadata = "module_info";
+    internal const string Type = "type";
+    internal const string Local = "local";
+    internal const string Plugin = "plugin";
+    internal const string Bits = "bits";
+    internal const string Max = "max";
+    internal const string Weak = "weak_low_bits";
+    internal const string Next = "next";
+    internal const string Empty = "empty";
+    internal const string Narrow = "narrow";
+    internal const string Small = "small";
+    internal const string OnlyNext = "only_next";
+    internal const string Wrong = "wrong";
+    internal const string Malformed = "malformed";
+    internal const string Bad = "bad";
+    internal const string Failing = "failing";
+    internal const string Override = "override";
+    internal const string UserThrow = "user_throw";
+    internal const string UserExit = "user_exit";
+    internal const string UserError = "user_error";
+    internal const string IntegerShape = "integer";
+    internal const string PairShape = "pair";
+    internal const string RingShape = "ring";
+    internal const string Request = "io_request";
+    internal const string Reply = "io_reply";
+    internal const string Normal = "normal";
+    internal const string Finish = "finish";
+    internal const string Ok = "ok";
+    internal const string Failure = "OTP rand state or value mismatch";
+    internal const string Fixture = "rand_contract.etf";
+    internal const string FixtureHash = "0BCC12827E08539706B7D54697A43EF06511871DD93713F4FA60188B18CF877E";
+
+    internal const int DeadlineSeconds = 15;
+    internal const int Groups = 37;
+    internal const int Cases = 1535;
+    internal const int Exceptions = 298;
+    internal const int ExportCount = 41;
+    internal static readonly Dictionary<string, string> Images = new()
+    {
+        [Module] = "7B33D2A10FCF97BE515FD553497C978A2C15E0D0AFEEECC045794CBE9B6EF760",
+        [Io] = "3D6BB9FE8D202FD283376522A8F66E9D09D60D95F2A64235CB0FB4AB4B13FE23",
+        [Library] = "09E8E663D41D1D882529E56A1E20858C4D8CD7421B0362FC2119D32EB81A7D03",
+        [Formatter] = "D7CFB6E7B5435C2755677FEAD6F95176099E4821F08B2FED709A94610F710C91"
+    };
+}

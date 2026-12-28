@@ -32,8 +32,10 @@ public sealed partial class ModuleRegistry
                     ThrowIfNifClosing();
                     context.Cancellation.ThrowIfCancellationRequested();
                     var generation = CaptureNifGeneration(context, caller, nativeUpgrade);
-                    lease = ReserveSourceCode(context, caller.Image);
-                    binding = caller.Image.NifBindings.Begin(generation.TargetDescriptor);
+                    // SourceLoadNifCall retains the invoking frame. The binding owns
+                    // a separate lease on the selected module generation.
+                    lease = ReserveSourceCode(context, generation.TargetImage);
+                    binding = generation.TargetImage.NifBindings.Begin(generation.TargetDescriptor);
 
                     var reservation = new NifImageLoadReservation(
                         this,
@@ -84,39 +86,35 @@ public sealed partial class ModuleRegistry
         var pending = pendingBeamImages.GetValueOrDefault(module);
         if (ReferenceEquals(previous?.Image, caller.Image))
             throw new NifImageAdmissionException(NifImageAdmissionFailure.OldCode);
-        ModuleCodeDescriptor target;
-        ModuleCodeImage? previousNifImage;
-        NifImageAdmissionOrigin origin;
-        if (ReferenceEquals(current, caller.Image))
+        bool currentCaller = ReferenceEquals(current, caller.Image);
+        if (currentCaller)
         {
-            // OTP selects module.on_load after its old-code check. Do not attach a
-            // different pending image from a current caller without proving that
-            // interaction. This internal coordinator supports exact-image callers.
-            if (pending is not null)
+            // The internal exact-image API cannot redirect callers. The public
+            // OTP path selects on_load after the old-code check in erts_load_nif.
+            if (pending is not null && !nativeUpgrade)
                 throw new NifImageAdmissionException(NifImageAdmissionFailure.PendingCurrentAmbiguous);
-            target = descriptor ?? throw new NifImageAdmissionException(NifImageAdmissionFailure.MissingDescriptor);
+            if (descriptor is null)
+                throw new NifImageAdmissionException(NifImageAdmissionFailure.MissingDescriptor);
             if (!ReferenceEquals(caller.Image.ExecutionOwner, caller.Owner)
-                && !ReferenceEquals(target.SourceOwner, caller.Owner)
+                && !ReferenceEquals(descriptor.SourceOwner, caller.Owner)
                 && !functions.Any(entry => entry.Key.Module == module && ReferenceEquals(entry.Value, caller.Owner))
                 && !sourceOwners.Any(entry => entry.Key.Module == module && ReferenceEquals(entry.Value, caller.Owner)))
                 throw new NifImageAdmissionException(NifImageAdmissionFailure.OwnerMismatch);
-            previousNifImage = previous?.Image;
-            origin = NifImageAdmissionOrigin.Current;
         }
-        else if (pending is not null && ReferenceEquals(pending.CodeImage, caller.Image)
-            && (ReferenceEquals(pending, caller.Owner) || ReferenceEquals(pending.ExecutionOwner, caller.Owner)))
-        {
-            if (pending.CurrentPhase is not (BeamOnLoadPhase.Staged or BeamOnLoadPhase.Running))
-                throw new NifImageAdmissionException(NifImageAdmissionFailure.UnknownImage);
-            target = pending.Descriptor;
-            previousNifImage = current ?? previous?.Image;
-            origin = NifImageAdmissionOrigin.PendingOnLoad;
-        }
-        else
+        else if (pending is null || !ReferenceEquals(pending.CodeImage, caller.Image)
+            || (!ReferenceEquals(pending, caller.Owner) && !ReferenceEquals(pending.ExecutionOwner, caller.Owner)))
         {
             throw new NifImageAdmissionException(NifImageAdmissionFailure.UnknownImage);
         }
-        if (NifImageBindingStore.IsCreated(caller.Image) && caller.Image.NifBindings.Phase == NifImageBindingPhase.Ready)
+
+        if (pending is not null && !CanBindPendingNif(pending, caller))
+            throw new NifImageAdmissionException(NifImageAdmissionFailure.UnknownImage);
+
+        var targetImage = pending?.CodeImage ?? caller.Image;
+        var target = pending?.Descriptor ?? descriptor!;
+        var origin = pending is null ? NifImageAdmissionOrigin.Current : NifImageAdmissionOrigin.PendingOnLoad;
+        var previousNifImage = pending is null ? previous?.Image : current ?? previous?.Image;
+        if (NifImageBindingStore.IsCreated(targetImage) && targetImage.NifBindings.Phase == NifImageBindingPhase.Ready)
             throw new NifImageAdmissionException(NifImageAdmissionFailure.Reload);
         bool hasPreviousNativeImage = previousNifImage is not null && NifImageBindingStore.IsCreated(previousNifImage)
             && previousNifImage.NifBindings.Phase == NifImageBindingPhase.Ready;
@@ -127,6 +125,7 @@ public sealed partial class ModuleRegistry
             context,
             caller,
             origin,
+            targetImage,
             target,
             current,
             previous?.Image,
@@ -137,6 +136,12 @@ public sealed partial class ModuleRegistry
             sourceOwners.Where(entry => entry.Key.Module == module).ToDictionary(entry => entry.Key, entry => entry.Value)
         );
     }
+
+    // Only the current image can issue a new call once the callback has
+    // returned. Its ticket remains pending until finish_after_on_load/2.
+    private static bool CanBindPendingNif(BeamOnLoadTicket pending, SourceCodeEntry caller)
+        => pending.CurrentPhase is BeamOnLoadPhase.Staged or BeamOnLoadPhase.Running
+            || (pending.CurrentPhase == BeamOnLoadPhase.Completed && !ReferenceEquals(pending.CodeImage, caller.Image));
 
     internal void CommitNifImage(
         NifImageLoadReservation reservation,
@@ -197,7 +202,7 @@ public sealed partial class ModuleRegistry
         if (generation.Origin == NifImageAdmissionOrigin.PendingOnLoad
             && (pending is null || !ReferenceEquals(pending.CodeImage, reservation.Image)
                 || !ReferenceEquals(pending.Descriptor, generation.TargetDescriptor)
-                || pending.CurrentPhase is not (BeamOnLoadPhase.Staged or BeamOnLoadPhase.Running)))
+                || !CanBindPendingNif(pending, generation.Caller)))
             throw new NifImageAdmissionException(NifImageAdmissionFailure.GenerationChanged);
         generation.Context.Runtime.ThrowIfHalted();
         generation.Context.Cancellation.ThrowIfCancellationRequested();

@@ -4,7 +4,7 @@ internal static partial class BeamLoaderApi
 {
     internal static Term Prepare(ProcessContext context, Term module, Term bytes)
     {
-        Term code = Decompress(bytes);
+        Term code = PrepareBytes(context, module, bytes);
         try
         {
             return PrepareImage(context, module, code);
@@ -18,6 +18,13 @@ internal static partial class BeamLoaderApi
                 [module, code]
             );
         }
+    }
+
+    private static Term PrepareBytes(ProcessContext context, Term module, Term bytes)
+    {
+        context.Runtime.RequireMixedExecution(ManagedOnlyDiagnostics.Prepare, (module as Atom)?.Name);
+
+        return Decompress(bytes);
     }
 
     private static Term Decompress(Term bytes)
@@ -54,7 +61,7 @@ internal static partial class BeamLoaderApi
         out PreparedLoaderOwner? owner
     )
     {
-        Term code = Decompress(bytes);
+        Term code = PrepareBytes(context, module, bytes);
         try
         {
             return PrepareImageCore807(
@@ -90,6 +97,7 @@ internal static partial class BeamLoaderApi
         privateOwner = null;
         if (module is not Atom name || bytes is not BitString { IsBinary: true } binary)
             throw new ErlangException(ErlangErrorReasons.BadArgument);
+        context.Runtime.RequireMixedExecution(ManagedOnlyDiagnostics.Prepare, name.Name);
         byte[] input = binary.ToArray();
         try
         {

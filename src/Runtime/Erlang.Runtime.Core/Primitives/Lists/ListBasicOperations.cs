@@ -45,19 +45,6 @@ internal static class ListBasicOperations
         throw new ErlangException(ErlangErrorReasons.FunctionClause);
     }
 
-    public static Term Prefix(Term prefix, Term list)
-    {
-        while (prefix is Cons first && list is Cons second && first.Head.Equals(second.Head))
-        {
-            prefix = first.Tail;
-            list = second.Tail;
-        }
-        if (list is not (Cons or Nil) || prefix is not (Cons or Nil))
-            throw new ErlangException(ErlangErrorReasons.FunctionClause);
-
-        return Term.A(prefix is Nil ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False);
-    }
-
     public static Term Suffix(Term suffix, Term list)
     {
         int listLength = Cons.Items(list).Count();

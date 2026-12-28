@@ -322,6 +322,8 @@ public sealed partial class ModuleRegistry
         bool selectedNativeEntry = false;
         bool hostErrorHandler = false;
         OwnedBindingKind ownedKind507 = OwnedBindingKind.Opaque;
+        ErlangException? missing = null;
+        bool loaded = false;
         Atom selectedHandler = context.ErrorHandler;
         lock (gate)
         {
@@ -329,18 +331,32 @@ public sealed partial class ModuleRegistry
             if (body is null)
             {
                 if (!functions.TryGetValue((selectedHandler.Name, ProcessErrorHandlerNames.UndefinedFunction, ProcessErrorHandlerNames.Arity), out body))
-                    throw context.CaptureCallFailure(
+                {
+                    missing = context.CaptureCallFailure(
                         new ErlangException(ErlangErrorReasons.UndefinedFunction),
                         module,
                         function,
                         arguments
                     );
-                arguments = [Term.A(module), Term.A(function), Cons.From(arguments)];
-                module = selectedHandler.Name;
-                function = ProcessErrorHandlerNames.UndefinedFunction;
-                handler = true;
+                    if (!ManagedErrorHandlerAccounting || !selectedHandler.Equals(ProcessInfoLogicalAtoms.DefaultErrorHandler))
+                        throw missing;
+                    loaded = loadedModules.ContainsKey(module);
+                    dispatch = ModuleCallDispatchKind.ManagedMissingExport;
+                }
+                else
+                {
+                    arguments = [Term.A(module), Term.A(function), Cons.From(arguments)];
+                    module = selectedHandler.Name;
+                    function = ProcessErrorHandlerNames.UndefinedFunction;
+                    handler = true;
+                }
             }
-            if (handler)
+            if (missing is not null)
+            {
+                image = null;
+                code = null;
+            }
+            else if (handler)
             {
                 image = SelectErrorHandlerImage(module, function, body!);
                 code = image is null ? null : context.EnterSourceCode(image, body!);
@@ -369,27 +385,28 @@ public sealed partial class ModuleRegistry
                 && IsNativeEntry(module, function, arguments.Length);
         }
 
+        // Scheduler checkpoints must run outside the registry lock.
+        if (missing is not null)
+            return FailManagedLookup(context, missing, loaded);
+
         if (sourceWrapperBoundary)
         {
-            ErlangFunction selected = body!;
-            body = (caller, values) => RuntimeExceptionCapture.InvokeWrapper(
-                caller,
-                selected,
-                module,
-                function,
-                values
-            );
+            body = new SelectedBoundary(body!, module, function).Wrapper;
         }
         else if (nativeErrorBoundary)
         {
-            ErlangFunction selected = body!;
-            body = (caller, values) => RuntimeExceptionCapture.InvokeNative(
-                caller,
-                selected,
+            // The target may need independent portable copies. The saved
+            // argument registers still belong to the live calling frame.
+            // Retain their aliasing and code literals in automatic traces.
+            Term[]? callerArguments = OwnedTermInvocation.Active is { CanBorrow507: true, IsDisposed: false } owner
+                && owner.OwnsContext507(context) && ReferenceEquals(owner.Arguments, arguments)
+                && RuntimeActorExecutionTurn.IsOwnedBy(context) ? arguments : null;
+            body = new SelectedBoundary(
+                body!,
                 module,
                 function,
-                values
-            );
+                callerArguments
+            ).Native;
         }
 
         if (selectedNativeEntry)
@@ -500,6 +517,13 @@ public sealed partial class ModuleRegistry
             owned = context.EnterOwnedInvocation506(arguments)!;
             bool borrow507 = owned.CanBorrow507 && ownedKind507 != OwnedBindingKind.Opaque;
             owned.BindingKind507 = borrow507 ? ownedKind507 : OwnedBindingKind.Opaque;
+            if (owned.BindingKind507 == OwnedBindingKind.PreparedGuest)
+                owned.TrackPublicEntry(
+                    body,
+                    module,
+                    function,
+                    arguments
+                );
             Term[] portable = borrow507 ? owned.Arguments : owned.Arguments.Select(owned.Export).ToArray();
             coreOwnsCode = true;
             Term result = await InvokeSelectedCore506(
@@ -551,11 +575,12 @@ public sealed partial class ModuleRegistry
         ProcessTraceInvocation? invocation = null;
         if (image is null)
         {
-            invocation = context.Runtime.ProcessTracing.Called(
+            invocation = context.Runtime.ProcessTracing.CalledEntry(
                 context,
                 module,
                 function,
-                arguments
+                arguments,
+                TraceEntry(body)
             );
             context.SavedCalls.Record(module, function, arguments.Length);
             try
@@ -570,11 +595,12 @@ public sealed partial class ModuleRegistry
         }
         try
         {
-            invocation = context.Runtime.ProcessTracing.Called(
+            invocation = context.Runtime.ProcessTracing.CalledEntry(
                 context,
                 module,
                 function,
-                arguments
+                arguments,
+                TraceEntry(body)
             );
             context.SavedCalls.Record(module, function, arguments.Length);
             ValueTask<Term> pending = context.Runtime.ProcessTracing.Complete(context, invocation, body(context, arguments));
@@ -634,6 +660,17 @@ public sealed partial class ModuleRegistry
     {
         lock (gate)
             return functions.ContainsKey((module, function, arity));
+    }
+
+    internal bool HasImplementation(
+        string module,
+        string function,
+        int arity,
+        ErlangFunction implementation
+    )
+    {
+        lock (gate)
+            return functions.TryGetValue((module, function, arity), out var body) && body == implementation;
     }
 
     public void PublishModule(string module)

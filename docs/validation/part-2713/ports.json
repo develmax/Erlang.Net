@@ -1,0 +1,109 @@
+{
+  "Partial": true,
+  "SelectedCount": 14,
+  "TotalCount": 10746,
+  "Blocks": [],
+  "ExactCases": [
+    "mfa/erlang:open_port/2",
+    "mfa/erlang:port_call/2",
+    "mfa/erlang:port_call/3",
+    "mfa/erlang:port_close/1",
+    "mfa/erlang:port_command/2",
+    "mfa/erlang:port_command/3",
+    "mfa/erlang:port_connect/2",
+    "mfa/erlang:port_control/3",
+    "mfa/erlang:port_get_data/1",
+    "mfa/erlang:port_info/1",
+    "mfa/erlang:port_info/2",
+    "mfa/erlang:port_set_data/2",
+    "mfa/erlang:port_to_list/1",
+    "mfa/erlang:ports/0"
+  ],
+  "Passed": 1,
+  "Failed": 13,
+  "Tests": [
+    {
+      "Name": "mfa/erlang:open_port/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 3489
+    },
+    {
+      "Name": "mfa/erlang:port_call/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 351
+    },
+    {
+      "Name": "mfa/erlang:port_call/3",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 360
+    },
+    {
+      "Name": "mfa/erlang:port_close/1",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 313
+    },
+    {
+      "Name": "mfa/erlang:port_command/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 280
+    },
+    {
+      "Name": "mfa/erlang:port_command/3",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 329
+    },
+    {
+      "Name": "mfa/erlang:port_connect/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 310
+    },
+    {
+      "Name": "mfa/erlang:port_control/3",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 249
+    },
+    {
+      "Name": "mfa/erlang:port_get_data/1",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 247
+    },
+    {
+      "Name": "mfa/erlang:port_info/1",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 385
+    },
+    {
+      "Name": "mfa/erlang:port_info/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 268
+    },
+    {
+      "Name": "mfa/erlang:port_set_data/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 251
+    },
+    {
+      "Name": "mfa/erlang:port_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 136
+    },
+    {
+      "Name": "mfa/erlang:ports/0",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 308
+    }
+  ]
+}

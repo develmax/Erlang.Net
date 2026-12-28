@@ -1,5 +1,47 @@
 # Semantic differences
 
+[PR 175](validation/part-2748/ci-windows/README.md) records the raw Windows cursor at EOF and after a positioned write, the file server's explicit seeks, and the POSIX zero-length read correction. Sparse binary replies larger than 268,435,455 bytes yield enomem before materialization. The [Windows oracle](validation/part-2748/ci-windows/large.json) returned all 268,435,456 bytes for get_file/1, pread/3 and read/2. These three signatures are open in the [register](remaining-work/divergences.json). The [heap regressions](validation/part-2748/ci-windows/repromotion/comparison.json) fix former promotion slab ownership. Both erlang hibernation contracts remain open.
+
+[Part 2748](validation/part-2748/README.md) keeps all 24 inherited contracts open. The [register](remaining-work/divergences.json) also tracks 29 additional signatures fixed for the measured cases, seven additional open signatures and 14 independent graph ordering observations. The [110 corrected startup rows](validation/part-2748/process/results/start-before.json) span 15 signatures, seven of them inherited. All 48 remaining differences in the original queue probe occur after delayed direct hibernation. The [host dictionary](validation/part-2748/process/results/dictionary.json) has 610 order differences across four signatures. A complete export table or a passing controlled profile does not certify the full contract.
+
+[Part 2747](validation/part-2747/README.md) retains 24 inherited differences and records 19 additional corrections in bounded scopes. The four new entries cover local spawn abandonment, selected system information, process flags and reduction bumps. The [control replays](validation/part-2747/receipts/observations.json) preserve direct callback cost differences and the different statistics participant sets. Six allocator names still reject supported thresholds. Five [natural-order observations](validation/part-2747/memory/README.md) differ despite agreement with aligned key ordinals. See the [register](remaining-work/divergences.json).
+
+[PR 175 integration](validation/merge-pr-175/README.md) preserves all 24 inherited differences and the evidence for 15 narrower corrections. Four initial platform timeouts are retained in the [development report](validation/merge-pr-175/development.json). The unchanged complete partition passed on replay. Scheduler selection and a deterministic replay example do not establish scheduling equivalence with ERTS.
+
+[Part 2746](validation/part-2746/README.md) observed 15 differing Windows time conversions and 164 differing ETS traversals on the Part 2745 assemblies. Both match the 29.2.1 reference in the [358 paired observations](validation/part-2746/runtime/results.json) after using the active Windows time-zone rule, preserving collision chains during batch replacement and sharing the correct forward and reverse traversal order. Iteration order is observable in graph computations even where the public ETS API permits multiple orders. Other hash histories and timezone transitions remain outside this evidence.
+
+[Part 2745](validation/part-2745/README.md) corrected the wait location for a fractional timeout, gen response-collection frames and maps callback frames in the covered failures. Windows filename conversion and literal apply calls match 41 missing-image and indirect-call observations per engine. Pending on_load, real image upgrades and callbacks remain unresolved. The stripped runs exercise a subset of each dependency graph. [Open items and separate findings](remaining-work/divergences.json). The [queue witness](validation/part-2745/queue/README.md) showed a distinct sharing loss in in/2 and out/1. Each of three guest callers now matches six OTP identity comparisons.
+
+[Part 2744](validation/part-2744/README.md) reproduced local messages arriving after sender DOWN, then fixed the admission and publication race. [The divergence register](remaining-work/divergences.json) tracks this finding separately from the 24 inherited open signatures. Distributed publication and full physical memory equivalence remain outside this result.
+
+[Part 2743](validation/part-2743/README.md) found no mismatch in local sender exit and receiver drain or kill. The 24 prior differences remain open.
+
+[Part 2742](validation/part-2742/README.md) aligns local binary sends during recipient teardown with the existing dead-target path. The prior 24 differences remain open.
+
+[Part 2741](validation/part-2741/README.md) checks observable exit behavior separately from native reference counts. All 24 classifications remain open.
+
+[Part 2740](validation/part-2740/README.md) measured per-worker scratch retention separately from actor lifetimes. All 24 classifications remain open.
+
+[Part 2739](validation/part-2739/README.md) retains bounded working storage per collecting thread outside guest heap accounting. All 24 classifications remain open.
+
+[Part 2738](validation/part-2738/README.md) measures the native arena requirement independently of guest kill policy and host RSS. All 24 classifications remain open.
+
+[Part 2737](validation/part-2737/README.md) uses greedy grouping of whole survivor sets. The 24 known differences remain open.
+
+[Part 2736](validation/part-2736/README.md) tests native staging and stationary pinned objects. The Windows NIF control correction leaves all 24 classifications open.
+
+[Part 2735](validation/part-2735/README.md) can sweep in place under a tight heap budget. Movement and CLR memory usage remain implementation-specific. All 24 classifications remain open.
+
+[Part 2734](validation/part-2734/README.md) supersedes earlier descriptions of a fully nonmoving heap. Pinned slabs, capacity retention and temporary copying costs still differ from ERTS.
+
+[Part 2733](validation/part-2733/README.md) adds a physical reserve for promotion. Live objects stay in place. Mixed slabs and promotions above the maximum single slab still differ from the OTP copying collector.
+
+[Part 2732](validation/part-2732/README.md) counts active handlers and saved continuations. Source optimizations can alter handler depth. Shared wake graphs, other term layouts and partially live slabs can still give different heap sizes.
+
+[Part 2731](validation/part-2731/README.md) fixes two observed allocation boundaries. The managed collector still uses nonmoving slabs and a separate estimate of copying space. Other instruction sequences, compound roots and binary pressure may produce different limits.
+
+All eight historical native ordsets layouts match after the shared ordering fixes. The 15 affected MFAs still require whole-domain verification. Map enumeration varies across ERTS launches. Only successful proplists:get_keys/1 and from_map/1 lists are compared as multisets in the paired audit. EqOnly sign and process resource differences remain open. See [Part 2701](validation/part-2701/README.md).
+
 [Inline CLR expressions](../examples/InlineErlang#scope) use checked CLR numeric types and generic CLR equality. Use an explicit process context for Erlang term semantics.
 
 ## Part 2676 - Domain names and BEAM reader compatibility

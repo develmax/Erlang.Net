@@ -1,4 +1,4 @@
-// Native ram_file_drv protocol from OTP-29.1.1 ram_file_drv.c, Apache-2.0.
+// Native ram_file_drv protocol from OTP-29.2.1 ram_file_drv.c, Apache-2.0.
 // Copyright Ericsson AB 1997-2026. Original Erlang ram_file remains unchanged.
 using System.Buffers.Binary;
 using static Erlang.RamFileDriverProtocol;
@@ -7,7 +7,7 @@ namespace Erlang;
 
 internal sealed class RamFilePortProcess(bool binary) : PortChildProcess
 {
-    private readonly MemoryStream contents = new();
+    private RamFilePages contents = new();
     private long position;
     private int mode;
 
@@ -19,7 +19,7 @@ internal sealed class RamFilePortProcess(bool binary) : PortChildProcess
 
     public override Task WaitForExitAsync(CancellationToken cancellation) => Task.CompletedTask;
 
-    public override void Dispose() => contents.Dispose();
+    public override void Dispose() => contents.Clear();
 
     internal int ResponseBytes { get; private set; }
 
@@ -40,9 +40,10 @@ internal sealed class RamFilePortProcess(bool binary) : PortChildProcess
                     {
                         return Error(Invalid);
                     }
+                    var initial = new RamFilePages();
+                    initial.Write(0, data[WordBytes..]);
                     mode = BinaryPrimitives.ReadInt32BigEndian(data);
-                    contents.SetLength(0);
-                    contents.Write(data[WordBytes..]);
+                    contents = initial;
                     position = 0;
 
                     return Number(0);
@@ -54,36 +55,33 @@ internal sealed class RamFilePortProcess(bool binary) : PortChildProcess
                 case Read:
                 case Pread:
                     {
-                        if ((mode & ReadMode) == 0)
-                        {
-                            return Error(BadDescriptor);
-                        }
                         if (data.Length != (operation == Pread ? WordBytes * 2 : WordBytes))
                         {
                             return Error(Invalid);
                         }
                         long offset = operation == Pread ? BinaryPrimitives.ReadInt32BigEndian(data) : position;
+                        // The driver validates an explicit offset before
+                        // the access check in ram_file_read.
+                        if (offset < 0) return Error(Invalid);
+                        if ((mode & ReadMode) == 0) return Error(BadDescriptor);
                         int count = BinaryPrimitives.ReadInt32BigEndian(operation == Pread ? data[WordBytes..] : data);
-                        if (offset < 0 || count < 0)
+                        if (count < 0)
                         {
                             return Error(Invalid);
                         }
                         int size = offset >= contents.Length ? 0 : (int)Math.Min(count, contents.Length - offset);
-                        byte[] payload = contents.GetBuffer().AsSpan(size == 0 ? 0 : checked((int)offset), size).ToArray();
+                        if (!FitsReply(size)) return Error(NoMemory);
+                        Term reply = Data(contents.Read(offset, size));
                         if (operation == Read)
                         {
                             position += size;
                         }
 
-                        return Data(payload);
+                        return reply;
                     }
                 case Write:
                 case Pwrite:
                     {
-                        if ((mode & WriteMode) == 0)
-                        {
-                            return Error(BadDescriptor);
-                        }
                         if (operation == Pwrite && data.Length < WordBytes)
                         {
                             return Error(Invalid);
@@ -94,12 +92,9 @@ internal sealed class RamFilePortProcess(bool binary) : PortChildProcess
                         {
                             return Error(Invalid);
                         }
-                        if (offset + payload.Length > int.MaxValue)
-                        {
-                            return Error(NoMemory);
-                        }
-                        contents.Position = offset;
-                        contents.Write(payload);
+                        if ((mode & WriteMode) == 0) return Error(BadDescriptor);
+                        if (offset > long.MaxValue - payload.Length) return Error(Invalid);
+                        contents.Write(offset, payload);
                         if (operation == Write)
                         {
                             position = offset + payload.Length;
@@ -139,14 +134,12 @@ internal sealed class RamFilePortProcess(bool binary) : PortChildProcess
                     {
                         return Error(Denied);
                     }
-                    if (position > int.MaxValue)
-                    {
-                        return Error(NoMemory);
-                    }
                     contents.SetLength(position);
 
                     return Header(OkResponse);
-                case Get: return Data(contents.ToArray());
+                case Get:
+                    return !FitsReply(contents.Length) ? Error(NoMemory)
+                        : Data(contents.Read(0, (int)contents.Length));
                 case Size: return Number(contents.Length);
                 default: return null;
             }
@@ -177,6 +170,11 @@ internal sealed class RamFilePortProcess(bool binary) : PortChildProcess
 
         return Cons.From(header.Select(value => Term.I(value)));
     }
+
+    // Sparse length can exceed the signed bit count used by BitString.
+    // Check the actual reply before materializing its pages.
+    private bool FitsReply(long bytes)
+        => bytes <= (binary ? int.MaxValue / BitStringLayout.BitsPerByte : Array.MaxLength);
 
     private Term Data(byte[] payload)
     {

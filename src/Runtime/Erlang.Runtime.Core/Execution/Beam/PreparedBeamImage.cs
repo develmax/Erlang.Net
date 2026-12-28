@@ -34,7 +34,7 @@ public sealed partial class PreparedBeamImage : ISourceLocalFunctionResolver, ID
         Descriptor = metadata.Descriptor;
         AttributeProvenance = metadata.Attributes;
         CompilationProvenance = metadata.Compilation;
-        var primitives507 = owner.CaptureBeamPrimitives(code);
+        var primitives507 = owner.CaptureBeamPrimitives(code, originalBeamSha256);
         ExecutionIdentity = new(new ModuleCodeImage(Name, this), this)
         {
             NativePrimitives = primitives507,

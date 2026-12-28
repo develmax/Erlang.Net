@@ -1,0 +1,732 @@
+{
+  "Partial": true,
+  "SelectedCount": 120,
+  "TotalCount": 10746,
+  "Blocks": [],
+  "ExactCases": [
+    "oracle/compiled-module/proc-lib-lifecycle-error_logger_live_depth",
+    "oracle/compiled-module/proc-lib-lifecycle-format-depth-clamp",
+    "oracle/compiled-module/proc-lib-lifecycle-format-depth-default",
+    "oracle/compiled-module/proc-lib-lifecycle-format-depth-invalid-case",
+    "oracle/compiled-module/proc-lib-lifecycle-format-depth-live-reread",
+    "oracle/compiled-module/proc-lib-lifecycle-hibernate-invalid-guard",
+    "oracle/compiled-module/proc-lib-lifecycle-hibernate-real-message-resume",
+    "oracle/compiled-module/proc-lib-lifecycle-init-callback-guard-before-metadata",
+    "oracle/compiled-module/proc-lib-lifecycle-init-fun-metadata",
+    "oracle/compiled-module/proc-lib-lifecycle-init-generic-improper-before-catch",
+    "oracle/compiled-module/proc-lib-lifecycle-init-mfa-guard-before-metadata",
+    "oracle/compiled-module/proc-lib-lifecycle-init-mfa-metadata",
+    "oracle/compiled-module/proc-lib-lifecycle-limit-binary-identity",
+    "oracle/compiled-module/proc-lib-lifecycle-limit-large-own-iterator",
+    "oracle/compiled-module/proc-lib-lifecycle-limit-list-prefix",
+    "oracle/compiled-module/proc-lib-lifecycle-limit-map-extra-association",
+    "oracle/compiled-module/proc-lib-lifecycle-limit-printable-identity",
+    "oracle/compiled-module/proc-lib-lifecycle-limit-small-map-values",
+    "oracle/compiled-module/proc-lib-lifecycle-limit-tuple-prefix",
+    "oracle/compiled-module/proc-lib-lifecycle-limit-unlimited-preserves",
+    "oracle/compiled-module/proc-lib-lifecycle-logger_failing_filter_removed",
+    "oracle/compiled-module/proc-lib-lifecycle-logger_failing_handler_removed",
+    "oracle/compiled-module/proc-lib-lifecycle-logger_filter_failure_restores_log",
+    "oracle/compiled-module/proc-lib-lifecycle-logger_filter_failure_restores_stop",
+    "oracle/compiled-module/proc-lib-lifecycle-logger_filter_ignore_default",
+    "oracle/compiled-module/proc-lib-lifecycle-logger_filter_transform",
+    "oracle/compiled-module/proc-lib-lifecycle-logger_handler_config_callback",
+    "oracle/compiled-module/proc-lib-lifecycle-logger_handler_threshold",
+    "oracle/compiled-module/proc-lib-lifecycle-logger_improper_message_guards",
+    "oracle/compiled-module/proc-lib-lifecycle-logger_level_gate",
+    "oracle/compiled-module/proc-lib-lifecycle-logger_metadata_priority",
+    "oracle/compiled-module/proc-lib-lifecycle-logger_primary_filter_stop",
+    "oracle/compiled-module/proc-lib-lifecycle-logger_report_delivery",
+    "oracle/compiled-module/proc-lib-lifecycle-structured-crash-cleared-contract",
+    "oracle/compiled-module/proc-lib-lifecycle-structured-crash-error-contract",
+    "oracle/compiled-module/proc-lib-lifecycle-structured-crash-error_normal-contract",
+    "oracle/compiled-module/proc-lib-lifecycle-structured-crash-exit-contract",
+    "oracle/compiled-module/proc-lib-lifecycle-structured-crash-explicit_empty-contract",
+    "oracle/compiled-module/proc-lib-lifecycle-structured-crash-explicit_user-contract",
+    "oracle/compiled-module/proc-lib-lifecycle-structured-crash-throw-contract",
+    "oracle/compiled-module/proc-lib-lifecycle-wake-exit-normal-suppressed",
+    "oracle/compiled-module/proc-lib-lifecycle-wake-exit-shutdown-suppressed",
+    "oracle/compiled-module/proc-lib-lifecycle-wake-exit-shutdown-tuple-suppressed",
+    "oracle/compiled-module/proc-lib-lifecycle-wake-invalid-guard",
+    "oracle/compiled-module/proc-lib-lifecycle-wake-preserves-existing-metadata",
+    "oracle/compiled-module/proc-lib-report-chars-budget",
+    "oracle/compiled-module/proc-lib-report-chars-budget-raw",
+    "oracle/compiled-module/proc-lib-report-chars-negative",
+    "oracle/compiled-module/proc-lib-report-chars-zero",
+    "oracle/compiled-module/proc-lib-report-depth-two",
+    "oracle/compiled-module/proc-lib-report-depth-two-raw",
+    "oracle/compiled-module/proc-lib-report-empty-default",
+    "oracle/compiled-module/proc-lib-report-empty-default-raw",
+    "oracle/compiled-module/proc-lib-report-empty-depth-unused",
+    "oracle/compiled-module/proc-lib-report-empty-explicit-latin1",
+    "oracle/compiled-module/proc-lib-report-empty-limited-report",
+    "oracle/compiled-module/proc-lib-report-error-badmatch",
+    "oracle/compiled-module/proc-lib-report-error-info-malformed-prefix",
+    "oracle/compiled-module/proc-lib-report-error-stack",
+    "oracle/compiled-module/proc-lib-report-error-stack-filter",
+    "oracle/compiled-module/proc-lib-report-exit-error",
+    "oracle/compiled-module/proc-lib-report-exit-error-raw",
+    "oracle/compiled-module/proc-lib-report-extended-error-ignored",
+    "oracle/compiled-module/proc-lib-report-extended-exit-propagates",
+    "oracle/compiled-module/proc-lib-report-extended-nonmap",
+    "oracle/compiled-module/proc-lib-report-extended-real-receive",
+    "oracle/compiled-module/proc-lib-report-extended-real-receive-raw",
+    "oracle/compiled-module/proc-lib-report-extended-reason-override",
+    "oracle/compiled-module/proc-lib-report-extended-reason-override-raw",
+    "oracle/compiled-module/proc-lib-report-extended-throw-propagates",
+    "oracle/compiled-module/proc-lib-report-improper-report-tail-stops",
+    "oracle/compiled-module/proc-lib-report-initial-improper-fallback",
+    "oracle/compiled-module/proc-lib-report-initial-mfa",
+    "oracle/compiled-module/proc-lib-report-initial-mfa-raw",
+    "oracle/compiled-module/proc-lib-report-initial-nonatom-fallback",
+    "oracle/compiled-module/proc-lib-report-initial-quoted-atom",
+    "oracle/compiled-module/proc-lib-report-invalid-callback-extra",
+    "oracle/compiled-module/proc-lib-report-invalid-callback-label",
+    "oracle/compiled-module/proc-lib-report-invalid-chars-limit",
+    "oracle/compiled-module/proc-lib-report-invalid-error-info",
+    "oracle/compiled-module/proc-lib-report-invalid-initial-call-shape",
+    "oracle/compiled-module/proc-lib-report-invalid-link-generator",
+    "oracle/compiled-module/proc-lib-report-invalid-outer-report",
+    "oracle/compiled-module/proc-lib-report-invalid-single-line",
+    "oracle/compiled-module/proc-lib-report-malformed-element-stops",
+    "oracle/compiled-module/proc-lib-report-neighbours",
+    "oracle/compiled-module/proc-lib-report-neighbours-raw",
+    "oracle/compiled-module/proc-lib-report-nonlist-neighbour-data",
+    "oracle/compiled-module/proc-lib-report-nonlist-own-report",
+    "oracle/compiled-module/proc-lib-report-ordinary-tags",
+    "oracle/compiled-module/proc-lib-report-ordinary-tags-raw",
+    "oracle/compiled-module/proc-lib-report-override-still-evaluates-default-reason",
+    "oracle/compiled-module/proc-lib-report-process-label-suppression",
+    "oracle/compiled-module/proc-lib-report-raw-neighbour-report",
+    "oracle/compiled-module/proc-lib-report-single-error",
+    "oracle/compiled-module/proc-lib-report-single-error-raw",
+    "oracle/compiled-module/proc-lib-report-single-line",
+    "oracle/compiled-module/proc-lib-report-single-line-raw",
+    "oracle/compiled-module/proc-lib-report-undef-head-no-extended-callback",
+    "oracle/compiled-module/proc-lib-report-unicode-latin1",
+    "oracle/compiled-module/proc-lib-report-unicode-native",
+    "oracle/compiled-module/proc-lib-report-wide-report",
+    "oracle/compiled-module/proc-lib-stop-after-ack-timeout-waits-for-real-down",
+    "oracle/compiled-module/proc-lib-stop-gen-server-ack-before-callback",
+    "oracle/compiled-module/proc-lib-stop-gen-server-stop-waits-for-callback",
+    "oracle/compiled-module/proc-lib-stop-local-finite-noconnection-translation",
+    "oracle/compiled-module/proc-lib-stop-local-infinity-noconnection-reason",
+    "oracle/compiled-module/proc-lib-stop-one-timeout-budget",
+    "oracle/compiled-module/proc-lib-stop-stop-invalid-timeout",
+    "oracle/compiled-module/proc-lib-stop-supervisor-ack-before-child-shutdown",
+    "oracle/compiled-module/proc-node-disconnected-spawn-opt-fun",
+    "oracle/compiled-module/proc-node-disconnected-spawn-opt-mfa",
+    "oracle/compiled-module/proc-node-local-spawn-opt-fun",
+    "oracle/compiled-module/proc-node-local-spawn-opt-mfa",
+    "runtime/process-info-default-supported-subset-public-registration",
+    "runtime/remote-spawn-opt-monitor-atom-preserves-custom-tag",
+    "runtime/remote-spawn-opt-request-child-async-dist-regression",
+    "runtime/remote-spawn-opt-request-priority-link-duplicate-order",
+    "runtime/remote-spawn-request-monitor-atom-preserves-custom-tag",
+    "scheduler/all-local-public-spawn-option-and-request-forms"
+  ],
+  "Passed": 120,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-stop-invalid-timeout",
+      "Status": "Passed",
+      "Milliseconds": 1922
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-gen-server-ack-before-callback",
+      "Status": "Passed",
+      "Milliseconds": 170
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-gen-server-stop-waits-for-callback",
+      "Status": "Passed",
+      "Milliseconds": 203
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-supervisor-ack-before-child-shutdown",
+      "Status": "Passed",
+      "Milliseconds": 183
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-after-ack-timeout-waits-for-real-down",
+      "Status": "Passed",
+      "Milliseconds": 195
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-one-timeout-budget",
+      "Status": "Passed",
+      "Milliseconds": 752
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-local-infinity-noconnection-reason",
+      "Status": "Passed",
+      "Milliseconds": 125
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-local-finite-noconnection-translation",
+      "Status": "Passed",
+      "Milliseconds": 126
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-empty-default",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-empty-explicit-latin1",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-empty-depth-unused",
+      "Status": "Passed",
+      "Milliseconds": 125
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-ordinary-tags",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-process-label-suppression",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-initial-mfa",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-initial-quoted-atom",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-initial-nonatom-fallback",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-initial-improper-fallback",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-neighbours",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-raw-neighbour-report",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-single-line",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-single-error",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-exit-error",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-error-badmatch",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-error-stack",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-error-stack-filter",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-depth-two",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-wide-report",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-chars-budget",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-chars-zero",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-chars-negative",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-unicode-latin1",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-unicode-native",
+      "Status": "Passed",
+      "Milliseconds": 103
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-malformed-element-stops",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-improper-report-tail-stops",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-error-info-malformed-prefix",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-nonlist-own-report",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-invalid-outer-report",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-invalid-initial-call-shape",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-invalid-error-info",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-invalid-callback-label",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-invalid-callback-extra",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-invalid-single-line",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-invalid-chars-limit",
+      "Status": "Passed",
+      "Milliseconds": 111
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-empty-limited-report",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-invalid-link-generator",
+      "Status": "Passed",
+      "Milliseconds": 99
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-empty-default-raw",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-ordinary-tags-raw",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-initial-mfa-raw",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-neighbours-raw",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-single-line-raw",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-single-error-raw",
+      "Status": "Passed",
+      "Milliseconds": 108
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-exit-error-raw",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-depth-two-raw",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-chars-budget-raw",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-extended-reason-override",
+      "Status": "Passed",
+      "Milliseconds": 135
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-extended-error-ignored",
+      "Status": "Passed",
+      "Milliseconds": 113
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-extended-throw-propagates",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-extended-exit-propagates",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-extended-nonmap",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-extended-real-receive",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-extended-reason-override-raw",
+      "Status": "Passed",
+      "Milliseconds": 124
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-extended-real-receive-raw",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-undef-head-no-extended-callback",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-override-still-evaluates-default-reason",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-report-nonlist-neighbour-data",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-init-fun-metadata",
+      "Status": "Passed",
+      "Milliseconds": 160
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-init-mfa-metadata",
+      "Status": "Passed",
+      "Milliseconds": 140
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-init-callback-guard-before-metadata",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-init-mfa-guard-before-metadata",
+      "Status": "Passed",
+      "Milliseconds": 154
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-init-generic-improper-before-catch",
+      "Status": "Passed",
+      "Milliseconds": 131
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-wake-preserves-existing-metadata",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-wake-invalid-guard",
+      "Status": "Passed",
+      "Milliseconds": 143
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-hibernate-invalid-guard",
+      "Status": "Passed",
+      "Milliseconds": 136
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-wake-exit-normal-suppressed",
+      "Status": "Passed",
+      "Milliseconds": 141
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-wake-exit-shutdown-suppressed",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-wake-exit-shutdown-tuple-suppressed",
+      "Status": "Passed",
+      "Milliseconds": 123
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-hibernate-real-message-resume",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-format-depth-default",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-format-depth-clamp",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-format-depth-live-reread",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-format-depth-invalid-case",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-limit-tuple-prefix",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-limit-list-prefix",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-limit-printable-identity",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-limit-binary-identity",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-limit-map-extra-association",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-limit-unlimited-preserves",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-logger_report_delivery",
+      "Status": "Passed",
+      "Milliseconds": 140
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-logger_level_gate",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-logger_metadata_priority",
+      "Status": "Passed",
+      "Milliseconds": 134
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-logger_primary_filter_stop",
+      "Status": "Passed",
+      "Milliseconds": 112
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-logger_filter_ignore_default",
+      "Status": "Passed",
+      "Milliseconds": 119
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-logger_filter_transform",
+      "Status": "Passed",
+      "Milliseconds": 155
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-logger_failing_filter_removed",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-logger_failing_handler_removed",
+      "Status": "Passed",
+      "Milliseconds": 119
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-logger_handler_threshold",
+      "Status": "Passed",
+      "Milliseconds": 137
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-logger_handler_config_callback",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-error_logger_live_depth",
+      "Status": "Passed",
+      "Milliseconds": 146
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-logger_filter_failure_restores_log",
+      "Status": "Passed",
+      "Milliseconds": 181
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-logger_filter_failure_restores_stop",
+      "Status": "Passed",
+      "Milliseconds": 160
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-logger_improper_message_guards",
+      "Status": "Passed",
+      "Milliseconds": 149
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-structured-crash-error-contract",
+      "Status": "Passed",
+      "Milliseconds": 478
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-structured-crash-error_normal-contract",
+      "Status": "Passed",
+      "Milliseconds": 368
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-structured-crash-throw-contract",
+      "Status": "Passed",
+      "Milliseconds": 428
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-structured-crash-exit-contract",
+      "Status": "Passed",
+      "Milliseconds": 585
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-structured-crash-explicit_empty-contract",
+      "Status": "Passed",
+      "Milliseconds": 513
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-structured-crash-explicit_user-contract",
+      "Status": "Passed",
+      "Milliseconds": 400
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-structured-crash-cleared-contract",
+      "Status": "Passed",
+      "Milliseconds": 470
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-limit-small-map-values",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-limit-large-own-iterator",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "oracle/compiled-module/proc-node-local-spawn-opt-fun",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "oracle/compiled-module/proc-node-local-spawn-opt-mfa",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "oracle/compiled-module/proc-node-disconnected-spawn-opt-fun",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "oracle/compiled-module/proc-node-disconnected-spawn-opt-mfa",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "runtime/process-info-default-supported-subset-public-registration",
+      "Status": "Passed",
+      "Milliseconds": 685
+    },
+    {
+      "Name": "scheduler/all-local-public-spawn-option-and-request-forms",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "runtime/remote-spawn-opt-monitor-atom-preserves-custom-tag",
+      "Status": "Passed",
+      "Milliseconds": 280
+    },
+    {
+      "Name": "runtime/remote-spawn-request-monitor-atom-preserves-custom-tag",
+      "Status": "Passed",
+      "Milliseconds": 201
+    },
+    {
+      "Name": "runtime/remote-spawn-opt-request-child-async-dist-regression",
+      "Status": "Passed",
+      "Milliseconds": 559
+    },
+    {
+      "Name": "runtime/remote-spawn-opt-request-priority-link-duplicate-order",
+      "Status": "Passed",
+      "Milliseconds": 959
+    }
+  ]
+}

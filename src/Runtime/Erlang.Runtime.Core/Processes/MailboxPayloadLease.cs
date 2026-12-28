@@ -52,6 +52,7 @@ internal sealed class MailboxPayloadLease : IThreadPoolWorkItem
     }
 
     private int references = 1, ownerReleased, ready, executing, queueSettled;
+    private int retiringSequenceRoot;
     private Exception? schedulingFailure;
     internal readonly LinkedListNode<MailboxPayloadLease> Link;
     internal readonly LinkedListNode<MailboxPayloadLease> RecipientLink;
@@ -152,11 +153,25 @@ internal sealed class MailboxPayloadLease : IThreadPoolWorkItem
         if (Interlocked.Exchange(ref ownerReleased, 1) == 0) Release();
     }
 
+    // An old pending-backing claim or queue conversion may still be copying this token. Until
+    // that borrow ends the token slot is as live as the message. New claims see the cleared entry.
+    internal void RetireSequenceRoot()
+    {
+        Interlocked.Exchange(ref retiringSequenceRoot, 1);
+        if (Volatile.Read(ref references) == 1 && Volatile.Read(ref ownerReleased) == 0)
+            RecipientFragment?.ReleaseSequenceRoot();
+    }
+
     private void Release()
     {
         int count = Interlocked.Decrement(ref references);
         if (count < 0) throw new InvalidOperationException(MailboxCustodyNames.NativeUnderflow);
+        if (count == 1 && Volatile.Read(ref retiringSequenceRoot) != 0 && Volatile.Read(ref ownerReleased) == 0)
+            RecipientFragment?.ReleaseSequenceRoot();
         if (count != 0) return;
+        // A concurrent collector must not retain a consumed recipient copy
+        // just because the asynchronous retirement worker has not run yet.
+        RecipientFragment?.ReleaseRecipientRoots();
         Volatile.Write(ref ready, 1);
         try
         {

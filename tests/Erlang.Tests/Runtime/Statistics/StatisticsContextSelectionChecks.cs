@@ -118,6 +118,97 @@ internal static class StatisticsContextSelectionChecks
         await actor.Completion.WaitAsync(StatisticsContextSelectionNames.Timeout);
     }
 
+    internal static async Task DirtyDispatch()
+    {
+        await using var runtime = new ProcessRuntime(new ProcessRuntimeOptions { ManagedOnly = true });
+        await runtime.InitializeModulesAsync(registry => RuntimeBootstrapDebugDirty424.Register(runtime, registry));
+        await using var actor = new RuntimeNodeFoundationHostActor(runtime);
+        await actor.InvokeAsync(async context =>
+        {
+            ValueTask<Term> Call(string function, params Term[] arguments)
+                => runtime.Modules.Call(
+                    context,
+                    DebugDirtyNames.Module,
+                    function,
+                    arguments
+                );
+            var scheduler = Term.A(DebugDirtyNames.Scheduler);
+            var type = Term.A(DebugDirtyNames.Type);
+            var normal = Term.A(DebugDirtyNames.Normal);
+            BigInteger expected = Sample(context);
+            for (int iteration = 0; iteration < StatisticsContextSelectionNames.Iterations; iteration++)
+            {
+                Require((await Call(
+                    DebugDirtyNames.Dispatch,
+                    normal,
+                    scheduler,
+                    type
+                )).Equals(normal));
+                Require(Sample(context) == expected);
+                foreach (string route in new[] { DebugDirtyNames.Cpu, DebugDirtyNames.Io })
+                {
+                    Term kind = Term.A(route);
+                    Require((await Call(route, scheduler, type)).Equals(kind));
+                    expected += StatisticsContextSelectionNames.DirtyDispatches;
+                    Require(Sample(context) == expected);
+                    Require((await Call(
+                        DebugDirtyNames.Dispatch,
+                        kind,
+                        scheduler,
+                        type
+                    )).Equals(kind));
+                    expected += StatisticsContextSelectionNames.DirtyDispatches;
+                    Require(Sample(context) == expected);
+                    try
+                    {
+                        await Call(route, Term.A(DebugDirtyNames.Error), Term.A(ErlangErrorReasons.BadArgument));
+                        throw new InvalidOperationException(StatisticsContextSelectionNames.Failure);
+                    }
+                    catch (ErlangException error) when (error.Reason.Equals(Term.A(ErlangErrorReasons.BadArgument)))
+                    {
+                    }
+                    expected += StatisticsContextSelectionNames.DirtyDispatches;
+                    Require(Sample(context) == expected);
+                }
+            }
+
+            return true;
+        });
+        runtime.AssertManagedOnly();
+    }
+
+    internal static async Task DirtyWorkerWitness()
+    {
+        await using var runtime = new ProcessRuntime(new ProcessRuntimeOptions { ManagedOnly = true });
+        await using var actor = new RuntimeNodeFoundationHostActor(runtime);
+        await actor.InvokeAsync(async context =>
+        {
+            foreach (var kind in new[] { DirtyNativeKind.Cpu, DirtyNativeKind.Io })
+            {
+                BigInteger before = Sample(context);
+                Term result = await runtime.ScheduleDirtyNative419(
+                    context,
+                    kind,
+                    DebugDirtyNames.Module,
+                    kind == DirtyNativeKind.Cpu ? DebugDirtyNames.Cpu : DebugDirtyNames.Io,
+                    [Term.A(DebugDirtyNames.Scheduler), Term.A(DebugDirtyNames.Type)],
+                    (owner, _) =>
+                    {
+                        Require(DirtyNativeThread.Read(owner) == kind);
+                        Require(!RuntimeActorExecutionTurn.IsOwnedBy(owner));
+
+                        return runtime.Statistics.SampleContextSwitches();
+                    }
+                );
+                Require(result.Equals(Term.Tuple(new Integer(before + 1), Term.I(0))));
+                Require(Sample(context) == before + StatisticsContextSelectionNames.DirtyDispatches);
+            }
+
+            return true;
+        });
+        runtime.AssertManagedOnly();
+    }
+
     private static BigInteger Sample(ProcessContext context)
     {
         ValueTask<Term> read = context.Runtime.Modules.Call(

@@ -1,0 +1,118 @@
+{
+  "mode": "Beam",
+  "ManagedOnly": false,
+  "owners": [
+    {
+      "Module": "erlang",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "d5d091a0-ddb8-45b7-9515-759d2cb9b977"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "bfa3acea-2a4c-4fab-b98e-a913cef6d2bb"
+        }
+      ]
+    },
+    {
+      "Module": "erts_internal",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "bfa3acea-2a4c-4fab-b98e-a913cef6d2bb"
+        }
+      ]
+    },
+    {
+      "Module": "lists",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "d5d091a0-ddb8-45b7-9515-759d2cb9b977"
+        }
+      ]
+    },
+    {
+      "Module": "maps",
+      "backend": "Beam",
+      "InputSha256": "DCDBAF8551AE63258BDA7BC1415C7DCD2D3310AAA9036A34BD09F24E90966454",
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "d5d091a0-ddb8-45b7-9515-759d2cb9b977"
+        }
+      ]
+    }
+  ],
+  "total": 108,
+  "passed": 108,
+  "results": 108,
+  "exceptions": 82,
+  "traces": 82,
+  "groups": [
+    {
+      "category": "bad_callback",
+      "total": 56,
+      "passed": 56,
+      "results": 56,
+      "exceptions": 56,
+      "traces": 56
+    },
+    {
+      "category": "empty",
+      "total": 12,
+      "passed": 12,
+      "results": 12,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "category": "put",
+      "total": 8,
+      "passed": 8,
+      "results": 8,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "category": "bad_source",
+      "total": 15,
+      "passed": 15,
+      "results": 15,
+      "exceptions": 15,
+      "traces": 15
+    },
+    {
+      "category": "bad_continuation",
+      "total": 3,
+      "passed": 3,
+      "results": 3,
+      "exceptions": 3,
+      "traces": 3
+    },
+    {
+      "category": "callback_error",
+      "total": 8,
+      "passed": 8,
+      "results": 8,
+      "exceptions": 8,
+      "traces": 8
+    },
+    {
+      "category": "setelement",
+      "total": 6,
+      "passed": 6,
+      "results": 6,
+      "exceptions": 0,
+      "traces": 0
+    }
+  ],
+  "failures": []
+}

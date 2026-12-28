@@ -16,6 +16,10 @@ public sealed class ErlangException(Term reason, string exceptionClass = ErlangE
 
     public bool AutomaticStackTraceCaptured { get; internal init; }
 
+    // error/2,3 supply their own argument list, but capture the current
+    // continuations. raise/3 supplies an already built trace instead.
+    internal bool HasErrorArguments { get; init; }
+
     internal ErlangException WithCapturedStack(Term trace, bool selectedHandler = false) => ExplicitStackTrace || AutomaticStackTraceCaptured
         ? this
         : new(Reason, ExceptionClass)
@@ -90,6 +94,7 @@ public sealed class ErlangException(Term reason, string exceptionClass = ErlangE
         {
             StackTraceTerm = transfer(StackTraceTerm),
             ExplicitStackTrace = ExplicitStackTrace,
+            HasErrorArguments = HasErrorArguments,
             AutomaticStackTraceCaptured = AutomaticStackTraceCaptured,
             traceOrigin = traceOrigin
         };

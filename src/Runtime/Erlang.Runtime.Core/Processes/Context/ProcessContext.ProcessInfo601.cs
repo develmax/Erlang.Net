@@ -4,7 +4,7 @@ namespace Erlang;
 
 public sealed partial class ProcessContext
 {
-    internal async ValueTask<Term> ReceiveProcessInfoReply601(ReferenceTerm id)
+    internal async ValueTask<Term> ReceiveProcessInfoReply601(ReferenceTerm id, bool repeatedFields)
     {
         var matcher = new ProcessInfoReplyMatcher(this, id);
         MailboxSelectionAdmission admission = MailboxSelectionAdmission.ProcessInfoReply601(this, matcher);
@@ -18,7 +18,7 @@ public sealed partial class ProcessContext
             Cancellation.ThrowIfCancellationRequested();
             if (selected is null) throw new InvalidOperationException(MailboxSnapshotNames.InvalidAdmission);
             // The received origin interest remains held until result publication.
-            var captured = new ProcessInfoSnapshot { Value = selected.Tuple.Items[1] };
+            var captured = new ProcessInfoSnapshot { Value = selected.Tuple.Items[1], RepeatedFields = repeatedFields };
 
             return captured.CompleteWithLiteral801(Runtime, this, selected.LiteralRoots801);
         }

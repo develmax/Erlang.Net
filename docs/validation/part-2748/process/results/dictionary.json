@@ -1,0 +1,48 @@
+{
+  "oracle": "515eb41cdda58c0a0498a3d5e2a203fc443724ed473da3e27cf35b7c391984ba",
+  "worker": "04ab274f8e0df351a3f930e411ed8cefb7e951844ad8515bc19ee8d23fd0cb3d",
+  "profiles": {
+    "mixed": {
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "input": "78ffa042465de315cf3b6a2da97b99c20e40e8cc69c57071d71f8e84111156fd",
+      "expected": "66b46b0e32d606cbfbcd5cd2b541236902aaa477e64d52eca682d97d15fd9236",
+      "actual": "373da1b2b569c65a68b315284f4f895d21f81c9068d6af5ab10658b6a89ac0cd",
+      "calls": 1635,
+      "mismatches": {
+        "get/0": 204,
+        "get_keys/0": 204,
+        "get_keys/1": 195,
+        "erase/0": 7
+      },
+      "processInfoMatches": 314
+    },
+    "strict": {
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+        "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+        "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+        "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+        "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+        "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+      },
+      "input": "78ffa042465de315cf3b6a2da97b99c20e40e8cc69c57071d71f8e84111156fd",
+      "expected": "66b46b0e32d606cbfbcd5cd2b541236902aaa477e64d52eca682d97d15fd9236",
+      "actual": "373da1b2b569c65a68b315284f4f895d21f81c9068d6af5ab10658b6a89ac0cd",
+      "calls": 1635,
+      "mismatches": {
+        "get/0": 204,
+        "get_keys/0": 204,
+        "get_keys/1": 195,
+        "erase/0": 7
+      },
+      "processInfoMatches": 314
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "oracle": "cfc68a3c221ec02094837ed1a64495f686e3e95023c41c2461d2237ec00799c3",
+  "profileCount": 6,
+  "originalMatchCount": 323,
+  "finalDifferences": 0,
+  "captures": [
+    {
+      "file": "before-start.etf",
+      "inputs": 289,
+      "distinctMismatches": 90,
+      "oracle": "41398eaabae7ab6bd40ca03571c3ce22bdb029e9a3bdd19c4481f96ee45dd576",
+      "managed": "6df2863649ef85f5a8fee89d56f28abb7bd33ceca9b8ddbcb621aa744be44fea",
+      "beam": "6df2863649ef85f5a8fee89d56f28abb7bd33ceca9b8ddbcb621aa744be44fea",
+      "cases": {
+        "proc_lib:hibernate/3": 3,
+        "proc_lib:init_p/3": 1,
+        "proc_lib:init_p/5": 3,
+        "proc_lib:start/4": 5,
+        "proc_lib:start/5": 15,
+        "proc_lib:start_link/4": 5,
+        "proc_lib:start_link/5": 15,
+        "proc_lib:start_monitor/3": 4,
+        "proc_lib:start_monitor/4": 9,
+        "proc_lib:start_monitor/5": 27,
+        "proc_lib:wake_up/3": 3
+      },
+      "groups": {
+        "guard": 10,
+        "invalid": 60,
+        "reject_error": 5,
+        "reject_invalid": 5,
+        "reject_shape": 5,
+        "reject_throw": 5
+      }
+    },
+    {
+      "file": "before-parent.etf",
+      "inputs": 323,
+      "distinctMismatches": 20,
+      "oracle": "cfc68a3c221ec02094837ed1a64495f686e3e95023c41c2461d2237ec00799c3",
+      "managed": "b0116e706ed3e2a4a8941460579b42c9561049071d6ccd40613e7b7d588fbaa6",
+      "beam": "b0116e706ed3e2a4a8941460579b42c9561049071d6ccd40613e7b7d588fbaa6",
+      "cases": {
+        "proc_lib:init_ack/1": 7,
+        "proc_lib:init_ack/2": 3,
+        "proc_lib:init_fail/2": 7,
+        "proc_lib:init_fail/3": 3
+      },
+      "groups": {
+        "parent": 20
+      }
+    }
+  ],
+  "distinctChangedRows": 110
+}

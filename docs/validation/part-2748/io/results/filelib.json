@@ -1,0 +1,345 @@
+{
+  "mode": "linked",
+  "inputs": {
+    "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+    "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+    "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+    "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+    "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78",
+    "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+    "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+    "Erlang.Runtime.Bundle.deps.json": "712064d4d65a72eb4a31deb75fd68021a740bb626c11b6faa2717512f257f64e"
+  },
+  "fixtures": {
+    "suite": "1fc91c398ea807a77db4991d75f58a89c2655de6bca2e145fc4c356676475489",
+    "contract": {
+      "bytes": 45260,
+      "sha256": "6a232e96c3bcf074774b9715a6c177ce27766cfdbd39efdff4cfbc8e0647a5dc"
+    },
+    "host": "d5f121571c065008e48cdc9cc12c769ffd386eb0be79a587786f1963c2f5c2e8"
+  },
+  "routes": {
+    "Managed": {
+      "filelib_contract": {
+        "bytes": 45260,
+        "sha256": "6a232e96c3bcf074774b9715a6c177ce27766cfdbd39efdff4cfbc8e0647a5dc"
+      },
+      "host": {
+        "bytes": 100087,
+        "sha256": "d5f121571c065008e48cdc9cc12c769ffd386eb0be79a587786f1963c2f5c2e8"
+      },
+      "effects": [
+        "a",
+        "a/b",
+        "c",
+        "c/d",
+        "c/d/e",
+        "f",
+        "plain"
+      ],
+      "live": {
+        "total": 485,
+        "errors": 14,
+        "failures": 0,
+        "counts": {
+          "erl_prim_loader:list_dir/1": 5,
+          "erl_prim_loader:read_file_info/1": 5,
+          "erl_prim_loader:read_link_info/1": 5,
+          "file:list_dir_all/1": 10,
+          "file:list_dir/1": 10,
+          "file:make_dir/1": 1,
+          "file:read_link_all/1": 10,
+          "file:read_link/1": 10,
+          "filelib:ensure_dir/1": 3,
+          "filelib:ensure_path/1": 4,
+          "filelib:file_size/2": 18,
+          "filelib:find_file/2": 1,
+          "filelib:find_file/3": 1,
+          "filelib:find_source/1": 1,
+          "filelib:find_source/2": 5,
+          "filelib:find_source/3": 1,
+          "filelib:fold_files/5": 2,
+          "filelib:fold_files/6": 42,
+          "filelib:is_dir/2": 18,
+          "filelib:is_file/2": 18,
+          "filelib:is_regular/2": 18,
+          "filelib:last_modified/2": 18,
+          "filelib:safe_relative_path/2": 18,
+          "filelib:wildcard/1": 44,
+          "filelib:wildcard/2": 44,
+          "filelib:wildcard/3": 132,
+          "prim_file:list_dir_all/1": 10,
+          "prim_file:list_dir/1": 10,
+          "prim_file:make_dir/1": 1,
+          "prim_file:read_link_all/1": 10,
+          "prim_file:read_link/1": 10
+        }
+      },
+      "suite": {
+        "bytes": 326,
+        "sha256": "1fc91c398ea807a77db4991d75f58a89c2655de6bca2e145fc4c356676475489"
+      },
+      "official": {
+        "cases": [
+          "wildcard_errors",
+          "otp_5960",
+          "ensure_path_single_dir",
+          "ensure_path_nested_dirs",
+          "ensure_path_binary_args",
+          "ensure_path_invalid_path",
+          "ensure_dir_eexist",
+          "ensure_path_relative_path",
+          "ensure_path_relative_path_dot_dot",
+          "safe_relative_path",
+          "fold_files"
+        ],
+        "elapsedMs": {
+          "ensure_dir_eexist": 245,
+          "ensure_path_binary_args": 116,
+          "ensure_path_invalid_path": 333,
+          "ensure_path_nested_dirs": 260,
+          "ensure_path_relative_path": 158,
+          "ensure_path_relative_path_dot_dot": 107,
+          "ensure_path_single_dir": 161,
+          "fold_files": 5726,
+          "otp_5960": 513,
+          "safe_relative_path": 2180,
+          "wildcard_errors": 206
+        },
+        "processCpuMs": {
+          "ensure_dir_eexist": 281,
+          "ensure_path_binary_args": 109,
+          "ensure_path_invalid_path": 343,
+          "ensure_path_nested_dirs": 312,
+          "ensure_path_relative_path": 187,
+          "ensure_path_relative_path_dot_dot": 109,
+          "ensure_path_single_dir": 156,
+          "fold_files": 9000,
+          "otp_5960": 578,
+          "safe_relative_path": 3000,
+          "wildcard_errors": 203
+        },
+        "writeBytes": {
+          "ensure_dir_eexist": 12,
+          "ensure_path_binary_args": 0,
+          "ensure_path_invalid_path": 4,
+          "ensure_path_nested_dirs": 0,
+          "ensure_path_relative_path": 0,
+          "ensure_path_relative_path_dot_dot": 0,
+          "ensure_path_single_dir": 0,
+          "fold_files": 2706,
+          "otp_5960": 0,
+          "safe_relative_path": 0,
+          "wildcard_errors": 0
+        },
+        "writeSha256": {
+          "ensure_dir_eexist": "62C9ADD28B3BD5908F5826EFF679C5D27FBA4684EFEB621BD3D478BBE89D61D5",
+          "ensure_path_binary_args": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "ensure_path_invalid_path": "7BB681B0969C5F6B0F82DBC7C3300299F84450575EDD8C7BD3BE7A3A7A895B98",
+          "ensure_path_nested_dirs": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "ensure_path_relative_path": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "ensure_path_relative_path_dot_dot": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "ensure_path_single_dir": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "fold_files": "C3D6AFE4EDE8966E81CB636E19C5072C910EA8DF663A16D91E0E6DF3E34A36C9",
+          "otp_5960": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "safe_relative_path": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "wildcard_errors": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        "requests": {
+          "del_dir": 3,
+          "delete": 5,
+          "get_cwd": 84,
+          "list_dir": 17,
+          "make_dir": 30,
+          "read_file_info": 100,
+          "read_link": 54,
+          "set_cwd": 106,
+          "write_file": 7
+        },
+        "fixtureBytes": 2722
+      }
+    },
+    "Beam": {
+      "filelib_contract": {
+        "bytes": 45260,
+        "sha256": "6a232e96c3bcf074774b9715a6c177ce27766cfdbd39efdff4cfbc8e0647a5dc"
+      },
+      "host": {
+        "bytes": 100087,
+        "sha256": "d5f121571c065008e48cdc9cc12c769ffd386eb0be79a587786f1963c2f5c2e8"
+      },
+      "effects": [
+        "a",
+        "a/b",
+        "c",
+        "c/d",
+        "c/d/e",
+        "f",
+        "plain"
+      ],
+      "live": {
+        "total": 485,
+        "errors": 14,
+        "failures": 0,
+        "counts": {
+          "erl_prim_loader:list_dir/1": 5,
+          "erl_prim_loader:read_file_info/1": 5,
+          "erl_prim_loader:read_link_info/1": 5,
+          "file:list_dir_all/1": 10,
+          "file:list_dir/1": 10,
+          "file:make_dir/1": 1,
+          "file:read_link_all/1": 10,
+          "file:read_link/1": 10,
+          "filelib:ensure_dir/1": 3,
+          "filelib:ensure_path/1": 4,
+          "filelib:file_size/2": 18,
+          "filelib:find_file/2": 1,
+          "filelib:find_file/3": 1,
+          "filelib:find_source/1": 1,
+          "filelib:find_source/2": 5,
+          "filelib:find_source/3": 1,
+          "filelib:fold_files/5": 2,
+          "filelib:fold_files/6": 42,
+          "filelib:is_dir/2": 18,
+          "filelib:is_file/2": 18,
+          "filelib:is_regular/2": 18,
+          "filelib:last_modified/2": 18,
+          "filelib:safe_relative_path/2": 18,
+          "filelib:wildcard/1": 44,
+          "filelib:wildcard/2": 44,
+          "filelib:wildcard/3": 132,
+          "prim_file:list_dir_all/1": 10,
+          "prim_file:list_dir/1": 10,
+          "prim_file:make_dir/1": 1,
+          "prim_file:read_link_all/1": 10,
+          "prim_file:read_link/1": 10
+        }
+      },
+      "suite": {
+        "bytes": 326,
+        "sha256": "1fc91c398ea807a77db4991d75f58a89c2655de6bca2e145fc4c356676475489"
+      },
+      "official": {
+        "cases": [
+          "wildcard_errors",
+          "otp_5960",
+          "ensure_path_single_dir",
+          "ensure_path_nested_dirs",
+          "ensure_path_binary_args",
+          "ensure_path_invalid_path",
+          "ensure_dir_eexist",
+          "ensure_path_relative_path",
+          "ensure_path_relative_path_dot_dot",
+          "safe_relative_path",
+          "fold_files"
+        ],
+        "elapsedMs": {
+          "ensure_dir_eexist": 340,
+          "ensure_path_binary_args": 161,
+          "ensure_path_invalid_path": 483,
+          "ensure_path_nested_dirs": 281,
+          "ensure_path_relative_path": 217,
+          "ensure_path_relative_path_dot_dot": 187,
+          "ensure_path_single_dir": 100,
+          "fold_files": 6244,
+          "otp_5960": 319,
+          "safe_relative_path": 2911,
+          "wildcard_errors": 233
+        },
+        "processCpuMs": {
+          "ensure_dir_eexist": 390,
+          "ensure_path_binary_args": 171,
+          "ensure_path_invalid_path": 546,
+          "ensure_path_nested_dirs": 375,
+          "ensure_path_relative_path": 359,
+          "ensure_path_relative_path_dot_dot": 265,
+          "ensure_path_single_dir": 93,
+          "fold_files": 9843,
+          "otp_5960": 390,
+          "safe_relative_path": 3671,
+          "wildcard_errors": 234
+        },
+        "writeBytes": {
+          "ensure_dir_eexist": 12,
+          "ensure_path_binary_args": 0,
+          "ensure_path_invalid_path": 4,
+          "ensure_path_nested_dirs": 0,
+          "ensure_path_relative_path": 0,
+          "ensure_path_relative_path_dot_dot": 0,
+          "ensure_path_single_dir": 0,
+          "fold_files": 2706,
+          "otp_5960": 0,
+          "safe_relative_path": 0,
+          "wildcard_errors": 0
+        },
+        "writeSha256": {
+          "ensure_dir_eexist": "62C9ADD28B3BD5908F5826EFF679C5D27FBA4684EFEB621BD3D478BBE89D61D5",
+          "ensure_path_binary_args": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "ensure_path_invalid_path": "7BB681B0969C5F6B0F82DBC7C3300299F84450575EDD8C7BD3BE7A3A7A895B98",
+          "ensure_path_nested_dirs": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "ensure_path_relative_path": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "ensure_path_relative_path_dot_dot": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "ensure_path_single_dir": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "fold_files": "C3D6AFE4EDE8966E81CB636E19C5072C910EA8DF663A16D91E0E6DF3E34A36C9",
+          "otp_5960": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "safe_relative_path": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+          "wildcard_errors": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        "requests": {
+          "del_dir": 3,
+          "delete": 5,
+          "get_cwd": 84,
+          "list_dir": 17,
+          "make_dir": 30,
+          "read_file_info": 100,
+          "read_link": 54,
+          "set_cwd": 106,
+          "write_file": 7
+        },
+        "fixtureBytes": 2722
+      }
+    }
+  },
+  "commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "sources": {
+    "lib/stdlib/src/filelib.erl": "e9952a847dc0ee2f5bd1f95ee6c44a90f740156153babcca8114d9933c90c398",
+    "lib/stdlib/test/filelib_SUITE.erl": "698d64f26302737f26b585b553ed30c57be2f194ddfce348c83569e34574a963",
+    "lib/kernel/src/file_server.erl": "327cbfa300fc09dcc2da48746a84aa7a7b1fcd705124efd8dbec200feab00e37",
+    "lib/kernel/src/file.erl": "a8fdd9f93bede84b1d1d00ffa92163826dc452703f50da12a85c2a8d82058e04",
+    "erts/preloaded/src/prim_file.erl": "6a579bc8ca2f4a76258b7014ff2569c30524c62cffc54527e4f8473e905f768a",
+    "erts/preloaded/src/erl_prim_loader.erl": "5bd40505a05451fec423c1fb3349e59e3de7b4b980b4f291620237bc4e1d278d",
+    "lib/stdlib/src/re.erl": "4f121979023d8e5011d2e026600250dedd284c3a5b909e38688efd34d5b74128",
+    "erts/emulator/nifs/win32/win_prim_file.c": "047b588dcd0ac5be1aab1bf08c051b2c910a117dd06fd55fa6d94160ea902867",
+    "erts/emulator/nifs/unix/unix_prim_file.c": "41adcf50ecf8542fb251aa2175b077c736a64d40c320ea1e43595157fb3e2f67"
+  },
+  "images": {
+    "filelib.beam": "a8ca1b03b6fe8c271d3eb5099381a56ca0dca910e8d20467c152b18f5960e011",
+    "rand.beam": "7b33d2a10fcf97be515fd553497c978a2c15e0d0afeeecc045794cbe9b6ef760",
+    "filename.beam": "edd8e22e5e719b30b797a3bbeb3f675dde0bfaaa690955065ac9f39d1f89f13f",
+    "lists.beam": "8941092dc34f0470cd404979e1890df514d83f2eeb3b0aa8a276553e76471262",
+    "sets.beam": "9e9c19ca453744d6dd509138b031ca77dc6964ecdf97c7189e1ec58f8c824055",
+    "ordsets.beam": "417595cfd47ff9dc43673cee03083776cbacd3abb61166bf58c61dc6a13cce1d",
+    "gb_sets.beam": "4a8ae32bc92e31a592bf67de9dd3a786ca94fad91eea728ceaaf7a2b20b87719",
+    "re.beam": "209f22d045a795a01ff7d6f4322b7ac2c32c261192a4014370a55bd1a1619015",
+    "filelib_SUITE.beam": "62250b79e5ab861ad8bbe65e764f6bf084912a0466a1e2e17d9fec8cf85710c0"
+  },
+  "host": {
+    "symlink": "no",
+    "effects": [
+      "a",
+      "a/b",
+      "c",
+      "c/d",
+      "c/d/e",
+      "f",
+      "plain"
+    ]
+  },
+  "sdk": "10.0.400",
+  "otp": "29.2.1",
+  "oracle": {
+    "escript.exe": "076590541b3930133e32068d8d1700ababb52b3ffaeaa206a4c4d388a79afddf",
+    "erl.exe": "3297e71a7f56a434c8aaf0ebe0d9ff0999628c853b5dcedfe5e283bfb0279798",
+    "erlc.exe": "9fbe9f7fe94654665ae3b20dc3108d7a0e91e40ee0cfb6b35459b89929232d4d"
+  }
+}

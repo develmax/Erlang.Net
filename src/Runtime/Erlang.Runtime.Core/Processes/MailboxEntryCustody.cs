@@ -27,6 +27,8 @@ internal sealed class MailboxEntryCustody : IDisposable
 
     internal IDisposable BorrowOperation() => work.BorrowOperation();
 
+    internal void RetireSequenceRoot() => work.RetireSequenceRoot();
+
     internal MailboxPreparedLoaderRead? BorrowPreparedRead292(ProcessRuntime runtime, Term value, IDisposable? operation)
     {
         return MailboxPreparedLoaderRead.TryCreate(

@@ -52,7 +52,8 @@ internal sealed partial class PreparedMapGraph : IDisposable
         ProcessTermHeap heap,
         ProcessRuntime runtime,
         Term source,
-        bool preserveLocal
+        bool preserveLocal,
+        bool reuseExport = false
     )
     {
         if (Monitor.IsEntered(heap.Gate))
@@ -95,7 +96,12 @@ internal sealed partial class PreparedMapGraph : IDisposable
                 if (value is BitString binary && heap.CanOwnOrdinaryBinary(binary)
                     && !ContainsOrdinaryBinary(graph, binary))
                 {
-                    var plan = new PreparedOrdinaryBinary(runtime, binary, heap);
+                    var plan = new PreparedOrdinaryBinary(
+                        runtime,
+                        binary,
+                        heap,
+                        reuseExport
+                    );
                     try
                     {
                         graph.ordinaryBinaries.Add(binary.ResourceBacking577, plan);

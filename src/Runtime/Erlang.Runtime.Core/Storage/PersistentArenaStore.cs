@@ -6,13 +6,14 @@ internal sealed partial class PersistentArenaStore
     private readonly ProcessRuntime runtime;
     private readonly object gate = new();
     private readonly SemaphoreSlim updates = new(1, 1);
-    private readonly PersistentArenaAccounting accounting = new();
+    private readonly PersistentArenaAccounting accounting;
     private PersistentTable? current;
     private Task retirement = Task.CompletedTask;
 
     internal PersistentArenaStore(ProcessRuntime runtime)
     {
         this.runtime = runtime;
+        accounting = new(runtime);
         current = PersistentTable.Create(PersistentTableNames.InitialCapacity, [], accounting: accounting);
     }
 

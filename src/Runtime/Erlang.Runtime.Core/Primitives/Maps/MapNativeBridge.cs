@@ -2,12 +2,18 @@ namespace Erlang;
 
 internal static class MapNativeBridge
 {
+    private static bool HasComparisonFlags => NativeBuiltinCatalog.Contains(
+        ErtsInternalContract.Module,
+        ErtsInternalFunctions.CmpTerm,
+        4
+    );
+
     internal static void Register(ModuleRegistry registry)
     {
         static ValueTask<Term> Compare(ProcessContext _, IReadOnlyList<Term> arguments)
             => ValueTask.FromResult<Term>(Term.I(Math.Sign(TermOrder.Compare(arguments[0], arguments[1], true))));
 
-        if (StatisticsTrapResource.HasComparisonFlags)
+        if (HasComparisonFlags)
             registry.RegisterIntrinsic(
                 MapNativeBridgeNames.Module,
                 MapNativeBridgeNames.Compare,
@@ -21,7 +27,7 @@ internal static class MapNativeBridge
                 2,
                 Compare
             );
-        if (StatisticsTrapResource.HasComparisonFlags)
+        if (HasComparisonFlags)
         {
             registry.Register(
                 MapNativeBridgeNames.Module,
@@ -68,7 +74,7 @@ internal static class MapNativeBridge
     // OTP 29.2 wraps the four-argument BIF. A strict maps image still imports /2.
     internal static bool IsComparisonWrapper(string module, string function, int arity)
         => module == MapNativeBridgeNames.Module && function == MapNativeBridgeNames.Compare
-            && arity == 2 && StatisticsTrapResource.HasComparisonFlags;
+            && arity == 2 && HasComparisonFlags;
 
     internal static bool IsCompilerHelper(string module, string function, int arity)
         => module == MapNativeBridgeNames.Module && arity == 1

@@ -256,8 +256,28 @@ public static class NifAdmissionHostChecks
                 runtime,
                 async context =>
             {
+                using (context.EnterSourceCode(current.Image, new object()))
+                {
+                    await NifAdmissionHostBridge.Failure(
+                        NifAdmissionHostBridge.Reserve(runtime.Modules, context, NifAdmissionHostNames.NativeReserve),
+                        NifAdmissionHostNames.BadOwner
+                    );
+                }
                 using (context.EnterSourceCode(current.Image, current.Owner))
+                {
                     await NifAdmissionHostBridge.Failure(NifAdmissionHostBridge.Reserve(runtime.Modules, context), NifAdmissionHostNames.Ambiguous);
+
+                    // The production admission path must pin the pending image
+                    // without replacing the executing owner or loading a DLL.
+                    await using var redirect = (IAsyncDisposable)await NifAdmissionHostBridge.Reserve(
+                        runtime.Modules,
+                        context,
+                        NifAdmissionHostNames.NativeReserve
+                    );
+                    Require(ReferenceEquals(NifAdmissionHostBridge.Property(redirect, NifAdmissionHostNames.Image), pendingImage));
+                    Require(NifAdmissionHostBridge.Property(redirect, NifAdmissionHostNames.Origin).ToString() == NifAdmissionHostNames.Pending);
+                    Require(ReferenceEquals(runtime.Modules.CurrentCodeImage(NifAdmissionHostNames.PendingModule), current.Image));
+                }
                 using var pendingFlow = context.EnterSourceCode(pendingImage, pending);
                 object reservation = await NifAdmissionHostBridge.Reserve(runtime.Modules, context);
                 Require(ReferenceEquals(NifAdmissionHostBridge.Property(reservation, NifAdmissionHostNames.Image), pendingImage));
@@ -266,6 +286,13 @@ public static class NifAdmissionHostChecks
                 var function = descriptor.Functions.First(signature => signature.Arity == 0 && signature.Name != NifAdmissionHostNames.ModuleInfo);
                 await NifAdmissionHostBridge.Initialize(reservation, _ => ValueTask.FromResult(NifAdmissionHostBridge.Initialized(owner, Bindings(function.Name))));
                 Require(ReferenceEquals(runtime.Modules.CurrentCodeImage(NifAdmissionHostNames.PendingModule), current.Image));
+                using (context.EnterSourceCode(current.Image, current.Owner))
+                {
+                    await NifAdmissionHostBridge.Failure(
+                        NifAdmissionHostBridge.Reserve(runtime.Modules, context, NifAdmissionHostNames.NativeReserve),
+                        NifAdmissionHostNames.Reload
+                    );
+                }
             }
             );
             Require(owner.Calls == 0);

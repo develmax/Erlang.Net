@@ -20,6 +20,8 @@ public static class NativeWritableChecks
             {
                 int phase = checked((int)((Integer)arguments[0]).Value);
                 snapshots.Add(phase, NativeWritableTestAccess.Capture(context, phase is 5 or 6));
+                ulong pressure = NativeWritableTestAccess.ExistingHeap(context).BinaryPressureWords;
+                NativeWritableTestAccess.Require(pressure == (phase == 4 ? (ulong)(258 / IntPtr.Size) : 0));
 
                 return ValueTask.FromResult<Term>(Term.A(NativeWritableCaseNames.Ok));
             }

@@ -1,0 +1,516 @@
+{
+  "Partial": true,
+  "SelectedCount": 84,
+  "TotalCount": 10746,
+  "Blocks": [],
+  "ExactCases": [
+    "HOST/internal-spawn429-status-and-owner",
+    "oracle/compiled-module/fullsweep_default_snapshot",
+    "oracle/compiled-module/fullsweep_process_domain",
+    "oracle/compiled-module/fullsweep_request_forms",
+    "oracle/compiled-module/fullsweep_spawn_forms",
+    "oracle/compiled-module/proc-lib-lifecycle-structured-crash-cleared-contract",
+    "oracle/compiled-module/proc-lib-lifecycle-structured-crash-error-contract",
+    "oracle/compiled-module/proc-lib-lifecycle-structured-crash-error_normal-contract",
+    "oracle/compiled-module/proc-lib-lifecycle-structured-crash-exit-contract",
+    "oracle/compiled-module/proc-lib-lifecycle-structured-crash-explicit_empty-contract",
+    "oracle/compiled-module/proc-lib-lifecycle-structured-crash-explicit_user-contract",
+    "oracle/compiled-module/proc-lib-lifecycle-structured-crash-throw-contract",
+    "oracle/compiled-module/process-info-logical-defaults",
+    "otp/gen-server-crash-monitor",
+    "process-gc-actual-collection-and-pending-death",
+    "runtime/allocation567/failed-publication-not-garbage-collection",
+    "runtime/fullsweep-zero-real-major-collection",
+    "runtime/nif-admission626/claimed-physical-scope-survives-cancellation-and-exit",
+    "runtime/nif-admission626/real-pending-barrier-cancellation-and-cleanup",
+    "runtime/nif-admission626/real-unclaimed-barrier-actor-exit-and-host-failure",
+    "runtime/nif-admission626/real-unclaimed-gate-actor-exit-and-host-failure",
+    "runtime/nif-array-callback-bounded-count-system-limit",
+    "runtime/nif-array-callback-empty-null-input",
+    "runtime/nif-array-callback-foreign-expired-and-null-containment",
+    "runtime/nif-array-callback-order-aliases-and-large-arrays",
+    "runtime/nif-beam-exact-image-entry-and-closure-routing",
+    "runtime/nif-binary-windows-allocationacrosscalls",
+    "runtime/nif-binary-windows-containment",
+    "runtime/nif-binary-windows-deepgraph",
+    "runtime/nif-binary-windows-deferredcomposites",
+    "runtime/nif-binary-windows-exceptionalcleanup",
+    "runtime/nif-binary-windows-exceptiongraph",
+    "runtime/nif-binary-windows-inspection",
+    "runtime/nif-binary-windows-iolists",
+    "runtime/nif-binary-windows-readonlyreallocation",
+    "runtime/nif-binary-windows-subviewlifetimes",
+    "runtime/nif-bound-independent-immediate-tuple-copy",
+    "runtime/nif-caller-image-reservation-generation-and-cleanup",
+    "runtime/nif-image-attachment-transactions-and-quiescence",
+    "runtime/nif-installed-current-image-inventory-and-cache",
+    "runtime/nif-legacy-string-windows-environmentandcontainment",
+    "runtime/nif-legacy-string-windows-latin1",
+    "runtime/nif-legacy-string-windows-longinputs",
+    "runtime/nif-legacy-string-windows-rejectedutf8",
+    "runtime/nif-legacy-string-windows-termination",
+    "runtime/nif-legacy-string-windows-utf8",
+    "runtime/nif-linux-bridge-array-list-cell",
+    "runtime/nif-linux-bridge-fixed-layout",
+    "runtime/nif-linux-bridge-lp64-long-boundaries",
+    "runtime/nif-linux-lp64-immediate-integer-boundaries-and-aliases",
+    "runtime/nif-linux-lp64-immediate-invocation-owner-restoration",
+    "runtime/nif-linux-lp64-large-environment-and-expired-owner-containment",
+    "runtime/nif-list-cell-windows-proper-improper-and-negative",
+    "runtime/nif-load-reason-original-five-controls",
+    "runtime/nif-native-requested-backing-allocation-ledger",
+    "runtime/nif-normal697/cancellation-early-close",
+    "runtime/nif-normal697/counted-host-same-context",
+    "runtime/nif-normal697/pending-auxiliary-continuation",
+    "runtime/nif-numeric-windows-environment-lifetime-and-output-containment",
+    "runtime/nif-numeric-windows-finite-bits-and-nonfinite-badarg",
+    "runtime/nif-numeric-windows-integer-constructor-boundaries",
+    "runtime/nif-numeric-windows-integer-conversion-boundaries-canaries",
+    "runtime/nif-owned-purge-discard-shutdown-and-real-unwind",
+    "runtime/nif-prepared-image-owner-without-global-exports",
+    "runtime/nif-real-payload-reallocation-extent-history",
+    "runtime/nif-runtime-native-payload-domain-lifecycle",
+    "runtime/nif-sequence-text-windows-atoms",
+    "runtime/nif-sequence-text-windows-containment",
+    "runtime/nif-sequence-text-windows-invocationownership",
+    "runtime/nif-sequence-text-windows-listlengths",
+    "runtime/nif-sequence-text-windows-strings",
+    "runtime/nif-sequence-text-windows-tuplelifetime",
+    "runtime/nif-source-named-entry-routing-and-owned-drain",
+    "runtime/nif-type-callback-windows-environment-independent",
+    "runtime/nif-type-callback-windows-table-all-term-categories",
+    "runtime/nif-type-list-cell-windows-expired-owner-containment",
+    "runtime/process-info-default-supported-subset-public-registration",
+    "runtime/process-info-logical-default-and-dynamic-owner-isolation",
+    "runtime/resource-policy508/actual-young-old-slab-reclamation",
+    "runtime/resource-policy508/pinned-size-table-and-original-137-classes",
+    "runtime/resource-policy508/vm-default-snapshots-and-distinct-sweep-conversions",
+    "runtime/spawn-resource540/malformed-async-errors-before-host-refusal",
+    "runtime/spawn-resource540/public-invalid-options-error-metadata",
+    "runtime/spawn-resource540/scalar-map-sticky-and-explicit-bounds"
+  ],
+  "Passed": 84,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/spawn-resource540/scalar-map-sticky-and-explicit-bounds",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "runtime/spawn-resource540/malformed-async-errors-before-host-refusal",
+      "Status": "Passed",
+      "Milliseconds": 450
+    },
+    {
+      "Name": "runtime/spawn-resource540/public-invalid-options-error-metadata",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "HOST/internal-spawn429-status-and-owner",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "runtime/nif-image-attachment-transactions-and-quiescence",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "runtime/nif-caller-image-reservation-generation-and-cleanup",
+      "Status": "Passed",
+      "Milliseconds": 286
+    },
+    {
+      "Name": "runtime/nif-admission626/real-unclaimed-gate-actor-exit-and-host-failure",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "runtime/nif-admission626/claimed-physical-scope-survives-cancellation-and-exit",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "runtime/nif-admission626/real-unclaimed-barrier-actor-exit-and-host-failure",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "runtime/nif-admission626/real-pending-barrier-cancellation-and-cleanup",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "runtime/nif-normal697/counted-host-same-context",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "runtime/nif-normal697/pending-auxiliary-continuation",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "runtime/nif-normal697/cancellation-early-close",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "runtime/nif-source-named-entry-routing-and-owned-drain",
+      "Status": "Passed",
+      "Milliseconds": 290
+    },
+    {
+      "Name": "runtime/nif-beam-exact-image-entry-and-closure-routing",
+      "Status": "Passed",
+      "Milliseconds": 995
+    },
+    {
+      "Name": "runtime/nif-installed-current-image-inventory-and-cache",
+      "Status": "Passed",
+      "Milliseconds": 223
+    },
+    {
+      "Name": "runtime/nif-native-requested-backing-allocation-ledger",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "runtime/nif-runtime-native-payload-domain-lifecycle",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "runtime/nif-real-payload-reallocation-extent-history",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "runtime/nif-owned-purge-discard-shutdown-and-real-unwind",
+      "Status": "Passed",
+      "Milliseconds": 775
+    },
+    {
+      "Name": "process-gc-actual-collection-and-pending-death",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "otp/gen-server-crash-monitor",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-logical-defaults",
+      "Status": "Passed",
+      "Milliseconds": 1926
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-structured-crash-error-contract",
+      "Status": "Passed",
+      "Milliseconds": 709
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-structured-crash-error_normal-contract",
+      "Status": "Passed",
+      "Milliseconds": 451
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-structured-crash-throw-contract",
+      "Status": "Passed",
+      "Milliseconds": 392
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-structured-crash-exit-contract",
+      "Status": "Passed",
+      "Milliseconds": 450
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-structured-crash-explicit_empty-contract",
+      "Status": "Passed",
+      "Milliseconds": 518
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-structured-crash-explicit_user-contract",
+      "Status": "Passed",
+      "Milliseconds": 490
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-structured-crash-cleared-contract",
+      "Status": "Passed",
+      "Milliseconds": 466
+    },
+    {
+      "Name": "runtime/process-info-logical-default-and-dynamic-owner-isolation",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "runtime/process-info-default-supported-subset-public-registration",
+      "Status": "Passed",
+      "Milliseconds": 299
+    },
+    {
+      "Name": "runtime/nif-prepared-image-owner-without-global-exports",
+      "Status": "Passed",
+      "Milliseconds": 247
+    },
+    {
+      "Name": "oracle/compiled-module/fullsweep_process_domain",
+      "Status": "Passed",
+      "Milliseconds": 136
+    },
+    {
+      "Name": "oracle/compiled-module/fullsweep_spawn_forms",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "oracle/compiled-module/fullsweep_request_forms",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "oracle/compiled-module/fullsweep_default_snapshot",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "runtime/fullsweep-zero-real-major-collection",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "runtime/nif-array-callback-empty-null-input",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "runtime/nif-array-callback-order-aliases-and-large-arrays",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "runtime/nif-array-callback-bounded-count-system-limit",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "runtime/nif-array-callback-foreign-expired-and-null-containment",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "runtime/nif-load-reason-original-five-controls",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "runtime/nif-type-callback-windows-table-all-term-categories",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "runtime/nif-type-callback-windows-environment-independent",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "runtime/nif-list-cell-windows-proper-improper-and-negative",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "runtime/nif-type-list-cell-windows-expired-owner-containment",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "runtime/nif-numeric-windows-integer-conversion-boundaries-canaries",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "runtime/nif-numeric-windows-integer-constructor-boundaries",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "runtime/nif-numeric-windows-finite-bits-and-nonfinite-badarg",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "runtime/nif-numeric-windows-environment-lifetime-and-output-containment",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "runtime/nif-sequence-text-windows-tuplelifetime",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "runtime/nif-sequence-text-windows-listlengths",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "runtime/nif-sequence-text-windows-atoms",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "runtime/nif-sequence-text-windows-strings",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "runtime/nif-sequence-text-windows-invocationownership",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "runtime/nif-sequence-text-windows-containment",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "runtime/nif-legacy-string-windows-latin1",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "runtime/nif-legacy-string-windows-utf8",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "runtime/nif-legacy-string-windows-longinputs",
+      "Status": "Passed",
+      "Milliseconds": 278
+    },
+    {
+      "Name": "runtime/nif-legacy-string-windows-termination",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "runtime/nif-legacy-string-windows-rejectedutf8",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "runtime/nif-legacy-string-windows-environmentandcontainment",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "runtime/nif-bound-independent-immediate-tuple-copy",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "runtime/nif-linux-lp64-immediate-integer-boundaries-and-aliases",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "runtime/nif-linux-lp64-immediate-invocation-owner-restoration",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "runtime/nif-linux-lp64-large-environment-and-expired-owner-containment",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "runtime/nif-linux-bridge-fixed-layout",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "runtime/nif-linux-bridge-lp64-long-boundaries",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "runtime/nif-linux-bridge-array-list-cell",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "runtime/nif-binary-windows-inspection",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "runtime/nif-binary-windows-iolists",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "runtime/nif-binary-windows-allocationacrosscalls",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "runtime/nif-binary-windows-readonlyreallocation",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "runtime/nif-binary-windows-deferredcomposites",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "runtime/nif-binary-windows-subviewlifetimes",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "runtime/nif-binary-windows-exceptionalcleanup",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "runtime/nif-binary-windows-exceptiongraph",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "runtime/nif-binary-windows-deepgraph",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "runtime/nif-binary-windows-containment",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "runtime/allocation567/failed-publication-not-garbage-collection",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "runtime/resource-policy508/pinned-size-table-and-original-137-classes",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "runtime/resource-policy508/vm-default-snapshots-and-distinct-sweep-conversions",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "runtime/resource-policy508/actual-young-old-slab-reclamation",
+      "Status": "Passed",
+      "Milliseconds": 40
+    }
+  ]
+}

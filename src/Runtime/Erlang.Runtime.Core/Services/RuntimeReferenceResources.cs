@@ -142,16 +142,27 @@ public sealed partial class RuntimeReferenceResources
 
     internal void Close()
     {
+        var compression = new List<ZlibResource>();
         lock (gate)
         {
             closed = true;
             foreach (var weak in entries.Values)
                 if (weak.TryGetTarget(out var entry) && entry.Kind is not (ReferenceResourceKind.NativeResource524 or ReferenceResourceKind.Regex411 or ReferenceResourceKind.PreparedBeam))
+                {
+                    if (entry.Kind == ReferenceResourceKind.Zlib && entry.IsAlive)
+                        compression.Add(entry.Read<ZlibResource>());
                     entry.Close();
+                }
             // Native entries stay readable by already-admitted guest roots until
             // real physical resource retirement. The strong identity index is
             // removed by ForgetNativeResource524; closed admission cannot add one.
             entries.Clear();
+        }
+        // In-flight codecs can still hold their own locks. Retire them after
+        // closing registry admission, without holding the registry gate.
+        foreach (var resource in compression)
+        {
+            resource.Dispose();
         }
     }
 

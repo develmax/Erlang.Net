@@ -1,0 +1,41 @@
+{
+  "Version": "OTP-29.2.1",
+  "Platform": "Windows x64",
+  "Reproduce": "tools/validate-ordsets-flatmaps.ps1",
+  "ArchiveSha256": "AE83D3363813A11D3AE28AF5FEFF7F363D304828EFECA40B30E97A85E4AFD17F",
+  "Inputs": {
+    "N": [
+      2,
+      32
+    ],
+    "B": [
+      64,
+      65
+    ],
+    "T": [
+      0,
+      128
+    ]
+  },
+  "Encoding": "term_to_binary(Rows,[deterministic])",
+  "Managed": {
+    "Backend": "Managed",
+    "Rows": 168,
+    "APIs": 21,
+    "CoverageMatchesAllExports": true,
+    "WholeEtfMatches": true,
+    "ActualSha256": "983546B90E4115D712796388B4072C3CEEAABDB7F74FE0C7A03E924813BA6988",
+    "ExpectedSha256": "983546B90E4115D712796388B4072C3CEEAABDB7F74FE0C7A03E924813BA6988",
+    "Terms": "ba8e0a32-e32e-4e8e-ab30-7ee9bbbb2561"
+  },
+  "Beam": {
+    "Backend": "Beam",
+    "Rows": 168,
+    "APIs": 21,
+    "CoverageMatchesAllExports": true,
+    "WholeEtfMatches": true,
+    "ActualSha256": "983546B90E4115D712796388B4072C3CEEAABDB7F74FE0C7A03E924813BA6988",
+    "ExpectedSha256": "983546B90E4115D712796388B4072C3CEEAABDB7F74FE0C7A03E924813BA6988",
+    "Terms": "ba8e0a32-e32e-4e8e-ab30-7ee9bbbb2561"
+  }
+}

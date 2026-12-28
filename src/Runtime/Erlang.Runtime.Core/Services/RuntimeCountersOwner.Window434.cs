@@ -11,7 +11,9 @@ internal sealed partial class RuntimeCountersOwner
             AllocatorBackendNames.Standard,
             AllocatorGatherNames.CountersType,
             Term.A(AllocatorGatherNames.System),
-            array.AllocatedBytes
+            array.AllocatedBytes,
+            array.Carrier434,
+            array.CarrierOffset434
         )).ToArray();
     }
 }

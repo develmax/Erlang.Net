@@ -211,7 +211,7 @@ internal sealed partial class NativeDriverPortRegistry
                 return;
             }
             row.OutputBytes = checked(row.OutputBytes + bytes.LongLength);
-            runtime.Statistics.RecordOutputBytes(bytes.LongLength);
+            runtime.RecordOutputBytes(bytes.LongLength);
         }
         await transport.Output(
             row.Native,

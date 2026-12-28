@@ -1,0 +1,405 @@
+{
+  "Partial": true,
+  "SelectedCount": 65,
+  "TotalCount": 10746,
+  "Blocks": [],
+  "ExactCases": [
+    "mfa/erlang:call_on_load_function/1",
+    "mfa/erlang:finish_after_on_load/2",
+    "mfa/erlang:finish_loading/1",
+    "mfa/erlang:halt/0",
+    "mfa/erlang:halt/1",
+    "mfa/erlang:halt/2",
+    "mfa/erlang:has_prepared_code_on_load/1",
+    "mfa/erlang:load_module/2",
+    "mfa/erlang:prepare_loading/2",
+    "mfa/proplists:get_value/2",
+    "mfa/proplists:get_value/3",
+    "mfa/queue:filtermap/2",
+    "mfa/queue:fold/3",
+    "mfa/queue:from_list/1",
+    "mfa/queue:get/1",
+    "mfa/queue:get_r/1",
+    "mfa/queue:head/1",
+    "mfa/queue:in/2",
+    "mfa/queue:in_r/2",
+    "mfa/queue:init/1",
+    "mfa/queue:is_empty/1",
+    "mfa/queue:is_queue/1",
+    "mfa/queue:join/2",
+    "mfa/queue:lait/1",
+    "mfa/queue:last/1",
+    "mfa/queue:len/1",
+    "mfa/queue:liat/1",
+    "mfa/queue:member/2",
+    "mfa/queue:new/0",
+    "mfa/queue:out/1",
+    "mfa/queue:out_r/1",
+    "mfa/queue:peek/1",
+    "mfa/queue:peek_r/1",
+    "mfa/queue:reverse/1",
+    "mfa/queue:snoc/2",
+    "mfa/queue:split/2",
+    "mfa/queue:tail/1",
+    "mfa/queue:to_list/1",
+    "mfa/records:create/4",
+    "mfa/records:get/2",
+    "mfa/records:get_definition/2",
+    "mfa/records:get_field_names/1",
+    "mfa/records:get_module/1",
+    "mfa/records:get_name/1",
+    "mfa/records:is_exported/1",
+    "mfa/records:update/4",
+    "mfa/rpc:call/4",
+    "mfa/rpc:call/5",
+    "mfa/string:list_to_float/1",
+    "mfa/supervisor:check_childspecs/1",
+    "mfa/supervisor:check_childspecs/2",
+    "mfa/supervisor:count_children/1",
+    "mfa/supervisor:delete_child/2",
+    "mfa/supervisor:get_childspec/2",
+    "mfa/supervisor:restart_child/2",
+    "mfa/supervisor:start_child/2",
+    "mfa/supervisor:start_link/2",
+    "mfa/supervisor:start_link/3",
+    "mfa/supervisor:stop/1",
+    "mfa/supervisor:stop/3",
+    "mfa/supervisor:terminate_child/2",
+    "mfa/supervisor:which_child/2",
+    "mfa/supervisor:which_children/1",
+    "mfa/sys:terminate/2",
+    "mfa/sys:terminate/3"
+  ],
+  "Passed": 62,
+  "Failed": 3,
+  "Tests": [
+    {
+      "Name": "mfa/queue:filtermap/2",
+      "Status": "Passed",
+      "Milliseconds": 500
+    },
+    {
+      "Name": "mfa/queue:fold/3",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "mfa/queue:from_list/1",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "mfa/queue:get/1",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "mfa/queue:get_r/1",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "mfa/queue:head/1",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "mfa/queue:in/2",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "mfa/queue:in_r/2",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "mfa/queue:init/1",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "mfa/queue:is_empty/1",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "mfa/queue:is_queue/1",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "mfa/queue:join/2",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "mfa/queue:lait/1",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "mfa/queue:last/1",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "mfa/queue:len/1",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "mfa/queue:liat/1",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "mfa/queue:member/2",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "mfa/queue:new/0",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "mfa/queue:out/1",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "mfa/queue:out_r/1",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "mfa/queue:peek/1",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "mfa/queue:peek_r/1",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "mfa/queue:reverse/1",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "mfa/queue:snoc/2",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "mfa/queue:split/2",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "mfa/queue:tail/1",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "mfa/queue:to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "mfa/records:create/4",
+      "Status": "Passed",
+      "Milliseconds": 3302
+    },
+    {
+      "Name": "mfa/records:get/2",
+      "Status": "Passed",
+      "Milliseconds": 217
+    },
+    {
+      "Name": "mfa/records:get_definition/2",
+      "Status": "Passed",
+      "Milliseconds": 209
+    },
+    {
+      "Name": "mfa/records:get_field_names/1",
+      "Status": "Passed",
+      "Milliseconds": 175
+    },
+    {
+      "Name": "mfa/records:get_module/1",
+      "Status": "Passed",
+      "Milliseconds": 161
+    },
+    {
+      "Name": "mfa/records:get_name/1",
+      "Status": "Passed",
+      "Milliseconds": 169
+    },
+    {
+      "Name": "mfa/records:is_exported/1",
+      "Status": "Passed",
+      "Milliseconds": 227
+    },
+    {
+      "Name": "mfa/records:update/4",
+      "Status": "Passed",
+      "Milliseconds": 190
+    },
+    {
+      "Name": "mfa/rpc:call/4",
+      "Status": "Passed",
+      "Milliseconds": 403
+    },
+    {
+      "Name": "mfa/rpc:call/5",
+      "Status": "Passed",
+      "Milliseconds": 303
+    },
+    {
+      "Name": "mfa/string:list_to_float/1",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "mfa/supervisor:check_childspecs/1",
+      "Status": "Passed",
+      "Milliseconds": 220
+    },
+    {
+      "Name": "mfa/supervisor:check_childspecs/2",
+      "Status": "Passed",
+      "Milliseconds": 246
+    },
+    {
+      "Name": "mfa/supervisor:count_children/1",
+      "Status": "Passed",
+      "Milliseconds": 291
+    },
+    {
+      "Name": "mfa/supervisor:delete_child/2",
+      "Status": "Passed",
+      "Milliseconds": 284
+    },
+    {
+      "Name": "mfa/supervisor:get_childspec/2",
+      "Status": "Passed",
+      "Milliseconds": 459
+    },
+    {
+      "Name": "mfa/supervisor:restart_child/2",
+      "Status": "Passed",
+      "Milliseconds": 244
+    },
+    {
+      "Name": "mfa/supervisor:start_child/2",
+      "Status": "Passed",
+      "Milliseconds": 273
+    },
+    {
+      "Name": "mfa/supervisor:start_link/2",
+      "Status": "Passed",
+      "Milliseconds": 162
+    },
+    {
+      "Name": "mfa/supervisor:start_link/3",
+      "Status": "Passed",
+      "Milliseconds": 205
+    },
+    {
+      "Name": "mfa/supervisor:stop/1",
+      "Status": "Passed",
+      "Milliseconds": 303
+    },
+    {
+      "Name": "mfa/supervisor:stop/3",
+      "Status": "Passed",
+      "Milliseconds": 248
+    },
+    {
+      "Name": "mfa/supervisor:terminate_child/2",
+      "Status": "Passed",
+      "Milliseconds": 319
+    },
+    {
+      "Name": "mfa/supervisor:which_child/2",
+      "Status": "Passed",
+      "Milliseconds": 252
+    },
+    {
+      "Name": "mfa/supervisor:which_children/1",
+      "Status": "Passed",
+      "Milliseconds": 152
+    },
+    {
+      "Name": "mfa/sys:terminate/2",
+      "Status": "Passed",
+      "Milliseconds": 190
+    },
+    {
+      "Name": "mfa/sys:terminate/3",
+      "Status": "Passed",
+      "Milliseconds": 252
+    },
+    {
+      "Name": "mfa/erlang:halt/0",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Default halt subprocess MFA contract failed:missing-sdk-probe-evidence,raw-exit-code:-2147450725,raw-standard-error,actual-sdk-source-identity,actual-sdk-halt-request\r\n   at Erlang.Tests.HaltSubprocessMfaContracts.Run(HaltSubprocessContract contract) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Runtime\\Lifecycle\\HaltSubprocessMfaContracts.cs:line 34\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 132
+    },
+    {
+      "Name": "mfa/erlang:halt/1",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Default halt subprocess MFA contract failed:missing-sdk-probe-evidence,raw-exit-code:-2147450725,raw-standard-error,actual-sdk-source-identity,actual-sdk-halt-request\r\n   at Erlang.Tests.HaltSubprocessMfaContracts.Run(HaltSubprocessContract contract) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Runtime\\Lifecycle\\HaltSubprocessMfaContracts.cs:line 34\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "mfa/erlang:halt/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Default halt subprocess MFA contract failed:missing-sdk-probe-evidence,raw-exit-code:-2147450725,raw-standard-error,actual-sdk-source-identity,actual-sdk-halt-request\r\n   at Erlang.Tests.HaltSubprocessMfaContracts.Run(HaltSubprocessContract contract) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Runtime\\Lifecycle\\HaltSubprocessMfaContracts.cs:line 34\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "mfa/erlang:prepare_loading/2",
+      "Status": "Passed",
+      "Milliseconds": 1020
+    },
+    {
+      "Name": "mfa/erlang:has_prepared_code_on_load/1",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "mfa/erlang:finish_loading/1",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "mfa/erlang:call_on_load_function/1",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "mfa/erlang:finish_after_on_load/2",
+      "Status": "Passed",
+      "Milliseconds": 131
+    },
+    {
+      "Name": "mfa/erlang:load_module/2",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "mfa/proplists:get_value/2",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "mfa/proplists:get_value/3",
+      "Status": "Passed",
+      "Milliseconds": 31
+    }
+  ]
+}

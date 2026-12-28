@@ -50,13 +50,8 @@ internal static class BeamLineTableReader
         for (int index = 0; index < positions.Length; index++)
         {
             var position = positions[index];
-            locations[index + 1] = position.Line == 0 ? Nil.Value : Term.List(
-                Term.Tuple(
-                    Term.A(ErlangSourceLocationNames.File),
-                    Cons.From(filenames[position.File].EnumerateRunes().Select(rune => Term.I(rune.Value)))
-                ),
-                Term.Tuple(Term.A(ErlangSourceLocationNames.Line), Term.I(position.Line))
-            );
+            locations[index + 1] = position.Line == 0 ? Nil.Value
+                : BeamLineRecipe.Decode(filenames[position.File], position.Line);
         }
 
         return Array.AsReadOnly(locations);

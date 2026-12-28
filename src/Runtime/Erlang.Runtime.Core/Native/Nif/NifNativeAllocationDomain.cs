@@ -7,6 +7,8 @@ internal sealed partial class NifNativeAllocationDomain
     private long nextMembership;
     private NifNativeAllocationSnapshot snapshot;
 
+    internal SingleBlockThreshold? DriverThreshold { get; init; }
+
     internal NifNativeAllocationDomainSnapshot Snapshot
     {
         get

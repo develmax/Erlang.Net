@@ -152,7 +152,7 @@ public static class SpawnRequestCases
         );
         Add(
             "abandon-race",
-            "R=spawn_request(fun()->ok end,[monitor]),case spawn_request_abandon(R) of true->false=spawn_request_abandon(R),receive {spawn_reply,R,_,_}->error(reply_after_abandon);{'DOWN',R,_,_,_}->error(down_after_abandon) after 20->ok end;false->receive {spawn_reply,R,ok,P}->receive {'DOWN',R,process,P,normal}->ok after 5000->error(no_down) end after 5000->error(no_reply) end end"
+            "R=spawn_request(fun()->ok end,[monitor]),false=spawn_request_abandon(R),receive {spawn_reply,R,ok,P}->receive {'DOWN',R,process,P,normal}->ok after 5000->error(no_down) end;Other->error({unexpected,Other}) after 5000->error(no_reply) end,false=spawn_request_abandon(R)"
         );
 
         return cases;

@@ -1,0 +1,8 @@
+<Project>
+  <!-- Probe build only. Exclude the two embedded helper modules and their source metadata. -->
+  <Target Name="ExcludePinnedHelpers" BeforeTargets="AssignTargetPaths" Condition="'$(MSBuildProjectName)' == 'Erlang.Runtime.Core'">
+    <ItemGroup>
+      <EmbeddedResource Remove="@(EmbeddedResource)" Condition="$([System.String]::Copy('%(EmbeddedResource.LogicalName)').StartsWith('Erlang.Runtime.PinnedOtp.'))" />
+    </ItemGroup>
+  </Target>
+</Project>

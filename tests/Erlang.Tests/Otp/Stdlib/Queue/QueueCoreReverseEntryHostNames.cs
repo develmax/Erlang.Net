@@ -13,7 +13,9 @@ internal static class QueueCoreReverseEntryHostNames
     internal const int AtBoundary = 40;
     internal const int AfterBoundary = 41;
     internal const int AfterFirstTrap = 81;
-    internal const int AfterSecondTrap = 80041;
+    internal const int FormerTrap = 80041;
+    internal const int AtSecondTrap = 160040;
+    internal const int AfterSecondTrap = 160041;
     internal const int FirstCommittedCells = 40;
-    internal const int SecondCommittedCells = 80040;
+    internal const int SecondCommittedCells = 160040;
 }

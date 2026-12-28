@@ -40,9 +40,8 @@ internal sealed partial class DirtyNativeOwner
             }
             schedulingPaused = false;
             schedulingPausedDrain = Task.CompletedTask;
-            // Workers may have consumed enqueue wakeups while parked. Restore
-            // one credit per pending call; CPU and the shared IO queue differ.
-            cpu.EnsureWakeupsLocked(cpu.Queue.Count);
+            WakeCpuWorkersLocked();
+            // IO workers may have consumed enqueue wakeups while parked.
             io.EnsureWakeupsLocked(io.Queue.Count);
         }
     }

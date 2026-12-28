@@ -20,7 +20,7 @@ internal sealed class CountersCustodyFixture
         // when a reflection/schema check fails after native allocation.
     }
 
-    private void Ensure()
+    internal void Ensure(ulong length = Length, int? lanes = null)
     {
         if (array is not null) return;
         owner = Property(Runtime, Owner);
@@ -28,8 +28,8 @@ internal sealed class CountersCustodyFixture
         array = Call(
             owner,
             Create,
-            Length,
-            (int)Property(Runtime, SchedulerLanes)
+            length,
+            lanes ?? (int)Property(Runtime, SchedulerLanes)
         )!;
         Call(
             array,

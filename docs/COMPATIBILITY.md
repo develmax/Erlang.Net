@@ -1,5 +1,51 @@
 # Compatibility overview
 
+[Part 2748 platform checks](validation/part-2748/ci-windows/platform.json) distinguish Windows positioned I/O from file-server seeks. On Windows, managed DETS passed 123 checks and original BEAM passed 124. Repeated promotion of a live slab now succeeds in [both wake paths](validation/part-2748/ci-windows/repromotion/comparison.json). Ambient graph order, wider hibernation behavior and [three full 256 MiB binary replies](validation/part-2748/ci-windows/large.json) still require separate work.
+
+[Part 2748](validation/part-2748/README.md) passes 323 local startup rows with two worker counts across managed dispatch, BEAM on .NET and isolated C#. Independent comparisons cover 32,792 generated calls and 24,176 Core Erlang and SOFS calls per route. The [process report](validation/part-2748/process/README.md) preserves the failing unannotated callbacks, raw heap observations, dictionary order and long cycles. The [runtime inventory](remaining-work/OTP_RUNTIME_INVENTORY.md) records 184 strict startup choices, 178 complete registration sets and no whole-module certifications.
+
+[Part 2747](validation/part-2747/README.md) compares 1,040 spawn outcomes and 906 proc_lib calls in six configurations each, including stacks and failed requests. Managed-only startup accepts 48 explicit choices. Controlled dictionary key order, sequential tokens, clock state and caller-owned fold accumulators pass their covered cases. See [process memory](validation/part-2747/memory/README.md) and [allocator threshold observations](validation/part-2747/flagaudit/owners.json) for the differences that remain. All 24 inherited entries retain their status.
+
+[PR 175 integration](validation/merge-pr-175/README.md) preserves managed-only admission alongside scheduler selection and inline Erlang. Seven scheduler runs, the hybrid checks and all 10,794 local Release cases passed after replaying the whole platform group. The 24 inherited acceptance gates remain open.
+
+[Part 2746](validation/part-2746/README.md) covers selectable sets, dict, gb_sets, gb_trees, array, calendar, digraph and digraph_utils. Replays compare 7,061 collection rows, 713 calendar rows per zone and 954 graph rows per selection. The [Windows time and ETS checks](validation/part-2746/runtime/results.json) cover specific time-zone rules and hash table histories. Full traversal equivalence, other operating systems and transitive independence for arbitrary callers require further evidence.
+
+[Part 2745](validation/part-2745/README.md) verified managed-only enforcement on the covered loading, execution and child-process paths. Both mixed profiles matched 431 gen observations each. The stripped gen selection matched 70 direct observations. All four kernel_refc selections matched 59 checks each. A fixed-delay suite observation remains unresolved. The 24 inherited signatures stay open, including load_nif/2 despite 41 matching Windows error cases on each route. The [queue witness](validation/part-2745/queue/README.md) confirms six shared values on each of three guest routes through two collections.
+
+[Part 2744](validation/part-2744/README.md) compared interrupted senders in both local mailbox modes. Both engines preserved ordered prefixes through GC across 804 process pairs and 2,412 DOWN signals each. [Installed exports](remaining-work/OTP_RUNTIME_INVENTORY.md), direct C# presence, backend admission and [contract evidence](MODULE_READINESS.md) have separate denominators. The Windows 29.2.1 inventory supersedes earlier installation counts for this target.
+
+[Part 2743](validation/part-2743/README.md) matched OTP 29.2.1 across 804 local process pairs for sender exit, ordered drain and receiver kill.
+
+[Part 2742](validation/part-2742/README.md) verified 804 local send/kill trials per engine against OTP 29.2.1 in both mailbox modes combined.
+
+[Part 2741](validation/part-2741/README.md) matched OTP 29.2.1 on killed reasons and monitor notifications for both mailbox modes.
+
+[Part 2740](validation/part-2740/README.md) verified normal and explicit process retirement in focused Windows x64 tests.
+
+[Part 2739](validation/part-2739/README.md) preserves the tested guest copying thresholds with reusable marking storage.
+
+[Part 2738](validation/part-2738/README.md) budgets native cell buffers after compaction planning. All 20 guest heap-limit comparisons still match OTP 29.2.1.
+
+[Part 2737](validation/part-2737/README.md) consolidates movable slabs during major collection and preserves pinned addresses and shared identities.
+
+[Part 2736](validation/part-2736/README.md) confirms Windows OTP 29.2.1 rejects embedded NUL bytes in binary NIF filenames. The validation control now checks badarg.
+
+[Part 2735](validation/part-2735/README.md) checks copying space before staging. The tested major and minor heap limits match OTP 29.2.1 with both kill settings.
+
+[Part 2734](validation/part-2734/README.md) physically moves eligible live allocations during minor and major collections. Published native addresses and borrowed roots constrain evacuation.
+
+[Part 2733](validation/part-2733/README.md) separates active heap capacity from old-generation capacity. Dictionary entries own a tuple and share their existing local children.
+
+[Part 2732](validation/part-2732/README.md) adds explicit catchlevel queries and counts saved BEAM continuations. Sleep and wake heap sizes now agree for the measured tuple and list arguments at minima 233 and 610.
+
+[Part 2731](validation/part-2731/README.md) checks process creation, heap limits and Windows filename handling. The [24-entry audit](validation/part-2731/audit.json) records the remaining scope for each signature.
+
+[Part 2730](validation/part-2730/README.md) matches sleeping and resumed heap sizes for empty wake arguments through erlang and proc_lib. Nonempty graphs and partially occupied slabs remain open.
+
+[Part 2729](validation/part-2729/README.md) adds current_location and matches the observed hibernate/3 function, location, empty trace and one-word stack. Physical heap sizes remain open.
+
+The opt-in registry includes 1,683 signatures, of which 983 are outside the default 745-entry compatibility ledger. The latter has 180 verified, 541 pending and 24 known differences. The two counts overlap. See [Part 2720](validation/part-2720/README.md) and [nested report limitations](validation/part-2727/README.md).
+
 The [embedding guide](../examples/Embedding) targets SDK-style .NET 10 projects. Typed expressions use CLR semantics. Process examples require the managed runtime.
 
 [Inline Erlang](../examples/InlineErlang) is an opt-in host integration. Its typed CLR expressions have a restricted contract. The new examples do not change registered OTP exports or module readiness.

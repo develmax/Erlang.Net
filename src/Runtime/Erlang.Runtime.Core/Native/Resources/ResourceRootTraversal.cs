@@ -51,6 +51,9 @@ internal sealed class ResourceRootTraversal
 
     private void Enqueue(Term value)
     {
+        // Nil and immediate integers have no resource, backing or children.
+        // Keep all storage-backed and typed nodes in the ordinary walk.
+        if (ImmediateTermRoot.IsEmpty(value)) return;
         if (seen.Add(value))
             pending.Push(value);
     }

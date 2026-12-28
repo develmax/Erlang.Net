@@ -1,5 +1,53 @@
 # Project progress
 
+The [PR 175 correction](validation/part-2748/ci-windows/README.md) checks raw and server file positions, limits sparse binary replies before allocation and fixes slab ownership across hibernation. All [11,135 local Release cases](validation/part-2748/ci-windows/gate/coverage.json) passed after a complete replay of the partition that needed the OTP provider and Debug port probe. The [first six failures](validation/part-2748/ci-windows/gate/history.json) are retained. Registration totals are unchanged.
+
+[Part 2748](validation/part-2748/README.md) adds 136 modules and 1,067 direct exports. C# now covers 3,120 of 43,369 public functions across 190 modules. The [catalog](validation/part-2748/full.json) passes 11,131 cases. The [module list](validation/part-2748/modules.md) distinguishes complete export sets, partial sets and strict selection. The [checkpoint](remaining-work/AUTONOMOUS_PROGRESS.md) lists the outstanding work.
+
+[Part 2747](validation/part-2747/README.md) adds erl_tracer, scheduler and seq_trace. Direct coverage rises by 19 exports to 2,053 of 43,369 in 54 modules across five libraries. The [Release catalog](validation/part-2747/full.json) passes 10,924 cases on a single set of binaries. The [run history](validation/part-2747/development.json) retains the failed attempts. The [checkpoint](remaining-work/AUTONOMOUS_PROGRESS.md) lists remaining physical allocation, tracing and lifecycle work.
+
+[PR 175 integration](validation/merge-pr-175/README.md) includes main through `3f59e3890b6fe0e9a06315b6a41ffa6d06175837`. The [catalog](validation/merge-pr-175/full.json) passed 10,794 tests. Registration remains at 2,034 direct exports in 51 modules.
+
+[Part 2746](validation/part-2746/README.md) brings direct registration to 2,034 of 43,369 API entries in 51 modules. The eight additions cover 255 exports across collections, calendar and ETS graphs. The [inventory](remaining-work/OTP_RUNTIME_INVENTORY.md) tracks standalone acceptance separately. The change also corrects the measured Windows local time and ETS iteration differences and reduces allocations in BEAM source locations and two-child construction.
+
+[Part 2745](validation/part-2745/README.md) added an enforceable managed-only VM mode and selectable C# implementations of gen and kernel_refc. The [inventory](remaining-work/OTP_RUNTIME_INVENTORY.md) now records 1,779 direct registrations across 43 modules, up by 38 signatures and two modules. Windows missing-library and call-site probes match OTP on the AST, generated C# and BEAM routes. The two [queue operations](validation/part-2745/queue/README.md) retain shared values after collection. Cumulative CLR allocation in the 1,024-item ordering fixture fell from 5.35 GB to 144 MB.
+
+[Part 2744](validation/part-2744/README.md) fixed local publication after sender DOWN and exercised 804 interrupted transfers per engine. The [runtime inventory](remaining-work/OTP_RUNTIME_INVENTORY.md) counts 43,369 API signatures, including 1,741 direct C# registrations in 41 modules across separate profiles. The [work queue](remaining-work/AUTONOMOUS_PROGRESS.md) records the coverage and acceptance boundaries.
+
+[Part 2743](validation/part-2743/README.md) verified shared binary retention after sender exit and retirement after both processes terminate.
+
+[Part 2742](validation/part-2742/README.md) fixed binary staging during concurrent recipient exit and checked monitor delivery and shared storage retirement.
+
+[Part 2741](validation/part-2741/README.md) verified external kill and shared binary retirement with 32,768 unread messages across four scenarios.
+
+[Part 2740](validation/part-2740/README.md) checked 32,768 process lifetimes, native buffer disposal and scratch retention on 16 threads.
+
+[Part 2739](validation/part-2739/README.md) reuses mark sets and relocation lists. Churn allocations dropped about 88 percent on 10,000 cells. Latency varied by warmup.
+
+[Part 2738](validation/part-2738/README.md) budgets unique destinations before copying. The mixed 858-slab probe required 274,940 words instead of the previous 399,828-word upper bound.
+
+[Part 2737](validation/part-2737/README.md) reduced 858 fragmented slabs to 429 on the unpinned workload. All 1,108 distinct selected cases passed.
+
+[Part 2736](validation/part-2736/README.md) measures copying space under fragmentation and pinning. The complete local catalog ran with 146 unresolved cases after isolated checks.
+
+[Part 2735](validation/part-2735/README.md) traces physical cells and record definitions across registered roots and retained old blocks. Four shared BEAM cases and 20 limit observations matched OTP.
+
+[Part 2734](validation/part-2734/README.md) enables physical copying of movable process cells and preserves shared object identity through stable sequence handles.
+
+[Part 2733](validation/part-2733/README.md) compares 28 generation snapshots, including promotion, mandatory full sweeps and removal of the last dictionary root.
+
+[Part 2732](validation/part-2732/README.md) compares 15 stack and handler observations and 16 compound hibernate transfers with OTP 29.2.1. All 24 known differences remain tracked by signature.
+
+[Part 2731](validation/part-2731/README.md) compared 15 local process creation forms and 22 BEAM allocation outcomes with OTP 29.2.1. It adds parent and label queries, pre-sweep warning snapshots and Windows NIF filename corrections.
+
+[Sleep and wake heap sizes](validation/part-2730/README.md) matched OTP 29.2.1 for two hibernate/3 paths at minima of 233 and 610 words. All 706 focused cases passed.
+
+[Hibernate snapshots](validation/part-2729/README.md) matched OTP 29.2.1 for erlang and proc_lib. All 198 focused cases passed.
+
+[Full Windows regression](validation/part-2728/README.md) covered all 10,746 cases. The initial run passed 10,599. The stale orddict refusal was fixed and verified separately. All 146 port cases passed in a separate Windows run. Every original failure has a passing retest.
+
+[Linked and nested reports](validation/part-2721/README.md) match the tested topologies and stack sizes. [Local send costs](validation/part-2724/README.md) match for 26 probes. Nested heap sizes and inner reductions match in all ten comparisons. [Outer reductions](validation/part-2727/README.md) match in all ten pinned scenarios. The measured nested allocation profile also passed the 50 envelope comparisons. [All 24 original local crash reports](validation/part-2720/README.md) match OTP, including reductions. The managed missing-export path uses measured costs. All 28 local exit reasons match, including explicit stacks and wake-up failures. Managed proc_lib matches 40 pinned malformed-option stacks across seven signatures. Managed selection covers 37 modules and 1,683 exports. The paired audit samples 906 signatures using 4,637 calls per backend. The 15 ordsets counterexamples now pass on the original layouts. Whole-domain validation remains open. [Targeted reruns](validation/part-2702/README.md) passed for DETS and Jaro. See [Part 2717](validation/part-2717/README.md).
+
 [Six standalone C# projects](../examples/Embedding) demonstrate embedding from a source checkout. See the [verification record](validation/part-2702/README.md).
 
 [Windows editor checks](validation/part-2701/README.md) cover the packaged Visual Studio classifier. IDE startup remains blocked on the test host.

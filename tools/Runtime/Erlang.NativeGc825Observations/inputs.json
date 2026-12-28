@@ -170,13 +170,13 @@
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Fixtures/Runtime/Memory/SequenceLiteralChecks.cs",
-      "Bytes": 26481,
-      "Sha256": "1C08987E8D7727F6BD6CB9D16FEE8A9F3723FB2F4B49598D45A83B6AC1A759E9"
+      "Bytes": 26548,
+      "Sha256": "C8519CD360AF7BC57E5534ECEF8A0CD57D5CCB72624CB342335BCF56DD0B6EE5"
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Fixtures/Runtime/Memory/SequenceLiteralNames.cs",
-      "Bytes": 4639,
-      "Sha256": "E6136741CDD6A75F8D4FC7A395732F6F9421C5E1CBB27C3978C73B4AB83E669F"
+      "Bytes": 4706,
+      "Sha256": "AE7EF9592770037B899A65D5644BF3C45EFFF4D65CFB81DD176740663C18DE7F"
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Fixtures/Runtime/Modules/CodeLifecycle/SourcePurgeStageHostBridge.cs",
@@ -340,8 +340,8 @@
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Program.cs",
-      "Bytes": 3052,
-      "Sha256": "755D29412EB71E02A301628DB725598000BD6B7A35CB7221D62F9339D0B15C4D"
+      "Bytes": 3184,
+      "Sha256": "5B52276059939921EC47C5E243915DE64AF75749D1E963F1D2DB289A4EAB8029"
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Resources/Original820/source_literalpool_probe820.erl",
@@ -630,13 +630,13 @@
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Fixtures/Runtime/Memory/BeamLocationChecks.cs",
-      "Bytes": 10195,
-      "Sha256": "EF55295DD6C9A2C5406BE7B032D259D41A9B2A662721D982E17C65A6C9CAF77C"
+      "Bytes": 10907,
+      "Sha256": "14819E615E3D661A3CB2ACB281AD54730B9038D6BE798A5A9541A17B0CA688B3"
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Fixtures/Runtime/Memory/BeamLocationNames.cs",
-      "Bytes": 1986,
-      "Sha256": "E8D8A04062CD3A5F517AA871CAE4793AF5808FE922590A4BE74B882029655D08"
+      "Bytes": 2217,
+      "Sha256": "18AC9FB090C4B8AE615C34F148439578A674718C2D9D0C9977341C8C25EA71CE"
     },
     {
       "Path": "tests/Erlang.Tests/Fixtures/InternalProcessOriginal425/beam_internal_process425.erl",
@@ -680,13 +680,33 @@
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/EmptyLiteralProofChecks.cs",
-      "Bytes": 7194,
-      "Sha256": "8277E3C4E223AF91C5D31E4930EB01D313FE6751783C6ED24D6D27D625D99B76"
+      "Bytes": 13082,
+      "Sha256": "56B6DDB7ECC5BA7C5623230344C58B5463462E2C5774FAC0AE6143761FE6023C"
+    },
+    {
+      "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/ImmediateLeafChecks.cs",
+      "Bytes": 8952,
+      "Sha256": "BF0AF0002F60CFAF0B6360F805D97DDDBA31B89BD1C094ABB4ABE35CE8E898C2"
+    },
+    {
+      "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/ImmediateLeafNames.cs",
+      "Bytes": 1387,
+      "Sha256": "96987D7886CF50CD83C346793A2C4D1A90DE5FE56EB13022989046A66663053D"
+    },
+    {
+      "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/InnerGraphChecks.cs",
+      "Bytes": 4210,
+      "Sha256": "11E3833218089B9F357E8504ECFFE4BD758976E15A5A60DB6CB6C46B951CE623"
+    },
+    {
+      "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/InnerGraphNames.cs",
+      "Bytes": 832,
+      "Sha256": "54594B524F002E5910E17BE43C361DF8703E99D0FBCD71D9303C254983A43AEC"
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/EmptyLiteralProofNames.cs",
-      "Bytes": 1455,
-      "Sha256": "CFE428ED19C10DBBC8BF2CFDC8EF0D7B478A9F06607F15637D25C6CE5012A80C"
+      "Bytes": 1962,
+      "Sha256": "DA31487F2BF284D960A72ABA4E95235D6E58391E4382784D02460743080715FF"
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/LazyFloatRegisterChecks.cs",
@@ -740,13 +760,13 @@
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/PublishedFunctionClosureChecks.cs",
-      "Bytes": 15584,
-      "Sha256": "C1042C4FAF798A87CAB23714CB898600BFC09531C02C46F33DAF8262B40A4B3B"
+      "Bytes": 15798,
+      "Sha256": "BBA5D85E3C1ED44E3DBA7684A129E55291717803CB7F33718220511F2888336F"
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/PublishedFunctionClosureNames.cs",
-      "Bytes": 2469,
-      "Sha256": "20EB7B55B95E3CDD2ECDCB8FBC1F4CDD4E9246A0B72B0BD3BC0EF877CCBE9AA9"
+      "Bytes": 2473,
+      "Sha256": "381172AD71BC8781D808E26B0B27FBC3A77D99DD9A5A9944FEFE7002D271E1F0"
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/RegisterCapacityChecks.cs",
@@ -1060,13 +1080,13 @@
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/LiteralCaptureChecks.cs",
-      "Bytes": 30004,
-      "Sha256": "EAAC0EB07C99C1DC892463E38CD3CE818CE3A550355C05C8203B3556048B1A70"
+      "Bytes": 31804,
+      "Sha256": "4698E17D49073ED58AD18F2F3AFCE36F3242B199D9EB6B6C70346F29E9211EE5"
     },
     {
       "Path": "tests/Runtime/Erlang.NativeGc.Observations/Control826/LiteralCaptureNames.cs",
-      "Bytes": 4241,
-      "Sha256": "B81EA9D39F12B3EDC048F1C3594E1835D2B67BC0EEC095BACC4AE9343C06CCA6"
+      "Bytes": 4245,
+      "Sha256": "521B517FE640D80B06B9B6CB09749E36F162E7D8DE54DFB3C34D17D25FA6F99B"
     },
     {
       "Path": "tests/Erlang.Tests/Resources/Beam/beam_fixture_closure.beam",

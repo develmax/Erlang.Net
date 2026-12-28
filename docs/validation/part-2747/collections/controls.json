@@ -1,0 +1,78 @@
+{
+  "Partial": true,
+  "SelectedCount": 11,
+  "TotalCount": 10924,
+  "Blocks": [],
+  "ExactCases": [
+    "cpu topology configured state isolation and exchange",
+    "oracle/compiled-module/erlang-data-fold-accumulator-binary",
+    "oracle/compiled-module/erlang-data-fold-accumulator-collection",
+    "oracle/compiled-module/erlang-data-iolist-deep",
+    "oracle/compiled-module/erlang-data-map-retained-callbacks",
+    "oracle/compiled-module/erlang-length-comprehension-filters",
+    "runtime/binary/search/cooperative-cancellation-unwind",
+    "runtime/cpu-topology-flag/deprecated-warning-mapping-and-receiver",
+    "runtime/library392/unicode-real-traversal-cancellation-settles",
+    "runtime/library453/unicode-trap-active-conversion-cancel-and-close",
+    "runtime/statistics-reduction-boundary/context-reds-capped-publication"
+  ],
+  "Passed": 11,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/library453/unicode-trap-active-conversion-cancel-and-close",
+      "Status": "Passed",
+      "Milliseconds": 22189
+    },
+    {
+      "Name": "runtime/library392/unicode-real-traversal-cancellation-settles",
+      "Status": "Passed",
+      "Milliseconds": 243
+    },
+    {
+      "Name": "cpu topology configured state isolation and exchange",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "runtime/cpu-topology-flag/deprecated-warning-mapping-and-receiver",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "runtime/statistics-reduction-boundary/context-reds-capped-publication",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-data-iolist-deep",
+      "Status": "Passed",
+      "Milliseconds": 3173
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-data-fold-accumulator-collection",
+      "Status": "Passed",
+      "Milliseconds": 279
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-data-fold-accumulator-binary",
+      "Status": "Passed",
+      "Milliseconds": 229
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-data-map-retained-callbacks",
+      "Status": "Passed",
+      "Milliseconds": 184
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-length-comprehension-filters",
+      "Status": "Passed",
+      "Milliseconds": 5043
+    },
+    {
+      "Name": "runtime/binary/search/cooperative-cancellation-unwind",
+      "Status": "Passed",
+      "Milliseconds": 764
+    }
+  ]
+}

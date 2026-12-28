@@ -50,9 +50,20 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
                 ObjectDisposedException.ThrowIf(disposed, this);
                 if (destination is Pid target && !runtime.IsAlive(target))
                     return reference;
-                var entry = new RuntimeTimerEntry((long)time.Value, payload) { Started = started };
-                ReferenceTerm storedReference = entry.Reference;
-                entry.Timer = CreateTimer(storedReference, entry);
+                var timing = new RuntimeTimerSchedule(runtime.FixedSizeStorage, (long)time.Value, started);
+                RuntimeTimerEntry entry;
+                ReferenceTerm storedReference;
+                try
+                {
+                    entry = new RuntimeTimerEntry(timing, payload);
+                    storedReference = entry.Reference;
+                    entry.Timer = CreateTimer(storedReference, entry);
+                }
+                catch
+                {
+                    timing.Dispose();
+                    throw;
+                }
                 try
                 {
                     timers.Add(storedReference, entry);
@@ -256,7 +267,7 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
         // A foreign runtime may be synchronously disposed by that same actor.
         await Task.CompletedTask.ConfigureAwait(ConfigureAwaitOptions.ForceYielding);
         using var atoms = new AtomNameScope(runtime.AtomNames);
-        Exception? callbackWaitFailure = null, payloadFailure = null;
+        Exception? callbackWaitFailure = null, payloadFailure = null, scheduleFailure = null;
         try
         {
             await callbacks.ConfigureAwait(false);
@@ -273,8 +284,16 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
         {
             payloadFailure = error;
         }
+        try
+        {
+            entry.Schedule.Dispose();
+        }
+        catch (Exception error)
+        {
+            scheduleFailure = error;
+        }
         // Allocate aggregation only after every deterministic owner is settled.
-        Exception[] failures = new[] { callbackWaitFailure, payloadFailure }.OfType<Exception>()
+        Exception[] failures = new[] { callbackWaitFailure, payloadFailure, scheduleFailure }.OfType<Exception>()
             .Concat(entry.CallbackFailures?.AsEnumerable() ?? Enumerable.Empty<Exception>()).ToArray();
         if (failures.Length != 0)
             throw new AggregateException(failures);
@@ -311,6 +330,7 @@ internal sealed partial class RuntimeTimers(ProcessRuntime runtime, object gate)
     private void Close()
     {
         disposed = true;
+        StopClockCorrection();
         foreach (RuntimeTimerEntry entry in timers.Values)
             RetireEntry(entry);
         timers.Clear();

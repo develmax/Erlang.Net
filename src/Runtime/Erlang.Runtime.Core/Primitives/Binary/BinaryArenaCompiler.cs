@@ -64,7 +64,7 @@ internal static class BinaryArenaCompiler
             await work.Step();
             arena.SetBad598(arena.Needle598(i), m - i - 1);
         }
-        using var suffix = new BinaryScratchWords(m);
+        using var suffix = work.Scratch(m);
         suffix.Write598(m - 1, m);
         int f = 0, g = m - 1;
         for (int i = m - 2; i >= 0; --i)
@@ -136,7 +136,7 @@ internal static class BinaryArenaCompiler
             }
             if (arena.Final598(node) == 0) arena.SetFinal598(node, checked((int)number));
         }
-        using var queue = new BinaryScratchWords(total);
+        using var queue = work.Scratch(total);
         long head = 0, tail = 0;
         for (int symbol = 0; symbol < BinaryArenaNames.Alphabet; symbol++)
         {

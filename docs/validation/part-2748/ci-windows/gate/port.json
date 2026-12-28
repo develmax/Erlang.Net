@@ -1,0 +1,42 @@
+{
+  "Partial": true,
+  "SelectedCount": 5,
+  "TotalCount": 11135,
+  "Blocks": [],
+  "ExactCases": [
+    "mfa/erlang:port_command/2",
+    "mfa/erlang:port_command/3",
+    "mfa/erlang:port_connect/2",
+    "runtime/port-protocol-close-drains-pending-bytes",
+    "runtime/ports-real-executable-ownership-and-resource-cleanup"
+  ],
+  "Passed": 5,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/ports-real-executable-ownership-and-resource-cleanup",
+      "Status": "Passed",
+      "Milliseconds": 585
+    },
+    {
+      "Name": "runtime/port-protocol-close-drains-pending-bytes",
+      "Status": "Passed",
+      "Milliseconds": 2317
+    },
+    {
+      "Name": "mfa/erlang:port_command/2",
+      "Status": "Passed",
+      "Milliseconds": 2113
+    },
+    {
+      "Name": "mfa/erlang:port_command/3",
+      "Status": "Passed",
+      "Milliseconds": 332
+    },
+    {
+      "Name": "mfa/erlang:port_connect/2",
+      "Status": "Passed",
+      "Milliseconds": 390
+    }
+  ]
+}

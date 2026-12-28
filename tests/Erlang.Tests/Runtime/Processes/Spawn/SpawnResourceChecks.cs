@@ -118,19 +118,13 @@ internal static class SpawnResourceChecks
                     Term.A(InternalSpawnRequestHostNames.BadOptions)
                 )));
             }
-            bool refused = false;
-            try
+            var heapOption = Term.Tuple(Term.A(InternalSpawnRequestHostNames.MinimumHeap), Term.I(0));
+            var accepted = (ReferenceTerm)await body(context, InternalSpawnRequestHostAccess.Arguments(Term.List(heapOption)));
+            Term success = await InternalSpawnRequestHostAccess.ErrorReply(context, accepted);
+            InternalSpawnRequestHostAccess.Require(success is TupleTerm
             {
-                await body(
-                    context,
-                    InternalSpawnRequestHostAccess.Arguments(Term.List(Option(SpawnResourceValidationNames.MinimumHeap, Term.I(0))))
-                );
-            }
-            catch (NotSupportedException)
-            {
-                refused = true;
-            }
-            Check(refused);
+                Items: [Atom { Name: InternalSpawnRequestHostNames.Reply }, _, Atom { Name: InternalSpawnRequestHostNames.Ok }, Pid]
+            });
 
             return true;
         });

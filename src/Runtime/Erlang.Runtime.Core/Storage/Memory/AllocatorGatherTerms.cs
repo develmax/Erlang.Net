@@ -32,15 +32,60 @@ internal static class AllocatorGatherTerms
 
     internal static Term Carriers(AllocatorGatherRequest request, IReadOnlyList<AllocatorBlockWindow> blocks)
     {
-        Term rows = Cons.From(blocks.Select(block => Term.Tuple(
-            Term.A(block.Allocator),
-            Term.A(ErlangBooleanAtoms.False),
-            Number(block.Bytes),
-            Term.I(0),
-            Term.List(Term.Tuple(Term.A(block.Allocator), Term.I(1), Number(block.Bytes))),
-            Histogram(new ulong[request.Width])
-        )));
+        // Dedicated blocks have their own identity even for equal sizes.
+        var groups = blocks.GroupBy(block => (object?)block.Carrier ?? block, ReferenceEqualityComparer.Instance);
+        Term rows = Cons.From(groups.Select(group => CarrierRow(request, group)));
 
         return Term.Tuple(request.Reference!, rows);
+    }
+
+    private static Term CarrierRow(AllocatorGatherRequest request, IEnumerable<AllocatorBlockWindow> blocks)
+    {
+        AllocatorBlockWindow first = blocks.First();
+        var slots = new ulong[request.Width];
+        ulong capacity = first.Bytes;
+        ulong occupied = 0;
+        int count = 0;
+
+        if (first.Carrier is { } carrier)
+        {
+            capacity = (ulong)carrier.Capacity;
+            int cursor = 0;
+            foreach (AllocatorBlockWindow block in blocks.OrderBy(b => b.Offset))
+            {
+                if (block.Offset < cursor)
+                    throw new InvalidOperationException(AllocatorGatherNames.Membership);
+                AddFree(slots, block.Offset - cursor, request.Start);
+                cursor = block.Offset + NativeCarrierLayout.Aligned(checked((int)block.Bytes));
+                occupied += block.Bytes;
+                count++;
+            }
+            AddFree(slots, carrier.Capacity - cursor, request.Start);
+        }
+        else
+        {
+            count = 1;
+            occupied = first.Bytes;
+        }
+
+        return Term.Tuple(
+            Term.A(first.Allocator),
+            Term.A(ErlangBooleanAtoms.False),
+            Number(capacity),
+            Term.I(0),
+            Term.List(Term.Tuple(Term.A(first.Allocator), Term.I(count), Number(occupied))),
+            Histogram(slots)
+        );
+    }
+
+    private static void AddFree(ulong[] slots, int bytes, ulong start)
+    {
+        if (bytes <= 0 || slots.Length == 0 || start == 0)
+            return;
+        // gather_cinfo_scan uses twice the histogram base, then advances
+        // one slot. Division is split to avoid unsigned multiplication overflow.
+        ulong ratio = (ulong)bytes / start / 2;
+        int index = AllocatorGatherNames.HistogramWordBits - BitOperations.LeadingZeroCount(ratio) + 1;
+        slots[Math.Min(index, slots.Length - 1)]++;
     }
 }

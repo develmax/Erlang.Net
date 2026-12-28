@@ -11,4 +11,5 @@ internal static class ErlangCalendarNames
     public const string EpochToUniversal = "posixtime_to_universaltime";
     public const string UniversalToEpoch = "universaltime_to_posixtime";
     public const string AutomaticDst = "undefined";
+    internal const string TimeZoneEnvironment = "TZ";
 }

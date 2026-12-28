@@ -1,0 +1,1107 @@
+{
+  "otp": "29.2.1",
+  "erts": "17.1.4",
+  "sdk": "10.0.400",
+  "targets": "319dfccaf373a50a5ff0888a3cd45c71bfff05d2cf9f2c9957be72e85318654c",
+  "drivers": {
+    "cerl": {
+      "script": "31fc1cc06eacc85763ad9bd2318a1257203a2ddc8e1531ed1efeb4884ccb5402",
+      "report": "2c759bf102b58bca892f0cbefc58dcde3fa3eb130155f530a8115cc8df5dae3f",
+      "ordinary": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.CerlCompatibility.dll": "1ff3d72ee0ebc275ac5135c1b200deb6c7bc88df6692f7a8d574abfaf4e02034",
+        "Erlang.Otp.Behaviours.dll": "63ca462b1beb5c686a421485c5a8e6c6edaf943edd1d2874a55d160eab292c1d",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "stripped": {
+        "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+        "Erlang.CerlCompatibility.dll": "7bffe6e0d6770e9ddb44e585b65b824bda501782a8fcd002afdfe37f94903b5c",
+        "Erlang.Otp.Behaviours.dll": "cd49ed1900dbc8d63d4cc85ca4ce828b78a280589c672961c5a91d9c2d975665",
+        "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+        "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+        "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+        "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+        "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+      }
+    },
+    "core-utilities": {
+      "script": "278a1e0894fe16a4bbc8aa454f2d3640581d88019d9e53f95c1dd1bcb75c57ff",
+      "report": "9b45e12bcf0fb1ffa98740f1080a69f72d7f13170136f47fd1f605743f8961cd",
+      "ordinary": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.CoreUtilitiesCompatibility.dll": "9fdc0b57fb586f0b0cbcd1610924a02fa8cd3c048383be1f4fa7955cb5c67d6e",
+        "Erlang.Otp.Behaviours.dll": "63ca462b1beb5c686a421485c5a8e6c6edaf943edd1d2874a55d160eab292c1d",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "stripped": {
+        "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+        "Erlang.CoreUtilitiesCompatibility.dll": "f6095bae4b8e68b006c79fdeaedaebc133805387ed5185304608b8b6fd8dddc8",
+        "Erlang.Otp.Behaviours.dll": "79f29923911e35f5d166e3e7f7672d95b1e7aa90059ba8bb8022474608a9755e",
+        "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+        "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+        "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+        "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+        "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+      }
+    },
+    "sofs": {
+      "script": "a884fa61a17d360b31c7db7c7c2c7a7ac80227dee13e6396c000ed385de92e51",
+      "report": "0b3d1197260499a0c67a5c9f5e08c93ee707bc7549791790ed46a4ab2ae33a24",
+      "ordinary": {
+        "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+        "Erlang.Otp.Behaviours.dll": "63ca462b1beb5c686a421485c5a8e6c6edaf943edd1d2874a55d160eab292c1d",
+        "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+        "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+        "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+        "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+        "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+        "Erlang.SofsCompatibility.dll": "01a5ce4579c3c5dbfbb6e93a10468cd8c3421186ccb79d11b7fd28a3fed3ed49",
+        "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+      },
+      "stripped": {
+        "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+        "Erlang.Otp.Behaviours.dll": "ad3a04c8830378978b8b290e4559f2c607bd1a61cf8df9f77611b151aedeb4c5",
+        "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+        "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+        "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+        "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+        "Erlang.SofsCompatibility.dll": "98220f2ab97312d359e3479cc34daf5af4f99f42c0e099d3d67d7d602016dc8f",
+        "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+      }
+    }
+  },
+  "modules": {
+    "cerl": {
+      "beamSha256": "14D405D2F92FB52A45197271011B5DAC68FBD970F6320E1AE896F86B22694897",
+      "captureSha256": "83422140D1717D70BD26D8F6850253CEC59551D17B261FA8CB9E3EE774B2B117",
+      "headerSha256": "D990CA44736908B7C418051758BC94040636DB6C55567A764548866623F6E16A",
+      "ioSourceSha256": "405712C271CF40E410D5BBBC1E72A4DC1377FE657DC108E6A8854DC2F30E903F",
+      "isolated": {
+        "BacktraceDepth": 32,
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+          }
+        ],
+        "ManagedOnly": true,
+        "allocatedProcessBytes": 157022016,
+        "backend": "Managed",
+        "exceptions": 6258,
+        "owners": [
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              }
+            ],
+            "Module": "cerl",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "7ee5f0d7-1a34-4ecc-9ebb-5467f7c3c3f1"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Managed"
+          }
+        ],
+        "passed": 12572,
+        "peakWorkingSetBytes": 107913216,
+        "results": 12572,
+        "total": 12572,
+        "traces": 6258
+      },
+      "managed": {
+        "BacktraceDepth": 32,
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+          }
+        ],
+        "ManagedOnly": true,
+        "allocatedProcessBytes": 157017032,
+        "backend": "Managed",
+        "exceptions": 6258,
+        "owners": [
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "cerl",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "81649eb1-f9dd-4efa-96bd-c96a4593f984"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Managed"
+          }
+        ],
+        "passed": 12572,
+        "peakWorkingSetBytes": 108425216,
+        "results": 12572,
+        "total": 12572,
+        "traces": 6258
+      },
+      "module": "cerl",
+      "original": {
+        "BacktraceDepth": 32,
+        "InputSha256": "14D405D2F92FB52A45197271011B5DAC68FBD970F6320E1AE896F86B22694897",
+        "ManagedAssemblies": [],
+        "ManagedOnly": false,
+        "allocatedProcessBytes": 2436528976,
+        "backend": "Beam",
+        "exceptions": 6258,
+        "owners": [
+          {
+            "InputSha256": "14D405D2F92FB52A45197271011B5DAC68FBD970F6320E1AE896F86B22694897",
+            "ManagedAssemblies": [],
+            "Module": "cerl",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "81649eb1-f9dd-4efa-96bd-c96a4593f984"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "81649eb1-f9dd-4efa-96bd-c96a4593f984"
+              }
+            ],
+            "Module": "erts_internal",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": "09E8E663D41D1D882529E56A1E20858C4D8CD7421B0362FC2119D32EB81A7D03",
+            "ManagedAssemblies": [],
+            "Module": "io_lib",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "8941092DC34F0470CD404979E1890DF514D83F2EEB3B0AA8A276553E76471262",
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "DCDBAF8551AE63258BDA7BC1415C7DCD2D3310AAA9036A34BD09F24E90966454",
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "maps",
+            "backend": "Beam"
+          }
+        ],
+        "passed": 12572,
+        "peakWorkingSetBytes": 152752128,
+        "results": 12572,
+        "total": 12572,
+        "traces": 6258
+      },
+      "sourceSha256": "98C7CC3CA9D7560A9B0FE44C405045AA1EAF13C8B400F9F7C2D9CDFF83B7C2D7",
+      "suiteSourceSha256": {
+        "compile_SUITE.erl": "3EBB5D7F3520F3E27C0AF5EE67E53469DD86A970BB93384D55A3BC7BA2F96EDA",
+        "core_SUITE.erl": "E60BA736453060AA7F10C6996F26A2DD4E47325A14C48A8644D6CCE935780056",
+        "nif.erl": "9A89E1622BFDCB73675B8E7E61ECCC2035F5B83098E6451F39B93A22AA39E7B5"
+      },
+      "exports": 267,
+      "helpers": 115,
+      "corpusSource": "cerl/results.json",
+      "inputFiles": {
+        "cerl-suite.etf": "d600f7772fcd540a699c35b338fcc923908ed47b421bfd5f1cbf3281f31749ff",
+        "cerl.etf": "83422140d1717d70bd26d8f6850253cec59551d17b261fa8cb9e3ee774b2b117"
+      }
+    },
+    "cerl_clauses": {
+      "beamSha256": "703A13B8A1E7337110C77B8ADD41593183EBC71971123599988340D6AFED6C02",
+      "captureSha256": "515B5C47DA7DC22FBFFC0EC71DB66F9309B75494B70C7D982931AC793B226160",
+      "headerSha256": "D990CA44736908B7C418051758BC94040636DB6C55567A764548866623F6E16A",
+      "ioSourceSha256": "405712C271CF40E410D5BBBC1E72A4DC1377FE657DC108E6A8854DC2F30E903F",
+      "isolated": {
+        "BacktraceDepth": 32,
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+          }
+        ],
+        "ManagedOnly": true,
+        "allocatedProcessBytes": 133498168,
+        "backend": "Managed",
+        "callbacks": 0,
+        "effects": 3402,
+        "exceptions": 765,
+        "owners": [
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              }
+            ],
+            "Module": "cerl",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              }
+            ],
+            "Module": "cerl_clauses",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "7ee5f0d7-1a34-4ecc-9ebb-5467f7c3c3f1"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Managed"
+          }
+        ],
+        "passed": 3402,
+        "peakWorkingSetBytes": 79228928,
+        "results": 3402,
+        "total": 3402,
+        "traces": 765
+      },
+      "managed": {
+        "BacktraceDepth": 32,
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+          }
+        ],
+        "ManagedOnly": true,
+        "allocatedProcessBytes": 133514968,
+        "backend": "Managed",
+        "callbacks": 0,
+        "effects": 3402,
+        "exceptions": 765,
+        "owners": [
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "cerl",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "cerl_clauses",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "81649eb1-f9dd-4efa-96bd-c96a4593f984"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Managed"
+          }
+        ],
+        "passed": 3402,
+        "peakWorkingSetBytes": 79986688,
+        "results": 3402,
+        "total": 3402,
+        "traces": 765
+      },
+      "module": "cerl_clauses",
+      "original": {
+        "BacktraceDepth": 32,
+        "InputSha256": "703A13B8A1E7337110C77B8ADD41593183EBC71971123599988340D6AFED6C02",
+        "ManagedAssemblies": [],
+        "ManagedOnly": false,
+        "allocatedProcessBytes": 2309660056,
+        "backend": "Beam",
+        "callbacks": 0,
+        "effects": 3402,
+        "exceptions": 765,
+        "owners": [
+          {
+            "InputSha256": "14D405D2F92FB52A45197271011B5DAC68FBD970F6320E1AE896F86B22694897",
+            "ManagedAssemblies": [],
+            "Module": "cerl",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "703A13B8A1E7337110C77B8ADD41593183EBC71971123599988340D6AFED6C02",
+            "ManagedAssemblies": [],
+            "Module": "cerl_clauses",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "81649eb1-f9dd-4efa-96bd-c96a4593f984"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "81649eb1-f9dd-4efa-96bd-c96a4593f984"
+              }
+            ],
+            "Module": "erts_internal",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": "09E8E663D41D1D882529E56A1E20858C4D8CD7421B0362FC2119D32EB81A7D03",
+            "ManagedAssemblies": [],
+            "Module": "io_lib",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "8941092DC34F0470CD404979E1890DF514D83F2EEB3B0AA8A276553E76471262",
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "DCDBAF8551AE63258BDA7BC1415C7DCD2D3310AAA9036A34BD09F24E90966454",
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "maps",
+            "backend": "Beam"
+          }
+        ],
+        "passed": 3402,
+        "peakWorkingSetBytes": 139534336,
+        "results": 3402,
+        "total": 3402,
+        "traces": 765
+      },
+      "sourceSha256": "0E41CFA03B9D504AC029CBDDE876709CA4F5E0C29596AAC7B9839A5FC8F7280E",
+      "suiteSourceSha256": {
+        "compile_SUITE.erl": "3EBB5D7F3520F3E27C0AF5EE67E53469DD86A970BB93384D55A3BC7BA2F96EDA",
+        "core_parse.hrl": "D990CA44736908B7C418051758BC94040636DB6C55567A764548866623F6E16A",
+        "native_record_SUITE.erl": "61D38EE79A25E53AC945D4370B8530A326B09590BB77B84FC7AE5FD580D55419",
+        "nif.erl": "9A89E1622BFDCB73675B8E7E61ECCC2035F5B83098E6451F39B93A22AA39E7B5",
+        "sys_core_fold.erl": "195B0C5C661EF3F7F4FF63B32CEF338067FDDF2B45539AA800AA0C2F35B93844"
+      },
+      "exports": 7,
+      "helpers": 14,
+      "corpusSource": "core-utilities/results.json",
+      "inputFiles": {
+        "cerl_clauses.etf": "515b5c47da7dc22fbffc0ec71db66f9309b75494b70c7d982931ac793b226160"
+      }
+    },
+    "cerl_trees": {
+      "beamSha256": "8CBD73D3E54AE075D06FC7AE6686874878297813BA17AC2C95A3715B23F680E8",
+      "captureSha256": "2D7732D0DADC317D470800406E525BB05D280F9E29ABF03EE17E4BFD4CE47A58",
+      "headerSha256": "D990CA44736908B7C418051758BC94040636DB6C55567A764548866623F6E16A",
+      "ioSourceSha256": "405712C271CF40E410D5BBBC1E72A4DC1377FE657DC108E6A8854DC2F30E903F",
+      "isolated": {
+        "BacktraceDepth": 32,
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+          }
+        ],
+        "ManagedOnly": true,
+        "allocatedProcessBytes": 232113792,
+        "backend": "Managed",
+        "callbacks": 1620,
+        "effects": 3817,
+        "exceptions": 1866,
+        "owners": [
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              }
+            ],
+            "Module": "cerl",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              }
+            ],
+            "Module": "cerl_trees",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "7ee5f0d7-1a34-4ecc-9ebb-5467f7c3c3f1"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              }
+            ],
+            "Module": "ordsets",
+            "backend": "Managed"
+          }
+        ],
+        "passed": 3817,
+        "peakWorkingSetBytes": 92258304,
+        "results": 3817,
+        "total": 3817,
+        "traces": 1866
+      },
+      "managed": {
+        "BacktraceDepth": 32,
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+          }
+        ],
+        "ManagedOnly": true,
+        "allocatedProcessBytes": 232093872,
+        "backend": "Managed",
+        "callbacks": 1620,
+        "effects": 3817,
+        "exceptions": 1866,
+        "owners": [
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "cerl",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "cerl_trees",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "81649eb1-f9dd-4efa-96bd-c96a4593f984"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "ordsets",
+            "backend": "Managed"
+          }
+        ],
+        "passed": 3817,
+        "peakWorkingSetBytes": 90963968,
+        "results": 3817,
+        "total": 3817,
+        "traces": 1866
+      },
+      "module": "cerl_trees",
+      "original": {
+        "BacktraceDepth": 32,
+        "InputSha256": "8CBD73D3E54AE075D06FC7AE6686874878297813BA17AC2C95A3715B23F680E8",
+        "ManagedAssemblies": [],
+        "ManagedOnly": false,
+        "allocatedProcessBytes": 3730948424,
+        "backend": "Beam",
+        "callbacks": 1620,
+        "effects": 3817,
+        "exceptions": 1866,
+        "owners": [
+          {
+            "InputSha256": "14D405D2F92FB52A45197271011B5DAC68FBD970F6320E1AE896F86B22694897",
+            "ManagedAssemblies": [],
+            "Module": "cerl",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "8CBD73D3E54AE075D06FC7AE6686874878297813BA17AC2C95A3715B23F680E8",
+            "ManagedAssemblies": [],
+            "Module": "cerl_trees",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "81649eb1-f9dd-4efa-96bd-c96a4593f984"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "81649eb1-f9dd-4efa-96bd-c96a4593f984"
+              }
+            ],
+            "Module": "erts_internal",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": "09E8E663D41D1D882529E56A1E20858C4D8CD7421B0362FC2119D32EB81A7D03",
+            "ManagedAssemblies": [],
+            "Module": "io_lib",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "8941092DC34F0470CD404979E1890DF514D83F2EEB3B0AA8A276553E76471262",
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "DCDBAF8551AE63258BDA7BC1415C7DCD2D3310AAA9036A34BD09F24E90966454",
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "maps",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "417595CFD47FF9DC43673CEE03083776CBACD3ABB61166BF58C61DC6A13CCE1D",
+            "ManagedAssemblies": [],
+            "Module": "ordsets",
+            "backend": "Beam"
+          }
+        ],
+        "passed": 3817,
+        "peakWorkingSetBytes": 153997312,
+        "results": 3817,
+        "total": 3817,
+        "traces": 1866
+      },
+      "sourceSha256": "E645417071F58FFA16F9527CF2F3AEE4ADD9EC45751BAF6FE1861EA1A0592429",
+      "suiteSourceSha256": {
+        "compile_SUITE.erl": "3EBB5D7F3520F3E27C0AF5EE67E53469DD86A970BB93384D55A3BC7BA2F96EDA",
+        "core_parse.hrl": "D990CA44736908B7C418051758BC94040636DB6C55567A764548866623F6E16A",
+        "native_record_SUITE.erl": "61D38EE79A25E53AC945D4370B8530A326B09590BB77B84FC7AE5FD580D55419",
+        "nif.erl": "9A89E1622BFDCB73675B8E7E61ECCC2035F5B83098E6451F39B93A22AA39E7B5",
+        "sys_core_fold.erl": "195B0C5C661EF3F7F4FF63B32CEF338067FDDF2B45539AA800AA0C2F35B93844"
+      },
+      "exports": 12,
+      "helpers": 4,
+      "corpusSource": "core-utilities/results.json",
+      "inputFiles": {
+        "cerl_trees.etf": "2d7732d0dadc317d470800406e525bb05d280f9e29abf03ee17e4bfd4ce47a58"
+      }
+    },
+    "sofs": {
+      "beamSha256": "8AF8174F52B7C5FE951BED82495331F9189C261BEBBAA970307F49AC7C3B66C8",
+      "captureSha256": "6B96B3C56C796EA6467FF7249A3631FED0E9AF81D1CC0E7ABAF49D691784D794",
+      "isolated": {
+        "BacktraceDepth": 32,
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+          }
+        ],
+        "ManagedOnly": true,
+        "allocatedProcessBytes": 101953504,
+        "backend": "Managed",
+        "callbacks": 429,
+        "effects": 4385,
+        "exceptions": 1853,
+        "graphChecks": 54,
+        "owners": [
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              }
+            ],
+            "Module": "digraph",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "7ee5f0d7-1a34-4ecc-9ebb-5467f7c3c3f1"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "7ee5f0d7-1a34-4ecc-9ebb-5467f7c3c3f1"
+              }
+            ],
+            "Module": "ets",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              }
+            ],
+            "Module": "queue",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "869fd88e-3250-490b-ae6d-c28246717cca"
+              }
+            ],
+            "Module": "sofs",
+            "backend": "Managed"
+          }
+        ],
+        "passed": 4385,
+        "peakWorkingSetBytes": 81502208,
+        "results": 4385,
+        "total": 4385,
+        "traces": 1853
+      },
+      "managed": {
+        "BacktraceDepth": 32,
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+          }
+        ],
+        "ManagedOnly": true,
+        "allocatedProcessBytes": 102076352,
+        "backend": "Managed",
+        "callbacks": 429,
+        "effects": 4385,
+        "exceptions": 1853,
+        "graphChecks": 54,
+        "owners": [
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "digraph",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "81649eb1-f9dd-4efa-96bd-c96a4593f984"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "81649eb1-f9dd-4efa-96bd-c96a4593f984"
+              }
+            ],
+            "Module": "ets",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "queue",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "sofs",
+            "backend": "Managed"
+          }
+        ],
+        "passed": 4385,
+        "peakWorkingSetBytes": 82432000,
+        "results": 4385,
+        "total": 4385,
+        "traces": 1853
+      },
+      "module": "sofs",
+      "original": {
+        "BacktraceDepth": 32,
+        "InputSha256": "8AF8174F52B7C5FE951BED82495331F9189C261BEBBAA970307F49AC7C3B66C8",
+        "ManagedAssemblies": [],
+        "ManagedOnly": false,
+        "allocatedProcessBytes": 4049977656,
+        "backend": "Beam",
+        "callbacks": 429,
+        "effects": 4385,
+        "exceptions": 1853,
+        "graphChecks": 54,
+        "owners": [
+          {
+            "InputSha256": "E23C92446D3C663BDD510E90DA00991033D73A3DFB495601BB29858E5E215639",
+            "ManagedAssemblies": [],
+            "Module": "digraph",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "81649eb1-f9dd-4efa-96bd-c96a4593f984"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "81649eb1-f9dd-4efa-96bd-c96a4593f984"
+              }
+            ],
+            "Module": "ets",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": "8941092DC34F0470CD404979E1890DF514D83F2EEB3B0AA8A276553E76471262",
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "86805729-3bee-4760-9ee8-104162a05afd"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "DAAE4CAC39EA2F70577CEF22F450C9ECF61ECFCA6C7AF0121264E939CE8A4B2B",
+            "ManagedAssemblies": [],
+            "Module": "queue",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "8AF8174F52B7C5FE951BED82495331F9189C261BEBBAA970307F49AC7C3B66C8",
+            "ManagedAssemblies": [],
+            "Module": "sofs",
+            "backend": "Beam"
+          }
+        ],
+        "passed": 4385,
+        "peakWorkingSetBytes": 132206592,
+        "results": 4385,
+        "total": 4385,
+        "traces": 1853
+      },
+      "sourceSha256": "9B87DA843D93D687E0A8BF7A0642AA521D10658B561CF2CDD7514E7180801E70",
+      "suiteSourceSha256": "60E5A71B71367492CCE7BEF49425742D1785E39BCB733DCB3D244AAA9E7D00AB",
+      "exports": 83,
+      "helpers": 59,
+      "corpusSource": "sofs/results.json",
+      "inputFiles": {
+        "sofs-suite.etf": "35d1a52776787d3dc7b9a8c75c7f4626f2a0f70a2b51e00f45ebae25eb2eac92",
+        "sofs.etf": "6b96b3c56c796ea6467ff7249a3631fed0e9af81d1cc0e7abaf49d691784d794"
+      }
+    }
+  }
+}

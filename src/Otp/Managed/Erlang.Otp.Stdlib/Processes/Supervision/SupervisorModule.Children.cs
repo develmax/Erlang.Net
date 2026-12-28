@@ -15,6 +15,15 @@ public static partial class SupervisorModule
         Term result;
         try
         {
+            // The simple_one_for_one branches call do_start_child_i/3
+            // directly. Static children pass through do_start_child/3.
+            using var progress = progressLevel is null
+                ? null : SupervisorSource.Scope(
+                    context,
+                    SupervisorSourceNames.DoStartChild,
+                    3,
+                    SupervisorSourceLines.StartChild
+                );
             using var source = SupervisorSource.Scope(
                 context,
                 SupervisorSourceNames.DoStartChildInternal,
@@ -73,12 +82,27 @@ public static partial class SupervisorModule
         for (int i = 0; i < startup.Length; i++)
         {
             SupervisorChild child = startup[i];
-            TupleTerm result = await StartChild(
+            TupleTerm result;
+            using (SupervisorSource.Scope(
                 context,
-                state,
-                child,
-                SupervisorProtocol.Info
-            );
+                SupervisorSourceNames.ChildrenMap,
+                4,
+                SupervisorSourceLines.MapCallback
+            ))
+            using (SupervisorSource.Scope(
+                context,
+                SupervisorSourceNames.StartChildrenFunction,
+                3,
+                SupervisorSourceLines.StartupCallback
+            ))
+            {
+                result = await StartChild(
+                    context,
+                    state,
+                    child,
+                    SupervisorProtocol.Info
+                );
+            }
             if (Is(result.Items[0], SupervisorProtocol.Error))
             {
                 await Report(

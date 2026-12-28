@@ -13,8 +13,8 @@ internal static class InternalTraceNames
     internal static readonly string[] UnsupportedFlags =
     ["all", "set_on_spawn", "procs", "set_on_first_spawn", "set_on_link", "set_on_first_link", "running", "exiting",
      "garbage_collection", "return_to", "silent", "scheduler_id", "running_ports", "running_procs", "ports"];
-    internal static readonly string[] UnsupportedSessionSelectors = ["on_load", "new", "new_processes", "new_ports"];
-    internal static readonly string[] UnsupportedPatterns = ["local", "meta", "call_count", "call_time", "call_memory"];
+    internal static readonly string[] UnsupportedSessionSelectors = ["on_load", "new_ports"];
+    internal static readonly string[] UnsupportedPatterns = ["meta", "call_count", "call_time", "call_memory"];
     internal const long WeakIdMaximum = (1L << 59) - 1, WeakIdMinimum = -(1L << 59);
     internal static readonly (string Function, int Arity)[] Signatures =
     [(Trace, 3), (Trace, 4), (Pattern, 3), (Pattern, 4), (Info, 3), (Create, 3), (Destroy, 1)];

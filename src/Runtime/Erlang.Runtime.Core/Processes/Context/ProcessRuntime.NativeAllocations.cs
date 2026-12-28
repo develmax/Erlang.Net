@@ -5,7 +5,10 @@ public sealed partial class ProcessRuntime
     private NifNativeAllocationDomain? nativeAllocationDomain;
 
     internal NifNativeAllocationDomain NativeAllocationDomain
-        => LazyInitializer.EnsureInitialized(ref nativeAllocationDomain);
+        => Volatile.Read(ref nativeAllocationDomain) ?? LazyInitializer.EnsureInitialized(
+            ref nativeAllocationDomain,
+            () => new NifNativeAllocationDomain { DriverThreshold = driverThreshold }
+        );
 
     internal NifNativeAllocationDomainSnapshot NativeAllocationSnapshot
         => Volatile.Read(ref nativeAllocationDomain)?.Snapshot ?? default;

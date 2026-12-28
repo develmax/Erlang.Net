@@ -1,5 +1,7 @@
 # Remaining work
 
+Start with the [managed OTP checkpoint and executable queue](AUTONOMOUS_PROGRESS.md), [Windows OTP 29.2.1 counts](OTP_RUNTIME_INVENTORY.md), [module and export inventory](otp-runtime-inventory.json) and [signature register](divergences.json). Earlier numbered plans retain their original baselines and validation scopes.
+
 ## Part542 current increment
 
 Shared genuine BEAM function admission and exact badfun stack are corrected. Final Debug500/500 and Release500/500 are explicit seven-block composites on identical per-profile DLLs. Fresh original observer compilation/execution matches all3 complete stack streams and2 nonopaque whole outcomes in each profile; function identity is checked inside Erlang without rewriting opaque IDs. Permanent default tests use genuine original BEAM fixtures and actual cleanup. Counts708/180/504/24/deltas0/0. Exact-head CI/review/publication remain gates. Next direct known-difference API: load_nif/2 historical ABI/options, then upgrade/monitor/select/callback/platform closure. [Checkpoint542](checkpoint-542.md) · [Evidence](../validation/part-542/README.md) · [Exact24-row plan](contracts-24/current-closure/README.md).

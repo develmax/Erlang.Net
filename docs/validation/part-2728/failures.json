@@ -1,0 +1,884 @@
+[
+  {
+    "Name": "runtime/internal-ports416/real-open-command-connect-info-close-and-child-exit",
+    "Status": "Failed",
+    "Error": "System.InvalidCastException: Unable to cast object of type 'Erlang.Atom' to type 'Erlang.PortTerm'.\r\n   at Erlang.Tests.InternalPortsChecks.<>c__DisplayClass2_0.<<Live>b__4>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\InternalPortsChecks.cs:line 93\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.<>c__DisplayClass9_0`1.<<InvokeAsync>b__0>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Execution\\RuntimeNodeFoundationHostActor.cs:line 43\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.InvokeAsync[T](Func`2 command) in tests\\Erlang.Tests\\Runtime\\Execution\\RuntimeNodeFoundationHostActor.cs:line 51\r\n   at Erlang.Tests.InternalPortsChecks.Live() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\InternalPortsChecks.cs:line 93\r\n   at Erlang.Tests.InternalPortsChecks.Live() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\InternalPortsChecks.cs:line 182\r\n   at Erlang.Tests.InternalPortsChecks.Live() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\InternalPortsChecks.cs:line 182\r\n   at Erlang.Tests.InternalPortsChecks.Live() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\InternalPortsChecks.cs:line 182\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 33
+  },
+  {
+    "Name": "HOST/internal-ports416/bad-flags-before-real-blocked-command-queue",
+    "Status": "Failed",
+    "Error": "System.AggregateException: One or more errors occurred. (Unable to cast object of type 'Erlang.Atom' to type 'Erlang.TupleTerm'.)\r\n ---> System.InvalidCastException: Unable to cast object of type 'Erlang.Atom' to type 'Erlang.TupleTerm'.\r\n   at Erlang.Tests.InternalPortOrderChecks.<>c__DisplayClass6_0.<<Run>b__1>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\InternalPortOrderChecks.cs:line 80\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.<>c__DisplayClass9_0`1.<<InvokeAsync>b__0>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Execution\\RuntimeNodeFoundationHostActor.cs:line 43\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.InvokeAsync[T](Func`2 command) in tests\\Erlang.Tests\\Runtime\\Execution\\RuntimeNodeFoundationHostActor.cs:line 51\r\n   at Erlang.Tests.InternalPortOrderChecks.Run(Boolean connect) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\InternalPortOrderChecks.cs:line 49\r\n   --- End of inner exception stack trace ---\r\n   at Erlang.Tests.InternalPortOrderChecks.Run(Boolean connect) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\InternalPortOrderChecks.cs:line 237\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 29
+  },
+  {
+    "Name": "HOST/internal-ports416/connect-after-real-queued-close-and-invalid-target-order",
+    "Status": "Failed",
+    "Error": "System.AggregateException: One or more errors occurred. (Unable to cast object of type 'Erlang.Atom' to type 'Erlang.TupleTerm'.)\r\n ---> System.InvalidCastException: Unable to cast object of type 'Erlang.Atom' to type 'Erlang.TupleTerm'.\r\n   at Erlang.Tests.InternalPortOrderChecks.<>c__DisplayClass6_0.<<Run>b__1>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\InternalPortOrderChecks.cs:line 80\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.<>c__DisplayClass9_0`1.<<InvokeAsync>b__0>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Execution\\RuntimeNodeFoundationHostActor.cs:line 43\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.InvokeAsync[T](Func`2 command) in tests\\Erlang.Tests\\Runtime\\Execution\\RuntimeNodeFoundationHostActor.cs:line 51\r\n   at Erlang.Tests.InternalPortOrderChecks.Run(Boolean connect) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\InternalPortOrderChecks.cs:line 49\r\n   --- End of inner exception stack trace ---\r\n   at Erlang.Tests.InternalPortOrderChecks.Run(Boolean connect) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\InternalPortOrderChecks.cs:line 237\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 24
+  },
+  {
+    "Name": "runtime/library399/original-port-windows6-whole-terms",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Original dependency-library full-term comparison failed\r\n   at Erlang.Tests.LibraryDependencyOriginalHostChecks.CheckRows(Term first, Term second, Int32 count) in tests\\Erlang.Tests\\Compiler\\Integration\\LibraryDependencyOriginalHostChecks.cs:line 151\r\n   at Erlang.Tests.LibraryDependencyOriginalHostChecks.<>c__DisplayClass41_0.<<Compare>b__1>d.MoveNext() in tests\\Erlang.Tests\\Compiler\\Integration\\LibraryDependencyOriginalHostChecks.cs:line 117\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.<>c__DisplayClass9_0`1.<<InvokeAsync>b__0>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Execution\\RuntimeNodeFoundationHostActor.cs:line 43\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.InvokeAsync[T](Func`2 command) in tests\\Erlang.Tests\\Runtime\\Execution\\RuntimeNodeFoundationHostActor.cs:line 51\r\n   at Erlang.Tests.LibraryDependencyOriginalHostChecks.Compare(LibraryDependencyOriginalSuite suite, Boolean managedMath) in tests\\Erlang.Tests\\Compiler\\Integration\\LibraryDependencyOriginalHostChecks.cs:line 105\r\n   at Erlang.Tests.LibraryDependencyOriginalHostChecks.Compare(LibraryDependencyOriginalSuite suite, Boolean managedMath) in tests\\Erlang.Tests\\Compiler\\Integration\\LibraryDependencyOriginalHostChecks.cs:line 105\r\n   at Erlang.Tests.LibraryDependencyOriginalHostChecks.Compare(LibraryDependencyOriginalSuite suite, Boolean managedMath) in tests\\Erlang.Tests\\Compiler\\Integration\\LibraryDependencyOriginalHostChecks.cs:line 105\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 795
+  },
+  {
+    "Name": "runtime/library390/beam-only-and-missing-dependency-refused",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Original collection backend contract observation failed\r\n   at Erlang.Tests.LibraryCollectionsHostChecks.Require(Boolean condition) in tests\\Erlang.Tests\\Compiler\\Integration\\LibraryCollectionsHostChecks.cs:line 82\r\n   at Erlang.Tests.LibraryCollectionsHostChecks.InvalidSelections() in tests\\Erlang.Tests\\Compiler\\Integration\\LibraryCollectionsHostChecks.cs:line 53\r\n   at Erlang.Tests.LibraryCollectionsHostChecks.InvalidSelections() in tests\\Erlang.Tests\\Compiler\\Integration\\LibraryCollectionsHostChecks.cs:line 65\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 34
+  },
+  {
+    "Name": "runtime/halt-foundation-transfer-admission-and-independent-runtime",
+    "Status": "Failed",
+    "Error": "Erlang.ErlangException: einval\r\n   at Erlang.RuntimeExceptionCapture.InvokeWrapper(ProcessContext context, ErlangFunction body, String module, String function, IReadOnlyList`1 arguments) in src\\Runtime\\Erlang.Runtime.Core\\Services\\RuntimeExceptionCapture.cs:line 182\r\n   at Erlang.ModuleRegistry.AwaitHaltBoundary(ValueTask`1 pending, ProcessContext context) in src\\Runtime\\Erlang.Runtime.Core\\Modules\\ModuleRegistry.cs:line 640\r\n   at Erlang.ModuleRegistry.AwaitCallback(ValueTask`1 pending, IDisposable code, ProcessContext context) in src\\Runtime\\Erlang.Runtime.Core\\Modules\\ModuleRegistry.cs:line 650\r\n   at Erlang.Tests.HaltPortHostChecks.Open(Boolean capture, Boolean held) in tests\\Erlang.Tests\\Runtime\\Lifecycle\\HaltPortHostChecks.cs:line 224\r\n   at Erlang.Tests.HaltPortHostChecks.Open(Boolean capture, Boolean held) in tests\\Erlang.Tests\\Runtime\\Lifecycle\\HaltPortHostChecks.cs:line 275\r\n   at Erlang.Tests.HaltPortHostChecks.ImmediateEcho() in tests\\Erlang.Tests\\Runtime\\Lifecycle\\HaltPortHostChecks.cs:line 20\r\n   at Erlang.Tests.HaltLifecycleHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Lifecycle\\HaltLifecycleHostChecks.cs:line 15\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 317
+  },
+  {
+    "Name": "runtime/halt-live-port-drain-immediate-timeout-and-profile-ownership",
+    "Status": "Failed",
+    "Error": "Erlang.ErlangException: einval\r\n   at Erlang.RuntimeExceptionCapture.InvokeWrapper(ProcessContext context, ErlangFunction body, String module, String function, IReadOnlyList`1 arguments) in src\\Runtime\\Erlang.Runtime.Core\\Services\\RuntimeExceptionCapture.cs:line 182\r\n   at Erlang.ModuleRegistry.AwaitHaltBoundary(ValueTask`1 pending, ProcessContext context) in src\\Runtime\\Erlang.Runtime.Core\\Modules\\ModuleRegistry.cs:line 640\r\n   at Erlang.ModuleRegistry.AwaitCallback(ValueTask`1 pending, IDisposable code, ProcessContext context) in src\\Runtime\\Erlang.Runtime.Core\\Modules\\ModuleRegistry.cs:line 650\r\n   at Erlang.Tests.HaltPortHostChecks.Open(Boolean capture, Boolean held) in tests\\Erlang.Tests\\Runtime\\Lifecycle\\HaltPortHostChecks.cs:line 224\r\n   at Erlang.Tests.HaltPortHostChecks.Open(Boolean capture, Boolean held) in tests\\Erlang.Tests\\Runtime\\Lifecycle\\HaltPortHostChecks.cs:line 275\r\n   at Erlang.Tests.HaltPortHostChecks.OrderedDrain() in tests\\Erlang.Tests\\Runtime\\Lifecycle\\HaltPortHostChecks.cs:line 46\r\n   at Erlang.Tests.HaltPortHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Lifecycle\\HaltPortHostChecks.cs:line 10\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 23
+  },
+  {
+    "Name": "runtime/system-profile-real-shared-state-isolation-death-and-validation",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: System profiler control contract failed.\r\n   at Erlang.Tests.SystemProfileHostChecks.Require(Boolean condition) in tests\\Erlang.Tests\\Runtime\\Diagnostics\\Monitoring\\SystemProfileHostChecks.cs:line 135\r\n   at Erlang.Tests.SystemProfileHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Diagnostics\\Monitoring\\SystemProfileHostChecks.cs:line 101\r\n   at Erlang.Tests.SystemProfileHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Diagnostics\\Monitoring\\SystemProfileHostChecks.cs:line 101\r\n   at Erlang.Tests.SystemProfileHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Diagnostics\\Monitoring\\SystemProfileHostChecks.cs:line 101\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 67
+  },
+  {
+    "Name": "runtime/ports-real-executable-ownership-and-resource-cleanup",
+    "Status": "Failed",
+    "Error": "Erlang.ErlangException: einval\r\n   at Erlang.Tests.PortHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\PortHostChecks.cs:line 61\r\n   at Erlang.Tests.PortHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\PortHostChecks.cs:line 75\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 23
+  },
+  {
+    "Name": "runtime/port-protocol-close-drains-pending-bytes",
+    "Status": "Failed",
+    "Error": "Erlang.ErlangException: einval\r\n   at Erlang.Tests.PortDrainHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\PortDrainHostChecks.cs:line 78\r\n   at Erlang.Tests.PortDrainHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\PortDrainHostChecks.cs:line 86\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 34
+  },
+  {
+    "Name": "mfa/erlang:open_port/2",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__642>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 113
+  },
+  {
+    "Name": "mfa/erlang:port_call/2",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__642>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 103
+  },
+  {
+    "Name": "mfa/erlang:port_call/3",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__642>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 87
+  },
+  {
+    "Name": "mfa/erlang:port_close/1",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__642>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 93
+  },
+  {
+    "Name": "mfa/erlang:port_command/2",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__642>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 117
+  },
+  {
+    "Name": "mfa/erlang:port_command/3",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__642>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 94
+  },
+  {
+    "Name": "mfa/erlang:port_connect/2",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__642>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 97
+  },
+  {
+    "Name": "mfa/erlang:port_control/3",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__642>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 121
+  },
+  {
+    "Name": "mfa/erlang:port_get_data/1",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__642>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 86
+  },
+  {
+    "Name": "mfa/erlang:port_info/1",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__642>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 115
+  },
+  {
+    "Name": "mfa/erlang:port_info/2",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__642>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 97
+  },
+  {
+    "Name": "mfa/erlang:port_set_data/2",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__642>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 87
+  },
+  {
+    "Name": "mfa/erlang:ports/0",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__642>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 98
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-lifecycle",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 133
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-binary-echo",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 87
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-command-flags",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 89
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-data",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 97
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-info",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 150
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-driver-callbacks",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 142
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-registered",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 97
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-reconnect",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 124
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-1",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 98
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-2",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 167
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-4",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 95
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-list-echo",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 76
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-exit-status",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 129
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-eof",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 113
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-closed-errors",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 132
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-protocol-command",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 120
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-protocol-badsig",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 163
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-unlink-link",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 141
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-name-uniqueness",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 194
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-protocol-info-barrier",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 161
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-line-capacity-1-list",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 128
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-line-capacity-1-binary",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 105
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-line-capacity-2-list",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 157
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-line-capacity-2-binary",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 112
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-line-capacity-3-list",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 153
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-line-capacity-3-binary",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 88
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-line-capacity-4-list",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 209
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-line-capacity-4-binary",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 82
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-line-capacity-5-list",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 198
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-line-capacity-5-binary",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 87
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-line-capacity-32-list",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 172
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-line-capacity-32-binary",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 91
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-line-echo-crlf",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 127
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-line-explicit-close-discards-partial",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 150
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-close-down",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 147
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-named",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 162
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-qualified-name",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 104
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-closed",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 160
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-multiple",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 149
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-demonitor-active",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 138
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-custom-tag",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 113
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-monitored-by",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 122
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-alias-explicit_unalias",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 99
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-alias-demonitor",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 121
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-alias-reply_demonitor",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 119
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit-normal-two",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 117
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit-normal-three",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 147
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit-shutdown-two",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 107
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit-shutdown-three",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 95
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit-kill-two",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 144
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit-kill-three",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 147
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit-_custom_42_-two",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 111
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit-_custom_42_-three",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 117
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit_signal-normal-two",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 82
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit_signal-normal-three",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 90
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit_signal-shutdown-two",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 116
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit_signal-shutdown-three",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 148
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit_signal-kill-two",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 107
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit_signal-kill-three",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 116
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit_signal-_custom_42_-two",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 143
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-exit_signal-_custom_42_-three",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 117
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-priority-monitor",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 131
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-priority-link",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 192
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-priority-link-reset",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 162
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-dead-link-trapped",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 153
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-dead-link-untrapped",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 176
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-dead-exit",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 144
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-owner-death",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,no_port}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 5178
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-observer-death",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 101
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-other-normal-exit",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 107
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-observer-invalid-exit-options-preserve",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 124
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-boundary-maximum-1",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 93
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-boundary-too-large-1-two",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 131
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-boundary-too-large-1-three",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 134
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-boundary-protocol-too-large-1",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 99
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-boundary-empty-1",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 115
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-boundary-invalid-iodata-preserves-1",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 94
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-boundary-maximum-2",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 95
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-boundary-too-large-2-two",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 129
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-boundary-too-large-2-three",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 126
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-boundary-protocol-too-large-2",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 86
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-boundary-empty-2",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 78
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-packet-boundary-invalid-iodata-preserves-2",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 90
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-pressure-setting-0",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 131
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-pressure-setting-1",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 118
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-pressure-setting-2",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 91
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-pressure-setting-3",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 116
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-pressure-setting-4",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 93
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-pressure-suspend-resume-true",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 103
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-pressure-suspend-resume-false",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 90
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-pressure-default-line",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 135
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-message-pressure-option-0",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 126
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-message-pressure-option-1",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 100
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-message-pressure-option-2",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 118
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-message-pressure-decline-12",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 163
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-message-pressure-decline-13",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 112
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-message-pressure-decline-14",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 120
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-message-pressure-large-message-15",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 108
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-message-pressure-large-message-16",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 146
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-message-pressure-large-message-17",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 198
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-echo-0",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 147
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-echo-1",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 116
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-echo-2",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 117
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-echo-3",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 103
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-echo-4",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 100
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-shared-streams-5",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 124
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-shared-streams-6",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 133
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-shared-streams-7",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 118
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-shell-shared-streams",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 139
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-arg0-9",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 88
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-arg0-10",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 126
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-arg0-11",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 157
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-arg0-preserved-by-args",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 122
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-auxiliary-19",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 128
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-auxiliary-20",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 123
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-auxiliary-21",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 181
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-input-only-eof",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 161
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-input-only-output-fails",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 112
+  },
+  {
+    "Name": "oracle/compiled-module/erlang-port-native-option-output-only-no-data",
+    "Status": "Failed",
+    "Error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,einval}\r\n   at Program.<<Main>$>g__Equal|0_43(Term a, Term b) in tests\\Erlang.Tests\\Harness\\Program.cs:line 4464\r\n   at Program.<>c__DisplayClass0_90.<<<Main>$>b__721>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 14374\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 127
+  },
+  {
+    "Name": "runtime/system-monitor-real-busy-port-wait-notification",
+    "Status": "Failed",
+    "Error": "Erlang.ErlangException: einval\r\n   at Erlang.RuntimeExceptionCapture.InvokeWrapper(ProcessContext context, ErlangFunction body, String module, String function, IReadOnlyList`1 arguments) in src\\Runtime\\Erlang.Runtime.Core\\Services\\RuntimeExceptionCapture.cs:line 182\r\n   at Erlang.ModuleRegistry.AwaitHaltBoundary(ValueTask`1 pending, ProcessContext context) in src\\Runtime\\Erlang.Runtime.Core\\Modules\\ModuleRegistry.cs:line 640\r\n   at Erlang.ModuleRegistry.AwaitCallback(ValueTask`1 pending, IDisposable code, ProcessContext context) in src\\Runtime\\Erlang.Runtime.Core\\Modules\\ModuleRegistry.cs:line 650\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.<>c__DisplayClass2_0.<<Suspension>b__0>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 81\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.<>c__DisplayClass11_0.<<SpawnChecked>b__0>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 604\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.Finish(ValueTuple`2 actor) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 621\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.Suspension(Boolean protocolSend) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 224\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.Suspension(Boolean protocolSend)\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.Suspension(Boolean protocolSend) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 234\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 57\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 79
+  },
+  {
+    "Name": "runtime/port-command-cancellation-before-prior-protocol-command-completes",
+    "Status": "Failed",
+    "Error": "Erlang.ErlangException: einval\r\n   at Erlang.RuntimeExceptionCapture.InvokeWrapper(ProcessContext context, ErlangFunction body, String module, String function, IReadOnlyList`1 arguments) in src\\Runtime\\Erlang.Runtime.Core\\Services\\RuntimeExceptionCapture.cs:line 182\r\n   at Erlang.ModuleRegistry.AwaitHaltBoundary(ValueTask`1 pending, ProcessContext context) in src\\Runtime\\Erlang.Runtime.Core\\Modules\\ModuleRegistry.cs:line 640\r\n   at Erlang.ModuleRegistry.AwaitCallback(ValueTask`1 pending, IDisposable code, ProcessContext context) in src\\Runtime\\Erlang.Runtime.Core\\Modules\\ModuleRegistry.cs:line 650\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.<>c__DisplayClass3_0.<<QueuedCommandCancellation>b__0>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 265\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.<>c__DisplayClass11_0.<<SpawnChecked>b__0>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 604\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.Finish(ValueTuple`2 actor) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 621\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.QueuedCommandCancellation() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 376\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.QueuedCommandCancellation()\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.QueuedCommandCancellation() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 386\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 23
+  },
+  {
+    "Name": "runtime/port-info-one-argument-cancellation-before-prior-command",
+    "Status": "Failed",
+    "Error": "Erlang.ErlangException: einval\r\n   at Erlang.RuntimeExceptionCapture.InvokeWrapper(ProcessContext context, ErlangFunction body, String module, String function, IReadOnlyList`1 arguments) in src\\Runtime\\Erlang.Runtime.Core\\Services\\RuntimeExceptionCapture.cs:line 182\r\n   at Erlang.ModuleRegistry.AwaitHaltBoundary(ValueTask`1 pending, ProcessContext context) in src\\Runtime\\Erlang.Runtime.Core\\Modules\\ModuleRegistry.cs:line 640\r\n   at Erlang.ModuleRegistry.AwaitCallback(ValueTask`1 pending, IDisposable code, ProcessContext context) in src\\Runtime\\Erlang.Runtime.Core\\Modules\\ModuleRegistry.cs:line 650\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.<>c__DisplayClass7_0.<<QueuedOperationCancellation>b__0>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 423\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.<>c__DisplayClass11_0.<<SpawnChecked>b__0>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 604\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.Finish(ValueTuple`2 actor) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 621\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.QueuedOperationCancellation(String operation, Boolean infoItem) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 555\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.QueuedOperationCancellation(String operation, Boolean infoItem)\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.QueuedOperationCancellation(String operation, Boolean infoItem) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 565\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 47
+  },
+  {
+    "Name": "runtime/port-info-two-argument-cancellation-before-prior-command",
+    "Status": "Failed",
+    "Error": "Erlang.ErlangException: einval\r\n   at Erlang.RuntimeExceptionCapture.InvokeWrapper(ProcessContext context, ErlangFunction body, String module, String function, IReadOnlyList`1 arguments) in src\\Runtime\\Erlang.Runtime.Core\\Services\\RuntimeExceptionCapture.cs:line 182\r\n   at Erlang.ModuleRegistry.AwaitHaltBoundary(ValueTask`1 pending, ProcessContext context) in src\\Runtime\\Erlang.Runtime.Core\\Modules\\ModuleRegistry.cs:line 640\r\n   at Erlang.ModuleRegistry.AwaitCallback(ValueTask`1 pending, IDisposable code, ProcessContext context) in src\\Runtime\\Erlang.Runtime.Core\\Modules\\ModuleRegistry.cs:line 650\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.<>c__DisplayClass7_0.<<QueuedOperationCancellation>b__0>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 423\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.<>c__DisplayClass11_0.<<SpawnChecked>b__0>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 604\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.Finish(ValueTuple`2 actor) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 621\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.QueuedOperationCancellation(String operation, Boolean infoItem) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 555\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.QueuedOperationCancellation(String operation, Boolean infoItem)\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.QueuedOperationCancellation(String operation, Boolean infoItem) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 565\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 47
+  },
+  {
+    "Name": "runtime/port-close-caller-cancellation-preserves-accepted-close",
+    "Status": "Failed",
+    "Error": "Erlang.ErlangException: einval\r\n   at Erlang.RuntimeExceptionCapture.InvokeWrapper(ProcessContext context, ErlangFunction body, String module, String function, IReadOnlyList`1 arguments) in src\\Runtime\\Erlang.Runtime.Core\\Services\\RuntimeExceptionCapture.cs:line 182\r\n   at Erlang.ModuleRegistry.AwaitHaltBoundary(ValueTask`1 pending, ProcessContext context) in src\\Runtime\\Erlang.Runtime.Core\\Modules\\ModuleRegistry.cs:line 640\r\n   at Erlang.ModuleRegistry.AwaitCallback(ValueTask`1 pending, IDisposable code, ProcessContext context) in src\\Runtime\\Erlang.Runtime.Core\\Modules\\ModuleRegistry.cs:line 650\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.<>c__DisplayClass7_0.<<QueuedOperationCancellation>b__0>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 423\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.<>c__DisplayClass11_0.<<SpawnChecked>b__0>d.MoveNext() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 604\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.Finish(ValueTuple`2 actor) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 621\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.QueuedOperationCancellation(String operation, Boolean infoItem) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 555\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.QueuedOperationCancellation(String operation, Boolean infoItem)\r\n   at Erlang.Tests.BusyPortMonitorHostChecks.QueuedOperationCancellation(String operation, Boolean infoItem) in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\BusyPortMonitorHostChecks.cs:line 565\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+    "Milliseconds": 25
+  }
+]

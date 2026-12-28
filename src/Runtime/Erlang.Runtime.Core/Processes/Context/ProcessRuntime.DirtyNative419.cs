@@ -37,12 +37,26 @@ public sealed partial class ProcessRuntime
         // The physical callback stays on its owned CPU/IO worker. Its process
         // must still admit ordered control signals on an actual normal turn.
         // In particular, exit cannot wait for an alive_waitexiting body to return.
-        return new(scheduler.Invoke(async () =>
-        {
-            await context.Mailbox.WaitForControlCompletion(pending, context.Cancellation);
+        if (RuntimeActorExecutionTurn.IsOwnedBy(context)
+            && ReferenceEquals(TaskScheduler.Current, scheduler)
+            && SynchronizationContext.Current is null)
+            return AwaitDirtyCompletion(context, pending, requireResume: true);
 
-            return await pending;
-        }));
+        return new(scheduler.Invoke(() => AwaitDirtyCompletion(context, pending, requireResume: false)));
+    }
+
+    private static async ValueTask<Term> AwaitDirtyCompletion(ProcessContext context, Task<Term> pending, bool requireResume)
+    {
+        var wait = context.Mailbox.WaitForControlCompletion(pending, context.Cancellation);
+        // Avoid an extra normal dispatch just to install the signal wait.
+        // Even a worker that finished before the wait must hand the result
+        // back on a fresh normal turn.
+        if (requireResume && wait.IsCompleted)
+            await Task.Yield();
+        await wait;
+        context.Cancellation.ThrowIfCancellationRequested();
+
+        return await pending;
     }
 
     private Task CloseDirtyNative419() => dirtyNative419?.BeginClose() ?? Task.CompletedTask;

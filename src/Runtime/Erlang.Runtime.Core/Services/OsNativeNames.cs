@@ -3,6 +3,8 @@ namespace Erlang;
 internal static class OsNativeNames
 {
     internal const string Module = "os";
+    internal const string Type = "type";
+    internal const string SystemInfo = "system_info";
     internal const string Env = "env";
     internal const string GetEnv = "getenv";
     internal const string PutEnv = "putenv";

@@ -1,0 +1,159 @@
+{
+  "Host": "10.0.11",
+  "Assemblies": {
+    "Erlang.Beam.Format.dll": "19c440a83851585fb202c6812f9abc6ded8ba5d9fe46c02bd530fa6c8020823b",
+    "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+    "Erlang.Compiler.dll": "31e50eba28887944b98514b7af36b55c4986c04ac9d086b4c35c351489bb1f11",
+    "Erlang.Differential.dll": "359ad65b798daf512f737a9283c067995ce3d1b39a8c8117ac3e6f9fb377891b",
+    "Erlang.HaltProbe.dll": "1fe3ec9d9213ad342df3b3f1d125e2f6e735c541ba2399b6497cd9e1344de730",
+    "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+    "Erlang.NifNativeBackend.dll": "844d352fd1a6e4d9f850f4b8bea4afb6d57f8241aa86f3278129987cd69e5f5e",
+    "Erlang.Otp.Behaviours.dll": "9093474814ef4a830f9ec5f2b109282741fe28c0bb12fe2c0fbdb2dde602989d",
+    "Erlang.Otp.Kernel.dll": "c4ab76ca56e7911d5ddf5bfe133ea8a9824f30bf1197dedf66d31d9c4112783e",
+    "Erlang.Otp.Stdlib.dll": "2fb115346d213aec3747b2babd2e589f3191820f939d6c7e115b4f076875f929",
+    "Erlang.PortProbe.dll": "def0e5a8cc0688cf7f12df48aa22457a8202ed4e4bb463723f346cda4d4630d6",
+    "Erlang.Runtime.Beam.dll": "963ce09216abf3a902a5811d492cb7a78a4c00e75dee5b64b0699cbb3085c094",
+    "Erlang.Runtime.Bundle.dll": "d4357b354084c490551b34b40c642c5cee5c2403a57571658b6641d541959807",
+    "Erlang.Runtime.Clr.dll": "b9019e99cd396b91cc1fab928f95e3bcb7049881838502cb3b8afd742f677c8d",
+    "Erlang.Runtime.dll": "d6970f9ee02da9e41fb9a4f897f020981c4e2bbe00b18b09597f3a4403225160",
+    "Erlang.Serialization.dll": "dd5274b33aa616377554856256f6ca1d3956c58c94e5feba6a2e47f122abfb59",
+    "Erlang.Style.dll": "f537e6bfd30216d22d6c264e7155cda66f7d55a4957b1f0f147b3b0c9cc9e593",
+    "Erlang.Terms.dll": "1b623f3cd3cee5a1e1ce57ec292225b7d04f663384e2a226cba2dd81be36862b",
+    "Erlang.Tests.dll": "d97e0e60e6c9dbb3fd2fbe3ff1cf6c03e4b667715f9d0b3a4a8f6420a3525fff",
+    "Erlang.Tool.dll": "ce74ddb4b33f5af99aafc507133cf0d3480cbee0beed60519ae4067b3cd1ca52",
+    "Humanizer.dll": "0e9520cb7869a955182bd7e8ef648a1319a050a44d435ce6dff33a5eadb5f092",
+    "Microsoft.CodeAnalysis.CSharp.dll": "5315c70f62181fce90d342f0114152b518f0631eb1bbc628217aa395ba7c61ba",
+    "Microsoft.CodeAnalysis.CSharp.Workspaces.dll": "3a2ca6e36cbd85456dbf40b2f90abaee8c2bf12bf0fe906ec70bfdd8a1d62097",
+    "Microsoft.CodeAnalysis.dll": "157f9c4251433c85eece20ed7427f294c52df13a7cfa25e5c4af8b581a4d353d",
+    "Microsoft.CodeAnalysis.Workspaces.dll": "115b242e4673d8f341eb4027b3e5b850cf92d1101d4bfc7bdf136ab2fa8afd1d",
+    "System.Composition.AttributedModel.dll": "ffea10b3a34e3dc40d724129e84a94ea0fccb1e31acca5ff90daf34ea719fa8c",
+    "System.Composition.Hosting.dll": "20e4b7462fd13dc5899c47da0a1f334b54e631e9a267b015770061dddd183e9b",
+    "System.Composition.Runtime.dll": "45d7618eea953f99e5cbc92d7f7f6534b56e1db2024ad4b87adde5d09a804dac",
+    "System.Composition.TypedParts.dll": "6fc1d48c62c3362a03350693d3f7f28c72f1af2a9a06e6e0808cefdd50684ce0"
+  },
+  "Catalog": "fa216d6f30dcd06f31332043a81aae47e5f20cd249b61593d5574088e707ab69",
+  "Lanes": {
+    "platform": {
+      "Blocks": [
+        "compiler",
+        "native",
+        "otp",
+        "ports-distribution",
+        "processes"
+      ],
+      "Passed": 8113,
+      "Failed": 6,
+      "Report": "2f42246738bd5220852a238fd6424afa5eb49f19a8db081896b8280831c7e62a"
+    },
+    "terms": {
+      "Blocks": [
+        "terms"
+      ],
+      "Passed": 1718,
+      "Failed": 0,
+      "Report": "e541447a5a0ce9f8e0eebd5c7148a487fc29b2f89bdd678fa9d5289f0c880ef7"
+    },
+    "tooling": {
+      "Blocks": [
+        "tooling"
+      ],
+      "Passed": 1298,
+      "Failed": 0,
+      "Report": "7159973960eb7056e61a255fef8f8ec4d2717029ac9bfe3e53df387d7a124ad1"
+    }
+  },
+  "Total": 11135,
+  "Failed": [
+    "runtime/native/regex485/binary-captures-whole-176",
+    "runtime/ports-real-executable-ownership-and-resource-cleanup",
+    "runtime/port-protocol-close-drains-pending-bytes",
+    "mfa/erlang:port_command/2",
+    "mfa/erlang:port_command/3",
+    "mfa/erlang:port_connect/2"
+  ],
+  "Report": "36a436d541739d03be5b16e665ea3b321628e40606147abc8f021fbec8d461de",
+  "Failures": [
+    {
+      "Name": "runtime/native/regex485/binary-captures-whole-176",
+      "Status": "Failed",
+      "Error": "System.IO.FileNotFoundException: artifacts/library376-official-compiler/official-admission.json\r\n   at Erlang.Tests.RegexNativeAccess.Admission() in tests\\Erlang.Tests\\Runtime\\Native\\Regex\\RegexNativeAccess.cs:line 12\r\n   at Erlang.Tests.RegexCapturesChecks.Whole() in tests\\Erlang.Tests\\Runtime\\Native\\Regex\\RegexCapturesChecks.cs:line 39\r\n   at Erlang.Tests.RegexCapturesChecks.Whole() in tests\\Erlang.Tests\\Runtime\\Native\\Regex\\RegexCapturesChecks.cs:line 96\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18610",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "runtime/ports-real-executable-ownership-and-resource-cleanup",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Port resource contract failed\r\n   at Erlang.Tests.PortHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\PortHostChecks.cs:line 61\r\n   at Erlang.Tests.PortHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\PortHostChecks.cs:line 75\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18610",
+      "Milliseconds": 254
+    },
+    {
+      "Name": "runtime/port-protocol-close-drains-pending-bytes",
+      "Status": "Failed",
+      "Error": "System.OperationCanceledException: The operation was canceled.\r\n   at Erlang.Tests.PortDrainHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\PortDrainHostChecks.cs:line 78\r\n   at Erlang.Tests.PortDrainHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\PortDrainHostChecks.cs:line 86\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18610",
+      "Milliseconds": 255
+    },
+    {
+      "Name": "mfa/erlang:port_command/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,no_data}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__644>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7925\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18610",
+      "Milliseconds": 5170
+    },
+    {
+      "Name": "mfa/erlang:port_command/3",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,no_data}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__644>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7925\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18610",
+      "Milliseconds": 5125
+    },
+    {
+      "Name": "mfa/erlang:port_connect/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,no_reconnect}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.<>c__DisplayClass0_58.<<<Main>$>b__644>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7925\r\n--- End of stack trace from previous location ---\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18610",
+      "Milliseconds": 5143
+    }
+  ],
+  "Diagnostics": {
+    "runtime/native/regex485/binary-captures-whole-176": [
+      "FAIL runtime/native/regex485/binary-captures-whole-176: System.IO.FileNotFoundException: artifacts/library376-official-compiler/official-admission.json",
+      "   at Erlang.Tests.RegexNativeAccess.Admission() in tests\\Erlang.Tests\\Runtime\\Native\\Regex\\RegexNativeAccess.cs:line 12",
+      "   at Erlang.Tests.RegexCapturesChecks.Whole() in tests\\Erlang.Tests\\Runtime\\Native\\Regex\\RegexCapturesChecks.cs:line 39",
+      "   at Erlang.Tests.RegexCapturesChecks.Whole() in tests\\Erlang.Tests\\Runtime\\Native\\Regex\\RegexCapturesChecks.cs:line 96",
+      "   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18610"
+    ],
+    "runtime/ports-real-executable-ownership-and-resource-cleanup": [
+      "FAIL runtime/ports-real-executable-ownership-and-resource-cleanup: System.InvalidOperationException: Port resource contract failed",
+      "   at Erlang.Tests.PortHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\PortHostChecks.cs:line 61",
+      "   at Erlang.Tests.PortHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\PortHostChecks.cs:line 75",
+      "   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18610"
+    ],
+    "runtime/port-protocol-close-drains-pending-bytes": [
+      "FAIL runtime/port-protocol-close-drains-pending-bytes: System.OperationCanceledException: The operation was canceled.",
+      "   at Erlang.Tests.PortDrainHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\PortDrainHostChecks.cs:line 78",
+      "   at Erlang.Tests.PortDrainHostChecks.Run() in tests\\Erlang.Tests\\Runtime\\Native\\Drivers\\PortDrainHostChecks.cs:line 86",
+      "   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18610"
+    ],
+    "mfa/erlang:port_command/2": [
+      "FAIL mfa/erlang:port_command/2: System.InvalidOperationException: {error,error,no_data}",
+      "   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74",
+      "   at Program.<>c__DisplayClass0_58.<<<Main>$>b__644>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7925",
+      "--- End of stack trace from previous location ---",
+      "   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18610"
+    ],
+    "mfa/erlang:port_command/3": [
+      "FAIL mfa/erlang:port_command/3: System.InvalidOperationException: {error,error,no_data}",
+      "   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74",
+      "   at Program.<>c__DisplayClass0_58.<<<Main>$>b__644>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7925",
+      "--- End of stack trace from previous location ---",
+      "   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18610"
+    ],
+    "mfa/erlang:port_connect/2": [
+      "FAIL mfa/erlang:port_connect/2: System.InvalidOperationException: {error,error,no_reconnect}",
+      "   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74",
+      "   at Program.<>c__DisplayClass0_58.<<<Main>$>b__644>d.MoveNext() in tests\\Erlang.Tests\\Harness\\Program.cs:line 7925",
+      "--- End of stack trace from previous location ---",
+      "   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18610"
+    ]
+  },
+  "PlatformLog": "3d96409e3371252f30967f3ed2e229bea0d30da7f98e956cf77a311994da28b7",
+  "ArchiveSha256": "DE29FFC872567D271D1EF94A8D174DBFCD63E44700540E3130571CED09EABB8F",
+  "ExecutionManifestSha256": "DB78B8EECB4A4FAA75DE816E46306D99B37F95EF0A8DDF57A0285F9408643AE0",
+  "VerifiedProviderFiles": 6427
+}

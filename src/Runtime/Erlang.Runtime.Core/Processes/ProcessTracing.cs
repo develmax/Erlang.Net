@@ -52,7 +52,20 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
             runtime.ThrowIfHalted();
             RequireTraceLive425();
             tracer ??= defaultTracer425 ?? caller.Self;
-            if (!runtime.IsCurrentLocal(tracer) || !processes.ContainsKey(tracer))
+            if (!runtime.IsCurrentLocal(tracer))
+                throw Invalid(caller, arguments, ProcessTraceNames.Configure);
+            if (arguments[0] is Atom { Name: ProcessTraceNames.New or ProcessTraceNames.NewProcesses })
+            {
+                ChangeNewProcesses(
+                    how.Name == ErlangBooleanAtoms.True,
+                    flags,
+                    tracer,
+                    specifiedTracer
+                );
+
+                return Term.I(0);
+            }
+            if (!processes.ContainsKey(tracer))
                 throw Invalid(caller, arguments, ProcessTraceNames.Configure);
             Pid[] targets;
             if (arguments[0] is Pid pid && runtime.IsCurrentLocal(pid) && processes.ContainsKey(pid))
@@ -86,10 +99,15 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
     public Term Pattern(ProcessContext caller, IReadOnlyList<Term> arguments)
     {
         Term options = arguments.Count == 3 ? arguments[2] : Nil.Value;
+        bool local = false, global = false;
         try
         {
             foreach (Term item in Cons.Items(options))
-                if (item is not Atom { Name: ProcessTraceNames.Global })
+                if (!global && item is Atom { Name: ProcessTraceNames.Local })
+                    local = true;
+                else if (!local && item is Atom { Name: ProcessTraceNames.Global })
+                    global = true;
+                else
                     throw Invalid(
                         caller,
                         arguments,
@@ -106,11 +124,13 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
                 ProcessTraceNames.BadOption
             );
         }
-        bool enable = arguments[1] is not Atom { Name: ErlangBooleanAtoms.False };
+        var source = local && arguments[1] is Cons && caller.OwnedExecutionEnabled683
+            ? caller.CopyGuestEscape507(arguments[1]) : arguments[1];
+        bool enable = source is not Atom { Name: ErlangBooleanAtoms.False };
         MatchSpecProgram? program = null;
-        if (arguments[1] is not Nil and not Atom { Name: ErlangBooleanAtoms.True or ErlangBooleanAtoms.False })
+        if (source is not Nil and not Atom { Name: ErlangBooleanAtoms.True or ErlangBooleanAtoms.False })
         {
-            MatchSpecCompilation compilation = MatchSpecCompiler.Compile(arguments[1], MatchSpecDialect.Trace);
+            MatchSpecCompilation compilation = MatchSpecCompiler.Compile(source, MatchSpecDialect.Trace);
             if (compilation.Program is null)
                 throw Invalid(
                     caller,
@@ -120,7 +140,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
                 );
             program = compilation.Program;
         }
-        var pattern = new ProcessTracePattern(program is null ? Nil.Value : arguments[1], program);
+        var pattern = new ProcessTracePattern(program is null ? Nil.Value : source, program);
         if (arguments[0] is Atom { Name: ProcessTraceNames.Send or ProcessTraceNames.Receive } eventName)
         {
             if (options is not Nil)
@@ -149,19 +169,16 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         if (arity is Integer actualArity && (actualArity.Value < ProcessTraceParameters.MinimumMfaArity || actualArity.Value > ProcessTraceParameters.MaximumMfaArity))
             throw Invalid(caller, arguments, ProcessTraceNames.Pattern);
         RequireActions(program, callActions);
-        var matches = runtime.Modules.Exports.Where(key => (module.Name == ProcessTraceNames.Wildcard || module.Name == key.Module) && (function.Name == ProcessTraceNames.Wildcard || function.Name == key.Function) && (arity is not Integer number || number.Value == key.Arity)).ToArray();
-        lock (gate)
-        {
-            runtime.ThrowIfHalted();
-            RequireTraceLive425();
-            foreach (var match in matches)
-                if (enable)
-                    patterns[match] = pattern;
-                else
-                    patterns.Remove(match);
-        }
 
-        return Term.I(matches.Length);
+        return InstallCallPattern(
+            pattern,
+            enable,
+            local,
+            key =>
+            (module.Name == ProcessTraceNames.Wildcard || module.Name == key.Module) &&
+            (function.Name == ProcessTraceNames.Wildcard || function.Name == key.Function) &&
+            (arity is not Integer number || number.Value == key.Arity)
+        );
     }
 
     public Term Info(ProcessContext caller, IReadOnlyList<Term> arguments)
@@ -189,6 +206,16 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
                 ProcessTraceSettings? current = Current(pid);
                 value = key.Name == ProcessTraceNames.Tracer ? current?.Tracer ?? (Term)Nil.Value : FlagList(current?.Flags ?? ProcessTraceFlags.None);
             }
+            else if (arguments[0] is Atom { Name: ProcessTraceNames.New or ProcessTraceNames.NewProcesses })
+            {
+                var current = NewProcessSettings();
+                value = key.Name switch
+                {
+                    ProcessTraceNames.Tracer => current?.Tracer ?? (Term)Nil.Value,
+                    ProcessTraceNames.Flags => FlagList(current?.Flags ?? ProcessTraceFlags.None),
+                    _ => throw Invalid(caller, arguments, ProcessTraceNames.Info)
+                };
+            }
             else if (arguments[0] is Atom { Name: ProcessTraceNames.Send or ProcessTraceNames.Receive } eventName && key.Name == ProcessTraceNames.MatchSpec)
             {
                 bool enabled = eventName.Name == ProcessTraceNames.Send ? traceSend : traceReceive;
@@ -202,10 +229,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
                 if (arity.Value < 0 || arity.Value > int.MaxValue)
                     return Term.Tuple(key, Term.A(ProcessTraceNames.Undefined));
                 var mfa = (module.Name, function.Name, (int)arity.Value);
-                if (!runtime.Modules.HasExport(module.Name, function.Name, (int)arity.Value))
-                    return Term.Tuple(key, Term.A(ProcessTraceNames.Undefined));
-                bool enabled = patterns.TryGetValue(mfa, out ProcessTracePattern? functionPattern);
-                value = key.Name == ProcessTraceNames.Traced ? enabled ? Term.A(ProcessTraceNames.Global) : CoreModules.Boolean(false) : enabled ? functionPattern!.Source : CoreModules.Boolean(false);
+                value = FunctionTraceInfo(mfa, key);
             }
             else
                 throw Invalid(caller, arguments, ProcessTraceNames.Info);
@@ -283,7 +307,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         {
             if (runtime.IsHaltRequested)
                 return;
-            if (traceSend)
+            if (traceSend && !sender.Sensitive)
             {
                 MatchSpecResult result = Run(
                     sendPattern,
@@ -342,7 +366,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         {
             if (runtime.IsHaltRequested)
                 return;
-            if (traceReceive)
+            if (traceReceive && !receiver.Sensitive)
             {
                 Term source = from ?? Term.A(ProcessTraceNames.System);
                 Term node = source is Pid sender ? Term.A(sender.Node) : source;
@@ -372,6 +396,21 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         string function,
         IReadOnlyList<Term> arguments
     )
+        => CalledEntry(
+            context,
+            module,
+            function,
+            arguments,
+            null
+        );
+
+    internal ProcessTraceInvocation? CalledEntry(
+        ProcessContext context,
+        string module,
+        string function,
+        IReadOnlyList<Term> arguments,
+        object? entry
+    )
     {
         if (context.OwnedExecutionEnabled683)
         {
@@ -387,7 +426,8 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
                     context,
                     module,
                     function,
-                    arguments
+                    arguments,
+                    entry
                 );
             var children = new List<ProcessTraceChildInvocation>();
             foreach (var view in LiveTraceViews425())
@@ -395,14 +435,16 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
                     context,
                     module,
                     function,
-                    arguments
+                    arguments,
+                    entry
                 ) is { } invocation)
                     children.Add(new(view, invocation));
             ProcessTraceInvocation? legacy = CalledLocal425(
                 context,
                 module,
                 function,
-                arguments
+                arguments,
+                entry
             );
 
             return children.Count == 0 ? legacy : (legacy ?? new ProcessTraceInvocation(Nil.Value, false, false)) with { Children425 = children.ToArray() };
@@ -413,13 +455,15 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         ProcessContext context,
         string module,
         string function,
-        IReadOnlyList<Term> arguments
+        IReadOnlyList<Term> arguments,
+        object? entry
     )
     {
         lock (gate)
         {
             runtime.ThrowIfHalted();
-            if (!patterns.TryGetValue((module, function, arguments.Count), out ProcessTracePattern? pattern))
+            if (context.Sensitive || !patterns.TryGetValue((module, function, arguments.Count), out ProcessTracePattern? pattern)
+                || !pattern.MatchesEntry(entry))
                 return null;
             ProcessTraceSettings? current = Current(context.Self);
             if (current is null || (current.Flags & ProcessTraceFlags.Call) == 0)
@@ -476,7 +520,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         }
     }
 
-    private void Returned(ProcessContext context, ProcessTraceInvocation invocation, Term value)
+    internal void Returned(ProcessContext context, ProcessTraceInvocation invocation, Term value)
     {
         value = context.CopyGuestEscape507(value);
         if (invocation.Children425 is { } children)
@@ -533,7 +577,11 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
     {
         foreach (var view in LiveTraceViews425()) view.Terminated(tracee);
         lock (gate)
+        {
             settings.Remove(tracee);
+            if (newProcesses?.Tracer.Equals(tracee) == true)
+                newProcesses = null;
+        }
     }
 
     internal void StopForHalt()
@@ -541,8 +589,10 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
         CloseTraceSessions425();
         lock (gate)
         {
+            newProcesses = null;
             settings.Clear();
             patterns.Clear();
+            RefreshLocalEntries();
             sendPattern = null;
             receivePattern = null;
             traceSend = false;
@@ -573,7 +623,8 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
     )
     {
         ProcessTraceSettings? current = Current(tracee);
-        if (current is null || (current.Flags & flag) == 0 || current.Tracer.Equals(tracee))
+        if (current is null || (current.Flags & flag) == 0 || current.Tracer.Equals(tracee)
+            || (processes.TryGetValue(tracee, out var actor) && actor.Sensitive))
             return;
         if (ReadonlyTraceOutputScope.TryPublish(
             this,
@@ -588,7 +639,7 @@ internal sealed partial class ProcessTracing(ProcessRuntime runtime, object gate
             fields.Add(matchValue);
         Term? timestamp = null;
         if ((current.Flags & ProcessTraceFlags.Timestamp) != 0)
-            timestamp = ErlangClockState.Timestamp(false);
+            timestamp = runtime.Clock.Timestamp(false);
         else if ((current.Flags & ProcessTraceFlags.StrictMonotonicTimestamp) != 0)
             timestamp = Term.Tuple(
                 new Integer(ErlangClockState.MonotonicNanoseconds),

@@ -11,6 +11,23 @@ internal sealed class RuntimeInitializer(ProcessContext context)
     private readonly object gate = new();
     private readonly Queue<Work> pending = new();
     private bool stopped;
+    private string? homeArgument;
+
+    internal void CaptureHomeArgument()
+    {
+        // erlexec.c get_home runs before the Erlang program can change os:env.
+        if (!OperatingSystem.IsWindows())
+        {
+            homeArgument = Environment.GetEnvironmentVariable(InitializationNames.HomeVariable);
+
+            return;
+        }
+        string? drive = Environment.GetEnvironmentVariable(InitializationNames.HomeDrive);
+        string? path = Environment.GetEnvironmentVariable(InitializationNames.HomePath);
+        homeArgument = drive is not null && path is not null ? drive + path
+            : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile, Environment.SpecialFolderOption.DoNotVerify);
+    }
+
     public Task Completion { get; private set; } = Task.CompletedTask;
 
     public void Start()
@@ -23,7 +40,8 @@ internal sealed class RuntimeInitializer(ProcessContext context)
                 CoreModules.Register(registry);
                 registry.PublishInitializer();
             });
-        context.Runtime.Modules.PrewarmStatisticsTrapHelpers(context);
+        if (!context.Runtime.ManagedOnly)
+            context.Runtime.Modules.PrewarmStatisticsTrapHelpers(context);
         Completion = context.Runtime.DispatchInitializer(context, Run);
     }
 
@@ -110,11 +128,13 @@ internal sealed class RuntimeInitializer(ProcessContext context)
                     && argumentRequest.Items[1] is TupleTerm { Items.Count: 2 } argument
                     && argument.Items[0] is Atom { Name: InitializationNames.GetArgument })
                 {
-                    // The library-only factory has no Erlang command-line flags.
-                    // Original init:get_argument/1 still executes its request protocol.
+                    // Only explicitly selected managed init captures the launcher's home argument.
+                    Term result = argument.Items[1] is Atom { Name: InitializationNames.Home } && homeArgument is { } home
+                        ? Term.Tuple(Term.A(InitializationNames.Success), Term.List(Term.List(Term.String(home))))
+                        : Term.A(InitializationNames.NoArgument);
                     context.Runtime.Send(argumentCaller, Term.Tuple(
                         Term.A(InitializationNames.Module),
-                        Term.A(InitializationNames.NoArgument)
+                        result
                     ));
                 }
             }

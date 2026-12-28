@@ -7,6 +7,47 @@ internal sealed class ProcessInfoSnapshot : IDisposable
 {
     internal MailboxSnapshot? Messages { get => messages; set => messages = value; }
     internal Term Value { get; set; } = ProcessInfoAtoms.Undefined;
+    internal long? ReductionCount { get; init; }
+    internal int InspectionReductions { get; set; }
+    internal bool RepeatedFields { get; set; }
+    internal bool SelfQuery { get; init; }
+    private const int MagicScanCost = 10;
+
+    // erl_bif_info.c charges each computed plain selector once, and
+    // each keyed lookup separately. The observation precedes the charge.
+    internal void ChargeSelector(ProcessContext owner, ProcessInfoItem key, Term value)
+    {
+        int extra = key.Name switch
+        {
+            ProcessInfoResourceNames.MagicReference => MagicScanCost,
+            ProcessInfoResourceNames.TotalHeapSize when owner.Mailbox.MessageQueuePlacementMode == ProcessMessageQueueDataMode.OnHeap
+                => owner.Mailbox.AdmittedMessages / ProcessMemoryLayout.MessagesPerReduction,
+            ProcessInfoNames.Dictionary when key.DictionaryKey is null && !owner.Sensitive
+                => owner.Dictionary.Count / ProcessMemoryLayout.MessagesPerReduction,
+            ProcessInfoNames.Links or ProcessInfoNames.Monitors or ProcessInfoNames.MonitoredBy
+                or ProcessInfoLogicalNames.Suspending or ProcessInfoNames.Messages
+                => Cons.Items(value).Count() / ProcessMemoryLayout.MessagesPerReduction,
+            _ => 0
+        };
+        InspectionReductions = (int)Math.Min(int.MaxValue / 2, (long)InspectionReductions + 1 + extra);
+    }
+
+    internal ProcessTermFrame? LocalFrame { get; private set; }
+
+    private static OwnedTermInvocation? LocalInvocation(ProcessRuntime runtime, ProcessContext? requester)
+    {
+        OwnedTermInvocation? active = OwnedTermInvocation.Active;
+
+        return requester is not null && active is { IsDisposed: false, CanBorrow507: true }
+            && ReferenceEquals(active.Runtime, runtime) && active.OwnsContext507(requester)
+            && ReferenceEquals(requester.CurrentOwned506, active)
+            && active.BindingKind507 == OwnedBindingKind.RuntimeRead535
+            && RuntimeActorExecutionTurn.IsOwnedBy(requester) ? active : null;
+    }
+
+    internal void PrepareLocalLookups(ProcessRuntime runtime, ProcessContext self)
+        => LocalFrame = LocalInvocation(runtime, self)?.Frame;
+
     internal Exception? Failure { get; set; }
 
     internal void RequireSuccess()
@@ -27,18 +68,21 @@ internal sealed class ProcessInfoSnapshot : IDisposable
     )
     {
         RequireSuccess();
-        OwnedTermInvocation? active = OwnedTermInvocation.Active;
-        if (requester is not null && active is { IsDisposed: false, CanBorrow507: true }
-            && ReferenceEquals(active.Runtime, runtime) && active.OwnsContext507(requester)
-            && ReferenceEquals(requester.CurrentOwned506, active)
-            && active.BindingKind507 == OwnedBindingKind.RuntimeRead535
-            && RuntimeActorExecutionTurn.IsOwnedBy(requester))
+        OwnedTermInvocation? active = LocalInvocation(runtime, requester);
+        if (LocalFrame is not null && !ReferenceEquals(LocalFrame, active?.Frame))
+            throw new InvalidOperationException(MailboxSnapshotNames.InvalidAdmission);
+        if (active is not null)
         {
             // The actual snapshot interests stay held through cross-process
             // import. Target fragments are not requester-local guest roots.
             using ModuleLiteralRoots? capturedLiteral801 = RetainLiteralRoots801();
             using ModuleLiteralRoots? combinedLiteral801 = ModuleLiteralRoots.RetainCombined801(
                 [capturedLiteral801, carriedLiteral801]);
+
+            if (Value is Cons && (RepeatedFields || LocalFrame is not null))
+                return ImportFields(runtime, active.Frame, combinedLiteral801);
+            if (Value is TupleTerm && LocalFrame is not null)
+                return LocalFrame.AdoptGuestInto507(LocalFrame.Reserve(), Value);
 
             return MailboxValueEscape.ImportGuestWithLiteral801(
                 runtime,
@@ -86,6 +130,36 @@ internal sealed class ProcessInfoSnapshot : IDisposable
             return Value is TupleTerm ? Field(Value)
                 : Value is Cons ? Cons.From(Cons.Items(Value).Select(Field)) : Export(Value);
         });
+    }
+
+    private Term ImportFields(ProcessRuntime runtime, ProcessTermFrame frame, ModuleLiteralRoots? literals)
+    {
+        // Snapshot ownership is still live. Only the top-level fields are
+        // shared. Copy nested foreign payloads with the usual mailbox rules.
+        var imported = new Dictionary<string, Term>(StringComparer.Ordinal);
+        var pairs = new List<Term>();
+        foreach (Term field in Cons.Items(Value))
+        {
+            Term key = ((TupleTerm)field).Items[0];
+            string? name = (key as Atom)?.Name;
+            if (name is not null && imported.TryGetValue(name, out var local))
+            {
+                pairs.Add(local);
+                continue;
+            }
+            local = LocalFrame is not null && (name is null or ProcessInfoNames.Label)
+                ? frame.AdoptGuestInto507(frame.Reserve(), field)
+                : MailboxValueEscape.ImportGuestWithLiteral801(
+                    runtime,
+                    frame,
+                    field,
+                    literals
+                );
+            if (name is not null) imported.Add(name, local);
+            pairs.Add(local);
+        }
+
+        return frame.AdoptGuestInto507(frame.Reserve(), Cons.From(pairs));
     }
 
     internal Term CompleteAndDispose(ProcessRuntime runtime, ProcessContext? requester)

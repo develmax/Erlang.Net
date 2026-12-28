@@ -1,0 +1,254 @@
+{
+  "mode": "Beam",
+  "ManagedOnly": false,
+  "moduleCount": 1,
+  "individuallySelected": 0,
+  "refused": 0,
+  "kinds": {
+    "direct": 1642
+  },
+  "total": 1642,
+  "passed": 1642,
+  "results": 1642,
+  "exceptions": 470,
+  "traces": 470,
+  "entries": [
+    {
+      "module": "prettypr",
+      "function": "empty",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "text",
+      "arity": 1,
+      "total": 17,
+      "passed": 17,
+      "results": 17,
+      "exceptions": 8,
+      "traces": 8
+    },
+    {
+      "module": "prettypr",
+      "function": "null_text",
+      "arity": 1,
+      "total": 17,
+      "passed": 17,
+      "results": 17,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "text_par",
+      "arity": 1,
+      "total": 17,
+      "passed": 17,
+      "results": 17,
+      "exceptions": 8,
+      "traces": 8
+    },
+    {
+      "module": "prettypr",
+      "function": "text_par",
+      "arity": 2,
+      "total": 102,
+      "passed": 102,
+      "results": 102,
+      "exceptions": 66,
+      "traces": 66
+    },
+    {
+      "module": "prettypr",
+      "function": "above",
+      "arity": 2,
+      "total": 36,
+      "passed": 36,
+      "results": 36,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "beside",
+      "arity": 2,
+      "total": 36,
+      "passed": 36,
+      "results": 36,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "follow",
+      "arity": 2,
+      "total": 36,
+      "passed": 36,
+      "results": 36,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "follow",
+      "arity": 3,
+      "total": 6,
+      "passed": 6,
+      "results": 6,
+      "exceptions": 2,
+      "traces": 2
+    },
+    {
+      "module": "prettypr",
+      "function": "nest",
+      "arity": 2,
+      "total": 36,
+      "passed": 36,
+      "results": 36,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "break",
+      "arity": 1,
+      "total": 6,
+      "passed": 6,
+      "results": 6,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "floating",
+      "arity": 1,
+      "total": 6,
+      "passed": 6,
+      "results": 6,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "floating",
+      "arity": 3,
+      "total": 36,
+      "passed": 36,
+      "results": 36,
+      "exceptions": 20,
+      "traces": 20
+    },
+    {
+      "module": "prettypr",
+      "function": "sep",
+      "arity": 1,
+      "total": 6,
+      "passed": 6,
+      "results": 6,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "par",
+      "arity": 1,
+      "total": 6,
+      "passed": 6,
+      "results": 6,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "par",
+      "arity": 2,
+      "total": 6,
+      "passed": 6,
+      "results": 6,
+      "exceptions": 2,
+      "traces": 2
+    },
+    {
+      "module": "prettypr",
+      "function": "format",
+      "arity": 1,
+      "total": 53,
+      "passed": 53,
+      "results": 53,
+      "exceptions": 15,
+      "traces": 15
+    },
+    {
+      "module": "prettypr",
+      "function": "format",
+      "arity": 2,
+      "total": 159,
+      "passed": 159,
+      "results": 159,
+      "exceptions": 45,
+      "traces": 45
+    },
+    {
+      "module": "prettypr",
+      "function": "best",
+      "arity": 3,
+      "total": 530,
+      "passed": 530,
+      "results": 530,
+      "exceptions": 137,
+      "traces": 137
+    },
+    {
+      "module": "prettypr",
+      "function": "format",
+      "arity": 3,
+      "total": 530,
+      "passed": 530,
+      "results": 530,
+      "exceptions": 167,
+      "traces": 167
+    }
+  ],
+  "owners": [
+    {
+      "Module": "erlang",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "afd7b0db-4e6e-42f9-9b5f-21f63787c6d5"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "4163bfd3-ff21-4c96-8d5f-7ee86d2ad04c"
+        }
+      ]
+    },
+    {
+      "Module": "lists",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "afd7b0db-4e6e-42f9-9b5f-21f63787c6d5"
+        }
+      ]
+    },
+    {
+      "Module": "prettypr",
+      "backend": "Beam",
+      "InputSha256": "133EEA1ABE6D1097B464125A1AFBB910B31EB1F52D297EDA3CE510B585FEAEF9",
+      "assemblies": []
+    }
+  ],
+  "allocatedProcessBytes": 2472865320,
+  "peakWorkingSetBytes": 110813184,
+  "failures": []
+}

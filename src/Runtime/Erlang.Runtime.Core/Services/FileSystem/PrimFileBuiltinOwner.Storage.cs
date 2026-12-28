@@ -14,12 +14,39 @@ internal sealed partial class PrimFileBuiltinOwner
         foreach (var signature in PrimFileBuiltinNames.StorageSignatures)
         {
             string operation = signature.Name;
-            yield return new(signature, (context, arguments) => Invoke(context, () => Storage(context, operation, arguments)));
+            yield return new(signature, (context, arguments) => Invoke(context, () =>
+                PrimFileStorage.Invoke(
+                    context,
+                    operation,
+                    arguments,
+                    Remember
+                )));
         }
     }
 
-    private Term Storage(ProcessContext context, string operation, IReadOnlyList<Term> arguments)
+    private void Remember(PrimFileDataResource resource)
     {
+        lock (fileResources)
+        {
+            fileResources.RemoveAll(weak => !weak.TryGetTarget(out _));
+            fileResources.Add(new(resource));
+        }
+    }
+}
+
+// Shared platform operations for direct C# selection and existing VM bindings.
+internal static class PrimFileStorage
+{
+    internal static Term Invoke(
+        ProcessContext context,
+        string operation,
+        IReadOnlyList<Term> arguments,
+        Action<PrimFileDataResource>? remember = null
+    )
+    {
+        var runtime = context.Runtime;
+        runtime.ThrowIfHalted();
+        context.Cancellation.ThrowIfCancellationRequested();
         try
         {
             if (operation == PrimFileBuiltinNames.Delete)
@@ -37,11 +64,7 @@ internal sealed partial class PrimFileBuiltinOwner
                         out Term result
                     )) return result;
                     runtime.RegisterRawFile(context, resource!);
-                    lock (fileResources)
-                    {
-                        fileResources.RemoveAll(weak => !weak.TryGetTarget(out _));
-                        fileResources.Add(new(resource!));
-                    }
+                    remember?.Invoke(resource!);
 
                     return Term.Tuple(Term.A(CommonAtomNames.Ok), runtime.ReferenceResources.CreateFile(resource!));
                 }
@@ -59,7 +82,11 @@ internal sealed partial class PrimFileBuiltinOwner
                     bool success = operation == PrimFileBuiltinNames.MakeDirectory
                         ? PrimFileDataNative.MakeDirectory(path) : PrimFileDataNative.DeleteDirectory(path);
 
-                    return success ? Term.A(CommonAtomNames.Ok) : PrimFileWindowsErrors.Last(Marshal.GetLastPInvokeError());
+                    if (success) return Term.A(CommonAtomNames.Ok);
+                    int last = Marshal.GetLastPInvokeError();
+
+                    return operation == PrimFileBuiltinNames.RemoveDirectory && last == PrimFileWindowsLimits.ErrorDirectory
+                        ? PrimFileWindowsErrors.Tuple(PrimFileWindowsErrors.NotDirectory) : PrimFileWindowsErrors.Last(last);
                 }
                 if (!PrimFileWindowsPaths.Marshal(arguments[1], out string target, out error))
                 {
@@ -75,14 +102,16 @@ internal sealed partial class PrimFileBuiltinOwner
                     return PrimFileWindowsErrors.Tuple(error);
                 }
                 Term[] modes = Cons.Items(arguments[1]).ToArray();
+                if (Has(LocalFileNames.Directory))
+                    return OpenDirectory(context, path, remember);
                 if (Directory.Exists(path))
                 {
                     return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.IsDirectory);
                 }
 
                 bool Has(string name) => modes.Any(term => term is Atom atom && atom.Name == name);
-                bool read = Has(PrimFileBuiltinNames.ReadMode) || !Has(PrimFileBuiltinNames.WriteMode) && !Has(PrimFileBuiltinNames.AppendMode);
-                bool write = Has(PrimFileBuiltinNames.WriteMode) || Has(PrimFileBuiltinNames.AppendMode);
+                bool write = Has(PrimFileBuiltinNames.WriteMode) || Has(PrimFileBuiltinNames.AppendMode) || Has(PrimFileBuiltinNames.ExclusiveMode);
+                bool read = Has(PrimFileBuiltinNames.ReadMode) || !write;
                 FileAccess access = read && write ? FileAccess.ReadWrite : write ? FileAccess.Write : FileAccess.Read;
                 FileMode mode = Has(PrimFileBuiltinNames.ExclusiveMode) ? FileMode.CreateNew : read && !write ? FileMode.Open
                     : Has(PrimFileBuiltinNames.AppendMode) || read ? FileMode.OpenOrCreate : FileMode.Create;
@@ -91,15 +120,12 @@ internal sealed partial class PrimFileBuiltinOwner
                     mode,
                     access,
                     FileShare.ReadWrite | FileShare.Delete,
-                    bufferSize: 1
+                    bufferSize: 1,
+                    options: Has(PrimFilePosixNames.SyncMode) ? FileOptions.WriteThrough : FileOptions.None
                 );
                 var resource = new PrimFileDataResource(stream, path, Has(PrimFileBuiltinNames.AppendMode));
                 runtime.RegisterRawFile(context, resource);
-                lock (fileResources)
-                {
-                    fileResources.RemoveAll(weak => !weak.TryGetTarget(out _));
-                    fileResources.Add(new(resource));
-                }
+                remember?.Invoke(resource);
 
                 return PrimFileWindowsErrors.Ok(runtime.ReferenceResources.CreateFile(resource));
             }
@@ -117,9 +143,11 @@ internal sealed partial class PrimFileBuiltinOwner
             {
                 if (file.Closed || file.IsClosing)
                 {
-                    return PrimFileWindowsErrors.Tuple(PrimFileWindowsErrors.BadDescriptor);
+                    return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.Invalid);
                 }
                 if (!OperatingSystem.IsWindows()) return PrimFilePosixOperations.Storage(file, operation, arguments);
+                if (file.IsDirectory && operation is PrimFileBuiltinNames.Read or PrimFileBuiltinNames.Pread or PrimFileBuiltinNames.Indirect)
+                    return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.Invalid);
                 var stream = file.Stream;
                 switch (operation)
                 {
@@ -138,9 +166,14 @@ internal sealed partial class PrimFileBuiltinOwner
                             _ => throw new ErlangException(ErlangErrorReasons.BadArgument)
                         };
 
+                        if (offset < -(origin is SeekOrigin.Begin ? 0 : origin is SeekOrigin.Current ? stream.Position : stream.Length))
+                            return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.Invalid);
+
                         return PrimFileWindowsErrors.Ok(Term.I(stream.Seek(offset, origin)));
                     case PrimFileBuiltinNames.Sync:
                         _ = Long(arguments[1]);
+                        if (!stream.CanWrite)
+                            return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.Denied);
                         stream.Flush(flushToDisk: true);
 
                         return Term.A(CommonAtomNames.Ok);
@@ -150,33 +183,27 @@ internal sealed partial class PrimFileBuiltinOwner
                         return Read(stream, Size(arguments[1]));
                     case PrimFileBuiltinNames.Pread:
                         {
-                            long position = stream.Position;
-                            try
-                            {
-                                stream.Position = Long(arguments[1]);
+                            long at = Long(arguments[1]);
+                            int count = Size(arguments[2]);
 
-                                return Read(stream, Size(arguments[2]));
-                            }
-                            finally
-                            {
-                                stream.Position = position;
-                            }
+                            return ReadAt(stream, at, count);
                         }
                     case PrimFileBuiltinNames.Write:
                     case PrimFileBuiltinNames.Pwrite:
                         {
-                            if (!stream.CanWrite)
-                            {
-                                return PrimFileWindowsErrors.Tuple(PrimFileWindowsErrors.BadDescriptor);
-                            }
                             bool positioned = operation == PrimFileBuiltinNames.Pwrite;
-                            // Preserve the cursor behavior of Windows OTP efile_pwritev.
-                            if (positioned)
-                            {
-                                stream.Position = Long(arguments[1]);
-                            }
+                            long at = positioned ? Long(arguments[1]) : 0;
+                            if (at < 0) return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.Invalid);
+                            bool seeking = positioned;
                             foreach (BitString bytes in ErlangIoData.Segments(arguments[positioned ? 2 : 1], false, false))
                             {
+                                if (bytes.BitLength == 0) continue;
+                                if (!stream.CanWrite) return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.Denied);
+                                if (seeking)
+                                {
+                                    stream.Position = at;
+                                    seeking = false;
+                                }
                                 if (file.Append && !positioned)
                                 {
                                     int error = PrimFileDataNative.Append(stream, bytes.ByteSpan);
@@ -203,32 +230,19 @@ internal sealed partial class PrimFileBuiltinOwner
                             {
                                 return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.Invalid);
                             }
-                            long position = stream.Position;
-                            try
-                            {
-                                stream.Position = pointer;
-                                var header = new byte[PrimFileStorageLayout.IndirectHeaderBytes];
-                                if (stream.ReadAtLeast(header, header.Length, throwOnEndOfStream: false) != header.Length)
-                                {
-                                    return Term.A(PrimFileBuiltinNames.EndOfFile);
-                                }
-                                uint size = BinaryPrimitives.ReadUInt32BigEndian(header);
-                                uint address = BinaryPrimitives.ReadUInt32BigEndian(header.AsSpan(PrimFileStorageLayout.IndirectPointerOffset));
-                                if (size > max)
-                                {
-                                    return Term.A(PrimFileBuiltinNames.EndOfFile);
-                                }
-                                stream.Position = address;
-                                Term data = size == 0 ? Term.A(PrimFileBuiltinNames.EndOfFile) : Read(stream, checked((int)size));
-                                Term payload = data is TupleTerm { Items.Count: 2 } tuple && tuple.Items[0] is Atom { Name: CommonAtomNames.Ok }
-                                    ? tuple.Items[1] : data;
+                            var first = ReadAt(stream, pointer, PrimFileStorageLayout.IndirectHeaderBytes);
+                            if (first is not TupleTerm { Items: [Atom { Name: CommonAtomNames.Ok }, BitString header] })
+                                return first;
+                            if (header.ByteSpan.Length != PrimFileStorageLayout.IndirectHeaderBytes)
+                                return Term.A(PrimFileBuiltinNames.EndOfFile);
+                            uint size = BinaryPrimitives.ReadUInt32BigEndian(header.ByteSpan);
+                            uint address = BinaryPrimitives.ReadUInt32BigEndian(header.ByteSpan[PrimFileStorageLayout.IndirectPointerOffset..]);
+                            if (size > max) return Term.A(PrimFileBuiltinNames.EndOfFile);
+                            var data = ReadAt(stream, address, checked((int)size));
+                            if (data is TupleTerm { Items: [Atom { Name: CommonAtomNames.Error }, _] }) return data;
+                            Term payload = data is TupleTerm pair ? pair.Items[1] : data;
 
-                                return PrimFileWindowsErrors.Ok(Term.Tuple(Term.I(size), Term.I(address), payload));
-                            }
-                            finally
-                            {
-                                stream.Position = position;
-                            }
+                            return PrimFileWindowsErrors.Ok(Term.Tuple(Term.I(size), Term.I(address), payload));
                         }
                     case PrimFileBuiltinNames.HandleInfo:
                         return PrimFileWindowsInfo.ReadHandle(stream.SafeFileHandle, file.Path, context.Cancellation);
@@ -247,6 +261,44 @@ internal sealed partial class PrimFileBuiltinOwner
         }
     }
 
+    private static Term OpenDirectory(ProcessContext context, string path, Action<PrimFileDataResource>? remember)
+    {
+        var handle = PrimFileWindowsNative.Open(
+            path,
+            PrimFileWindowsNames.GenericRead,
+            PrimFileWindowsNames.ShareAll,
+            IntPtr.Zero,
+            PrimFileWindowsNames.OpenExisting,
+            PrimFileWindowsNames.BackupSemantics,
+            IntPtr.Zero
+        );
+        int error = Marshal.GetLastPInvokeError();
+        try
+        {
+            if (handle.IsInvalid) return PrimFileWindowsErrors.Last(error);
+            if (!PrimFileWindowsNative.Information(handle, out var info))
+                return PrimFileWindowsErrors.Last(Marshal.GetLastPInvokeError());
+            if ((info.Attributes & PrimFileWindowsNames.DirectoryAttribute) == 0)
+                return PrimFileWindowsErrors.Tuple(PrimFileWindowsErrors.NotDirectory);
+            var stream = new FileStream(
+                handle,
+                FileAccess.Read,
+                1,
+                false
+            );
+            var resource = new PrimFileDataResource(stream, path, false) { IsDirectory = true };
+            handle = null;
+            context.Runtime.RegisterRawFile(context, resource);
+            remember?.Invoke(resource);
+
+            return PrimFileWindowsErrors.Ok(context.Runtime.ReferenceResources.CreateFile(resource));
+        }
+        finally
+        {
+            handle?.Dispose();
+        }
+    }
+
     private static long Long(Term term) => term is Integer value && value.Value >= long.MinValue && value.Value <= long.MaxValue
         ? (long)value.Value : throw new ErlangException(ErlangErrorReasons.BadArgument);
 
@@ -261,15 +313,31 @@ internal sealed partial class PrimFileBuiltinOwner
         return (int)value;
     }
 
+    // The synchronous Win32 handle advances after a successful OVERLAPPED
+    // read, retaining its old cursor on EOF. An indirect read uses it twice.
+    private static Term ReadAt(FileStream stream, long offset, int count)
+    {
+        if (offset < 0) return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.Invalid);
+        if (!stream.CanRead) return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.Denied);
+        if (count == 0 || offset >= stream.Length) return Term.A(PrimFileBuiltinNames.EndOfFile);
+        stream.Position = offset;
+
+        return Read(stream, count);
+    }
+
     private static Term Read(FileStream stream, int count)
     {
         if (!stream.CanRead)
         {
-            return PrimFileWindowsErrors.Tuple(PrimFileWindowsErrors.BadDescriptor);
+            return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.Denied);
         }
+        if (stream.CanSeek)
+            count = (int)Math.Min(count, Math.Max(0, stream.Length - stream.Position));
+        if (count > int.MaxValue / BitStringLayout.BitsPerByte)
+            return PrimFileWindowsErrors.Tuple(PrimFileWindowsNames.NoMemory);
         var bytes = new byte[count];
         int read = stream.ReadAtLeast(bytes, count, throwOnEndOfStream: false);
-        if (read == 0 && count != 0)
+        if (read == 0)
         {
             return Term.A(PrimFileBuiltinNames.EndOfFile);
         }

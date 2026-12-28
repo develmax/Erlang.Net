@@ -467,7 +467,7 @@ public static partial class TimerLibrary
                     throw TimerSource.CallFailure(context, Term.Tuple(Term.A(ErlangErrorReasons.BadArity), Term.Tuple(function, Nil.Value)));
                 }
 
-                return await context.InvokeGuestFunction507(function, []);
+                return await context.InvokeLibraryCallback(function, []);
             }
 
             if (sourceArity == TimerTimeCallArities.FunctionArguments && arguments[0] is FunctionTerm callback && ProperLength(arguments[1], out int length)

@@ -97,16 +97,48 @@ internal static class RuntimeExceptionCapture
         return error.WithCapturedStack(Cons.From(trace));
     }
 
-    internal static ValueTask<Term> InvokeNative(
+    private static ErlangException CaptureNativeFailure(
         ProcessContext context,
-        ErlangFunction body,
+        ErlangException error,
+        ErlangExecutionFrame? frame,
         string module,
         string function,
         IReadOnlyList<Term> arguments
     )
     {
+        var captured = Call(
+            context,
+            error,
+            frame,
+            module,
+            function,
+            arguments,
+            true
+        );
+        if (ReferenceEquals(error, captured) || !context.Runtime.CanMaterializeCallback(context)
+            || !arguments.All(MailboxPortableInput.CanReuse) || frame is not null)
+            return captured;
+
+        // A direct C# callback has no BEAM catch instruction. Save the
+        // actual BIF arguments and raw packet while handling the exception.
+        // Export a detached trace before giving control back to host code.
+        using var owner = context.TermHeap506.Enter();
+        var packet = ProcessTraceBuffer.TrySave(owner, captured, context);
+
+        return packet is null ? captured : error.WithCapturedStack(OwnedTermDetachedCopy.Copy(context.Runtime, packet.Build()));
+    }
+
+    internal static ValueTask<Term> InvokeNative(
+        ProcessContext context,
+        ErlangFunction body,
+        string module,
+        string function,
+        IReadOnlyList<Term> arguments,
+        IReadOnlyList<Term>? callerArguments = null
+    )
+    {
         ErlangExecutionFrame? frame = context.CaptureExecutionChain();
-        Term[] savedArguments = arguments.ToArray();
+        Term[] savedArguments = (callerArguments ?? arguments).ToArray();
         try
         {
             ValueTask<Term> pending = body(context, arguments);
@@ -123,14 +155,13 @@ internal static class RuntimeExceptionCapture
         }
         catch (ErlangException error)
         {
-            throw Call(
+            throw CaptureNativeFailure(
                 context,
                 error,
                 frame,
                 module,
                 function,
-                savedArguments,
-                true
+                savedArguments
             );
         }
     }
@@ -150,14 +181,13 @@ internal static class RuntimeExceptionCapture
         }
         catch (ErlangException error)
         {
-            throw Call(
+            throw CaptureNativeFailure(
                 context,
                 error,
                 frame,
                 module,
                 function,
-                arguments,
-                true
+                arguments
             );
         }
     }

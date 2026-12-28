@@ -7,10 +7,20 @@ public sealed partial class ModuleRegistry
 
     internal FunctionTerm CreateErtsInternalResumeAction(ProcessContext context, Term reference)
     {
+        var identity = context.Runtime.ManagedOnly
+            ? ErtsInternalResumeRecipe.PinnedIdentity()
+            : ResumeIdentityFromImage();
+
+        return new ErtsInternalResumeRecipe(context.Runtime.Functions, identity).Rebind([context.Self, reference]);
+    }
+
+    private LocalFunctionIdentity ResumeIdentityFromImage()
+    {
         PreparedBeamImage image = statisticsTrapPrivateImage ?? throw new InvalidOperationException(StatisticsTrapNames.InvalidImage);
         var entry = image.Code.Lambdas.Select((lambda, index) => (lambda, index)).Single(entry =>
             image.Code.Structure.Atoms[entry.lambda.FunctionAtomIndex] == ErtsInternalResumeRecipe.Function);
-        var identity = new LocalFunctionIdentity(
+
+        return new LocalFunctionIdentity(
             Term.A(ErtsInternalContract.Module),
             Term.A(ErtsInternalResumeRecipe.Function),
             entry.lambda.StoredIndex,
@@ -18,23 +28,27 @@ public sealed partial class ModuleRegistry
             image.Descriptor.Fingerprint,
             entry.index
         );
+    }
 
-        return new ErtsInternalResumeRecipe(context.Runtime.Functions, identity).Rebind([context.Self, reference]);
+    private IReadOnlyDictionary<(string Function, int Arity), ErlangFunction> ErtsInternalPrimitives()
+    {
+        if (owningRuntime is { ManagedOnly: true })
+            return CaptureNativePrimitives(NativeBuiltinCatalog.ErtsInternalEntries, null);
+
+        lock (statisticsTrapGate)
+        {
+            var image = statisticsTrapPrivateImage ?? throw new InvalidOperationException(StatisticsTrapNames.InvalidImage);
+
+            return image.ExecutionIdentity.NativePrimitives;
+        }
     }
 
     internal void InstallErtsInternalLibrary(bool managed)
     {
-        // The authenticated image supplies only the stub inventory and the same
-        // captured C# primitive delegates used by the original BEAM backend.
-        // No Erlang library body is executed by the managed implementation.
-        PreparedBeamImage image;
-        lock (statisticsTrapGate)
-        {
-            image = statisticsTrapPrivateImage ?? throw new InvalidOperationException(StatisticsTrapNames.InvalidImage);
-        }
+        var primitives = ErtsInternalPrimitives();
         InstallPreloaded(registry =>
         {
-            foreach (var entry in image.ExecutionIdentity.NativePrimitives)
+            foreach (var entry in primitives)
             {
                 if (registry.HasExport(ErtsInternalContract.Module, entry.Key.Function, entry.Key.Arity))
                 {

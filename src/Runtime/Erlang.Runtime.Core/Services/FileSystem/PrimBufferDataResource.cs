@@ -32,7 +32,9 @@ internal sealed class PrimBufferDataResource
                 {
                     if (value.BitLength != 0)
                     {
-                        Segments.Enqueue(value);
+                        // A shared buffer can outlive the producing actor. Keep a
+                        // detached payload per segment, including heap slices.
+                        Segments.Enqueue(BitString.FromOwnedBytes(value.ToArray()));
                     }
                 }
                 Size += bytes;

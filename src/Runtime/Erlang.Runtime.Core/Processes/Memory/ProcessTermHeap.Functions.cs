@@ -178,7 +178,12 @@ internal sealed partial class ProcessTermHeap
             borrow = Borrow(invocation.Frame, function);
         }
         using (borrow)
+        {
+            invocation.TrackSpawnDispatch(borrow);
+            invocation.TrackBeamDispatch(borrow);
+
             return await function.InvokeHeapBody(context, arguments).ConfigureAwait(false);
+        }
     }
 
     private void ForgetFunctionEntries(long[] dead)

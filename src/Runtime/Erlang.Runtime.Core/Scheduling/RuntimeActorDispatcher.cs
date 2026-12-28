@@ -237,6 +237,16 @@ internal sealed partial class RuntimeActorDispatcher
         }
     }
 
+    internal int ChangeDirtyCpuOnline(DirtyNativeOwner dirty, int count)
+    {
+        lock (gate)
+        {
+            ObjectDisposedException.ThrowIf(retiring, this);
+
+            return dirty.ChangeCpuOnline(count, OnlineCount);
+        }
+    }
+
     internal async Task<int> ChangeOnline(ProcessContext owner, int count)
     {
         if (owner.ActorTaskScheduler is null || !RuntimeActorExecutionTurn.IsOwnedBy(owner))
@@ -268,6 +278,7 @@ internal sealed partial class RuntimeActorDispatcher
                 onlineTurn = null;
                 onlineChange = request;
                 request.Previous = OnlineCount;
+                owner.Runtime.ScaleDirtyCpuOnline(request.Previous, request.Requested);
                 ApplyOnline(request.Requested);
                 CompleteTransition();
                 StartWorkers();
@@ -310,6 +321,7 @@ internal sealed partial class RuntimeActorDispatcher
                 }
             }
         }
+        NotifySchedulerBindings();
     }
 
     private void GrantOnlineTurn()
@@ -484,7 +496,11 @@ internal sealed partial class RuntimeActorDispatcher
         if (pendingSwitch is not null || !MultiSchedulingLaneMayRun(destination)) return;
         foreach (var source in lanes)
         {
-            if (ReferenceEquals(source, destination) || !source.Online)
+            if (ReferenceEquals(source, destination))
+                continue;
+            if (source.Auxiliary420.Count != 0 && TryMoveQueuedDriverTurn422(source, destination))
+                return;
+            if (!source.Online)
                 continue;
             if (optimized && source.Empty)
                 continue;
@@ -523,6 +539,7 @@ internal sealed partial class RuntimeActorDispatcher
                 RuntimeSchedulerAuxiliary? auxiliary = null;
                 lock (gate)
                 {
+                    if (cpuTargets.Length != 0 || lane.BoundCpu >= 0) ApplySchedulerBinding(lane);
                     if (normalBarrier696 is null && lane.Auxiliary420.First is { } first
                         && DriverAuxiliaryMayRun422(lane))
                     {
@@ -555,7 +572,7 @@ internal sealed partial class RuntimeActorDispatcher
                         {
                             DriverAuxiliarySelected422(lane, false);
                             task = scheduler.DequeueSelectedWork(selection);
-                            scheduler.RecordSelectedProcessDispatch(task);
+                            scheduler.RecordSelectedProcessDispatch(task, lane.Identity);
                             scheduler.LastExecutedEpoch = task.Epoch;
                         }
                     }

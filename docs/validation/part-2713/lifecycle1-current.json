@@ -1,0 +1,1032 @@
+{
+  "Partial": true,
+  "SelectedCount": 170,
+  "TotalCount": 10746,
+  "Blocks": [],
+  "ExactCases": [
+    "oracle/compiled-module/erlang-priority-permission-spawn-request-monitor",
+    "oracle/compiled-module/erlang-priority-permission-spawn-request-suppressed-success",
+    "oracle/compiled-module/erlang-spawn-request-wrapper-callback-three-drops-cause",
+    "oracle/compiled-module/erlang-spawn-request-wrapper-callback-two-inherits-cause",
+    "oracle/compiled-module/erlang-spawn-request-wrapper-four-argument-local-redispatch",
+    "oracle/compiled-module/erlang-spawn-sequence-wrapper-spawn-opt-callback-tagged-clock",
+    "oracle/compiled-module/erlang-spawn-sequence-wrapper-spawn-opt-explicit-serial-clock",
+    "oracle/compiled-module/erlang-spawn-sequence-wrapper-spawn-opt-small-boundary-wrap",
+    "oracle/compiled-module/proc-lib-local-ack-empty-ancestors-badmatch",
+    "oracle/compiled-module/proc-lib-local-ack-improper-ancestors-head",
+    "oracle/compiled-module/proc-lib-local-ack-missing-ancestors-badmatch",
+    "oracle/compiled-module/proc-lib-local-fun-spawn-ancestry-and-initial-call",
+    "oracle/compiled-module/proc-lib-local-fun-spawn-link-atomic-link",
+    "oracle/compiled-module/proc-lib-local-improper-parent-ancestors-retained",
+    "oracle/compiled-module/proc-lib-local-inherited-ancestors-only",
+    "oracle/compiled-module/proc-lib-local-init-ack-one-arbitrary-return",
+    "oracle/compiled-module/proc-lib-local-init-ack-two-arbitrary-return",
+    "oracle/compiled-module/proc-lib-local-mfa-spawn-ancestry-and-initial-call",
+    "oracle/compiled-module/proc-lib-local-mfa-spawn-link-atomic-link",
+    "oracle/compiled-module/proc-lib-local-missing-mfa-fails-in-child",
+    "oracle/compiled-module/proc-lib-local-native-initial-call-fun-wrapper",
+    "oracle/compiled-module/proc-lib-local-native-initial-call-mfa-wrapper",
+    "oracle/compiled-module/proc-lib-local-nonlist-arguments-function-clause",
+    "oracle/compiled-module/proc-lib-local-nonlist-parent-ancestors-reset",
+    "oracle/compiled-module/proc-lib-local-registered-parent-name",
+    "oracle/compiled-module/proc-lib-local-spawn-improper-arguments-child-badarg",
+    "oracle/compiled-module/proc-lib-local-spawn-invalid-fun-function-clause",
+    "oracle/compiled-module/proc-lib-local-spawn-invalid-module-function-clause",
+    "oracle/compiled-module/proc-lib-local-spawn-nonzero-arity-fails-in-child",
+    "oracle/compiled-module/proc-lib-metadata-arityatom-badarg",
+    "oracle/compiled-module/proc-lib-metadata-arityfloat-badarg",
+    "oracle/compiled-module/proc-lib-metadata-arityfloatzero-badarg",
+    "oracle/compiled-module/proc-lib-metadata-dead-child-initial-call-fallback",
+    "oracle/compiled-module/proc-lib-metadata-disconnected-external-pid-fallbacks",
+    "oracle/compiled-module/proc-lib-metadata-first-specific-key-wins",
+    "oracle/compiled-module/proc-lib-metadata-full-process-info-list-projection",
+    "oracle/compiled-module/proc-lib-metadata-improper-list-error-before-full-dictionary-fallback",
+    "oracle/compiled-module/proc-lib-metadata-initial-call-dictionary-dummy-arguments",
+    "oracle/compiled-module/proc-lib-metadata-initial-call-specific-dictionary-key",
+    "oracle/compiled-module/proc-lib-metadata-initial-call-unguarded-module-and-function-fields",
+    "oracle/compiled-module/proc-lib-metadata-initial-call-zero-arity",
+    "oracle/compiled-module/proc-lib-metadata-initial-empty-false",
+    "oracle/compiled-module/proc-lib-metadata-integer-pid-tuple-roundtrip",
+    "oracle/compiled-module/proc-lib-metadata-invalid-full-dictionary-value-raises",
+    "oracle/compiled-module/proc-lib-metadata-invalid-input-function-clause",
+    "oracle/compiled-module/proc-lib-metadata-invalid-specific-suppresses-fallback",
+    "oracle/compiled-module/proc-lib-metadata-label-can-be-bitstring",
+    "oracle/compiled-module/proc-lib-metadata-label-can-be-pid",
+    "oracle/compiled-module/proc-lib-metadata-label-dead-child-undefined",
+    "oracle/compiled-module/proc-lib-metadata-label-does-not-resolve-registered-name",
+    "oracle/compiled-module/proc-lib-metadata-label-false-and-nil-retain-values",
+    "oracle/compiled-module/proc-lib-metadata-label-has-no-pid-guard",
+    "oracle/compiled-module/proc-lib-metadata-label-live-child-dictionary-query",
+    "oracle/compiled-module/proc-lib-metadata-label-missing-self-is-undefined",
+    "oracle/compiled-module/proc-lib-metadata-label-observes-direct-process-dictionary-writes",
+    "oracle/compiled-module/proc-lib-metadata-label-set-overwrite-any-structured-term",
+    "oracle/compiled-module/proc-lib-metadata-labels-are-not-inherited",
+    "oracle/compiled-module/proc-lib-metadata-live-proc-lib-child-mfa",
+    "oracle/compiled-module/proc-lib-metadata-malformed-full-dictionary-item-false",
+    "oracle/compiled-module/proc-lib-metadata-malformed-inner-keyfind-result-false",
+    "oracle/compiled-module/proc-lib-metadata-malformed-specific-item-arity-one-case-clause",
+    "oracle/compiled-module/proc-lib-metadata-malformed-specific-item-arity-three-case-clause",
+    "oracle/compiled-module/proc-lib-metadata-matching-specific-prefix-before-improper-tail",
+    "oracle/compiled-module/proc-lib-metadata-pid-tuple-conversion-badarg",
+    "oracle/compiled-module/proc-lib-metadata-pid-tuple-guard-before-conversion",
+    "oracle/compiled-module/proc-lib-metadata-plain-child-has-no-proc-lib-metadata",
+    "oracle/compiled-module/proc-lib-metadata-self-query-reads-stored-initial-call",
+    "oracle/compiled-module/proc-lib-metadata-specific-key-wins-over-earlier-full-dictionary",
+    "oracle/compiled-module/proc-lib-metadata-specific-process-info-list-projection",
+    "oracle/compiled-module/proc-lib-metadata-stored-non-triple-false",
+    "oracle/compiled-module/proc-lib-metadata-translate-empty-fallback",
+    "oracle/compiled-module/proc-lib-metadata-translate-preserves-unvalidated-arity",
+    "oracle/compiled-module/proc-lib-options-badasyncdist",
+    "oracle/compiled-module/proc-lib-options-forbiddenatom",
+    "oracle/compiled-module/proc-lib-options-forbiddentagged",
+    "oracle/compiled-module/proc-lib-options-forbiddentuple",
+    "oracle/compiled-module/proc-lib-options-impropermonitorprefix",
+    "oracle/compiled-module/proc-lib-options-improperoptions",
+    "oracle/compiled-module/proc-lib-options-memberbeforekeyfind",
+    "oracle/compiled-module/proc-lib-options-monitortupleone",
+    "oracle/compiled-module/proc-lib-options-monitortuplethree",
+    "oracle/compiled-module/proc-lib-options-notlistoptions",
+    "oracle/compiled-module/proc-lib-options-spawn-opt-duplicate-async-dist-last-false",
+    "oracle/compiled-module/proc-lib-options-spawn-opt-duplicate-monitor-custom-tag",
+    "oracle/compiled-module/proc-lib-options-spawn-opt-error-metadata-wrapper-arguments",
+    "oracle/compiled-module/proc-lib-options-spawn-opt-four-mfa-guard",
+    "oracle/compiled-module/proc-lib-options-spawn-opt-four-monitor-shape-and-initial-call",
+    "oracle/compiled-module/proc-lib-options-spawn-opt-fun-monitor-relation",
+    "oracle/compiled-module/proc-lib-options-spawn-opt-function-arity-fails-in-child",
+    "oracle/compiled-module/proc-lib-options-spawn-opt-mfa-link-relation",
+    "oracle/compiled-module/proc-lib-options-spawn-opt-registered-parent-ancestors",
+    "oracle/compiled-module/proc-lib-options-spawn-opt-two-function-guard",
+    "oracle/compiled-module/proc-lib-options-spawn-opt-two-pid-shape",
+    "oracle/compiled-module/proc-lib-options-start-five-empty-options",
+    "oracle/compiled-module/proc-lib-options-start-five-link-option",
+    "oracle/compiled-module/proc-lib-options-start-five-mfa-guard-before-monitor-precheck",
+    "oracle/compiled-module/proc-lib-options-start-five-timeout-discards-down",
+    "oracle/compiled-module/proc-lib-options-start-link-five-atomic-link",
+    "oracle/compiled-module/proc-lib-options-start-link-five-timeout-no-stale-replies",
+    "oracle/compiled-module/proc-lib-options-start-monitor-arbitrary-error-ack-retains-monitor",
+    "oracle/compiled-module/proc-lib-options-start-monitor-death-before-ack",
+    "oracle/compiled-module/proc-lib-options-start-monitor-finite-timeout",
+    "oracle/compiled-module/proc-lib-options-start-monitor-five-async-dist-last-wins",
+    "oracle/compiled-module/proc-lib-options-start-monitor-four-infinity",
+    "oracle/compiled-module/proc-lib-options-start-monitor-improper-args-fails-in-child",
+    "oracle/compiled-module/proc-lib-options-start-monitor-invalid-timeout-after-spawn",
+    "oracle/compiled-module/proc-lib-options-start-monitor-link-timeout-unlinks-before-kill",
+    "oracle/compiled-module/proc-lib-options-start-monitor-nack-error-requeues-real-down",
+    "oracle/compiled-module/proc-lib-options-start-monitor-nack-exit-requeues-real-down",
+    "oracle/compiled-module/proc-lib-options-start-monitor-nack-throw-requeues-real-down",
+    "oracle/compiled-module/proc-lib-options-start-monitor-three-retains-live-monitor",
+    "oracle/compiled-module/proc-lib-options-start-monitor-zero-timeout-requeues-killed",
+    "oracle/compiled-module/proc-lib-options-unknownoption",
+    "oracle/compiled-module/proc-lib-startup-ack-demonitors-live-child",
+    "oracle/compiled-module/proc-lib-startup-ack-error-tuple-with-live-child",
+    "oracle/compiled-module/proc-lib-startup-finite-timeout",
+    "oracle/compiled-module/proc-lib-startup-float-timeout-after-spawn",
+    "oracle/compiled-module/proc-lib-startup-improper-args-child-badarg",
+    "oracle/compiled-module/proc-lib-startup-init-fail-bad-raise-class",
+    "oracle/compiled-module/proc-lib-startup-init-fail-explicit-stack",
+    "oracle/compiled-module/proc-lib-startup-init-fail-malformed-exception",
+    "oracle/compiled-module/proc-lib-startup-init-fail-missing-parent-before-nack",
+    "oracle/compiled-module/proc-lib-startup-init-fail-three-nack-and-exit",
+    "oracle/compiled-module/proc-lib-startup-init-fail-two-nack-and-throw",
+    "oracle/compiled-module/proc-lib-startup-invalid-atom-timeout-after-spawn",
+    "oracle/compiled-module/proc-lib-startup-invalid-mfa-function-clause",
+    "oracle/compiled-module/proc-lib-startup-linked-rejection-no-stale-exit-down",
+    "oracle/compiled-module/proc-lib-startup-linked-timeout-unlinks-before-kill",
+    "oracle/compiled-module/proc-lib-startup-maximum-unsigned32-timeout",
+    "oracle/compiled-module/proc-lib-startup-missing-mfa-child-undef",
+    "oracle/compiled-module/proc-lib-startup-negative-timeout-after-spawn",
+    "oracle/compiled-module/proc-lib-startup-normal-exit-before-ack",
+    "oracle/compiled-module/proc-lib-startup-oversized-timeout-after-spawn",
+    "oracle/compiled-module/proc-lib-startup-registered-parent-ack",
+    "oracle/compiled-module/proc-lib-startup-reject-error-await-real-death",
+    "oracle/compiled-module/proc-lib-startup-reject-exit-await-real-death",
+    "oracle/compiled-module/proc-lib-startup-reject-throw-await-real-death",
+    "oracle/compiled-module/proc-lib-startup-start-four-infinity",
+    "oracle/compiled-module/proc-lib-startup-start-link-four-live-link",
+    "oracle/compiled-module/proc-lib-startup-start-link-three",
+    "oracle/compiled-module/proc-lib-startup-start-three-arbitrary-atom",
+    "oracle/compiled-module/proc-lib-startup-timeout-preserves-unrelated-exit",
+    "oracle/compiled-module/proc-lib-startup-unrelated-ack-down-and-mail-preserved",
+    "oracle/compiled-module/proc-lib-startup-zero-timeout-monitor-cleanup",
+    "oracle/compiled-module/proc-lib-stop-ack-then-different-exit",
+    "oracle/compiled-module/proc-lib-stop-after-ack-timeout-waits-for-real-down",
+    "oracle/compiled-module/proc-lib-stop-alias-drops-late-reply",
+    "oracle/compiled-module/proc-lib-stop-default-normal",
+    "oracle/compiled-module/proc-lib-stop-different-exit-before-ack",
+    "oracle/compiled-module/proc-lib-stop-equal-exit-before-ack",
+    "oracle/compiled-module/proc-lib-stop-exact-reason",
+    "oracle/compiled-module/proc-lib-stop-gen-server-ack-before-callback",
+    "oracle/compiled-module/proc-lib-stop-gen-server-stop-waits-for-callback",
+    "oracle/compiled-module/proc-lib-stop-mailbox-order",
+    "oracle/compiled-module/proc-lib-stop-missing-name",
+    "oracle/compiled-module/proc-lib-stop-missing-process",
+    "oracle/compiled-module/proc-lib-stop-named-stop",
+    "oracle/compiled-module/proc-lib-stop-named-tuple-stop",
+    "oracle/compiled-module/proc-lib-stop-stop-invalid-timeout",
+    "oracle/compiled-module/proc-lib-stop-stop-self",
+    "oracle/compiled-module/proc-lib-stop-stop-waits-for-death",
+    "oracle/compiled-module/proc-lib-stop-supervisor-ack-before-child-shutdown",
+    "oracle/compiled-module/proc-lib-stop-sys-disconnected",
+    "oracle/compiled-module/proc-lib-stop-sys-invalid-timeout",
+    "oracle/compiled-module/proc-lib-stop-sys-missing-name",
+    "oracle/compiled-module/proc-lib-stop-sys-returns-before-death",
+    "oracle/compiled-module/proc-lib-stop-sys-self",
+    "oracle/compiled-module/proc-lib-stop-timeout-preserves-target",
+    "oracle/compiled-module/proc-lib-stop-via-missing",
+    "oracle/compiled-module/proc-lib-stop-via-registry"
+  ],
+  "Passed": 170,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-wrapper-four-argument-local-redispatch",
+      "Status": "Passed",
+      "Milliseconds": 3035
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-wrapper-callback-two-inherits-cause",
+      "Status": "Passed",
+      "Milliseconds": 246
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-wrapper-callback-three-drops-cause",
+      "Status": "Passed",
+      "Milliseconds": 165
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-sequence-wrapper-spawn-opt-callback-tagged-clock",
+      "Status": "Passed",
+      "Milliseconds": 260
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-sequence-wrapper-spawn-opt-explicit-serial-clock",
+      "Status": "Passed",
+      "Milliseconds": 111
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-sequence-wrapper-spawn-opt-small-boundary-wrap",
+      "Status": "Passed",
+      "Milliseconds": 125
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-priority-permission-spawn-request-monitor",
+      "Status": "Passed",
+      "Milliseconds": 149
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-priority-permission-spawn-request-suppressed-success",
+      "Status": "Passed",
+      "Milliseconds": 226
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-mfa-spawn-ancestry-and-initial-call",
+      "Status": "Passed",
+      "Milliseconds": 143
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-mfa-spawn-link-atomic-link",
+      "Status": "Passed",
+      "Milliseconds": 127
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-fun-spawn-ancestry-and-initial-call",
+      "Status": "Passed",
+      "Milliseconds": 130
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-fun-spawn-link-atomic-link",
+      "Status": "Passed",
+      "Milliseconds": 173
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-init-ack-one-arbitrary-return",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-init-ack-two-arbitrary-return",
+      "Status": "Passed",
+      "Milliseconds": 155
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-registered-parent-name",
+      "Status": "Passed",
+      "Milliseconds": 261
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-inherited-ancestors-only",
+      "Status": "Passed",
+      "Milliseconds": 272
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-improper-parent-ancestors-retained",
+      "Status": "Passed",
+      "Milliseconds": 221
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-ack-missing-ancestors-badmatch",
+      "Status": "Passed",
+      "Milliseconds": 192
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-ack-empty-ancestors-badmatch",
+      "Status": "Passed",
+      "Milliseconds": 192
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-ack-improper-ancestors-head",
+      "Status": "Passed",
+      "Milliseconds": 228
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-spawn-invalid-fun-function-clause",
+      "Status": "Passed",
+      "Milliseconds": 177
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-spawn-invalid-module-function-clause",
+      "Status": "Passed",
+      "Milliseconds": 148
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-spawn-improper-arguments-child-badarg",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-spawn-nonzero-arity-fails-in-child",
+      "Status": "Passed",
+      "Milliseconds": 182
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-missing-mfa-fails-in-child",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-native-initial-call-fun-wrapper",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-native-initial-call-mfa-wrapper",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-nonlist-parent-ancestors-reset",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-local-nonlist-arguments-function-clause",
+      "Status": "Passed",
+      "Milliseconds": 122
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-start-three-arbitrary-atom",
+      "Status": "Passed",
+      "Milliseconds": 202
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-start-four-infinity",
+      "Status": "Passed",
+      "Milliseconds": 181
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-start-link-three",
+      "Status": "Passed",
+      "Milliseconds": 179
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-start-link-four-live-link",
+      "Status": "Passed",
+      "Milliseconds": 205
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-init-fail-two-nack-and-throw",
+      "Status": "Passed",
+      "Milliseconds": 248
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-init-fail-three-nack-and-exit",
+      "Status": "Passed",
+      "Milliseconds": 177
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-reject-error-await-real-death",
+      "Status": "Passed",
+      "Milliseconds": 285
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-reject-exit-await-real-death",
+      "Status": "Passed",
+      "Milliseconds": 253
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-reject-throw-await-real-death",
+      "Status": "Passed",
+      "Milliseconds": 255
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-zero-timeout-monitor-cleanup",
+      "Status": "Passed",
+      "Milliseconds": 284
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-linked-timeout-unlinks-before-kill",
+      "Status": "Passed",
+      "Milliseconds": 204
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-finite-timeout",
+      "Status": "Passed",
+      "Milliseconds": 222
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-unrelated-ack-down-and-mail-preserved",
+      "Status": "Passed",
+      "Milliseconds": 192
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-registered-parent-ack",
+      "Status": "Passed",
+      "Milliseconds": 173
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-invalid-atom-timeout-after-spawn",
+      "Status": "Passed",
+      "Milliseconds": 236
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-negative-timeout-after-spawn",
+      "Status": "Passed",
+      "Milliseconds": 169
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-oversized-timeout-after-spawn",
+      "Status": "Passed",
+      "Milliseconds": 195
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-float-timeout-after-spawn",
+      "Status": "Passed",
+      "Milliseconds": 179
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-invalid-mfa-function-clause",
+      "Status": "Passed",
+      "Milliseconds": 177
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-improper-args-child-badarg",
+      "Status": "Passed",
+      "Milliseconds": 216
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-missing-mfa-child-undef",
+      "Status": "Passed",
+      "Milliseconds": 279
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-normal-exit-before-ack",
+      "Status": "Passed",
+      "Milliseconds": 205
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-ack-error-tuple-with-live-child",
+      "Status": "Passed",
+      "Milliseconds": 210
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-ack-demonitors-live-child",
+      "Status": "Passed",
+      "Milliseconds": 210
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-init-fail-explicit-stack",
+      "Status": "Passed",
+      "Milliseconds": 197
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-init-fail-bad-raise-class",
+      "Status": "Passed",
+      "Milliseconds": 234
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-init-fail-malformed-exception",
+      "Status": "Passed",
+      "Milliseconds": 255
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-init-fail-missing-parent-before-nack",
+      "Status": "Passed",
+      "Milliseconds": 195
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-linked-rejection-no-stale-exit-down",
+      "Status": "Passed",
+      "Milliseconds": 268
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-maximum-unsigned32-timeout",
+      "Status": "Passed",
+      "Milliseconds": 187
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-startup-timeout-preserves-unrelated-exit",
+      "Status": "Passed",
+      "Milliseconds": 224
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-monitor-three-retains-live-monitor",
+      "Status": "Passed",
+      "Milliseconds": 212
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-monitor-four-infinity",
+      "Status": "Passed",
+      "Milliseconds": 223
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-monitor-five-async-dist-last-wins",
+      "Status": "Passed",
+      "Milliseconds": 220
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-five-empty-options",
+      "Status": "Passed",
+      "Milliseconds": 234
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-link-five-atomic-link",
+      "Status": "Passed",
+      "Milliseconds": 295
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-five-link-option",
+      "Status": "Passed",
+      "Milliseconds": 362
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-spawn-opt-two-pid-shape",
+      "Status": "Passed",
+      "Milliseconds": 200
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-spawn-opt-four-monitor-shape-and-initial-call",
+      "Status": "Passed",
+      "Milliseconds": 217
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-spawn-opt-fun-monitor-relation",
+      "Status": "Passed",
+      "Milliseconds": 312
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-spawn-opt-mfa-link-relation",
+      "Status": "Passed",
+      "Milliseconds": 199
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-spawn-opt-duplicate-monitor-custom-tag",
+      "Status": "Passed",
+      "Milliseconds": 226
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-spawn-opt-duplicate-async-dist-last-false",
+      "Status": "Passed",
+      "Milliseconds": 198
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-monitor-arbitrary-error-ack-retains-monitor",
+      "Status": "Passed",
+      "Milliseconds": 221
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-monitor-nack-error-requeues-real-down",
+      "Status": "Passed",
+      "Milliseconds": 219
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-monitor-nack-exit-requeues-real-down",
+      "Status": "Passed",
+      "Milliseconds": 201
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-monitor-nack-throw-requeues-real-down",
+      "Status": "Passed",
+      "Milliseconds": 202
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-monitor-death-before-ack",
+      "Status": "Passed",
+      "Milliseconds": 186
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-monitor-zero-timeout-requeues-killed",
+      "Status": "Passed",
+      "Milliseconds": 171
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-monitor-finite-timeout",
+      "Status": "Passed",
+      "Milliseconds": 281
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-monitor-link-timeout-unlinks-before-kill",
+      "Status": "Passed",
+      "Milliseconds": 327
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-five-timeout-discards-down",
+      "Status": "Passed",
+      "Milliseconds": 186
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-link-five-timeout-no-stale-replies",
+      "Status": "Passed",
+      "Milliseconds": 219
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-monitor-improper-args-fails-in-child",
+      "Status": "Passed",
+      "Milliseconds": 176
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-spawn-opt-function-arity-fails-in-child",
+      "Status": "Passed",
+      "Milliseconds": 163
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-five-mfa-guard-before-monitor-precheck",
+      "Status": "Passed",
+      "Milliseconds": 273
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-spawn-opt-two-function-guard",
+      "Status": "Passed",
+      "Milliseconds": 177
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-spawn-opt-four-mfa-guard",
+      "Status": "Passed",
+      "Milliseconds": 180
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-forbiddenatom",
+      "Status": "Passed",
+      "Milliseconds": 163
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-forbiddentuple",
+      "Status": "Passed",
+      "Milliseconds": 177
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-forbiddentagged",
+      "Status": "Passed",
+      "Milliseconds": 251
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-monitortupleone",
+      "Status": "Passed",
+      "Milliseconds": 165
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-monitortuplethree",
+      "Status": "Passed",
+      "Milliseconds": 173
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-memberbeforekeyfind",
+      "Status": "Passed",
+      "Milliseconds": 199
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-notlistoptions",
+      "Status": "Passed",
+      "Milliseconds": 192
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-improperoptions",
+      "Status": "Passed",
+      "Milliseconds": 164
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-impropermonitorprefix",
+      "Status": "Passed",
+      "Milliseconds": 190
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-unknownoption",
+      "Status": "Passed",
+      "Milliseconds": 182
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-badasyncdist",
+      "Status": "Passed",
+      "Milliseconds": 157
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-spawn-opt-error-metadata-wrapper-arguments",
+      "Status": "Passed",
+      "Milliseconds": 190
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-start-monitor-invalid-timeout-after-spawn",
+      "Status": "Passed",
+      "Milliseconds": 198
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-options-spawn-opt-registered-parent-ancestors",
+      "Status": "Passed",
+      "Milliseconds": 305
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-initial-call-dictionary-dummy-arguments",
+      "Status": "Passed",
+      "Milliseconds": 259
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-initial-call-specific-dictionary-key",
+      "Status": "Passed",
+      "Milliseconds": 199
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-initial-call-zero-arity",
+      "Status": "Passed",
+      "Milliseconds": 195
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-initial-call-unguarded-module-and-function-fields",
+      "Status": "Passed",
+      "Milliseconds": 232
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-translate-empty-fallback",
+      "Status": "Passed",
+      "Milliseconds": 167
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-initial-empty-false",
+      "Status": "Passed",
+      "Milliseconds": 226
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-translate-preserves-unvalidated-arity",
+      "Status": "Passed",
+      "Milliseconds": 319
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-specific-key-wins-over-earlier-full-dictionary",
+      "Status": "Passed",
+      "Milliseconds": 193
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-invalid-specific-suppresses-fallback",
+      "Status": "Passed",
+      "Milliseconds": 188
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-first-specific-key-wins",
+      "Status": "Passed",
+      "Milliseconds": 191
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-malformed-full-dictionary-item-false",
+      "Status": "Passed",
+      "Milliseconds": 164
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-stored-non-triple-false",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-malformed-inner-keyfind-result-false",
+      "Status": "Passed",
+      "Milliseconds": 151
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-matching-specific-prefix-before-improper-tail",
+      "Status": "Passed",
+      "Milliseconds": 135
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-improper-list-error-before-full-dictionary-fallback",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-invalid-full-dictionary-value-raises",
+      "Status": "Passed",
+      "Milliseconds": 137
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-malformed-specific-item-arity-one-case-clause",
+      "Status": "Passed",
+      "Milliseconds": 147
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-malformed-specific-item-arity-three-case-clause",
+      "Status": "Passed",
+      "Milliseconds": 175
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-invalid-input-function-clause",
+      "Status": "Passed",
+      "Milliseconds": 300
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-pid-tuple-guard-before-conversion",
+      "Status": "Passed",
+      "Milliseconds": 176
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-pid-tuple-conversion-badarg",
+      "Status": "Passed",
+      "Milliseconds": 218
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-integer-pid-tuple-roundtrip",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-self-query-reads-stored-initial-call",
+      "Status": "Passed",
+      "Milliseconds": 166
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-full-process-info-list-projection",
+      "Status": "Passed",
+      "Milliseconds": 230
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-specific-process-info-list-projection",
+      "Status": "Passed",
+      "Milliseconds": 220
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-live-proc-lib-child-mfa",
+      "Status": "Passed",
+      "Milliseconds": 218
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-plain-child-has-no-proc-lib-metadata",
+      "Status": "Passed",
+      "Milliseconds": 247
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-dead-child-initial-call-fallback",
+      "Status": "Passed",
+      "Milliseconds": 517
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-arityatom-badarg",
+      "Status": "Passed",
+      "Milliseconds": 240
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-arityfloatzero-badarg",
+      "Status": "Passed",
+      "Milliseconds": 206
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-arityfloat-badarg",
+      "Status": "Passed",
+      "Milliseconds": 260
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-label-missing-self-is-undefined",
+      "Status": "Passed",
+      "Milliseconds": 212
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-label-set-overwrite-any-structured-term",
+      "Status": "Passed",
+      "Milliseconds": 193
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-label-false-and-nil-retain-values",
+      "Status": "Passed",
+      "Milliseconds": 161
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-label-observes-direct-process-dictionary-writes",
+      "Status": "Passed",
+      "Milliseconds": 157
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-label-live-child-dictionary-query",
+      "Status": "Passed",
+      "Milliseconds": 169
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-labels-are-not-inherited",
+      "Status": "Passed",
+      "Milliseconds": 166
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-label-dead-child-undefined",
+      "Status": "Passed",
+      "Milliseconds": 169
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-label-has-no-pid-guard",
+      "Status": "Passed",
+      "Milliseconds": 613
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-label-does-not-resolve-registered-name",
+      "Status": "Passed",
+      "Milliseconds": 208
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-disconnected-external-pid-fallbacks",
+      "Status": "Passed",
+      "Milliseconds": 331
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-label-can-be-pid",
+      "Status": "Passed",
+      "Milliseconds": 362
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-label-can-be-bitstring",
+      "Status": "Passed",
+      "Milliseconds": 157
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-default-normal",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-exact-reason",
+      "Status": "Passed",
+      "Milliseconds": 185
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-equal-exit-before-ack",
+      "Status": "Passed",
+      "Milliseconds": 161
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-different-exit-before-ack",
+      "Status": "Passed",
+      "Milliseconds": 256
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-ack-then-different-exit",
+      "Status": "Passed",
+      "Milliseconds": 296
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-missing-process",
+      "Status": "Passed",
+      "Milliseconds": 189
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-missing-name",
+      "Status": "Passed",
+      "Milliseconds": 339
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-stop-self",
+      "Status": "Passed",
+      "Milliseconds": 152
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-named-stop",
+      "Status": "Passed",
+      "Milliseconds": 254
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-named-tuple-stop",
+      "Status": "Passed",
+      "Milliseconds": 270
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-sys-returns-before-death",
+      "Status": "Passed",
+      "Milliseconds": 217
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-stop-waits-for-death",
+      "Status": "Passed",
+      "Milliseconds": 221
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-timeout-preserves-target",
+      "Status": "Passed",
+      "Milliseconds": 143
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-alias-drops-late-reply",
+      "Status": "Passed",
+      "Milliseconds": 167
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-sys-missing-name",
+      "Status": "Passed",
+      "Milliseconds": 285
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-sys-self",
+      "Status": "Passed",
+      "Milliseconds": 273
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-via-registry",
+      "Status": "Passed",
+      "Milliseconds": 193
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-via-missing",
+      "Status": "Passed",
+      "Milliseconds": 130
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-sys-disconnected",
+      "Status": "Passed",
+      "Milliseconds": 199
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-mailbox-order",
+      "Status": "Passed",
+      "Milliseconds": 159
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-sys-invalid-timeout",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-stop-invalid-timeout",
+      "Status": "Passed",
+      "Milliseconds": 164
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-gen-server-ack-before-callback",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-gen-server-stop-waits-for-callback",
+      "Status": "Passed",
+      "Milliseconds": 133
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-supervisor-ack-before-child-shutdown",
+      "Status": "Passed",
+      "Milliseconds": 208
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-after-ack-timeout-waits-for-real-down",
+      "Status": "Passed",
+      "Milliseconds": 194
+    }
+  ]
+}

@@ -263,6 +263,7 @@ public sealed partial class Mailbox
                 IDisposable? consumedOperation593 = null;
                 Exception? primary593 = null;
                 bool transferredRegisters = false;
+                bool skipped = false;
                 try
                 {
                     long suspended = SuspensionTime?.Invoke() ?? 0;
@@ -286,6 +287,7 @@ public sealed partial class Mailbox
                         if (WaitForExecution is not null)
                             start += await WaitForExecution();
                         Entry consumed = default;
+                        long consumedRevision = 0;
                         bool retry;
                         bool rescan = false;
                         lock (gate)
@@ -301,11 +303,15 @@ public sealed partial class Mailbox
                             if (!retry && !rescan)
                             {
                                 if (result is null)
+                                {
                                     AdvanceBeamSave();
+                                    skipped = true;
+                                }
                                 else
                                 {
                                     var current = PeekBeamSave() ?? throw new InvalidDataException(BeamReceiveNames.InvalidPlan);
                                     consumed = current.Value;
+                                    consumedRevision = sequenceResetRevision;
                                     consumedOperation593 = consumed.Custody593?.BorrowOperation();
                                     RemoveNode(current);
                                     ResetBeamSave();
@@ -327,7 +333,12 @@ public sealed partial class Mailbox
                             traceToken = reception.Token;
                             preserve = reception.Preserve;
                         }
-                        TraceReceived?.Invoke(consumed.Value, traceToken, preserve);
+                        TraceReceived?.Invoke(
+                            consumed.Value,
+                            traceToken,
+                            preserve,
+                            consumedRevision
+                        );
 
                         transferredRegisters = true;
 
@@ -349,6 +360,7 @@ public sealed partial class Mailbox
                         consumedOperation593
                     );
                 }
+                if (skipped && receiveAdmission is not null) await receiveAdmission.ChargeBeamSkip();
                 continue;
             }
             if (!resolved)

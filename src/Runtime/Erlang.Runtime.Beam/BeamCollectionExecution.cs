@@ -22,7 +22,9 @@ internal static class BeamCollectionExecution
     {
         double value = source switch
         {
-            Integer integer => (double)integer.Value,
+            // OTP 29.2.1 big_to_double rounds once to nearest, ties to even.
+            // A BigInteger cast can discard the low bits before rounding.
+            Integer integer when integer.TryToDouble(out double converted) => converted,
             FloatTerm floating => floating.Value,
             _ => throw new ErlangException(ErlangErrorReasons.BadArithmetic)
         };

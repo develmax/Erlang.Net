@@ -29,7 +29,7 @@ internal sealed partial class ProcessTermConstruction
                 lock (adoptionHeap145.Gate)
                     if (adoptionHeap145.IsOwnedLocal(current)) continue;
             }
-            foreach (Term child in NativeMapOwnedRoots.Children(current))
+            foreach (Term child in NativeMapOwnedRoots.SnapshotChildren542(current))
                 pending.Push(child);
         }
     }

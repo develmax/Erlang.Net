@@ -1,0 +1,16 @@
+{
+  "parent": "bb733c63bc11169ee519e3896cd4de8f8d10c068",
+  "priorPublishedDllsVerified": 29,
+  "incompatibleTrial": {
+    "oldTerms": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78",
+    "runtime": "d6970f9ee02da9e41fb9a4f897f020981c4e2bbe00b18b09597f3a4403225160",
+    "diagnostic": "MissingMethodException at BitString.get_InlinePayload",
+    "reason": "The new registry needs the new internal Terms accessor. A partial upgrade cannot exercise this controller.",
+    "raw": "bb72be0c0632a25778e855b215ba8eca2c791e427bffe868bf8ef288ee13092b"
+  },
+  "published": "Original assemblies from the previous Part 2748 catalog.",
+  "baseline": "Original assemblies with the current Erlang.Terms.dll only.",
+  "candidate": "Same support as baseline, plus the current Erlang.Runtime.dll.",
+  "release": "All dependencies from the current catalog.",
+  "driver": "72247e600b97b44531be0dc79a6af1d67c30ba97539dbc7bb73a15e1796dac01"
+}

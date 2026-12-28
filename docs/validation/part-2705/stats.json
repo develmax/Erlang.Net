@@ -1,0 +1,48 @@
+{
+  "Partial": true,
+  "SelectedCount": 6,
+  "TotalCount": 10746,
+  "Blocks": [],
+  "ExactCases": [
+    "mfa/erlang:statistics/1",
+    "runtime/statistics-canonical-source-fun-real-entry-environment-birth-and-gc",
+    "runtime/statistics-native-record-source-birth-update-getters-live-gc-and-return",
+    "runtime/statistics-two-owners-real-clock-user-cpu-cursors",
+    "runtime/statistics/ordinary-beam-original-values-stacks-and-instruction-gc",
+    "runtime/statistics/ordinary-source-real-collector-before-gc"
+  ],
+  "Passed": 6,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/statistics-two-owners-real-clock-user-cpu-cursors",
+      "Status": "Passed",
+      "Milliseconds": 1225
+    },
+    {
+      "Name": "mfa/erlang:statistics/1",
+      "Status": "Passed",
+      "Milliseconds": 1737
+    },
+    {
+      "Name": "runtime/statistics/ordinary-source-real-collector-before-gc",
+      "Status": "Passed",
+      "Milliseconds": 244
+    },
+    {
+      "Name": "runtime/statistics/ordinary-beam-original-values-stacks-and-instruction-gc",
+      "Status": "Passed",
+      "Milliseconds": 654
+    },
+    {
+      "Name": "runtime/statistics-canonical-source-fun-real-entry-environment-birth-and-gc",
+      "Status": "Passed",
+      "Milliseconds": 406
+    },
+    {
+      "Name": "runtime/statistics-native-record-source-birth-update-getters-live-gc-and-return",
+      "Status": "Passed",
+      "Milliseconds": 338
+    }
+  ]
+}

@@ -17,6 +17,8 @@ internal static class QueueCoreReverseEntryHostChecks
                 (Count: QueueCoreReverseEntryHostNames.AtBoundary, Committed: 0),
                 (Count: QueueCoreReverseEntryHostNames.AfterBoundary, Committed: QueueCoreReverseEntryHostNames.FirstCommittedCells),
                 (Count: QueueCoreReverseEntryHostNames.AfterFirstTrap, Committed: QueueCoreReverseEntryHostNames.FirstCommittedCells),
+                (Count: QueueCoreReverseEntryHostNames.FormerTrap, Committed: QueueCoreReverseEntryHostNames.FirstCommittedCells),
+                (Count: QueueCoreReverseEntryHostNames.AtSecondTrap, Committed: QueueCoreReverseEntryHostNames.FirstCommittedCells),
                 (Count: QueueCoreReverseEntryHostNames.AfterSecondTrap, Committed: QueueCoreReverseEntryHostNames.SecondCommittedCells)
             })
             {

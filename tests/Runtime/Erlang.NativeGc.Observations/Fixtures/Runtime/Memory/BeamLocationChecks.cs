@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
+using System.Text;
 
 namespace Erlang.Tests;
 
@@ -11,10 +12,27 @@ internal static class BeamLocationChecks
 
     internal static async Task Run()
     {
+        await Check(Location(BeamLocationNames.FileA, BeamLocationNames.LineA));
+        Type recipe = Core.GetType(BeamLocationNames.RecipeType, true)!;
+        Term decoded = (Term)CallStatic(
+            recipe,
+            BeamLocationNames.DecodeMethod,
+            BeamLocationNames.UnicodeFile,
+            BeamLocationNames.LineA
+        )!;
+        Term equal = Location(BeamLocationNames.UnicodeFile, BeamLocationNames.LineA);
+        Require(decoded.Equals(equal));
+        Require(CallStatic(recipe, BeamLocationNames.FindMethod, decoded) is not null);
+        Require(CallStatic(recipe, BeamLocationNames.FindMethod, equal) is null);
+        await Check(decoded);
+    }
+
+    private static async Task Check(Term a)
+    {
         await using var runtime = OwnedGuestRuntimeFactory.Create();
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
         await using var other = new RuntimeNodeFoundationHostActor(runtime);
-        Term a = Location(BeamLocationNames.FileA, BeamLocationNames.LineA), b = Location(BeamLocationNames.FileB, BeamLocationNames.LineB);
+        Term b = Location(BeamLocationNames.FileB, BeamLocationNames.LineB);
         Term? foreign = null;
         IDisposable? foreignFrame = null;
         try
@@ -204,7 +222,7 @@ internal static class BeamLocationChecks
     }
 
     private static Term Location(string file, int line) => Term.List(
-        Term.Tuple(Term.A(BeamLocationNames.FileAtom), Cons.From(file.Select(character => Term.I(character)))),
+        Term.Tuple(Term.A(BeamLocationNames.FileAtom), Cons.From(file.EnumerateRunes().Select(character => Term.I(character.Value)))),
         Term.Tuple(Term.A(BeamLocationNames.LineAtom), Term.I(line))
     );
 

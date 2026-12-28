@@ -26,7 +26,7 @@ public sealed partial class Mailbox
     internal Action<Term, Term?>? MessageAdmitted { get; set; }
     internal Action<Term, Term?, MailboxPublicationScope>? MessageAdmittedSnapshot { get; set; }
     internal Action<int>? QueueLengthChanged { get; init; }
-    internal Action<Term, SequenceTraceToken?, bool>? TraceReceived { get; set; }
+    internal Action<Term, SequenceTraceToken?, bool, long>? TraceReceived { get; set; }
     internal Action? ReceiveTimedOut { get; init; }
     internal Action<bool>? WaitingStateChanged { get; init; }
 
@@ -86,6 +86,22 @@ public sealed partial class Mailbox
         ThrowIfHalted();
         cancellation.ThrowIfCancellationRequested();
         await completion;
+    }
+
+    internal long FragmentCapacityWords()
+    {
+        lock (gate)
+        {
+            // Detached off-heap messages do not contribute to process_info.
+            // An on-heap frame already shares the process slab capacity.
+            if (MessageQueuePlacementMode == ProcessMessageQueueDataMode.OffHeap) return 0;
+            long words = 0;
+            foreach (var message in messages)
+                if (message.Custody593?.RecipientFragment is { OwnsHeap: true } fragment)
+                    words += fragment.CapacityWords;
+
+            return words;
+        }
     }
 
     public int Count
@@ -177,6 +193,7 @@ public sealed partial class Mailbox
                     Custody593: custody593
                 ));
             custody593?.Publish();
+            if (Owner is not null && Owner.Equals(from)) maybeSelfSignals = true;
             mutationRevision++;
             if (priority)
             {
@@ -696,6 +713,7 @@ public sealed partial class Mailbox
         bool timeoutResolved = resolveTimeout is null;
         bool firstBatch = true;
         bool previousConflict = false;
+        bool beam = receiveAdmission?.IsBeam == true;
         LinkedListNode<Entry>? resumeAfter = null;
         long resumeRevision = 0;
         while (true)
@@ -722,6 +740,7 @@ public sealed partial class Mailbox
             bool retry;
             T? selected = null;
             Entry received = default;
+            long receivedRevision = 0;
             IDisposable? receivedOperation593 = null;
             LinkedListNode<Entry>? node;
             long revision;
@@ -731,14 +750,15 @@ public sealed partial class Mailbox
             {
                 ValidateReceiveMarkerPriority(markerSelection);
                 retry = pending != 0;
-                node = retry ? null : resumeAfter is not null && resumeRevision == precedenceRevision && IsAdmitted(resumeAfter)
+                long currentRevision = beam ? receiveMarkerPriorityRevision : precedenceRevision;
+                node = retry ? null : resumeAfter is not null && resumeRevision == currentRevision && IsAdmitted(resumeAfter)
                     ? resumeAfter.Next : ReceiveMarkerStart(markerSelection);
                 revision = precedenceRevision;
                 capturedPulse = pulseRevision;
                 capturedTail = messages.Last;
                 signal = changed.Task;
             }
-            resumeAfter = null;
+            if (!beam) resumeAfter = null;
             while (node is not null)
             {
                 Entry candidate;
@@ -798,7 +818,9 @@ public sealed partial class Mailbox
                         if (match is not null)
                         {
                             selected = match;
-                            received = candidate;
+                            // The selector may have reset tracing while evaluating this very message.
+                            received = node.Value;
+                            receivedRevision = sequenceResetRevision;
                             operation593 ??= candidate.Custody593?.BorrowOperation();
                             RemoveNode(node);
                             receivedOperation593 = operation593;
@@ -806,10 +828,18 @@ public sealed partial class Mailbox
                             transferredRegisters = true;
                             break;
                         }
+                        // Removing a process-info signal must not make a BEAM
+                        // receive rerun guards on a previously rejected prefix.
+                        // Priority insertion can still put a new match first.
+                        if (beam)
+                        {
+                            resumeAfter = node;
+                            resumeRevision = receiveMarkerPriorityRevision;
+                        }
                         if (ReferenceEquals(node, capturedTail))
                         {
                             resumeAfter = node;
-                            resumeRevision = revision;
+                            if (!beam) resumeRevision = revision;
                             node = null;
                         }
                         else
@@ -832,6 +862,7 @@ public sealed partial class Mailbox
                         primary593
                     );
                 }
+                if (receiveAdmission is not null) await receiveAdmission.ChargeBeamSkip();
             }
             if (selected is null)
             {
@@ -840,7 +871,7 @@ public sealed partial class Mailbox
                     ValidateReceiveMarkerPriority(markerSelection);
                     previousConflict = revision != precedenceRevision || capturedPulse != pulseRevision || pending != 0;
                     retry |= previousConflict || !ReferenceEquals(capturedTail, messages.Last) || !ReferenceEquals(signal, changed.Task);
-                    if (previousConflict)
+                    if (previousConflict && !beam)
                         resumeAfter = null;
                     signal = changed.Task;
                 }
@@ -859,7 +890,12 @@ public sealed partial class Mailbox
                         traceToken = reception.Token;
                         preserveTrace = reception.Preserve;
                     }
-                    TraceReceived?.Invoke(received.Value, traceToken, preserveTrace);
+                    TraceReceived?.Invoke(
+                        received.Value,
+                        traceToken,
+                        preserveTrace,
+                        receivedRevision
+                    );
 
                     return selected;
                 }
@@ -931,7 +967,10 @@ public sealed partial class Mailbox
         mutationRevision++;
         precedenceRevision++;
         if (ordinary)
+        {
             admittedCount--;
+            if (fetchedMessages != 0) fetchedMessages--;
+        }
         if (ReferenceEquals(node, lastPriority))
             lastPriority = node.Previous;
         messages.Remove(node);

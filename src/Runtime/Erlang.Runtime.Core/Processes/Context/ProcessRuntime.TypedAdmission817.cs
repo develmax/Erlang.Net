@@ -30,6 +30,8 @@ public sealed partial class ProcessRuntime
                     admission.Request.Keys,
                     admission.Request.Singleton
                 );
+                if (admission.Request.Keys.Any(key => key.ForcesSignal))
+                    admission.Owner.ChargeProcessInfoSignal();
                 PublishProcessInfoReply601(admission.Request, admission.Owner.Self);
             }
 

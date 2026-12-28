@@ -2,15 +2,17 @@ namespace Erlang;
 
 internal sealed partial class PersistentArenaAccounting
 {
-    private readonly Dictionary<nint, (PersistentAllocationKind Kind, long Bytes)> owned434 = new();
+    private readonly Dictionary<nint, (PersistentAllocationKind Kind, long Bytes, NativeBlockCarrier? Carrier)> owned434 = new();
 
     internal AllocatorBlockWindow[] CaptureWindow434()
     {
-        lock (gate) return owned434.Values.Select(block => new AllocatorBlockWindow(
-            block.Kind == PersistentAllocationKind.Pair ? AllocatorBackendNames.Literal : AllocatorBackendNames.LongLived,
-            block.Kind == PersistentAllocationKind.Pair ? AllocatorGatherNames.LiteralType : AllocatorGatherNames.PersistentType,
+        lock (gate) return owned434.Select(pair => new AllocatorBlockWindow(
+            pair.Value.Kind == PersistentAllocationKind.Pair ? AllocatorBackendNames.Literal : AllocatorBackendNames.LongLived,
+            pair.Value.Kind == PersistentAllocationKind.Pair ? AllocatorGatherNames.LiteralType : AllocatorGatherNames.PersistentType,
             Term.A(AllocatorGatherNames.System),
-            checked((ulong)block.Bytes)
+            checked((ulong)pair.Value.Bytes),
+            pair.Value.Carrier,
+            pair.Value.Carrier?.Offset(pair.Key) ?? 0
         )).ToArray();
     }
 }

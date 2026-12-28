@@ -44,7 +44,7 @@ internal static class PrimFileWindowsInfo
         return 0;
     }
 
-    private static bool NameSurrogate(string path)
+    internal static bool NameSurrogate(string path)
     {
         using var handle = PrimFileWindowsNative.Open(
             path,
@@ -107,28 +107,13 @@ internal static class PrimFileWindowsInfo
             if (handle.IsInvalid) return PrimFileWindowsErrors.Last(error);
             if (follow && link)
             {
-                uint required = PrimFileWindowsNative.FinalPath(
-                    handle,
-                    null,
-                    0,
-                    0
-                );
-                error = Marshal.GetLastPInvokeError();
-                if (required == 0) return PrimFileWindowsErrors.Last(error);
-                var resolved = new char[checked((int)required)];
-                uint actual = PrimFileWindowsNative.FinalPath(
-                    handle,
-                    resolved,
-                    required,
-                    0
-                );
-                error = Marshal.GetLastPInvokeError();
-                if (actual == 0 || actual >= required) return PrimFileWindowsErrors.Last(error);
+                if (!PrimFileReadLink.Resolve(handle, out var resolved, out error))
+                    return PrimFileWindowsErrors.Last(error);
                 // Match actual followed handle path, then query that target without
                 // following another link. The source does the same recursion.
                 handle.Dispose();
 
-                return Read(new string(resolved, 0, (int)actual), false, cancellation);
+                return Read(resolved, false, cancellation);
             }
             _ = PrimFileWindowsNative.Information(handle, out info);
             write = Epoch(info.Write);

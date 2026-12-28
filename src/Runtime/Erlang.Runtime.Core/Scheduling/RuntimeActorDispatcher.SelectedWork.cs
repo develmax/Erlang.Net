@@ -8,6 +8,7 @@ internal sealed partial class RuntimeActorDispatcher
         selection.Acquire(node.Value);
         lane.Auxiliary420.Remove(node);
         lane.AuxiliaryRunning420 = true;
+        lane.PortTaskRunning = node.Value.IsPortTask;
         DriverAuxiliarySelected422(lane, true);
         WallTimeBecameActive(lane);
         selection.WallTimeStarted = true;
@@ -31,9 +32,18 @@ internal sealed partial class RuntimeActorDispatcher
         }
         finally
         {
-            if (selection.Auxiliary is not null) lane.AuxiliaryRunning420 = false;
+            if (selection.Auxiliary is not null)
+            {
+                lane.PortTaskRunning = false;
+                lane.AuxiliaryRunning420 = false;
+            }
             if (selection.Scheduler is { } scheduler)
             {
+                if (!RetainsReductionTurn(scheduler))
+                {
+                    scheduler.Owner.CommitNormalReductions();
+                    scheduler.CompleteReductionObservation();
+                }
                 scheduler.Running = false;
                 lane.Running = null;
                 if (!selection.ExecutionConsumed)

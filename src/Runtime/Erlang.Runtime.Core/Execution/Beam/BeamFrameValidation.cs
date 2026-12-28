@@ -381,6 +381,21 @@ internal static class BeamFrameValidation
                 case BeamLinkNames.Label:
                 case BeamLinkNames.Line:
                     continue;
+                case BeamLinkNames.Move when instruction.Operands[0].Kind == BeamOperandParameters.Atom
+                    && instruction.Operands[1].Kind == BeamOperandParameters.X
+                    && instruction.Operands[1].Value == 0:
+                    // OTP may materialize the exception reason after a join from
+                    // both sides of a trim. Only X0 changes. Keep every frame's
+                    // own root checks and require a direct no-return import.
+                    while (pc < function.EndInstructionIndex && code.Instructions[pc].Definition.Name == BeamLinkNames.Line)
+                        pc++;
+                    if (pc >= function.EndInstructionIndex)
+                        return false;
+                    BeamInstruction call = code.Instructions[pc];
+
+                    return call.Definition.Name == BeamOnLoadNames.ExternalLast
+                        && call.Operands[0].Value == 1
+                        && BeamNoReturnAnalysis.Import(code, (int)call.Operands[1].Value);
                 case BeamOnLoadNames.BadMatch:
                 case BeamGeneralOpcodeNames.CaseEnd:
                 case BeamGeneralOpcodeNames.IfEnd:
@@ -1306,6 +1321,19 @@ internal static class BeamFrameValidation
                     Write(operands[2]);
                     break;
                 case BeamLinkNames.PutTuple:
+                    if ((state.RawX & Bit(BeamTryParameters.SavedTraceRegister)) != 0
+                        && BeamExceptionProjection.Match(code, function, state.Pc) is { } projection)
+                    {
+                        var sourceClass = BeamExceptionProjection.Source(BeamTryParameters.CaughtClassRegister);
+                        Read(sourceClass);
+                        Read(BeamExceptionProjection.Source(BeamTryParameters.ReasonRegister));
+                        Read(BeamExceptionProjection.Source(BeamTryParameters.SavedTraceRegister), transport: true);
+                        Write(projection.ClassTarget, validClass: Class(sourceClass));
+                        Write(projection.ReasonTarget);
+                        Write(projection.TraceTarget, raw: true);
+                        Enqueue(projection.Next, state);
+                        continue;
+                    }
                     foreach (BeamOperand operand in operands.Skip(BeamLinkParameters.TupleListPrefixOperands))
                         Read(operand);
                     Write(operands[0]);

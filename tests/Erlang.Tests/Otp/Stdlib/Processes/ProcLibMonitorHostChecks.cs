@@ -7,6 +7,8 @@ public static class ProcLibMonitorHostChecks
 {
     public static async Task Run()
     {
+        await ProcLibOptionStackChecks.Run();
+        await ProcLibExitStackChecks.Run();
         await Scenario(ProcLibStartupWaitHostNames.Ack, false);
         await Scenario(ProcLibStartupWaitHostNames.Nack, false);
         await Scenario(ProcLibStartupWaitHostNames.Down, true);

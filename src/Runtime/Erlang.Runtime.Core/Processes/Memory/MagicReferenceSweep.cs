@@ -11,6 +11,7 @@ internal sealed class MagicReferenceSweep(
 )
 {
     internal int RegularCount { get; init; } = alive.Length;
+    internal IReadOnlyList<NativeOffheapHeader> Survivors => alive;
 
     internal void Commit576() => owner.CommitMagicChains(
         dead,

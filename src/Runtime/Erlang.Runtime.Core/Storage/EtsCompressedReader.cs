@@ -8,7 +8,12 @@ internal static class EtsCompressedReader
         cancellation.ThrowIfCancellationRequested();
         if (state.DecodedBytes < sizeof(int) * 4 || state.NodeCount < 1 || state.DecodedBytes > Array.MaxLength) throw Invalid();
         byte[] plain = new byte[state.DecodedBytes];
-        using (var packed = new MemoryStream(state.Encoded, false))
+        using (var packed = new MemoryStream(
+            state.Encoded,
+            state.EncodedOffset,
+            state.EncodedLength,
+            false
+        ))
         using (var decoder = new BrotliStream(packed, CompressionMode.Decompress))
         {
             int offset = 0;

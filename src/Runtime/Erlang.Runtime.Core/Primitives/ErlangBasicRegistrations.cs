@@ -91,7 +91,26 @@ internal static class ErlangBasicRegistrations
                 2,
                 async (context, arguments) =>
             {
+                // A managed continuation invokes the canonical BIF directly.
+                // BEAM instructions have their own dispatch accounting.
+                int cost = 0;
+                if (context.ManagedStackWords > 0 && arguments[0] is Pid pid && context.Runtime.IsCurrentLocal(pid))
+                {
+                    cost = 1;
+                    if (!pid.Equals(context.Self) && context.Runtime.IsAlive(pid))
+                    {
+                        // OTP 29.2.1 erts_send_message charges only above the first full block.
+                        const ulong wordsPerReduction = 64;
+                        ulong words = DebugSharingSize.Flat(context.Runtime, arguments[1]);
+                        ulong literals = context.ManagedSendObserver?.Invoke(arguments[1]) ?? 0;
+                        words -= Math.Min(words, literals);
+                        if (words > wordsPerReduction)
+                            cost += (int)Math.Min(words / wordsPerReduction, (ulong)DebugInternalNames.NativeContextReductions);
+                    }
+                }
                 await ErlangOperatorValues.TrySendAsync(context, arguments[0], arguments[1]);
+                if (cost != 0)
+                    await context.ChargeAsync(cost);
 
                 return arguments[1];
             }
@@ -130,7 +149,7 @@ internal static class ErlangBasicRegistrations
             ErlangModuleNames.Module,
             ErlangBasicBifNames.Apply,
             ErlangApplySourceLocation.FunctionApplyArity,
-            ErlangApplyFunctionDispatch.Invoke
+            ErlangApplyFunctionDispatch.Instance.Invoke
         );
     }
 }

@@ -5,7 +5,7 @@ using static Erlang.Tests.LinearConstructionNames;
 
 namespace Erlang.Tests;
 
-internal static class LinearConstructionChecks
+internal static partial class LinearConstructionChecks
 {
     private const BindingFlags Members = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
 

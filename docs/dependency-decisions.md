@@ -1,5 +1,47 @@
 # Dependency and compatibility decisions
 
+The [PR 175 file-server checks](validation/part-2748/ci-windows/README.md) load the original net_kernel image for dflag_unicode_io/1 and admit its declared crypto dependency only for that image. The probe starts no crypto services. Rebuild Erlang.Runtime and Erlang.Terms together for the internal inline payload accessor. No new production package is required.
+
+[Part 2748](validation/part-2748/README.md) uses the Apache-2.0 OTP 29.2.1 sources, headers and original compiler images for the generated C# bodies, Core Erlang, SOFS, random state, file behaviours and process reference cases. See [generation inputs](validation/part-2748/direct-otp/README.md), [cerl attribution](validation/part-2748/cerl/README.md), [tree and clause sources](validation/part-2748/core-utilities/README.md) and [SOFS sources](validation/part-2748/sofs/README.md). Existing .NET file and timer facilities supply host operations. OTP specifies the device protocol, read-ahead, cancellation and ownership rules. System.Random cannot reproduce the exported Erlang generator state. Stream compression alone lacks the zlib reset and controlling-process contracts. The implementations use the selected runtime and its managed libraries. Native OTP tools only generate and compare test data. The pending code probe uses a guaranteed failing path and executes no initializer.
+
+[Part 2747](validation/part-2747/README.md) uses the Apache-2.0 OTP 29.2.1 sources for erl_tracer, seq_trace, scheduler, proc_lib, kernel_refc and lists alongside the ERTS process, scheduling and allocation code. The reference installation and suite sources remain external validation inputs. The managed runtime uses the existing VM, tracing, term storage and native owner interfaces. The [allocation profiler](validation/part-2747/collections/README.md) is a separate validation executable. No profiler dependency enters the runtime. The [manifest audit](validation/part-2747/admission/README.md) records source changes and preserves the historical byte checks.
+
+[PR 175 integration](validation/merge-pr-175/README.md) uses the repository’s existing .NET scheduler strategies, inline compiler, Roslyn integration and embedding examples from main. The runtime continues to enforce the selected backend policy. The replay scripts use Python and PowerShell standard libraries. This integration adds no third-party runtime or package dependency. The repository code remains under Apache-2.0.
+
+[Part 2746](validation/part-2746/README.md) uses the Apache-2.0 OTP 29.2.1 stdlib sources for sets, dict, gb_trees, gb_sets, array, calendar, digraph and digraph_utils, the ERTS hash table implementation and the Windows time conversion routines as references. Generic CLR containers hide the exposed Erlang representations, equality rules, insertion order, callback order and ETS ownership. The C# implementations use existing Erlang terms, module selection, registered primitives and .NET time-zone support. The BEAM line-table recipes and guarded literal lookup reuse the runtime's process heap and identity checks. The reference suites run from the pinned checkout during validation. No new third-party runtime dependency was added.
+
+[Part 2745](validation/part-2745/README.md) uses OTP 29.2.1 lib/stdlib/src/gen.erl, maps.erl, lib/kernel/src/kernel_refc.erl, sys_core_fold.erl and the ERTS Windows loader as behavioral references. Generic actor frameworks cannot supply the existing PID, alias, monitor and term identities. The implementations reuse those facilities, the BEAM source table and .NET encodings and Windows diagnostics. The upstream Apache-2.0 suite sources are extracted from the pinned Git tag only for comparisons. No new third-party runtime package or embedded OTP helper is required by the strict probes. For queue.erl the existing reviewed guest registration preserves term identity. A separate CLR queue would not retain the exposed Erlang tuple and list edges. The validation uses erts_debug:same/2 and the existing .NET sampling tools.
+
+[Part 2744](validation/part-2744/README.md) reuses ProcessRuntime's process-table gate, CancellationToken and the existing staged mailbox graph. The .NET 10 BCL provides cancellation, JSON, file hashing and ordinal comparisons. An independent queue or actor framework cannot atomically order sends with this runtime's process removal. The inventory joins the existing Erlang.Tool source reader, BEAM reader and live registries. OTP's code, beam_lib and erlang modules supply the separate reference capture. The checker uses the Python standard library. No new runtime packages or redistributed third-party code.
+
+[Part 2743](validation/part-2743/README.md) reuses the Part 2742 .NET 10 probe design and OTP escript without adding packages or license obligations.
+
+[Part 2742](validation/part-2742/README.md) uses the existing disposal and target recheck path without new packages or licensing changes.
+
+[Part 2741](validation/part-2741/README.md) uses the existing runtime and OTP escript for validation without new dependencies.
+
+[Part 2740](validation/part-2740/README.md) uses the existing .NET runtime and reflection for validation only. No new dependencies were introduced.
+
+[Part 2739](validation/part-2739/README.md) uses standard thread-local storage and existing .NET collections. Temporary stopwatch probes are excluded from production builds.
+
+[Part 2738](validation/part-2738/README.md) plans packed offsets with managed index storage and reuses existing native slabs and allocation APIs.
+
+[Part 2737](validation/part-2737/README.md) uses the existing allocator and collection gate for cross-slab compaction without new dependencies.
+
+[Part 2736](validation/part-2736/README.md) uses the existing test host and process memory counters without adding dependencies.
+
+[Part 2735](validation/part-2735/README.md) uses existing cell buffers, bounded initial collection capacities and packed destination reservations. No new dependency is required.
+
+[Part 2734](validation/part-2734/README.md) uses existing native slabs and GCHandle ownership with no additional dependencies.
+
+[Part 2733](validation/part-2733/README.md) reuses the existing process slabs and OTP 29.2.1 oracle. No new dependencies.
+
+[Part 2732](validation/part-2732/README.md) uses the existing process heap, .NET collections and installed OTP 29.2.1 tools. No new packages or imported OTP source.
+
+[Part 2731](validation/part-2731/README.md) reuses the existing Apache-2.0 process collector, BEAM interpreter and NIF loader. Windows drive-relative resolution uses System.IO.Path.GetFullPath in the existing .NET runtime. No additional package or third-party implementation was imported. The installed OTP 29.2.1 distribution served as the comparison oracle.
+
+The explicit proplists BEAM probe supplies the pinned sets image and maps provider. Both are existing dependencies. The managed orddict path reuses lists:ukeysort/2 and the runtime callback machinery. The managed base64 codec has no external dependencies. See [Part 2701](validation/part-2701/README.md).
+
 ## Embedded C# expressions
 
 The inline project references the SDK Roslyn assemblies and the existing Erlang parser and evaluator. The existing Interop generator expects module-level functions and List inputs. The new emitter instead accepts inline expressions and typed IEnumerable inputs. No new third-party dependency or license. Editor providers use the existing VS Code and Visual Studio SDKs.

@@ -38,10 +38,18 @@ internal static class BinarySearchCooperativeHostChecks
                 if (function == BinaryModuleNames.CompilePattern)
                 {
                     int remaining = (int)NativeResourceLifetimeAccess.Property(context, BinaryWorkloadNames.Remaining);
-                    Require(remaining > 0 && remaining <= BinaryWorkloadNames.MaximumPrelude);
-                    for (int i = 1; i < remaining; i++) await context.ReduceAsync();
+                    // Use the independently pinned OTP budget. Cross the old
+                    // boundary without yielding, then enter compilation with
+                    // exactly the final reduction of the same normal turn.
+                    long consumed = (long)NativeResourceLifetimeAccess.Property(context, BinaryWorkloadNames.Cumulative);
+                    Require(remaining + consumed == BinaryWorkloadNames.ContextReds);
+                    Require(remaining > BinaryWorkloadNames.HalfSlice);
+                    for (int i = BinaryWorkloadNames.HalfSlice; i < remaining; i++) await context.ReduceAsync();
+                    Require((int)NativeResourceLifetimeAccess.Property(context, BinaryWorkloadNames.Remaining) == BinaryWorkloadNames.HalfSlice);
+                    for (int i = 1; i < BinaryWorkloadNames.HalfSlice; i++) await context.ReduceAsync();
                     Require((int)NativeResourceLifetimeAccess.Property(context, BinaryWorkloadNames.Remaining) == 1);
                     prelude = (long)NativeResourceLifetimeAccess.Property(context, BinaryWorkloadNames.Cumulative);
+                    Require(prelude == BinaryWorkloadNames.ContextReds - 1);
                 }
                 Task<Term> operation;
                 SynchronizationContext? previous = SynchronizationContext.Current;
@@ -62,6 +70,12 @@ internal static class BinarySearchCooperativeHostChecks
                 entered.TrySetResult(operation);
 
                 return await operation;
+            }
+            catch (Exception failure)
+            {
+                // Surface a prelude failure directly to the observer.
+                entered.TrySetException(failure);
+                throw;
             }
             finally
             {

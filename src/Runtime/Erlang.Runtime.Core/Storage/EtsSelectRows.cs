@@ -2,33 +2,6 @@ namespace Erlang;
 
 internal static class EtsSelectRows
 {
-    internal static TupleTerm[] Order(TupleTerm[] rows, long keyPosition, CancellationToken cancellation)
-    {
-        var scratch = new TupleTerm[rows.Length];
-        for (long width = 1; width < rows.Length; width *= 2)
-        {
-            for (long start = 0; start < rows.Length; start += width * 2)
-            {
-                int left = (int)start;
-                int middle = (int)Math.Min(start + width, rows.Length);
-                int right = middle;
-                int end = (int)Math.Min(start + width * 2, rows.Length);
-                for (int output = left; output < end; output++)
-                {
-                    cancellation.ThrowIfCancellationRequested();
-                    bool takeLeft = left < middle && (right >= end || TermOrder.Compare(
-                        EtsCorePlanner.Key(rows[left], keyPosition),
-                        EtsCorePlanner.Key(rows[right], keyPosition)
-                    ) <= 0);
-                    scratch[output] = rows[takeLeft ? left++ : right++];
-                }
-            }
-            (rows, scratch) = (scratch, rows);
-        }
-
-        return rows;
-    }
-
     internal static TupleTerm[] Materialize(RuntimeEtsReadLease?[] leases, CancellationToken cancellation)
     {
         var result = new TupleTerm[leases.Length];

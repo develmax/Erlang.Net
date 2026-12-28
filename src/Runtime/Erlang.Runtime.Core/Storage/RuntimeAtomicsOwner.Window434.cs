@@ -11,7 +11,9 @@ internal sealed partial class RuntimeAtomicsOwner
             AllocatorBackendNames.Standard,
             AllocatorGatherNames.AtomicsType,
             Term.A(AllocatorGatherNames.System),
-            array.AllocatedBytes
+            array.AllocatedBytes,
+            array.Carrier434,
+            array.CarrierOffset434
         )).ToArray();
     }
 }

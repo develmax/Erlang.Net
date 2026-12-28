@@ -1,0 +1,732 @@
+{
+  "Partial": true,
+  "SelectedCount": 120,
+  "TotalCount": 10746,
+  "Blocks": [],
+  "ExactCases": [
+    "host_proc_lib_gen_initial_call_translation",
+    "host_proc_lib_monitored_startup_retains_reference_and_requeues_real_down_at_tail",
+    "host_proc_lib_queued_startup_reply_precedes_invalid_timeout",
+    "host_proc_lib_stop_bare_runtime_ack_consumed",
+    "mfa/erlang:spawn_opt/2",
+    "mfa/erlang:spawn_opt/3",
+    "mfa/erlang:spawn_opt/4",
+    "mfa/erlang:spawn_opt/5",
+    "mfa/proc_lib:format/1",
+    "mfa/proc_lib:format/2",
+    "mfa/proc_lib:format/3",
+    "mfa/proc_lib:get_label/1",
+    "mfa/proc_lib:hibernate/3",
+    "mfa/proc_lib:init_ack/1",
+    "mfa/proc_lib:init_ack/2",
+    "mfa/proc_lib:init_fail/2",
+    "mfa/proc_lib:init_fail/3",
+    "mfa/proc_lib:init_p/3",
+    "mfa/proc_lib:init_p/5",
+    "mfa/proc_lib:initial_call/1",
+    "mfa/proc_lib:report_cb/2",
+    "mfa/proc_lib:set_label/1",
+    "mfa/proc_lib:spawn/1",
+    "mfa/proc_lib:spawn/2",
+    "mfa/proc_lib:spawn/3",
+    "mfa/proc_lib:spawn/4",
+    "mfa/proc_lib:spawn_link/1",
+    "mfa/proc_lib:spawn_link/2",
+    "mfa/proc_lib:spawn_link/3",
+    "mfa/proc_lib:spawn_link/4",
+    "mfa/proc_lib:spawn_opt/2",
+    "mfa/proc_lib:spawn_opt/3",
+    "mfa/proc_lib:spawn_opt/4",
+    "mfa/proc_lib:spawn_opt/5",
+    "mfa/proc_lib:start/3",
+    "mfa/proc_lib:start/4",
+    "mfa/proc_lib:start/5",
+    "mfa/proc_lib:start_link/3",
+    "mfa/proc_lib:start_link/4",
+    "mfa/proc_lib:start_link/5",
+    "mfa/proc_lib:start_monitor/3",
+    "mfa/proc_lib:start_monitor/4",
+    "mfa/proc_lib:start_monitor/5",
+    "mfa/proc_lib:stop/1",
+    "mfa/proc_lib:stop/3",
+    "mfa/proc_lib:translate_initial_call/1",
+    "mfa/proc_lib:wake_up/3",
+    "oracle/compiled-module/erlang-spawn-option-arity-one-child-error",
+    "oracle/compiled-module/erlang-spawn-option-badopt-cause",
+    "oracle/compiled-module/erlang-spawn-option-call-2",
+    "oracle/compiled-module/erlang-spawn-option-call-3",
+    "oracle/compiled-module/erlang-spawn-option-call-4",
+    "oracle/compiled-module/erlang-spawn-option-call-5",
+    "oracle/compiled-module/erlang-spawn-option-invalid-options-23",
+    "oracle/compiled-module/erlang-spawn-option-invalid-options-24",
+    "oracle/compiled-module/erlang-spawn-option-invalid-options-25",
+    "oracle/compiled-module/erlang-spawn-option-invalid-options-26",
+    "oracle/compiled-module/erlang-spawn-option-invalid-options-27",
+    "oracle/compiled-module/erlang-spawn-option-invalid-options-28",
+    "oracle/compiled-module/erlang-spawn-option-invalid-options-29",
+    "oracle/compiled-module/erlang-spawn-option-invalid-options-30",
+    "oracle/compiled-module/erlang-spawn-option-invalid-options-31",
+    "oracle/compiled-module/erlang-spawn-option-invalid-options-32",
+    "oracle/compiled-module/erlang-spawn-option-invalid-options-33",
+    "oracle/compiled-module/erlang-spawn-option-invalid-types-34",
+    "oracle/compiled-module/erlang-spawn-option-invalid-types-35",
+    "oracle/compiled-module/erlang-spawn-option-invalid-types-36",
+    "oracle/compiled-module/erlang-spawn-option-invalid-types-37",
+    "oracle/compiled-module/erlang-spawn-option-invalid-types-38",
+    "oracle/compiled-module/erlang-spawn-option-invalid-types-39",
+    "oracle/compiled-module/erlang-spawn-option-invalid-types-40",
+    "oracle/compiled-module/erlang-spawn-option-link-4",
+    "oracle/compiled-module/erlang-spawn-option-link-5",
+    "oracle/compiled-module/erlang-spawn-option-link-6",
+    "oracle/compiled-module/erlang-spawn-option-link-7",
+    "oracle/compiled-module/erlang-spawn-option-link-8",
+    "oracle/compiled-module/erlang-spawn-option-link-9",
+    "oracle/compiled-module/erlang-spawn-option-link-and-monitor",
+    "oracle/compiled-module/erlang-spawn-option-monitor-alias-demonitor",
+    "oracle/compiled-module/erlang-spawn-option-monitor-alias-explicit_unalias",
+    "oracle/compiled-module/erlang-spawn-option-monitor-alias-reply_demonitor",
+    "oracle/compiled-module/erlang-spawn-option-monitor-custom-tag",
+    "oracle/compiled-module/erlang-spawn-option-monitor-default-13",
+    "oracle/compiled-module/erlang-spawn-option-monitor-default-14",
+    "oracle/compiled-module/erlang-spawn-option-monitor-default-15",
+    "oracle/compiled-module/erlang-spawn-option-monitor-default-16",
+    "oracle/compiled-module/erlang-spawn-option-monitor-default-17",
+    "oracle/compiled-module/erlang-spawn-option-remote-fun-arity-rejected",
+    "oracle/compiled-module/erlang-spawn-option-remote-link-monitor-mfa",
+    "oracle/compiled-module/erlang-spawn-option-remote-monitor-fun",
+    "oracle/compiled-module/erlang-spawn-option-remote-tuple-callback",
+    "oracle/compiled-module/erlang-spawn-option-tuple-callback",
+    "oracle/compiled-module/erlang-spawn-option-tuple-callback-self-node",
+    "oracle/compiled-module/erlang-spawn-request-call-1",
+    "oracle/compiled-module/erlang-spawn-request-call-2",
+    "oracle/compiled-module/erlang-spawn-request-call-3",
+    "oracle/compiled-module/erlang-spawn-request-call-4",
+    "oracle/compiled-module/erlang-spawn-request-call-5",
+    "proc-lib-node-captured-spawn",
+    "proc-lib-node-captured-spawn-link",
+    "proc-lib-node-captured-spawn-opt",
+    "proc_lib lifecycle/logger parses all source fixtures",
+    "proc_lib pretty printer source contracts",
+    "proc_lib report awaits its actual extended callback",
+    "proc_lib report primitives match original OTP",
+    "proc_lib structured reports satisfy source invariants and retain raw observations",
+    "proc_lib unicode continuation handles deep empty prefixes",
+    "runtime/connected-proc-lib-node-spawnfun",
+    "runtime/connected-proc-lib-node-spawnlinkfun",
+    "runtime/connected-proc-lib-node-spawnlinkmfa",
+    "runtime/connected-proc-lib-node-spawnmfa",
+    "runtime/connected-proc-lib-node-spawnoptfun",
+    "runtime/connected-proc-lib-node-spawnoptmfa",
+    "runtime/library391/original-proc-lib-owned-pid-complete-stack",
+    "runtime/library391/original-proc-lib-whole-state-independent-terms",
+    "runtime/spawn-request-abandon-owner-identity-death-order-and-resource-failure",
+    "runtime/spawn-resource540/malformed-async-errors-before-host-refusal",
+    "runtime/spawn-resource540/public-invalid-options-error-metadata",
+    "runtime/spawn-resource540/scalar-map-sticky-and-explicit-bounds",
+    "runtime/spawn-resource541/whole-protocol-reference-law-negative-controls"
+  ],
+  "Passed": 120,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/spawn-resource540/scalar-map-sticky-and-explicit-bounds",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "runtime/spawn-resource540/malformed-async-errors-before-host-refusal",
+      "Status": "Passed",
+      "Milliseconds": 424
+    },
+    {
+      "Name": "runtime/spawn-resource540/public-invalid-options-error-metadata",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "runtime/spawn-resource541/whole-protocol-reference-law-negative-controls",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "runtime/library391/original-proc-lib-whole-state-independent-terms",
+      "Status": "Passed",
+      "Milliseconds": 9151
+    },
+    {
+      "Name": "runtime/library391/original-proc-lib-owned-pid-complete-stack",
+      "Status": "Passed",
+      "Milliseconds": 1224
+    },
+    {
+      "Name": "proc-lib-node-captured-spawn",
+      "Status": "Passed",
+      "Milliseconds": 3981
+    },
+    {
+      "Name": "proc-lib-node-captured-spawn-link",
+      "Status": "Passed",
+      "Milliseconds": 424
+    },
+    {
+      "Name": "proc-lib-node-captured-spawn-opt",
+      "Status": "Passed",
+      "Milliseconds": 294
+    },
+    {
+      "Name": "proc_lib lifecycle/logger parses all source fixtures",
+      "Status": "Passed",
+      "Milliseconds": 229
+    },
+    {
+      "Name": "proc_lib structured reports satisfy source invariants and retain raw observations",
+      "Status": "Passed",
+      "Milliseconds": 3616
+    },
+    {
+      "Name": "proc_lib report primitives match original OTP",
+      "Status": "Passed",
+      "Milliseconds": 1688
+    },
+    {
+      "Name": "proc_lib pretty printer source contracts",
+      "Status": "Passed",
+      "Milliseconds": 2444
+    },
+    {
+      "Name": "proc_lib report awaits its actual extended callback",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "proc_lib unicode continuation handles deep empty prefixes",
+      "Status": "Passed",
+      "Milliseconds": 140
+    },
+    {
+      "Name": "runtime/spawn-request-abandon-owner-identity-death-order-and-resource-failure",
+      "Status": "Passed",
+      "Milliseconds": 160
+    },
+    {
+      "Name": "host_proc_lib_stop_bare_runtime_ack_consumed",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "host_proc_lib_monitored_startup_retains_reference_and_requeues_real_down_at_tail",
+      "Status": "Passed",
+      "Milliseconds": 337
+    },
+    {
+      "Name": "host_proc_lib_queued_startup_reply_precedes_invalid_timeout",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "host_proc_lib_gen_initial_call_translation",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "runtime/connected-proc-lib-node-spawnfun",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "runtime/connected-proc-lib-node-spawnmfa",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "runtime/connected-proc-lib-node-spawnlinkfun",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "runtime/connected-proc-lib-node-spawnlinkmfa",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "runtime/connected-proc-lib-node-spawnoptfun",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "runtime/connected-proc-lib-node-spawnoptmfa",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "mfa/erlang:spawn_opt/2",
+      "Status": "Passed",
+      "Milliseconds": 344
+    },
+    {
+      "Name": "mfa/erlang:spawn_opt/3",
+      "Status": "Passed",
+      "Milliseconds": 136
+    },
+    {
+      "Name": "mfa/erlang:spawn_opt/4",
+      "Status": "Passed",
+      "Milliseconds": 239
+    },
+    {
+      "Name": "mfa/erlang:spawn_opt/5",
+      "Status": "Passed",
+      "Milliseconds": 153
+    },
+    {
+      "Name": "mfa/proc_lib:format/1",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "mfa/proc_lib:format/2",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "mfa/proc_lib:format/3",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "mfa/proc_lib:get_label/1",
+      "Status": "Passed",
+      "Milliseconds": 291
+    },
+    {
+      "Name": "mfa/proc_lib:hibernate/3",
+      "Status": "Passed",
+      "Milliseconds": 317
+    },
+    {
+      "Name": "mfa/proc_lib:init_ack/1",
+      "Status": "Passed",
+      "Milliseconds": 132
+    },
+    {
+      "Name": "mfa/proc_lib:init_ack/2",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "mfa/proc_lib:init_fail/2",
+      "Status": "Passed",
+      "Milliseconds": 203
+    },
+    {
+      "Name": "mfa/proc_lib:init_fail/3",
+      "Status": "Passed",
+      "Milliseconds": 235
+    },
+    {
+      "Name": "mfa/proc_lib:init_p/3",
+      "Status": "Passed",
+      "Milliseconds": 203
+    },
+    {
+      "Name": "mfa/proc_lib:init_p/5",
+      "Status": "Passed",
+      "Milliseconds": 192
+    },
+    {
+      "Name": "mfa/proc_lib:initial_call/1",
+      "Status": "Passed",
+      "Milliseconds": 199
+    },
+    {
+      "Name": "mfa/proc_lib:report_cb/2",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "mfa/proc_lib:set_label/1",
+      "Status": "Passed",
+      "Milliseconds": 249
+    },
+    {
+      "Name": "mfa/proc_lib:spawn/1",
+      "Status": "Passed",
+      "Milliseconds": 182
+    },
+    {
+      "Name": "mfa/proc_lib:spawn/2",
+      "Status": "Passed",
+      "Milliseconds": 112
+    },
+    {
+      "Name": "mfa/proc_lib:spawn/3",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "mfa/proc_lib:spawn/4",
+      "Status": "Passed",
+      "Milliseconds": 125
+    },
+    {
+      "Name": "mfa/proc_lib:spawn_link/1",
+      "Status": "Passed",
+      "Milliseconds": 170
+    },
+    {
+      "Name": "mfa/proc_lib:spawn_link/2",
+      "Status": "Passed",
+      "Milliseconds": 119
+    },
+    {
+      "Name": "mfa/proc_lib:spawn_link/3",
+      "Status": "Passed",
+      "Milliseconds": 164
+    },
+    {
+      "Name": "mfa/proc_lib:spawn_link/4",
+      "Status": "Passed",
+      "Milliseconds": 221
+    },
+    {
+      "Name": "mfa/proc_lib:spawn_opt/2",
+      "Status": "Passed",
+      "Milliseconds": 226
+    },
+    {
+      "Name": "mfa/proc_lib:spawn_opt/3",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "mfa/proc_lib:spawn_opt/4",
+      "Status": "Passed",
+      "Milliseconds": 254
+    },
+    {
+      "Name": "mfa/proc_lib:spawn_opt/5",
+      "Status": "Passed",
+      "Milliseconds": 226
+    },
+    {
+      "Name": "mfa/proc_lib:start/3",
+      "Status": "Passed",
+      "Milliseconds": 203
+    },
+    {
+      "Name": "mfa/proc_lib:start/4",
+      "Status": "Passed",
+      "Milliseconds": 193
+    },
+    {
+      "Name": "mfa/proc_lib:start/5",
+      "Status": "Passed",
+      "Milliseconds": 154
+    },
+    {
+      "Name": "mfa/proc_lib:start_link/3",
+      "Status": "Passed",
+      "Milliseconds": 171
+    },
+    {
+      "Name": "mfa/proc_lib:start_link/4",
+      "Status": "Passed",
+      "Milliseconds": 152
+    },
+    {
+      "Name": "mfa/proc_lib:start_link/5",
+      "Status": "Passed",
+      "Milliseconds": 154
+    },
+    {
+      "Name": "mfa/proc_lib:start_monitor/3",
+      "Status": "Passed",
+      "Milliseconds": 252
+    },
+    {
+      "Name": "mfa/proc_lib:start_monitor/4",
+      "Status": "Passed",
+      "Milliseconds": 126
+    },
+    {
+      "Name": "mfa/proc_lib:start_monitor/5",
+      "Status": "Passed",
+      "Milliseconds": 285
+    },
+    {
+      "Name": "mfa/proc_lib:stop/1",
+      "Status": "Passed",
+      "Milliseconds": 321
+    },
+    {
+      "Name": "mfa/proc_lib:stop/3",
+      "Status": "Passed",
+      "Milliseconds": 299
+    },
+    {
+      "Name": "mfa/proc_lib:translate_initial_call/1",
+      "Status": "Passed",
+      "Milliseconds": 277
+    },
+    {
+      "Name": "mfa/proc_lib:wake_up/3",
+      "Status": "Passed",
+      "Milliseconds": 170
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-call-2",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-call-3",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-call-4",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-call-5",
+      "Status": "Passed",
+      "Milliseconds": 94
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-link-4",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-link-5",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-link-6",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-link-7",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-link-8",
+      "Status": "Passed",
+      "Milliseconds": 240
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-link-9",
+      "Status": "Passed",
+      "Milliseconds": 138
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-tuple-callback",
+      "Status": "Passed",
+      "Milliseconds": 168
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-tuple-callback-self-node",
+      "Status": "Passed",
+      "Milliseconds": 151
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-arity-one-child-error",
+      "Status": "Passed",
+      "Milliseconds": 180
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-monitor-default-13",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-monitor-default-14",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-monitor-default-15",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-monitor-default-16",
+      "Status": "Passed",
+      "Milliseconds": 139
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-monitor-default-17",
+      "Status": "Passed",
+      "Milliseconds": 150
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-monitor-custom-tag",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-link-and-monitor",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-monitor-alias-explicit_unalias",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-monitor-alias-demonitor",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-monitor-alias-reply_demonitor",
+      "Status": "Passed",
+      "Milliseconds": 248
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-options-23",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-options-24",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-options-25",
+      "Status": "Passed",
+      "Milliseconds": 132
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-options-26",
+      "Status": "Passed",
+      "Milliseconds": 175
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-options-27",
+      "Status": "Passed",
+      "Milliseconds": 166
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-options-28",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-options-29",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-options-30",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-options-31",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-options-32",
+      "Status": "Passed",
+      "Milliseconds": 147
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-options-33",
+      "Status": "Passed",
+      "Milliseconds": 139
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-types-34",
+      "Status": "Passed",
+      "Milliseconds": 142
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-types-35",
+      "Status": "Passed",
+      "Milliseconds": 222
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-types-36",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-types-37",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-types-38",
+      "Status": "Passed",
+      "Milliseconds": 113
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-types-39",
+      "Status": "Passed",
+      "Milliseconds": 205
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-invalid-types-40",
+      "Status": "Passed",
+      "Milliseconds": 162
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-badopt-cause",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-remote-monitor-fun",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-remote-link-monitor-mfa",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-remote-tuple-callback",
+      "Status": "Passed",
+      "Milliseconds": 108
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-option-remote-fun-arity-rejected",
+      "Status": "Passed",
+      "Milliseconds": 127
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-call-1",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-call-2",
+      "Status": "Passed",
+      "Milliseconds": 123
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-call-3",
+      "Status": "Passed",
+      "Milliseconds": 171
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-call-4",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-spawn-request-call-5",
+      "Status": "Passed",
+      "Milliseconds": 144
+    }
+  ]
+}

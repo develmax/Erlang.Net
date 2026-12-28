@@ -1,31 +1,9 @@
-# Part 2702 verification
+Two independent branches used Part 2702. The managed OTP record follows. The [parallel main record](main.md) covers the embedding work and its own checks.
 
-Windows x64, .NET SDK 10.0.400, Debug, 2026-12-24. See the [guide](../../../examples/Embedding).
+# Part 2702 — Harness deadline and negative controls
 
-## Repository and standalone builds
+Windows x64 with OTP 29.2.1. [The initial retry](initial-retry.json) preserves the partial report with the machine-specific exception stack removed. All four public and upstream DETS groups passed after the official provider metadata was supplied. The BEAM Jaro case hit the outer harness timeout at 15,489 ms. The previous 15 s default was shorter than the worker's 30 s result deadline. The harness now uses the actor budget plus the existing setup and cleanup allowance. Worker reply, monitor and actor deadlines are unchanged.
 
-Ran `dotnet msbuild examples/Embedding/Verify.proj -m:1` from the repository root. Repeated with only the project files, Program.cs files and Verify.proj copied to a new temporary directory outside the checkout, preserving the sample folders. Set the environment variable `ErlangNetRoot` to the checkout and ran `dotnet msbuild Verify.proj -m:1` there. Both runs returned the same six results.
+The Release test project rebuilt without warnings or errors. [Both Jaro checks](jaro.json) passed under the updated harness. The BEAM observation of 9,038 ms also fits the old outer budget. This run confirms correctness on these samples, not stress reliability. Use --case with both exact test names in the JSON to repeat. The broader run began on the previous build and is not acceptance evidence for this change.
 
-```text
-PASS InlineList printed 4, 16
-PASS PartialMethod printed 20
-PASS ExplicitProcess printed 3
-PASS AutomaticProcess printed Sum = 12, same process = True
-PASS DirectExpression printed 42
-PASS DirectReceive printed Hello World
-```
-
-The checks also verified the runtime assembly was absent for the first two and present for the remaining four. `dotnet sln Erlang.Net.slnx list` listed all six.
-
-## Existing projects
-
-1. Created a fresh external directory and ran `dotnet new console -n Demo -f net10.0 --no-restore --no-update-check` and `dotnet new classlib -n Rules -f net10.0 --no-restore --no-update-check`. The CLI could not save its template cache in the sandbox but created both projects.
-2. Added the guide's inline import and Program.cs item to Demo and used InlineList as its program. Ran `dotnet build Demo -m:1` and `dotnet run --project Demo --no-build`. Output was `4, 16`.
-3. Added only the inline import to Rules. Replaced Class1.cs with the PartialMethod using directive and public calculator class. Ran `dotnet add Demo reference Rules`, appended `Console.WriteLine(Calculator.SumEvenSquares(numbers));` to Demo and repeated the build and run. Both builds had zero warnings and errors. Output was `4, 16` followed by `20`.
-
-## Failure checks
-
-- `dotnet msbuild examples/Embedding/Verify.proj -m:1 -p:ErlangPreprocessEnabled=false` failed with the expected preprocessing diagnostic.
-- Copied the DirectReceive output files except Erlang.Runtime.dll into an isolated folder. Running `dotnet DirectReceive.dll` there produced a FileNotFoundException naming Erlang.Runtime.
-
-No interactive IDE, full solution build, non-Windows or OTP parity run was performed in this part.
+[Negative control](control.escript) takes the Part 2701 snapshot directory and an empty output directory. It replaces a float key with an integer and duplicates one pair, then recomputes the capture hash. Replay the resulting directory with --contracts. [Mismatch extract](negative.json) contains the expected two failing backend groups, four differing results and no other failures. Original reference inputs are unchanged.

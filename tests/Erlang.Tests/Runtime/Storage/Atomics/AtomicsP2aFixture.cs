@@ -20,7 +20,7 @@ internal sealed class AtomicsP2aFixture
         // when a reflection/schema check fails after native allocation.
     }
 
-    private void Ensure()
+    internal void Ensure(ulong length = 1)
     {
         if (array is not null) return;
         owner = Property(Runtime, Owner);
@@ -28,7 +28,7 @@ internal sealed class AtomicsP2aFixture
         array = Call(
             owner,
             Create,
-            1UL,
+            length,
             true
         )!;
         Call(

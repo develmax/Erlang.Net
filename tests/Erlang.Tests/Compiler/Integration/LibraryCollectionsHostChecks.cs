@@ -52,6 +52,16 @@ internal static class LibraryCollectionsHostChecks
             }
             Require(refused);
         }
+        // orddict supports explicit managed selection. Its original BEAM
+        // image still requires lists to be selected with it.
+        Require(!runtime.Modules.IsModuleLoaded(OrderedDictionary));
+        var selection = new RuntimeLibrarySelection([RuntimeModuleSelection.Managed(OrderedDictionary)]);
+        await using (var managed = await ProcessRuntime.CreateAsync(selection))
+        {
+            var selected = managed.LibrarySelection.Modules.Single(item => item.Module == OrderedDictionary);
+            Require(selected.Backend == RuntimeModuleBackend.Managed && managed.Modules.IsModuleLoaded(OrderedDictionary));
+        }
+
         bool missing = false;
         try
         {

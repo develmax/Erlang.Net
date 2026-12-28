@@ -161,7 +161,7 @@ internal sealed partial class NativeDriverPortRegistry : IErlDriverPortHost, IEr
             {
                 byte[] packet = NativeDistributionInput.Copy(output);
                 row.InputBytes = checked(row.InputBytes + packet.LongLength);
-                runtime.Statistics.RecordInputBytes(packet.LongLength);
+                runtime.RecordInputBytes(packet.LongLength);
                 binding.Accept(packet);
 
                 return;
@@ -169,7 +169,7 @@ internal sealed partial class NativeDriverPortRegistry : IErlDriverPortHost, IEr
             long count = checked(output.Header.LongLength + (output.Kind == ErlDriverOutputKind.Vector
                 ? output.Segments!.Sum(segment => segment.LongLength) : output.Body.LongLength));
             row.InputBytes = checked(row.InputBytes + count);
-            runtime.Statistics.RecordInputBytes(count);
+            runtime.RecordInputBytes(count);
             foreach (Term data in NativeDriverPortOutput.Data(row, output)) Deliver(row, data);
         }
     }

@@ -16,5 +16,7 @@ public enum ReferenceResourceKind
     TraceSession425,
     NativeResource524,
     PrimFile,
-    PrimBuffer
+    PrimBuffer,
+    ManagedRegex,
+    Zlib
 }

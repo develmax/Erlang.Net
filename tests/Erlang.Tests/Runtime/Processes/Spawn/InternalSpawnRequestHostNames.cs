@@ -11,7 +11,6 @@ internal static class InternalSpawnRequestHostNames
     internal const string StatusTest = "HOST/internal-spawn429-status-and-owner";
     internal const string AbandonTest = "HOST/internal-spawn429-real-abandon-ack-and-child";
     internal const string OwnerTest = "HOST/internal-spawn429-real-linked-owner-death";
-    internal const string Requests = "spawnRequests";
     internal static readonly TimeSpan Deadline = TimeSpan.FromSeconds(10);
     internal const BindingFlags Flags = BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
 }

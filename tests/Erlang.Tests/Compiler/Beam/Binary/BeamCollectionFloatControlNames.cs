@@ -5,6 +5,7 @@ internal static class BeamCollectionFloatControlNames
     internal const byte FloatMove = 96;
     internal const byte FloatConvert = 97;
     internal const byte FloatMultiply = 100;
+    internal const byte FloatDivide = 101;
     internal const byte FloatRegister = 0x27;
     internal const byte Call = 4;
     internal const byte ExternalCall = 7;
@@ -21,5 +22,13 @@ internal static class BeamCollectionFloatControlNames
     internal const string NativeFresh = Prefix + "native-call-reinitialize";
     internal const string Heap = Prefix + "heap-retains";
     internal const string Uninitialized = Prefix + "uninitialized-refused";
+    internal const string Rounding = Prefix + "fconv-nearest-even-both-signs";
+    internal const string Overflow = Prefix + "fconv-largest-finite-and-overflow";
+    internal const string Ratio = Prefix + "fconv-scheduler-ratio";
+    internal const int PrecisionBits = 53;
+    internal const int OverflowExponent = 1024;
+    internal const int SchedulerExponent = 120;
+    internal const int SchedulerNumeratorOffset = 19;
+    internal const int SchedulerDenominatorOffset = 17;
     internal static readonly TimeSpan Deadline = TimeSpan.FromSeconds(10);
 }

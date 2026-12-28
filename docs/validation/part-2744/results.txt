@@ -1,0 +1,267 @@
+# Pre-fix excerpt. Part 2743. 12 rounds at depth 128.
+OTP verified on_heap 12 128 36 2560
+verified off_heap 12 128 36 2560
+managed Sender published 105 messages after DOWN
+Expected normal, got {'DOWN',#Ref<nonode@nohost.5.0>,process,<nonode@nohost.5.0>,{clr_error,[73,110,118,97,108,105,100,79,112,101,114,97,116,105,111,110,69,120,99,101,112,116,105,111,110]}}
+
+# 2744 on rebuilt Release
+OTP verified on_heap 60 32 180 3200
+verified off_heap 60 32 180 3200
+managed verified on_heap 60 32 180 2261
+verified off_heap 60 32 180 2257
+OTP verified on_heap 300 64 900 32000
+verified off_heap 300 64 900 32000
+managed verified on_heap 300 64 900 22529
+verified off_heap 300 64 900 22595
+OTP verified on_heap 12 512 36 10240
+verified off_heap 12 512 36 10240
+managed verified on_heap 12 512 36 7174
+verified off_heap 12 512 36 7172
+OTP verified on_heap 30 1 90 50
+verified off_heap 30 1 90 50
+managed verified on_heap 30 1 90 30
+verified off_heap 30 1 90 30
+
+# 2743 on rebuilt Release
+OTP verified on_heap 16 128 32
+verified off_heap 16 128 32
+managed verified on_heap 16 128 32
+verified off_heap 16 128 32
+
+# 2742 on rebuilt Release
+OTP verified on_heap 16 128 11 5
+verified off_heap 16 128 11 5
+managed verified on_heap 16 128 11 5
+verified off_heap 16 128 11 5
+
+# 2741 on rebuilt Release
+on_heap initial=1 queued=4098
+midway=2049
+after=1
+verified on_heap 16 128 32 killed
+off_heap initial=1 queued=4098
+midway=2049
+after=1
+verified off_heap 16 128 32 killed
+
+# 2738 on rebuilt Release
+minor-short 931 in-place
+minor-exact 932 promoted
+free 299871 858 857 0 1599312 799656 799656 68067328 68214784
+mixed 274940 858 857 214 1599312 600208 999104 68153344 68476928
+pinned 199914 858 857 858 1599312 0 1599312 68018176 68042752
+
+# 2735roots on rebuilt Release
+on_heap {18,19,20,21,22,23,{24,[25]}}
+on_heap {9002,9003,9004,9005,9006,9007,{9008,[9009]}}
+off_heap {18,19,20,21,22,23,{24,[25]}}
+off_heap {9002,9003,9004,9005,9006,9007,{9008,[9009]}}
+
+# 2735 on rebuilt Release
+465 true killed
+465 false normal
+466 true normal
+466 false normal
+467 true normal
+467 false normal
+477 true normal
+477 false normal
+478 true normal
+478 false normal
+minor 605 true killed
+minor 605 false normal
+minor 606 true normal
+minor 606 false normal
+minor 607 true normal
+minor 607 false normal
+minor 698 true normal
+minor 698 false normal
+minor 699 true normal
+minor 699 false normal
+
+# 2734 on rebuilt Release
+28 40
+28 40
+28 40
+32 moves, promotion, old-space retirement, scoped borrow, shared child, packed hole, released buffers, pinned header, 1024 cross-slab aliases and stale view passed
+
+# 2733 on rebuilt Release
+0 major 0 [0,0,4185,3,3]
+0 minor 1 [12,3,4185,0,0]
+0 minor 2 [12,3,4185,0,0]
+0 minor 0 [0,0,4185,3,3]
+0 minor 1 [12,3,4185,0,0]
+0 minor 2 [12,3,4185,0,0]
+0 major 0 [0,0,4185,0,0]
+1 major 0 [0,0,4185,5,5]
+1 minor 1 [12,5,4185,0,0]
+1 minor 2 [12,5,4185,0,0]
+1 minor 0 [0,0,4185,5,5]
+1 minor 1 [12,5,4185,0,0]
+1 minor 2 [12,5,4185,0,0]
+1 major 0 [0,0,4185,0,0]
+10 major 0 [0,0,4185,23,23]
+10 minor 1 [51,23,4185,0,0]
+10 minor 2 [51,23,4185,0,0]
+10 minor 0 [0,0,4185,23,23]
+10 minor 1 [51,23,4185,0,0]
+10 minor 2 [51,23,4185,0,0]
+10 major 0 [0,0,4185,0,0]
+100 major 0 [0,0,4185,203,203]
+100 minor 1 [376,203,4185,0,0]
+100 minor 2 [376,203,4185,0,0]
+100 minor 0 [0,0,4185,203,203]
+100 minor 1 [376,203,4185,0,0]
+100 minor 2 [376,203,4185,0,0]
+100 major 0 [0,0,4185,0,0]
+
+# 2732compound on rebuilt Release
+erlang 1 233 [{heap_size,12},{total_heap_size,12},{stack_size,1}] {heap_size,233}
+erlang 1 610 [{heap_size,12},{total_heap_size,12},{stack_size,1}] {heap_size,610}
+erlang 120 233 [{heap_size,250},{total_heap_size,250},{stack_size,1}] {heap_size,376}
+erlang 120 610 [{heap_size,250},{total_heap_size,250},{stack_size,1}] {heap_size,610}
+erlang 180 233 [{heap_size,370},{total_heap_size,370},{stack_size,1}] {heap_size,376}
+erlang 180 610 [{heap_size,370},{total_heap_size,370},{stack_size,1}] {heap_size,610}
+erlang 183 233 [{heap_size,376},{total_heap_size,376},{stack_size,1}] {heap_size,376}
+erlang 183 610 [{heap_size,376},{total_heap_size,376},{stack_size,1}] {heap_size,610}
+proc_lib 1 233 [{heap_size,18},{total_heap_size,18},{stack_size,1}] {heap_size,233}
+proc_lib 1 610 [{heap_size,18},{total_heap_size,18},{stack_size,1}] {heap_size,610}
+proc_lib 120 233 [{heap_size,256},{total_heap_size,256},{stack_size,1}] {heap_size,376}
+proc_lib 120 610 [{heap_size,256},{total_heap_size,256},{stack_size,1}] {heap_size,610}
+proc_lib 180 233 [{heap_size,376},{total_heap_size,376},{stack_size,1}] {heap_size,376}
+proc_lib 180 610 [{heap_size,376},{total_heap_size,376},{stack_size,1}] {heap_size,610}
+proc_lib 183 233 [{heap_size,382},{total_heap_size,382},{stack_size,1}] {heap_size,610}
+proc_lib 183 610 [{heap_size,382},{total_heap_size,382},{stack_size,1}] {heap_size,610}
+
+# 2732 on rebuilt Release
+wait 2 0
+nested 4 0
+caught 4 1
+guarded 4 1
+both 6 2
+recovered 2 0
+source 0
+source 1
+source 2
+source 0
+source 1
+build 65535 [{612,843,2,2},{466,466,2,2}]
+pair 65535 [{614,843,4,2},{466,466,4,2}]
+build 0 [{466,466,2,2}]
+pair 0 [{466,466,4,2}]
+
+# 2731 on rebuilt Release
+erlang spawn_opt 2 610
+erlang spawn_opt 3 610
+erlang spawn_opt 4 610
+erlang spawn_opt 5 610
+erlang spawn_request 2 610
+erlang spawn_request 3 610
+erlang spawn_request 4 610
+erlang spawn_request 5 610
+proc_lib spawn_opt 2 610
+proc_lib spawn_opt 3 610
+proc_lib spawn_opt 4 610
+proc_lib spawn_opt 5 610
+proc_lib start 5 610
+proc_lib start_link 5 610
+proc_lib start_monitor 5 610
+need 65535 300 killed
+need 65535 465 killed
+need 65535 466 killed
+need 65535 467 killed
+need 65535 608 killed
+need 65535 609 killed
+need 65535 610 killed
+need 65535 611 killed
+need 65535 612 normal
+need 65535 613 normal
+need 65535 1000 normal
+need 0 300 killed
+need 0 465 killed
+need 0 466 normal
+need 0 467 normal
+need 0 608 normal
+need 0 609 normal
+need 0 610 normal
+need 0 611 normal
+need 0 612 normal
+need 0 613 normal
+need 0 1000 normal
+warnings 65535 [{612,843,2},{466,466,2}]
+warnings 0 [{466,466,2}]
+
+# 2720 on rebuilt Release
+init_p 233 29 45 0
+init_p 233 29 19 0
+init_p 233 29 23 0
+init_p normal
+init_p 233 29 21 0
+init_p 233 29 21 0
+init_p 233 29 21 0
+init_p 233 29 21 0
+init_p normal
+init_p 233 29 29 0
+init_p 233 29 29 0
+init_p 233 29 53 0
+wake_up 233 27 12 0
+wake_up 233 27 12 0
+wake_up 233 27 12 0
+wake_up 233 27 12 0
+wake_up normal
+wake_up 233 27 12 0
+wake_up 233 27 12 0
+wake_up 233 27 40 0
+hibernate 233 27 13 1
+hibernate 233 27 13 1
+hibernate 233 27 13 1
+hibernate 233 27 13 1
+hibernate normal
+hibernate 233 27 13 1
+hibernate 233 27 13 1
+hibernate 233 27 42 1
+crash.escript: 28 exits, 24 reports matched
+wake_up 233 27 14 0
+init_p 233 29 43 0
+init_p 233 29 28 0
+wake_up 233 27 25 0
+wake_up 233 27 40 0
+hibernate 233 27 26 1
+hibernate 233 27 42 1
+init_p 233 29 38 0
+init_p 233 29 53 0
+wake_up 233 27 12 0
+more.escript: 10 exits, 10 reports matched
+wake_up 233 27 14 0
+wake_up 233 27 25 0
+wake_up 233 27 40 0
+hibernate 233 27 13 1
+hibernate 233 27 26 1
+hibernate 233 27 42 1
+wake_up 233 27 12 0
+wake_up 233 27 25 0
+wake_up 233 27 40 0
+hibernate 233 27 13 1
+hibernate 233 27 26 1
+hibernate 233 27 42 1
+wake_up 233 27 12 0
+wake_up 233 27 25 0
+wake_up 233 27 40 0
+hibernate 233 27 13 1
+hibernate 233 27 26 1
+hibernate 233 27 42 1
+wake_up 233 27 12 0
+wake_up 233 27 25 0
+wake_up 233 27 40 0
+hibernate 233 27 13 1
+hibernate 233 27 26 1
+hibernate 233 27 42 1
+repeat.escript: 24 exits, 24 reports matched
+
+# nif on rebuilt Release
+<<0>> badarg
+<<255,0,254>> badarg
+<<97,0>> badarg
+<<255>> load_failed
+[68,58,97,98,115,101,110,116,95,101,114,108,110,101,116,95,50,55,51,49] load_failed
+[47,97,98,115,101,110,116,95,101,114,108,110,101,116,95,50,55,51,49] load_failed

@@ -2,6 +2,9 @@ namespace Erlang;
 
 internal sealed partial class SequenceTracing
 {
+    private bool SensitiveTracee(Term? tracee)
+        => tracee is Pid pid && processes.TryGetValue(pid, out var actor) && actor.Sensitive;
+
     internal async ValueTask<PreparedSequenceTraceOutput?> PrepareOutputAsync(Term[] sourceRoots, Term? tracee = null)
     {
         runtime.AssertSequenceTracePreparation();
@@ -10,7 +13,8 @@ internal sealed partial class SequenceTracing
         {
             // PIN erl_trace.c:981 captures the system tracer ONCE per output.
             // Later global replacement does not redirect or retry this event.
-            if (Tracer() is not Pid pid || pid.Equals(tracee) || !processes.TryGetValue(pid, out recipient!)) return null;
+            if (SensitiveTracee(tracee) || Tracer() is not Pid pid || pid.Equals(tracee)
+                || !processes.TryGetValue(pid, out recipient!)) return null;
         }
         while (true)
         {
@@ -122,7 +126,7 @@ internal sealed partial class SequenceTracing
         PreparedSequenceTraceOutput? plan
     )
     {
-        if (token is null || (token.Flags & kind) == 0 || plan is null)
+        if (token is null || (token.Flags & kind) == 0 || plan is null || SensitiveTracee(tracee))
             return;
         // Captured-none/self remains suppressed and a dead captured target is
         // dropped. No global tracer lookup or notification binding occurs here.
@@ -173,7 +177,7 @@ internal sealed partial class SequenceTracing
                 Term.A(SequenceTraceNames.Message),
                 token.Label,
                 details,
-                ErlangClockState.Timestamp(false)
+                runtime.Clock.Timestamp(false)
             );
         else if ((token.Flags & SequenceTraceFlags.StrictMonotonicTimestamp) != 0)
             notification = Term.Tuple(

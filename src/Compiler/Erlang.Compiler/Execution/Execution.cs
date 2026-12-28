@@ -882,6 +882,7 @@ public static partial class Execution
             case Expr.Catch caught:
                 {
                     var scope = CompiledBindingScope.Copy(b);
+                    ctx.AdjustCatchLevel(1);
                     try
                     {
                         var result = await Evaluate(
@@ -904,11 +905,15 @@ public static partial class Execution
                             _ => Term.Tuple(Term.A(CatchResultAtoms.Exit), Term.Tuple(exception.Reason, exception.StackTraceTerm))
                         };
                     }
+                    finally
+                    {
+                        ctx.AdjustCatchLevel(-1);
+                    }
                 }
             case Expr.Try tried:
                 return await TryExpressionExecution.Evaluate(
                     tried,
-                    ctx.Runtime,
+                    ctx,
                     b,
                     (expression, scope) => Evaluate(
                         expression,
@@ -1146,6 +1151,15 @@ public static partial class Execution
                 }
             case Expr.Apply x:
                 {
+                    if (StaticApplySyntax.LowerLoadNif(x) is { } nifCall)
+                        return await Evaluate(
+                            nifCall,
+                            ctx,
+                            b,
+                            module,
+                            tail
+                        );
+
                     var fun = await Evaluate(
                         x.Function,
                         ctx,

@@ -1,0 +1,316 @@
+{
+  "Commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "Modules": [
+    {
+      "Application": "stdlib",
+      "CallbackFingerprint": "8C2D969D154CA2E0A2744BE7F6FA47CF",
+      "Callbacks": [
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 0,
+          "Name": "-del_vertex/2-fun-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 1,
+          "Name": "-del_vertex/2-fun-1-"
+        },
+        {
+          "Arity": 4,
+          "Free": 1,
+          "Index": 2,
+          "Name": "-source_vertices/1-fun-0-"
+        },
+        {
+          "Arity": 4,
+          "Free": 1,
+          "Index": 3,
+          "Name": "-sink_vertices/1-fun-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 4,
+          "Name": "-del_edges/2-fun-0-"
+        },
+        {
+          "Arity": 3,
+          "Free": 0,
+          "Index": 5,
+          "Name": "-no_edges/1-fun-0-"
+        },
+        {
+          "Arity": 3,
+          "Free": 0,
+          "Index": 6,
+          "Name": "-edges/1-fun-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 7,
+          "Name": "-queue_out_neighbours/3-fun-0-"
+        },
+        {
+          "Arity": 3,
+          "Free": 0,
+          "Index": 8,
+          "Name": "inout"
+        },
+        {
+          "Arity": 3,
+          "Free": 0,
+          "Index": 9,
+          "Name": "in"
+        },
+        {
+          "Arity": 3,
+          "Free": 0,
+          "Index": 10,
+          "Name": "out"
+        },
+        {
+          "Arity": 3,
+          "Free": 1,
+          "Index": 11,
+          "Name": "-arborescence_root/1-fun-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 12,
+          "Name": "-condensation/1-fun-1-"
+        },
+        {
+          "Arity": 5,
+          "Free": 3,
+          "Index": 13,
+          "Name": "-condensation/1-fun-2-"
+        },
+        {
+          "Arity": 5,
+          "Free": 3,
+          "Index": 14,
+          "Name": "-revpreorders/4-fun-0-",
+          "ClauseName": "-revpreorders/4-inlined-0-"
+        },
+        {
+          "Arity": 4,
+          "Free": 2,
+          "Index": 15,
+          "Name": "-subgraph/4-fun-0-"
+        },
+        {
+          "Arity": 4,
+          "Free": 2,
+          "Index": 16,
+          "Name": "-subgraph/4-fun-2-"
+        },
+        {
+          "Arity": 3,
+          "Free": 1,
+          "Index": 17,
+          "Name": "-condense/5-fun-0-"
+        },
+        {
+          "Arity": 4,
+          "Free": 2,
+          "Index": 18,
+          "Name": "-condense/5-fun-1-"
+        },
+        {
+          "Arity": 5,
+          "Free": 2,
+          "Index": 19,
+          "Name": "-condense/5-fun-2-",
+          "ClauseName": "-condense/5-inlined-0-"
+        },
+        {
+          "Arity": 3,
+          "Free": 1,
+          "Index": 20,
+          "Name": "-subgraph/4-fun-1-"
+        },
+        {
+          "Arity": 3,
+          "Free": 1,
+          "Index": 21,
+          "Name": "-condensation/1-fun-0-"
+        }
+      ],
+      "Exports": [
+        "add_edge/3",
+        "add_edge/4",
+        "add_vertex/1",
+        "add_vertex/2",
+        "add_vertex/3",
+        "arborescence_root/1",
+        "components/1",
+        "condensation/1",
+        "cyclic_strong_components/1",
+        "del_edge/2",
+        "del_edges/2",
+        "del_edges/3",
+        "del_path/3",
+        "del_vertex/2",
+        "del_vertices/2",
+        "edges/1",
+        "edges/2",
+        "edges/3",
+        "fold_vertices/3",
+        "get_cycle/2",
+        "get_path/3",
+        "get_short_cycle/2",
+        "get_short_path/3",
+        "has_edge/2",
+        "has_edge/3",
+        "has_path/3",
+        "has_vertex/2",
+        "in_degree/2",
+        "in_edges/2",
+        "in_neighbours/2",
+        "info/1",
+        "is_acyclic/1",
+        "is_arborescence/1",
+        "is_tree/1",
+        "loop_vertices/1",
+        "new/0",
+        "new/1",
+        "no_edges/1",
+        "no_vertices/1",
+        "out_degree/2",
+        "out_edges/2",
+        "out_neighbours/2",
+        "postorder/1",
+        "postorder/2",
+        "preorder/1",
+        "preorder/2",
+        "reachable/2",
+        "reachable_via_neighbours/2",
+        "reaching/2",
+        "reaching_via_neighbours/2",
+        "reverse_postorder/1",
+        "reverse_postorder/2",
+        "roots/1",
+        "sink_vertices/1",
+        "source_vertices/1",
+        "strong_components/1",
+        "subgraph/2",
+        "subgraph/3",
+        "topsort/1",
+        "vertex/2",
+        "vertex/3",
+        "vertices/1",
+        "vertices_with_labels/1"
+      ],
+      "Headers": [],
+      "Image": "src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/graph.beam",
+      "ImageSha256": "A0159FC29CF9B6EC21981CF72AACFE96E4644E6612A0EA855C317623BA514AEB",
+      "Imports": [
+        "erlang:++/2",
+        "erlang:+/2",
+        "erlang:--/2",
+        "erlang:-/2",
+        "erlang:=/=/2",
+        "erlang:=:=/2",
+        "erlang:error/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:is_map_key/2",
+        "erlang:length/1",
+        "erlang:map_get/2",
+        "erlang:map_size/1",
+        "erlang:raise/3",
+        "erlang:throw/1",
+        "lists:append/1",
+        "lists:foldl/3",
+        "lists:keysearch/3",
+        "lists:member/2",
+        "lists:reverse/1",
+        "maps:find/2",
+        "maps:fold/3",
+        "maps:keys/1",
+        "maps:remove/2",
+        "maps:to_list/1",
+        "ordsets:add_element/2",
+        "ordsets:is_element/2",
+        "queue:in/2",
+        "queue:new/0",
+        "queue:out/1",
+        "sets:add_element/2",
+        "sets:is_element/2",
+        "sets:new/0"
+      ],
+      "Module": "graph",
+      "Origin": "lib/stdlib/src/graph.erl",
+      "Sha256": "54AB6535B39F6B1AE1943AEFAF7B2BB9AF905CFCE6E31E0C866E7EB9908AD63A",
+      "Source": "src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/graph.erl",
+      "StackFile": "graph.erl"
+    },
+    {
+      "Application": "syntax_tools",
+      "CallbackFingerprint": "00016870FDE2A4BD08A2966EC97D5D43",
+      "Callbacks": [
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 0,
+          "Name": "-horizontal/1-fun-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 1,
+          "Name": "above"
+        }
+      ],
+      "Exports": [
+        "above/2",
+        "beside/2",
+        "best/3",
+        "break/1",
+        "empty/0",
+        "floating/1",
+        "floating/3",
+        "follow/2",
+        "follow/3",
+        "format/1",
+        "format/2",
+        "format/3",
+        "nest/2",
+        "null_text/1",
+        "par/1",
+        "par/2",
+        "sep/1",
+        "text/1",
+        "text_par/1",
+        "text_par/2"
+      ],
+      "Headers": [],
+      "Image": "src/Otp/Original/Development/Erlang.Otp.SyntaxTools.Beam/Otp/ebin/prettypr.beam",
+      "ImageSha256": "133EEA1ABE6D1097B464125A1AFBB910B31EB1F52D297EDA3CE510B585FEAEF9",
+      "Imports": [
+        "erlang:+/2",
+        "erlang:-/1",
+        "erlang:-/2",
+        "erlang:=:=/2",
+        "erlang:error/1",
+        "erlang:exit/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:hd/1",
+        "erlang:rem/2",
+        "erlang:throw/1",
+        "lists:reverse/1"
+      ],
+      "Module": "prettypr",
+      "Origin": "lib/syntax_tools/src/prettypr.erl",
+      "Sha256": "7A17E45DC53C38499AEF654291FA44824EEB719729858F6D312C23BBD8683145",
+      "Source": "src/Otp/Original/Development/Erlang.Otp.SyntaxTools.Beam/Otp/src/prettypr.erl",
+      "StackFile": "prettypr.erl"
+    }
+  ],
+  "Otp": "29.2.1"
+}

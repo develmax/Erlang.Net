@@ -1,0 +1,41 @@
+{
+  "source": "OTP-29.2.1:erts/emulator/test/hibernate_SUITE.erl",
+  "sourceSha256": "b3293969160589c17ac38c22506ee5514f451f462a7fbf3acad1d66cf59ff537",
+  "fixture": "7cb49ec73eac59b322e9bbf24261bb203207fd2089dcef936a7829e891622e87",
+  "assemblies": {
+    "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+    "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+    "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+    "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+    "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+    "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+    "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+  },
+  "images": {
+    "erts_debug.beam": "5719e86be4f4d86264bed95d57975c17a003842df471cd92cd7d56aadba51d28",
+    "hibernate_SUITE.beam": "571c36631cf19b82d90039555b6669c977f91f37b762a3cc0ae1acc49813dd97",
+    "io.beam": "3d6bb9fe8d202fd283376522a8f66e9d09d60d95f2a64235cb0fb4ab4b13fe23",
+    "net_kernel.beam": "17dacc9ad0eaec67f9c1fb1d82c9b9b10c950ebd3f0bb4e5d6cc23b8af0136cd"
+  },
+  "cases": [
+    {
+      "case": "min_heap_size",
+      "expected": "ok",
+      "otp": "ok",
+      "mixed": "ok"
+    }
+  ],
+  "heapWords": {
+    "otp": {
+      "output": "52da3dd1a2ba12783c5382abd5e55057931f5ea31b9d0b6bb32de9c99b0c51b1",
+      "asleep": 11,
+      "awake": 17731
+    },
+    "mixed": {
+      "output": "32906bbc9c92bcb88bd2e9c40129811f14f573615d67f6ae44a3ea6a21f0abd9",
+      "asleep": 13,
+      "awake": 17731
+    }
+  },
+  "earlierProbe": "677095f9a90e6d1450a4ebddf059153c24d30df6f4c20bdd481793c1f2a7f9cd"
+}

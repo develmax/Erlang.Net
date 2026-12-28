@@ -1,0 +1,56 @@
+{
+  "mode": "pure",
+  "otp": "29.2.1",
+  "sdk": "10.0.400",
+  "oracle": {
+    "escript.exe": "076590541b3930133e32068d8d1700ababb52b3ffaeaa206a4c4d388a79afddf",
+    "erl.exe": "3297e71a7f56a434c8aaf0ebe0d9ff0999628c853b5dcedfe5e283bfb0279798",
+    "erlc.exe": "9fbe9f7fe94654665ae3b20dc3108d7a0e91e40ee0cfb6b35459b89929232d4d"
+  },
+  "inputs": {
+    "Erlang.Beam.Format.dll": "492ac069da0e46ff991802490738011616641d1513584d48a6dcf1a37592ea61",
+    "Erlang.Otp.Stdlib.dll": "fc66d90a78897940b5d91a85b551ee759fa3f1c387d0b1a21c5f31b7289e59c5",
+    "Erlang.Runtime.dll": "114b5365e736a528e8914470e8a24566f1b408307dc6b6b6ce26f6250d9fecc9",
+    "Erlang.Serialization.dll": "6b7d7ac62bdf4fb9f0d30857fa53147888c17333b65d5dcbcb6fb221489371c3",
+    "Erlang.Terms.dll": "f9924cd511b0c619156177b39dff38c2f930443387c62efb81dc742a5210c3e8"
+  },
+  "fixtures": {
+    "rand_contract": {
+      "bytes": 180225,
+      "sha256": "0bcc12827e08539706b7d54697a43ef06511871dd93713f4fa60188b18cf877e"
+    },
+    "rand_lifetime": {
+      "bytes": 2989,
+      "sha256": "ab489d484d5e6607b98581fda8dd85e5a8e80c5eec32cb6f753b25d0d153bff8"
+    },
+    "rand_interrupt": {
+      "bytes": 145,
+      "sha256": "6fed632284d47edc24af0ca472b45ec3730ca676a1b4c1981d07f3dd5b5db11a"
+    },
+    "re_global_capture": {
+      "bytes": 22727,
+      "sha256": "98a6dcdf175fc4aae7336d4ea2ad11538040ccc740b9598415fb5caadf7823fd"
+    }
+  },
+  "routes": {
+    "Pure": {
+      "rand_contract": {
+        "bytes": 180225,
+        "sha256": "0bcc12827e08539706b7d54697a43ef06511871dd93713f4fa60188b18cf877e"
+      },
+      "rand_lifetime": {
+        "bytes": 2989,
+        "sha256": "ab489d484d5e6607b98581fda8dd85e5a8e80c5eec32cb6f753b25d0d153bff8"
+      },
+      "rand_interrupt": {
+        "bytes": 145,
+        "sha256": "6fed632284d47edc24af0ca472b45ec3730ca676a1b4c1981d07f3dd5b5db11a"
+      },
+      "re_global_capture": {
+        "bytes": 22727,
+        "sha256": "98a6dcdf175fc4aae7336d4ea2ad11538040ccc740b9598415fb5caadf7823fd"
+      }
+    }
+  },
+  "targets": "25f09a1b31bd2327b3058098e1a43c34e871256e8049894a12858926ddf6ff0c"
+}

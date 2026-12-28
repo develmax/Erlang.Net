@@ -1,0 +1,90 @@
+[gen]
+gen exports 30 imports [erlang,error_logger,global,lists,maps,proc_lib,sys]
+oracle cases 70
+rows.etf ac2b908205826720e8dff610712ca892ae0f8f94723630cd60439ccdae45b35f
+observer.etf f8441440549da81a0847d8a2f4127673241f56cda40491f666758fb5f590295d
+strict
+gen managed exports 30
+proc_lib managed exports 39
+matched 70/70
+managed
+gen managed exports 30
+proc_lib managed exports 39
+matched 431/431
+beam
+gen BEAM exports 30
+proc_lib BEAM exports 39
+matched 431/431
+
+[managed]
+Erlang.Runtime.dll 5802ca8f067165aeecb607cf844c3fb1fa21f64f9a70d00d718cfb0183e3f2b2
+Erlang.Otp.Stdlib.dll 94a439f165089ab0cbe0679675d6756d490d82ce3d6a37b49da1a937282d74e3
+Erlang.Otp.Kernel.dll 051fc3250a882154228db1d5f4a02763fa1dd30f80ef11997372948b96f6c978
+OTP 29.2.1 and managed-only runs matched in both profiles
+ok public queue sort compare badarg empty gc scheduler_wall_time microstate_accounting mailbox
+ok native queue sort compare badarg empty gc scheduler_wall_time microstate_accounting mailbox
+
+[kernel-refc]
+heap_total_stack_memory live={376,376,9,4768} drained={233,233,9,2760}
+ok oracle exports=8 callbacks=40 live=19 clients=12 kernel_SUITE:refc/1=ok
+stripped Erlang.Runtime.dll 387b1ccfa0fe9c79cd15ee9bba136198df06806a0bb72a13772e9184db800473
+stripped Erlang.Otp.Stdlib.dll dd44f38e53ecb799f5744938ed3239488a19d0326d1336d543f379a5bc6bf951
+stripped Erlang.Otp.Kernel.dll 5e3b646ccbe895391cfccc551ce282a503cd75a54a47608c816a657a79cfeba7
+heap_total_stack_memory live={233,233,4,unmeasured} drained={233,233,4,unmeasured} clr_allocated_bytes=9133312
+ok strict exports=8 callbacks=40 live=19 clients=12
+mixed Erlang.Runtime.dll 1b1789a8d19769c887e6ef234678f18bbbab64a12b74dc64da9539f880d68ee9
+mixed Erlang.Otp.Stdlib.dll 9ee62d0fbfb205fe58c68c48e96cb56c1b7949c0eb67fe0f9197455810a28b93
+mixed Erlang.Otp.Kernel.dll ec7b3e2623833837f2349232fa9ed69b38f67ab8d0d47ca896af3c02fbf52182
+heap_total_stack_memory live={233,233,4,unmeasured} drained={233,233,4,unmeasured} clr_allocated_bytes=13612528
+ok suite exports=8 callbacks=40 live=19 clients=12 kernel_SUITE:refc/1=ok
+heap_total_stack_memory live={1866,1866,3,unmeasured} drained={2099,2099,3,unmeasured} clr_allocated_bytes=102964616
+ok hybrid exports=8 callbacks=40 live=19 clients=12 kernel_SUITE:refc/1=ok
+heap_total_stack_memory live={3031,3031,3,unmeasured} drained={3264,3264,3,unmeasured} clr_allocated_bytes=124137152
+ok original exports=8 callbacks=40 live=19 clients=12 kernel_SUITE:refc/1=ok
+
+[nif]
+OTP 48070 bytes, SHA-256 1533e5e04768add0cc2ed48562f07c4ad74deb7a899753f56427df04415d7248
+AST 41/41, ETF SHA-256 1533E5E04768ADD0CC2ED48562F07C4AD74DEB7A899753F56427DF04415D7248
+generated 41/41, ETF SHA-256 1533E5E04768ADD0CC2ED48562F07C4AD74DEB7A899753F56427DF04415D7248
+BEAM 41/41, ETF SHA-256 1533E5E04768ADD0CC2ED48562F07C4AD74DEB7A899753F56427DF04415D7248
+All three ETF files equal fresh OTP output. Referenced assembly hashes unchanged.
+
+[2744]
+OTP verified on_heap 60 32 180 3200
+verified off_heap 60 32 180 3200
+managed verified on_heap 60 32 180 2260
+verified off_heap 60 32 180 2258
+OTP verified on_heap 300 64 900 32000
+verified off_heap 300 64 900 32000
+managed verified on_heap 300 64 900 22515
+verified off_heap 300 64 900 22550
+OTP verified on_heap 12 512 36 10240
+verified off_heap 12 512 36 10240
+managed verified on_heap 12 512 36 7171
+verified off_heap 12 512 36 7172
+OTP verified on_heap 30 1 90 50
+verified off_heap 30 1 90 50
+managed verified on_heap 30 1 90 30
+verified off_heap 30 1 90 30
+
+[2720]
+crash.escript: 28 exits, 24 reports matched
+more.escript: 10 exits, 10 reports matched
+repeat.escript: 24 exits, 24 reports matched
+
+[2738]
+minor-short 931 in-place
+minor-exact 932 promoted
+free 299871 858 857 0 1599312 799656 799656 68960256 68988928
+mixed 274940 858 857 214 1599312 600208 999104 68870144 69206016
+pinned 199914 858 857 858 1599312 0 1599312 69054464 69083136
+
+[early suite observation before state diagnostics]
+erts_internal:Managed gen:Managed gen_server:Managed kernel_SUITE:Beam kernel_refc:Managed lists:Managed maps:Managed proc_lib:Managed sys:Managed timer:Managed
+Unhandled exception. Erlang.ErlangException: {badmatch,true}
+
+[delayed owner cleanup, otp]
+{true,false,false}
+
+[delayed owner cleanup, clr]
+{true,false,false}

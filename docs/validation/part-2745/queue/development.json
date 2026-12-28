@@ -1,0 +1,314 @@
+{
+  "beforeSourceDiff": "b8528f9c12baa841251a8d0ff661c0958705d5656ada69c2776954135b37b604",
+  "finalSourceDiff": "0a1b3eb2c8f25ed5aae04e5f7fe3f16b76bc985462c310db39600a4c473bc922",
+  "beforeAssemblySha256": {
+    "Erlang.Beam.Format.dll": "a85bf647e101af6eae32a43713bfe3ad13996470a2d897816bef9138d6383bd7",
+    "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+    "Erlang.Compiler.dll": "50f79e5c7c3ec9c1158e3ea733a930615cfcd2a41b5089a0a05a13091f9ddcbb",
+    "Erlang.Differential.dll": "1f9238d0278f42b2678b611b692dd8024bff50cd50864dda94dd6a709bf840d4",
+    "Erlang.HaltProbe.dll": "bc6cf509bf077f28158665bac9fda5c850420e84bc3611eabdb26fd6780b4375",
+    "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+    "Erlang.NifNativeBackend.dll": "2ab30591e5bb949bd211ca125946fb6baf1a842fa5aa25bb97fea9975cd9a602",
+    "Erlang.Otp.Behaviours.dll": "ff3f3f6d853abb1466fd2d4b175ed820fe2b6a092cd406503f50ca491b11a307",
+    "Erlang.Otp.Kernel.dll": "9642dbfda0d3871d412e9f5523ac0944513606237ba9d627f086bc2f0a49952f",
+    "Erlang.Otp.Stdlib.dll": "bb1b02062427fd519add27288c645cbaa17f67cb7da8e9b66b18a55b8cbddf44",
+    "Erlang.PortProbe.dll": "c90e60d81130b05649bd84b947e53a1a05e748027530356c31700c8e5f5c843f",
+    "Erlang.Runtime.Beam.dll": "c36a48f04194bb63970c6bcc4b39934464bcf560afda09918e309e74f74ff7eb",
+    "Erlang.Runtime.Bundle.dll": "e1a85ede221f569885c3caf27e7999e40eeb2b1e72efd934d407c1edd73e64ec",
+    "Erlang.Runtime.Clr.dll": "cb920159a34274135a8d6c115010d271f3dc24a709e3d9756ff48b11c53205f7",
+    "Erlang.Runtime.dll": "89968eade5f4b3303c0cd40ff2ef5f65a7731650901b611a36471d5b5d36a66b",
+    "Erlang.Serialization.dll": "b48b1e5ea22c0405ef2fcb38c28cdb7f0738d06af7608766e6e283a211841501",
+    "Erlang.Style.dll": "faabbeaf3b7a2301e5480634207b69a59d235a25c2113cf040d12bf4c7e4ae37",
+    "Erlang.Terms.dll": "3d15c721a577d3f75667acc477b84a90d1c8f24f5652d4d13ac0cafc19109f3c",
+    "Erlang.Tests.dll": "a55f329add9b7c86f865efc98fde5ef5f197a1999cf42fca24e7a5dd9c4d00c9",
+    "Erlang.Tool.dll": "7813ba9857699abbb192cfcccda30e91d8bb3edc1e618e2df4a92288c6826711",
+    "Humanizer.dll": "0e9520cb7869a955182bd7e8ef648a1319a050a44d435ce6dff33a5eadb5f092",
+    "Microsoft.CodeAnalysis.CSharp.dll": "5315c70f62181fce90d342f0114152b518f0631eb1bbc628217aa395ba7c61ba",
+    "Microsoft.CodeAnalysis.CSharp.Workspaces.dll": "3a2ca6e36cbd85456dbf40b2f90abaee8c2bf12bf0fe906ec70bfdd8a1d62097",
+    "Microsoft.CodeAnalysis.dll": "157f9c4251433c85eece20ed7427f294c52df13a7cfa25e5c4af8b581a4d353d",
+    "Microsoft.CodeAnalysis.Workspaces.dll": "115b242e4673d8f341eb4027b3e5b850cf92d1101d4bfc7bdf136ab2fa8afd1d",
+    "System.Composition.AttributedModel.dll": "ffea10b3a34e3dc40d724129e84a94ea0fccb1e31acca5ff90daf34ea719fa8c",
+    "System.Composition.Hosting.dll": "20e4b7462fd13dc5899c47da0a1f334b54e631e9a267b015770061dddd183e9b",
+    "System.Composition.Runtime.dll": "45d7618eea953f99e5cbc92d7f7f6534b56e1db2024ad4b87adde5d09a804dac",
+    "System.Composition.TypedParts.dll": "6fc1d48c62c3362a03350693d3f7f28c72f1af2a9a06e6e0808cefdd50684ce0"
+  },
+  "beforeIdentity": {
+    "source": "{false,false,false,false,false,false}",
+    "generated": "{false,false,false,false,false,false}",
+    "beam": "{false,false,false,false,false,false}"
+  },
+  "afterIdentity": {
+    "source": "{true,true,true,true,true,true}",
+    "generated": "{true,true,true,true,true,true}",
+    "beam": "{true,true,true,true,true,true}"
+  },
+  "before": {
+    "measurements": [
+      {
+        "elements": 32,
+        "wallMs": 925.2,
+        "cpuMs": 1031.2,
+        "clrAllocatedBytes": 16275872,
+        "source": "2752F06D34C34F02D32562D8BA3A4A93A0E7BEDA85A9222C06EF2EEFD54210F3"
+      },
+      {
+        "elements": 128,
+        "wallMs": 1512.1,
+        "cpuMs": 1703.1,
+        "clrAllocatedBytes": 112581872,
+        "source": "75B4412E428F8151F6BF1638A6C518E5D486CCFE180587C4AF26B549DCFB6F81"
+      },
+      {
+        "elements": 256,
+        "wallMs": 1702.6,
+        "cpuMs": 2390.6,
+        "clrAllocatedBytes": 381823232,
+        "source": "4B8A2940484EA0F3A01F8522140364FD801F3F0DC0090C8932EA07B748A620BD"
+      },
+      {
+        "elements": 512,
+        "wallMs": 3554.9,
+        "cpuMs": 5968.8,
+        "clrAllocatedBytes": 1393533280,
+        "source": "DA0A442E7CB48C8B8FB927C32F53044626C4DD4A820299DA41D0A75961F0801A"
+      },
+      {
+        "elements": 1024,
+        "wallMs": 11062.5,
+        "cpuMs": 16515.6,
+        "clrAllocatedBytes": 5347235888,
+        "source": "505C39D7F8C3721F91FE027A2C2E5B029918D444E1C748563418E11B1A99308E"
+      }
+    ],
+    "includedSamples": 7595,
+    "topLeaves": {
+      "Erlang.ModuleLiteralRoots.Capture801": 1246,
+      "Erlang.ProcessTermFrame.PublishConstructedNode511": 859,
+      "Erlang.ProcessBinaryRegistry.Retain512": 804,
+      "Erlang.RuntimeKnownNodes.Observe": 557,
+      "Erlang.ProcessTermHeap.AllocateEncoded526": 537,
+      "Erlang.OwnedTermTransfer.Copy": 523,
+      "Erlang.ProcessTermHeap.ValidateLocalGraph": 457,
+      "Erlang.DebugDirtyCopyFrame.ReadChildren": 396,
+      "Erlang.ProcessTermHeap.Read": 321,
+      "Erlang.TupleTerm..ctor": 193,
+      "Erlang.PreparedMapGraph.Capture": 181,
+      "Erlang.ProcessTermFrame.BeginConstructionCore145": 141,
+      "Erlang.OwnedTermDetachedCopy.CopyCoreLiteral801": 132,
+      "Erlang.ProcessBinaryRegistry.RegisterLease161": 118,
+      "Erlang.ProcessTermHeap.BorrowWithLiteral801": 103,
+      "Erlang.RuntimeKnownNodes.<Observe>g__Enqueue|8_0": 100
+    }
+  },
+  "reviewedOnly": {
+    "measurements": [
+      {
+        "elements": 32,
+        "wallMs": 844.0,
+        "cpuMs": 984.4,
+        "clrAllocatedBytes": 10397816,
+        "source": "2752F06D34C34F02D32562D8BA3A4A93A0E7BEDA85A9222C06EF2EEFD54210F3"
+      },
+      {
+        "elements": 128,
+        "wallMs": 561.0,
+        "cpuMs": 625.0,
+        "clrAllocatedBytes": 27279872,
+        "source": "75B4412E428F8151F6BF1638A6C518E5D486CCFE180587C4AF26B549DCFB6F81"
+      },
+      {
+        "elements": 256,
+        "wallMs": 698.6,
+        "cpuMs": 765.6,
+        "clrAllocatedBytes": 57145640,
+        "source": "4B8A2940484EA0F3A01F8522140364FD801F3F0DC0090C8932EA07B748A620BD"
+      },
+      {
+        "elements": 512,
+        "wallMs": 956.9,
+        "cpuMs": 1406.2,
+        "clrAllocatedBytes": 141869200,
+        "source": "DA0A442E7CB48C8B8FB927C32F53044626C4DD4A820299DA41D0A75961F0801A"
+      },
+      {
+        "elements": 1024,
+        "wallMs": 1564.2,
+        "cpuMs": 2421.9,
+        "clrAllocatedBytes": 405582792,
+        "source": "505C39D7F8C3721F91FE027A2C2E5B029918D444E1C748563418E11B1A99308E"
+      }
+    ],
+    "includedSamples": 1387,
+    "topLeaves": {
+      "Erlang.Cons.get_Head": 178,
+      "Erlang.ProcessTermHeap.Read": 128,
+      "Erlang.Cons.get_Tail": 115,
+      "Erlang.ProcessTermSequence.get_Item": 96,
+      "Erlang.TupleTerm..ctor": 68,
+      "Erlang.RuntimeKnownNodes.Observe": 68,
+      "Erlang.ModuleLiteralRoots.Capture801": 67,
+      "Erlang.RuntimeKnownNodes.<Observe>g__Enqueue|8_0": 57,
+      "Erlang.ModuleRegistry.CallWithDispatch": 48,
+      "Erlang.ProcessContext+SourceExecutionScope.RestoreFlow": 35,
+      "Erlang.ProcessTermFrame.PublishConstructedNode511": 31,
+      "Erlang.DebugDirtyCopyFrame.ReadChildren": 30,
+      "Erlang.ProcessTermFrame.Reserve": 24,
+      "Erlang.ProcessTermHeap.ValidateLocalGraph": 20,
+      "Erlang.Compiler.Execution+<EvaluateCore>d__24.MoveNext": 16,
+      "Erlang.Compiler.Execution+<Evaluate>d__23.MoveNext": 16
+    }
+  },
+  "reviewedAndDiscovery": {
+    "measurements": [
+      {
+        "elements": 32,
+        "wallMs": 976.3,
+        "cpuMs": 1140.6,
+        "clrAllocatedBytes": 10125856,
+        "source": "2752F06D34C34F02D32562D8BA3A4A93A0E7BEDA85A9222C06EF2EEFD54210F3"
+      },
+      {
+        "elements": 128,
+        "wallMs": 758.9,
+        "cpuMs": 765.6,
+        "clrAllocatedBytes": 22864672,
+        "source": "75B4412E428F8151F6BF1638A6C518E5D486CCFE180587C4AF26B549DCFB6F81"
+      },
+      {
+        "elements": 256,
+        "wallMs": 537.8,
+        "cpuMs": 671.9,
+        "clrAllocatedBytes": 39940712,
+        "source": "4B8A2940484EA0F3A01F8522140364FD801F3F0DC0090C8932EA07B748A620BD"
+      },
+      {
+        "elements": 512,
+        "wallMs": 833.7,
+        "cpuMs": 1156.2,
+        "clrAllocatedBytes": 74833848,
+        "source": "DA0A442E7CB48C8B8FB927C32F53044626C4DD4A820299DA41D0A75961F0801A"
+      },
+      {
+        "elements": 1024,
+        "wallMs": 1791.1,
+        "cpuMs": 2453.1,
+        "clrAllocatedBytes": 144378024,
+        "source": "505C39D7F8C3721F91FE027A2C2E5B029918D444E1C748563418E11B1A99308E"
+      }
+    ],
+    "includedSamples": 933,
+    "topLeaves": {
+      "Erlang.TupleTerm..ctor": 110,
+      "Erlang.ModuleLiteralRoots.Capture801": 85,
+      "Erlang.ProcessTermFrame.PublishConstructedNode511": 67,
+      "Erlang.DebugDirtyCopyFrame.ReadChildren": 46,
+      "Erlang.PreparedMapGraph.Capture": 31,
+      "Erlang.ProcessTermHeap.Read": 28,
+      "Erlang.ProcessBinaryRegistry.SnapshotActiveSummary468": 27,
+      "Erlang.ProcessTermHeap.ValidateLocalGraph": 26,
+      "Erlang.ProcessTermFrame.Reserve": 25,
+      "Erlang.ProcessTermHeap.Enter": 23,
+      "Erlang.ProcessTermFrame.SetLocalGraph507": 21,
+      "Erlang.Compiler.Execution+<EvaluateCore>d__24.MoveNext": 19,
+      "Erlang.RuntimeKnownNodes.<Observe>g__Enqueue|8_0": 18,
+      "Erlang.ProcessTermConstruction..ctor": 17,
+      "Erlang.TermOrder.ComparePurposeSnapshot": 17,
+      "Erlang.ProcessBinaryRegistry.RegisterLease161": 16
+    }
+  },
+  "failedPlatform": [
+    {
+      "name": "oracle/compiled-module/queue/core/ordering",
+      "status": "Failed",
+      "milliseconds": 15205,
+      "error": [
+        "System.TimeoutException: The operation has timed out."
+      ]
+    }
+  ],
+  "separateColdRuns": {
+    "collections-maps": {
+      "name": "runtime/library390/maps-proplists-state-independent-complete-terms",
+      "status": "Failed",
+      "milliseconds": 12877,
+      "error": [
+        "System.TimeoutException: The operation has timed out."
+      ]
+    },
+    "collections-queue": {
+      "name": "oracle/compiled-module/queue/core/ordering",
+      "status": "Passed",
+      "milliseconds": 14257,
+      "error": []
+    },
+    "p62-maps": {
+      "name": "runtime/library390/maps-proplists-state-independent-complete-terms",
+      "status": "Failed",
+      "milliseconds": 11993,
+      "error": [
+        "System.TimeoutException: The operation has timed out."
+      ]
+    },
+    "p62-queue": {
+      "name": "oracle/compiled-module/queue/core/ordering",
+      "status": "Passed",
+      "milliseconds": 14796,
+      "error": []
+    },
+    "p63-maps": {
+      "name": "runtime/library390/maps-proplists-state-independent-complete-terms",
+      "status": "Failed",
+      "milliseconds": 11197,
+      "error": [
+        "System.TimeoutException: The operation has timed out."
+      ]
+    },
+    "p63-queue": {
+      "name": "oracle/compiled-module/queue/core/ordering",
+      "status": "Passed",
+      "milliseconds": 17297,
+      "error": []
+    }
+  },
+  "profiledSourceDiff": "df60f80fe995fad5b35c713be0469aa3f71d9367e4efd234d9e0950d82afde04",
+  "preLoaderCorrection": {
+    "measurements": [
+      {
+        "elements": 32,
+        "wallMs": 751.2,
+        "cpuMs": 843.8,
+        "clrAllocatedBytes": 10088264,
+        "source": "2752F06D34C34F02D32562D8BA3A4A93A0E7BEDA85A9222C06EF2EEFD54210F3"
+      },
+      {
+        "elements": 128,
+        "wallMs": 155.8,
+        "cpuMs": 156.2,
+        "clrAllocatedBytes": 22865288,
+        "source": "75B4412E428F8151F6BF1638A6C518E5D486CCFE180587C4AF26B549DCFB6F81"
+      },
+      {
+        "elements": 256,
+        "wallMs": 337.9,
+        "cpuMs": 359.4,
+        "clrAllocatedBytes": 39939088,
+        "source": "4B8A2940484EA0F3A01F8522140364FD801F3F0DC0090C8932EA07B748A620BD"
+      },
+      {
+        "elements": 512,
+        "wallMs": 654.9,
+        "cpuMs": 750.0,
+        "clrAllocatedBytes": 74716000,
+        "source": "DA0A442E7CB48C8B8FB927C32F53044626C4DD4A820299DA41D0A75961F0801A"
+      },
+      {
+        "elements": 1024,
+        "wallMs": 1061.7,
+        "cpuMs": 1468.8,
+        "clrAllocatedBytes": 144384184,
+        "source": "505C39D7F8C3721F91FE027A2C2E5B029918D444E1C748563418E11B1A99308E"
+      }
+    ],
+    "selectedReportSha256": "54535a99e14d502fdffcd6615ad214a92cebda6c7d0cf83afb5d2de3ddd6600d"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "targets": "25f09a1b31bd2327b3058098e1a43c34e871256e8049894a12858926ddf6ff0c",
+  "fixtures": {
+    "digraph_contract.etf": {
+      "bytes": 80587,
+      "sha256": "626e270e80d760193b43815f607b72df0a5cfe9167faac15a87f0ccae3edf864"
+    },
+    "ets_traversal_order.etf": {
+      "bytes": 33663,
+      "sha256": "4cfe3a0ac89beca6438ff2790be7c7360b6c1d30eebc6960bda0cb16dcf7e213"
+    }
+  },
+  "inputs": {
+    "Erlang.Beam.Format.dll": "221ec5d3d945a7459a8cb024734fb49865fa064921f2a1fe8e5951ba098da01c",
+    "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+    "Erlang.Otp.Kernel.dll": "b18b15954bccea9582015b8b89b9175a70f773847ce0d5eab6f7233a3ec76fcb",
+    "Erlang.Otp.Stdlib.dll": "58d7a7aef91caeccb7b30c1d339f6cf76a39658f2419a6388af2a8c14b9004af",
+    "Erlang.Runtime.dll": "4fa74b6b8585d471cae952a089737260f87fdef1a5fa9100659d046f9fdc3a81",
+    "Erlang.Serialization.dll": "dba1e23527f207f4e465ecb43c89e360594cd6edfc11bf51a8966afa2e11c998",
+    "Erlang.Terms.dll": "3363440c2fd66e420754570c75b5f98b11aa21fa6110cdfefee75920c09a5069"
+  },
+  "observed": {
+    "bytes": 80587,
+    "sha256": "626e270e80d760193b43815f607b72df0a5cfe9167faac15a87f0ccae3edf864"
+  }
+}

@@ -136,7 +136,12 @@ internal sealed partial class ProcessTermHeap
     }
 
     internal nint ReadNativeOffheapAddress576(ProcessTermSequence block, NativeOffheapKind kind)
-        => RequireNativeOffheapHeader576(block, kind).Address;
+    {
+        var node = RequireNativeOffheapHeader576(block, kind);
+        block.PinAddress();
+
+        return node.Address;
+    }
 
     internal void RollbackNativeOffheapHeader576(NativeOffheapHeader node)
         => RollbackMagicReferences576([node]);
@@ -163,7 +168,12 @@ internal sealed partial class ProcessTermHeap
                 || kind != NativeOffheapKind.ExternalReference && dataWords != NativeWordLayout.DoubleWords
                 : block.RawPayloadWords556 != MagicReferenceNames.DataWords)
             || block.Slab.Cells.ReadHeader526(block.AllocationOffset526) != expected
-            || CaptureRawAddress571(block, 0, MagicReferenceNames.Words).Address571 != owned.Address)
+            || ReadCheckedAddress(
+                block,
+                0,
+                MagicReferenceNames.Words,
+                publish: false
+            ) != owned.Address)
             throw new InvalidOperationException(MagicReferenceNames.Invalid);
         nuint binary = block.Slab.Cells.ReadNumeric556(block.AllocationOffset526 + MagicReferenceNames.BinaryWord);
         if (binary != (nuint)owned.Binary || binary == 0 || (binary & (nuint)(IntPtr.Size - 1)) != 0

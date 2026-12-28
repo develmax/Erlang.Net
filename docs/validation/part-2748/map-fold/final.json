@@ -1,0 +1,39 @@
+{
+  "captureSha256": "27E75A244D3A6C473EA5DB64F2B7ED58640C37CCBECF8AF97F529D55DA2699E7",
+  "sourceSha256": "3A5352B89B305895E9FD1B873DF9B9D813B9C088B7E825F71F243478111FC204",
+  "reports": [
+    {
+      "mode": "Managed",
+      "report": "final-Managed.json",
+      "rawSha256": "6EACFD18359E629888D7E7F79DC0171608F5291D19DE08BFF2CF01FB423B6B3A",
+      "sha256": "9F847EC1E8B8CA773F61682718EC652B0AD98D9CBE6B730E5484AACE166CE2B0",
+      "total": 108,
+      "complete": 108,
+      "results": 108,
+      "exceptions": 82,
+      "stacks": 82
+    },
+    {
+      "mode": "Beam",
+      "report": "final-Beam.json",
+      "rawSha256": "28A541D28F640F53C7579A814D483B7C69EB36F68FE867C414089DC88F645667",
+      "sha256": "801EDD3FB4422B7EBF4ACFAB4C9380C5999A55D27286BC614476FF1184B92492",
+      "total": 108,
+      "complete": 108,
+      "results": 108,
+      "exceptions": 82,
+      "stacks": 82
+    },
+    {
+      "mode": "Isolated",
+      "report": "final-Isolated.json",
+      "rawSha256": "F41BD085D9C134C7D09AB822DA10C9E9BBF124758AFB8A7A8604DEF8B7DDA740",
+      "sha256": "79DAD08EB7F467D5F63E28256441918E47F47CE63AF267F2326613DE3109C85C",
+      "total": 108,
+      "complete": 108,
+      "results": 108,
+      "exceptions": 82,
+      "stacks": 82
+    }
+  ]
+}

@@ -5,7 +5,9 @@ internal sealed class RuntimeEtsCompressed : IDisposable
 {
     private RuntimeExternalTermReservation[]? ownedIdentities;
     private readonly Exception?[] identityCleanupFailures;
-    internal byte[] Encoded { get; }
+    internal byte[] Encoded { get; private set; }
+    internal int EncodedOffset { get; private set; }
+    internal int EncodedLength { get; }
     internal int DecodedBytes { get; }
     internal int NodeCount { get; }
     internal long KeyPosition { get; }
@@ -44,6 +46,7 @@ internal sealed class RuntimeEtsCompressed : IDisposable
         bytes = checked(bytes + (long)selected.Length * IntPtr.Size * 2);
 
         Encoded = encoded;
+        EncodedLength = encoded.Length;
         DecodedBytes = decodedBytes;
         NodeCount = nodeCount;
         KeyPosition = keyPosition;
@@ -55,10 +58,21 @@ internal sealed class RuntimeEtsCompressed : IDisposable
         ownedIdentities = selected;
     }
 
+    internal int MoveTo(byte[] carrier, int offset)
+    {
+        Encoded.AsSpan(EncodedOffset, EncodedLength).CopyTo(carrier.AsSpan(offset));
+        Encoded = carrier;
+        EncodedOffset = offset;
+
+        return offset + EncodedLength;
+    }
+
     public void Dispose()
     {
         RuntimeExternalTermReservation[]? retired = Interlocked.Exchange(ref ownedIdentities, null);
         if (retired is null) return;
+        if (EncodedLength != Encoded.Length)
+            Encoded.AsSpan(EncodedOffset, EncodedLength).Clear();
         int failures = 0;
         foreach (RuntimeExternalTermReservation identity in retired)
         {

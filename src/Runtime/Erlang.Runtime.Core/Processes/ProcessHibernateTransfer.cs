@@ -24,7 +24,9 @@ public sealed class ProcessHibernateTransfer : Exception, IOwnedControlTransfer
 
     Exception IOwnedControlTransfer.TransferTerms506(Func<Term, Term> publish)
     {
-        // Existing opaque/.NET Host transport stays unchanged.
+        // Opaque host arguments are already detached. A borrowing guest
+        // carries the complete graph through each frame, including when
+        // its outermost owned invocation is an ordinary public boundary.
         if (!GuestArguments641) return this;
         var complete = (TupleTerm)publish(Term.Tuple(Arguments.ToArray()));
 

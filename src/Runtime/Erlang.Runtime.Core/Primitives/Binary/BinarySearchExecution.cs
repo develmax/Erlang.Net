@@ -17,7 +17,7 @@ internal static class BinarySearchExecution
         using BinarySearchPatternHandle handle = await BinarySearchPatterns.Resolve(context, arguments[1]);
         BinarySearchPattern pattern = handle.Pattern;
         var work = new BinarySearchWork(context);
-        var found = new List<BinarySearchHit>();
+        using var found = new BinarySearchHits(context.Runtime.ShortLivedStorage, parsed.Global);
         for (int position = parsed.Start; position < parsed.End;)
         {
             await work.Step();
@@ -45,10 +45,10 @@ internal static class BinarySearchExecution
         if (operation == BinarySearchOperation.Match)
             return found.Count == 0 ? Term.A(BinarySearchNames.NoMatch) : BinarySearchResults.Position(found[0]);
         var matches = new List<Term>(found.Count);
-        foreach (BinarySearchHit hit in found)
+        for (int i = 0; i < found.Count; i++)
         {
             await work.Step();
-            matches.Add(BinarySearchResults.Position(hit));
+            matches.Add(BinarySearchResults.Position(found[i]));
         }
 
         return await BinarySearchResults.List(context, matches);

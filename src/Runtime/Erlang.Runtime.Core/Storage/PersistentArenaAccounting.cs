@@ -1,17 +1,20 @@
-using System.Runtime.InteropServices;
-
 namespace Erlang;
 
 // Counts exact successful native allocation requests until the corresponding real free.
-internal sealed partial class PersistentArenaAccounting
+internal sealed partial class PersistentArenaAccounting(ProcessRuntime? runtime)
 {
+    // An unpublished pair or detached table has no VM allocation policy.
+    internal PersistentArenaAccounting() : this(null)
+    {
+    }
+
     private readonly object gate = new();
     private long pairs, pairBytes, tables, tableBytes;
     private TaskCompletionSource? drained;
     private Exception? releaseFailure;
     private readonly Exception invalidRelease = new InvalidOperationException(PersistentArenaNames.Invalid);
 
-    internal unsafe nint Allocate(PersistentAllocationKind kind, long bytes)
+    internal nint Allocate(PersistentAllocationKind kind, long bytes)
     {
         lock (gate)
         {
@@ -21,15 +24,20 @@ internal sealed partial class PersistentArenaAccounting
             TaskCompletionSource? nextDrain = pairs + tables == 0
                 ? new(TaskCreationOptions.RunContinuationsAsynchronously) : null;
             owned434.EnsureCapacity(checked(owned434.Count + 1));
-            void* pointer = NativeMemory.Alloc(checked((nuint)bytes));
-            if (pointer == null) throw new OutOfMemoryException();
+            NativeBlockPool? blocks = kind == PersistentAllocationKind.Pair ? runtime?.LiteralBlocks : runtime?.LongLivedBlocks;
+            nint pointer = NativeBlockPool.Allocate(
+                blocks,
+                (ulong)bytes,
+                out var carrier,
+                clear: false
+            );
             try
             {
-                owned434.Add((nint)pointer, (kind, bytes));
+                owned434.Add(pointer, (kind, bytes, carrier));
             }
             catch
             {
-                NativeMemory.Free(pointer);
+                NativeBlockPool.Free(pointer, (ulong)bytes, carrier);
                 throw;
             }
             if (nextDrain is not null) drained = nextDrain;
@@ -44,20 +52,28 @@ internal sealed partial class PersistentArenaAccounting
                 tableBytes = extent;
             }
 
-            return (nint)pointer;
+            return pointer;
         }
     }
 
-    internal unsafe void Free(PersistentAllocationKind kind, nint pointer, long bytes)
+    internal void Free(PersistentAllocationKind kind, nint pointer, long bytes)
     {
         lock (gate)
         {
-            // The pointer is exclusively owned by this SafeHandle. Free it even
-            // when an internal accounting invariant fails; report that failure.
-            bool valid = kind == PersistentAllocationKind.Pair
+            // Use the allocation record for release even on a mismatched request.
+            // A missing pointer must never be mistaken for a dedicated allocation.
+            if (!owned434.Remove(pointer, out var actual))
+            {
+                releaseFailure ??= invalidRelease;
+
+                return;
+            }
+            bool valid = kind == actual.Kind && bytes == actual.Bytes;
+            kind = actual.Kind;
+            bytes = actual.Bytes;
+            valid &= kind == PersistentAllocationKind.Pair
                 ? pairs > 0 && pairBytes >= bytes : tables > 0 && tableBytes >= bytes;
-            valid &= owned434.Remove(pointer, out var actual) && actual.Kind == kind && actual.Bytes == bytes;
-            NativeMemory.Free((void*)pointer);
+            NativeBlockPool.Free(pointer, (ulong)bytes, actual.Carrier);
             if (kind == PersistentAllocationKind.Pair)
             {
                 pairs--;

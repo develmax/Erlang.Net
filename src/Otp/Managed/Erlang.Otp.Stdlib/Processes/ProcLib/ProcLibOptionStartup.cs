@@ -49,7 +49,15 @@ internal static class ProcLibOptionStartup
 
     private static async ValueTask<Term> Spawn(ProcessContext context, IReadOnlyList<Term> arguments)
     {
-        var initialization = await ProcLib.PrepareSpawn(context, arguments.Take(arguments.Count - 1).ToArray(), false);
+        var initialization = await ProcLib.PrepareSpawn(
+            context,
+            arguments.Take(arguments.Count - 1).ToArray(),
+            false,
+            arguments
+        );
+
+        using var site = context.EnterSourceCallSite(ProcLibNames.Module,
+            arguments.Count == 2 ? ProcLibSourceSites.Fun : ProcLibSourceSites.Mfa);
 
         return SpawnPrepared(context, initialization.Body, initialization.Description with { Options = arguments[^1] });
     }
@@ -67,6 +75,7 @@ internal static class ProcLibOptionStartup
             context,
             body,
             options,
+            builtinArguments,
             description
         );
     }
@@ -79,18 +88,30 @@ internal static class ProcLibOptionStartup
     )
     {
         if (arguments[0] is not Atom || arguments[1] is not Atom || arguments[2] is not Cons and not Nil)
-            throw new ErlangException(ErlangErrorReasons.FunctionClause);
+            throw ProcLibSourceSites.FunctionClause(context, arguments);
         Term options = Nil.Value;
         if (arguments.Count == 5)
         {
             options = arguments[4];
+            using var validation = context.EnterSourceCallSite(ProcLibNames.Module,
+                ProcLibSourceSites.Validation(link, keepMonitor));
             await VerifyNoMonitor(context, arguments, options);
         }
         options = new Cons(ProcLibStartupAtoms.Monitor, options);
         if (link)
             options = new Cons(ProcLibStartupAtoms.Link, options);
         var initialization = await ProcLib.PrepareSpawn(context, arguments.Take(3).ToArray(), link);
-        var spawned = (TupleTerm)SpawnPrepared(context, initialization.Body, initialization.Description with { Options = options });
+        TupleTerm spawned;
+        if (arguments.Count == 5)
+        {
+            using var caller = context.EnterSourceCallSite(ProcLibNames.Module,
+                ProcLibSourceSites.Start(link, keepMonitor));
+            using var wrapper = context.EnterSourceWrapper(ProcLibNames.Module, ProcLibOptionNames.SpawnOpt, 4);
+            using var site = context.EnterSourceCallSite(ProcLibNames.Module, ProcLibSourceSites.Mfa);
+            spawned = (TupleTerm)SpawnPrepared(context, initialization.Body, initialization.Description with { Options = options });
+        }
+        else
+            spawned = (TupleTerm)SpawnPrepared(context, initialization.Body, initialization.Description with { Options = options });
         var child = (Pid)spawned.Items[0];
         var reference = (ReferenceTerm)spawned.Items[1];
         Term timeout = arguments.Count >= 4 ? arguments[3] : ProcLibStartupAtoms.Infinity;
@@ -141,7 +162,7 @@ internal static class ProcLibOptionStartup
 
             return;
         }
-        throw new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.CaseClause), found));
+        throw context.CaptureSourceFailure(new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.CaseClause), found)));
     }
 
     private static async ValueTask RejectMonitor(ProcessContext context, IReadOnlyList<Term> arguments)

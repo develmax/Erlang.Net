@@ -29,6 +29,25 @@ public static class IoLibrary
             (Request, 1), (Request, 2), (Requests, 1), (Requests, 2), (Printable, 0)
         });
 
+    internal static void RegisterFileRequests(ModuleRegistry registry)
+        => registry.InstallPreloaded(preloaded => preloaded.InstallSourceWrappers(target =>
+            target.RegisterReviewedManagedLibrary789(
+                Name,
+                Request,
+                2,
+                (context, args) =>
+            {
+                if (args[0] is Pid device && device.Node != context.Self.Node
+                    || args[1] is not (TupleTerm { Items: [Atom { Name: Chars }, _, _, _] }
+                        or TupleTerm { Items: [Atom { Name: Line or Put }, _, _] }
+                        or TupleTerm { Items: [Atom { Name: SetOptions }, _] }
+                        or Atom { Name: GetOptions }))
+                    throw new NotSupportedException(LocalFileNames.UnsupportedIo);
+
+                return Invoke(context, Request, args);
+            }
+            )));
+
     public static void Register(ModuleRegistry registry)
         => registry.InstallSourceWrappers(target =>
         {

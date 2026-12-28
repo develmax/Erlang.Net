@@ -7,6 +7,8 @@
 <Reference Include="System.Composition.TypedParts"><HintPath>$(MSBuildToolsPath)/DotnetTools/dotnet-format/System.Composition.TypedParts.dll</HintPath></Reference>
 </ItemGroup><ItemGroup><EmbeddedResource Include="Resources/Beam/*" /><Compile Include="../../tools/Validation/Erlang.BeamCorpus/OtpWindowsReleaseProfiles.cs" Link="Compiler/Beam/OtpWindowsReleaseProfiles.cs" /></ItemGroup>  <ItemGroup>
     <EmbeddedResource Include="Resources/KernelBootOriginal453/*" LogicalName="Erlang.Tests.KernelBootOriginal453.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/calendar.beam"
+      LogicalName="Erlang.Tests.Calendar.Original.beam" />
     <EmbeddedResource Include="Resources\BeamOnLoad\**\*" />
   </ItemGroup>
   <ItemGroup>
@@ -205,6 +207,36 @@
       LogicalName="Erlang.Tests.Resources.Beam.cdv_persistent_cb.beam" />
     <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/erl_abstract_code.erl"
       LogicalName="Erlang.Tests.Resources.Beam.erl_abstract_code.erl" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/filename.beam"
+      LogicalName="Erlang.Tests.Filename.filename.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/filelib.beam"
+      LogicalName="Erlang.Tests.Filelib.filelib.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/file.beam"
+      LogicalName="Erlang.Tests.LocalFiles.file.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/raw_file_io.beam"
+      LogicalName="Erlang.Tests.LocalFiles.raw_file_io.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/raw_file_io_list.beam"
+      LogicalName="Erlang.Tests.LocalFiles.raw_file_io_list.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/raw_file_io_delayed.beam"
+      LogicalName="Erlang.Tests.LocalFiles.raw_file_io_delayed.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/raw_file_io_compressed.beam"
+      LogicalName="Erlang.Tests.LocalFiles.raw_file_io_compressed.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/raw_file_io_deflate.beam"
+      LogicalName="Erlang.Tests.LocalFiles.raw_file_io_deflate.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/raw_file_io_inflate.beam"
+      LogicalName="Erlang.Tests.LocalFiles.raw_file_io_inflate.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/ram_file.beam"
+      LogicalName="Erlang.Tests.LocalFiles.ram_file.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/io.beam"
+      LogicalName="Erlang.Tests.LocalFiles.io.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/rand.beam"
+      LogicalName="Erlang.Tests.Rand.rand.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/io_lib.beam"
+      LogicalName="Erlang.Tests.Rand.io_lib.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/io_lib_format.beam"
+      LogicalName="Erlang.Tests.Rand.io_lib_format.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/os.beam"
+      LogicalName="Erlang.Tests.Os.os.beam" />
     <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/erl_abstract_code.beam"
       LogicalName="Erlang.Tests.Resources.Beam.erl_abstract_code.beam" />
     <EmbeddedResource Include="../../src/Otp/Original/Gui/Erlang.Otp.Wx.Beam/Otp/src/gen/wx_misc.erl"
@@ -608,6 +640,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Fixtures/CountersOriginal421/*" LogicalName="Erlang.Tests.CountersOriginal421.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Erts.Beam/Otp/ebin/counters.beam" LogicalName="Erlang.Tests.Resources.Beam.counters.beam" />
     <EmbeddedResource Include="Fixtures/CountersOriginal421Debug/*" LogicalName="Erlang.Tests.CountersOriginal421Debug.%(Filename)%(Extension)" />
   </ItemGroup>
 <ItemGroup><EmbeddedResource Include="Fixtures/DebugInternal420/*" LogicalName="Erlang.Tests.DebugInternal420.%(Filename)%(Extension)" /><EmbeddedResource Include="Fixtures/DebugInternalOriginal420/*" LogicalName="Erlang.Tests.DebugInternalOriginal420.%(Filename)%(Extension)" /></ItemGroup>
@@ -784,6 +817,8 @@
 <ItemGroup><EmbeddedResource Include="Resources/OrdsetsTermContracts/matrix.etf;Resources/OrdsetsTermContracts/probes.etf;Resources/OrdsetsTermContracts/ordsets_term_contracts.beam" LogicalName="Erlang.Tests.OrdsetsTermContracts.%(Filename)%(Extension)" /></ItemGroup>
 <ItemGroup>
   <EmbeddedResource Include="Resources/StringBackend/*" LogicalName="Erlang.Tests.StringBackend.%(Filename)%(Extension)" />
+  <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/digraph.beam;../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/digraph_utils.beam"
+    LogicalName="Erlang.Tests.Graph.%(Filename)%(Extension)" />
   <EmbeddedResource Include="Resources/UnicodeBackend/*" LogicalName="Erlang.Tests.UnicodeBackend.%(Filename)%(Extension)" />
   <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/string.beam;../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/unicode.beam;../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/unicode_util.beam" LogicalName="Erlang.Tests.StringBackend.%(Filename)%(Extension)" />
   <Compile Include="../../tools/Validation/Erlang.StringCompatibility/StringResourceComparison.cs" Link="Otp/Stdlib/String/StringResourceComparison.cs" />

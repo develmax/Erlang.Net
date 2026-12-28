@@ -1,0 +1,602 @@
+{
+  "Commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "Modules": [
+    {
+      "Application": "asn1",
+      "Exports": [
+        "transform_to_EXTERNAL1994/1",
+        "transform_to_EXTERNAL1994_maps/1"
+      ],
+      "Headers": [],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Asn1.Beam/Otp/ebin/asn1ct_eval_ext.beam",
+      "ImageSha256": "FEEF4839495AC0A40CBC3943FA09AFCB046CF4D92D97228F1AD884C823BF4A6E",
+      "Imports": [
+        "erlang:error/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erts_internal:mc_iterator/1",
+        "erts_internal:mc_refill/1",
+        "maps:from_list/1"
+      ],
+      "Module": "asn1ct_eval_ext",
+      "Origin": "lib/asn1-5.5.3/src/asn1ct_eval_ext.erl",
+      "Sha256": "C2FDDFD1F6091B225AE4F6EADDA70B789927E9476A916EC960E6A64A2E6504AE",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Asn1.Beam/Otp/src/asn1ct_eval_ext.erl",
+      "StackFile": "asn1ct_eval_ext.erl"
+    },
+    {
+      "Application": "compiler",
+      "Exports": [
+        "bounds/2",
+        "bounds/3",
+        "infer_relop_types/3",
+        "is_masking_redundant/2",
+        "relop/3"
+      ],
+      "Headers": [],
+      "Image": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/ebin/beam_bounds.beam",
+      "ImageSha256": "FBD1FA479555F686421AA0C9022FF765ED42352E44CE65093DDF5933A0FD4571",
+      "Imports": [
+        "erlang:*/2",
+        "erlang:+/2",
+        "erlang:-/1",
+        "erlang:-/2",
+        "erlang:</2",
+        "erlang:=:=/2",
+        "erlang:>=/2",
+        "erlang:abs/1",
+        "erlang:band/2",
+        "erlang:bnot/1",
+        "erlang:bor/2",
+        "erlang:bsl/2",
+        "erlang:bsr/2",
+        "erlang:bxor/2",
+        "erlang:div/2",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:max/2",
+        "erlang:min/2",
+        "lists:max/1",
+        "lists:min/1"
+      ],
+      "Module": "beam_bounds",
+      "Origin": "lib/compiler/src/beam_bounds.erl",
+      "Sha256": "2EEA3CB83AFF05D23D2C841E798B0F6C3B8F376B5EDCCFE6BFFEA735F89E8696",
+      "Source": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/src/beam_bounds.erl",
+      "StackFile": "beam_bounds.erl",
+      "Folded": [
+        "expand/1",
+        "inf_add/2",
+        "inf_bsl/2",
+        "inf_ge/2",
+        "inf_gt/2",
+        "inf_le/2",
+        "inf_lt/2",
+        "inf_neg/1",
+        "upper_bit/1"
+      ]
+    },
+    {
+      "Application": "compiler",
+      "CallbackFingerprint": "C6A76F50B487D68AC81D0F6A8E72C234",
+      "Callbacks": [
+        {
+          "Arity": 2,
+          "At": 67,
+          "ExpandedFrom": "vu_expr_list/2",
+          "Free": 1,
+          "Index": 0,
+          "Name": "-vu_expr/2-anonymous-2-"
+        },
+        {
+          "Arity": 2,
+          "At": 65,
+          "ExpandedFrom": "vu_expr_list/2",
+          "Free": 1,
+          "Index": 1,
+          "Name": "-vu_expr/2-anonymous-3-"
+        },
+        {
+          "Arity": 2,
+          "At": 63,
+          "ExpandedFrom": "vu_expr_list/2",
+          "Free": 1,
+          "Index": 2,
+          "Name": "-vu_expr/2-anonymous-4-"
+        },
+        {
+          "Arity": 2,
+          "At": 97,
+          "ExpandedFrom": "vu_expr_list/2",
+          "Free": 1,
+          "Index": 3,
+          "Name": "-vu_expr/2-anonymous-1-"
+        },
+        {
+          "Arity": 2,
+          "At": 69,
+          "ExpandedFrom": "vu_expr_list/2",
+          "Free": 1,
+          "Index": 4,
+          "Name": "-vu_expr/2-anonymous-9-"
+        },
+        {
+          "Arity": 2,
+          "At": 99,
+          "ExpandedFrom": "vu_expr_list/2",
+          "Free": 1,
+          "Index": 5,
+          "Name": "-vu_expr/2-anonymous-5-"
+        },
+        {
+          "Arity": 2,
+          "Free": 1,
+          "Index": 6,
+          "Name": "-vu_expr/2-anonymous-8-",
+          "ClauseName": "-vu_expr/2-inlined-0-"
+        },
+        {
+          "Arity": 2,
+          "At": 93,
+          "ExpandedFrom": "vu_clauses/2",
+          "Free": 1,
+          "Index": 7,
+          "Name": "-vu_expr/2-anonymous-7-"
+        },
+        {
+          "Arity": 2,
+          "At": 95,
+          "ExpandedFrom": "vu_expr_list/2",
+          "Free": 1,
+          "Index": 8,
+          "Name": "-vu_expr/2-anonymous-6-"
+        },
+        {
+          "Arity": 2,
+          "At": 55,
+          "ExpandedFrom": "vu_expr_list/2",
+          "Free": 1,
+          "Index": 9,
+          "Name": "-vu_expr/2-anonymous-11-"
+        },
+        {
+          "Arity": 2,
+          "At": 61,
+          "ExpandedFrom": "vu_expr_list/2",
+          "Free": 1,
+          "Index": 10,
+          "Name": "-vu_expr/2-anonymous-10-"
+        },
+        {
+          "Arity": 2,
+          "Free": 1,
+          "Index": 11,
+          "Name": "-vu_seg_list/2-anonymous-1-",
+          "ClauseName": "-vu_seg_list/2-inlined-0-"
+        },
+        {
+          "Arity": 2,
+          "At": 131,
+          "ExpandedFrom": "vu_pattern_list/2",
+          "Free": 1,
+          "Index": 12,
+          "Name": "-vu_clause/2-anonymous-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 1,
+          "Index": 13,
+          "Name": "-vu_pattern_list/2-anonymous-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 1,
+          "Index": 14,
+          "Name": "-vu_pat_seg_list/2-anonymous-1-",
+          "ClauseName": "-vu_pat_seg_list/2-inlined-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 1,
+          "Index": 15,
+          "Name": "-vu_var_list/2-anonymous-1-",
+          "ClauseName": "-vu_var_list/2-inlined-0-"
+        }
+      ],
+      "Exports": [
+        "is_var_used/2",
+        "make_values/1"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/compiler/src/core_parse.hrl",
+          "Request": "core_parse.hrl",
+          "Sha256": "D990CA44736908B7C418051758BC94040636DB6C55567A764548866623F6E16A",
+          "Source": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/src/core_parse.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/ebin/core_lib.beam",
+      "ImageSha256": "E4E28C8F4D4491250CC6765A7CF4ECF699927CB844279B9903F208102364E487",
+      "Imports": [
+        "cerl:get_ann/1",
+        "erlang:=:=/2",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "lists:any/2"
+      ],
+      "Module": "core_lib",
+      "Origin": "lib/compiler/src/core_lib.erl",
+      "Sha256": "393DB3B7C43184931DBF9665832CB0602100EFE2BB0EF3FA5443EDBA05413AD2",
+      "Source": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/src/core_lib.erl",
+      "StackFile": "core_lib.erl"
+    },
+    {
+      "Application": "ssl",
+      "Exports": [
+        "init/1",
+        "lookup_listener/2",
+        "register_listener/3",
+        "start_child/1",
+        "start_link/0"
+      ],
+      "Headers": [],
+      "Image": "src/Otp/Original/Security/Erlang.Otp.Ssl.Beam/Otp/ebin/dtls_listener_sup.beam",
+      "ImageSha256": "6B4FE4444CBE7C3125FE611164B5F7115B7F15A378CB36106796DDF13BB36502",
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:is_process_alive/1",
+        "ets:delete/2",
+        "ets:insert/2",
+        "ets:lookup/2",
+        "ets:new/2",
+        "supervisor:start_child/2",
+        "supervisor:start_link/3"
+      ],
+      "Module": "dtls_listener_sup",
+      "Origin": "lib/ssl/src/dtls_listener_sup.erl",
+      "Sha256": "F8DDF7B305C37485E5284D9CA11723C8D03AD55BA877388840DA9EDAE0CFCF7D",
+      "Source": "src/Otp/Original/Security/Erlang.Otp.Ssl.Beam/Otp/src/dtls_listener_sup.erl",
+      "StackFile": "dtls_listener_sup.erl"
+    },
+    {
+      "Application": "eunit",
+      "CallbackFingerprint": "4C2EBC6011DFF011FCB2D5778674F9DD",
+      "Callbacks": [
+        {
+          "Arity": 5,
+          "Free": 3,
+          "Index": 0,
+          "Name": "-parse_transform/2-fun-0-"
+        }
+      ],
+      "Exports": [
+        "parse_transform/2"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/eunit/src/eunit_internal.hrl",
+          "Request": "eunit_internal.hrl",
+          "Sha256": "0E06A96B302003DABC18A44B16831888DCC7BFD47F70981F1880BE95AB694718",
+          "Source": "src/Otp/Original/Development/Erlang.Otp.Eunit.Beam/Otp/src/eunit_internal.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Development/Erlang.Otp.Eunit.Beam/Otp/ebin/eunit_autoexport.beam",
+      "ImageSha256": "CD4500BEFAC71856779787A0519B9347DC17E15E03CCFC81B9B2B92085E7716E",
+      "Imports": [
+        "erl_anno:new/1",
+        "erlang:atom_to_list/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "lists:foldl/3",
+        "lists:reverse/1",
+        "lists:suffix/2",
+        "proplists:get_value/3",
+        "sets:add_element/2",
+        "sets:new/0",
+        "sets:to_list/1"
+      ],
+      "Module": "eunit_autoexport",
+      "Origin": "lib/eunit/src/eunit_autoexport.erl",
+      "Sha256": "C7A26B14DE6B5B2ACCC83B6827FAC383CE7AA56AC8DD41A4A316EB5BEE400E31",
+      "Source": "src/Otp/Original/Development/Erlang.Otp.Eunit.Beam/Otp/src/eunit_autoexport.erl",
+      "StackFile": "eunit_autoexport.erl"
+    },
+    {
+      "Application": "eunit",
+      "CallbackFingerprint": "0A854A6133D4491C6537F6B1AEDB8C37",
+      "Callbacks": [
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 0,
+          "Name": "-parse_transform/2-fun-0-"
+        },
+        {
+          "Arity": 6,
+          "Free": 4,
+          "Index": 1,
+          "Name": "-parse_transform/2-fun-1-"
+        }
+      ],
+      "Exports": [
+        "parse_transform/2"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/eunit/src/eunit_internal.hrl",
+          "Request": "eunit_internal.hrl",
+          "Sha256": "0E06A96B302003DABC18A44B16831888DCC7BFD47F70981F1880BE95AB694718",
+          "Source": "src/Otp/Original/Development/Erlang.Otp.Eunit.Beam/Otp/src/eunit_internal.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Development/Erlang.Otp.Eunit.Beam/Otp/ebin/eunit_striptests.beam",
+      "ImageSha256": "80973FF0C163DF88E39A2325DB8F888F2812CBDDD08C887D4C502CA52D73D0D9",
+      "Imports": [
+        "erlang:atom_to_list/1",
+        "erlang:error/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "lists:foldl/3",
+        "lists:reverse/1",
+        "lists:suffix/2",
+        "proplists:get_value/3",
+        "sets:from_list/1",
+        "sets:is_element/2",
+        "sets:new/0",
+        "sets:union/2"
+      ],
+      "Module": "eunit_striptests",
+      "Origin": "lib/eunit/src/eunit_striptests.erl",
+      "Sha256": "04AAC7DB42326448F2B11A9666E73C529B48E38A5EFD23223C0F53A64863E5B3",
+      "Source": "src/Otp/Original/Development/Erlang.Otp.Eunit.Beam/Otp/src/eunit_striptests.erl",
+      "StackFile": "eunit_striptests.erl"
+    },
+    {
+      "Application": "inets",
+      "Exports": [
+        "init/1",
+        "start_link/0"
+      ],
+      "Headers": [],
+      "Image": "src/Otp/Original/Networking/Erlang.Otp.Inets.Beam/Otp/ebin/inets_sup.beam",
+      "ImageSha256": "ADC04C6AC091445E4092CBCBCE73354C3A446C70145CC2465869FB1BF3BF1601",
+      "Imports": [
+        "application:get_env/2",
+        "erlang:++/2",
+        "erlang:=:=/2",
+        "erlang:error/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "supervisor:start_link/3"
+      ],
+      "Module": "inets_sup",
+      "Origin": "lib/inets/src/inets_app/inets_sup.erl",
+      "Sha256": "04154FD8ACE3CE49E67F28FF384194617C4440BB58EAD1F6C320E17554C1602A",
+      "Source": "src/Otp/Original/Networking/Erlang.Otp.Inets.Beam/Otp/src/inets_app/inets_sup.erl",
+      "StackFile": "inets_sup.erl"
+    },
+    {
+      "Application": "reltool",
+      "CallbackFingerprint": "9219746BC7EFFBC64E7D5FFF97084EEA",
+      "Callbacks": [
+        {
+          "Arity": 2,
+          "Free": 1,
+          "Index": 0,
+          "Name": "-foreach/2-anonymous-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 1,
+          "Index": 1,
+          "Name": "-map/2-anonymous-0-"
+        },
+        {
+          "Arity": 3,
+          "Free": 1,
+          "Index": 2,
+          "Name": "-foldl/3-anonymous-0-"
+        },
+        {
+          "Arity": 3,
+          "Free": 1,
+          "Index": 3,
+          "Name": "-mapfoldl/3-anonymous-0-"
+        },
+        {
+          "Arity": 4,
+          "Free": 3,
+          "Index": 4,
+          "Name": "-step/3-anonymous-0-"
+        },
+        {
+          "Arity": 5,
+          "Free": 3,
+          "Index": 5,
+          "Name": "-coulomb_repulsion/4-anonymous-0-"
+        },
+        {
+          "Arity": 5,
+          "Free": 3,
+          "Index": 6,
+          "Name": "-hooke_attraction/5-anonymous-0-"
+        }
+      ],
+      "Exports": [
+        "add/3",
+        "del/2",
+        "foldl/3",
+        "foreach/2",
+        "get/2",
+        "is_defined/2",
+        "map/2",
+        "mapfoldl/3",
+        "new/0",
+        "set/3",
+        "size/1",
+        "step/2",
+        "step/3"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/reltool/src/reltool_fgraph.hrl",
+          "Request": "reltool_fgraph.hrl",
+          "Sha256": "0EB465809E45D4E31F6A90B4617F3FFC532BD0AC68A4012548F8DC4663056F06",
+          "Source": "src/Otp/Original/Gui/Erlang.Otp.Reltool.Beam/Otp/src/reltool_fgraph.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Gui/Erlang.Otp.Reltool.Beam/Otp/ebin/reltool_fgraph.beam",
+      "ImageSha256": "19FA2CC7FA7F9B7AAECA2F3D48A9CD9569B154759281D31BD0C8DD2047EB7B2F",
+      "Imports": [
+        "erlang:*/2",
+        "erlang:-/1",
+        "erlang:erase/1",
+        "erlang:get/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:length/1",
+        "erlang:put/2",
+        "lists:delete/2",
+        "lists:foldl/3",
+        "lists:foreach/2",
+        "math:sqrt/1",
+        "reltool_fgraph:foldl/3",
+        "reltool_fgraph:get/2",
+        "reltool_fgraph:map/2"
+      ],
+      "Module": "reltool_fgraph",
+      "Origin": "lib/reltool/src/reltool_fgraph.erl",
+      "Sha256": "225777CEADA7A069565F23320BB164981750DEC91A198EE72A8958A9481685B8",
+      "Source": "src/Otp/Original/Gui/Erlang.Otp.Reltool.Beam/Otp/src/reltool_fgraph.erl",
+      "StackFile": "reltool_fgraph.erl",
+      "Folded": [
+        "composition/2"
+      ]
+    },
+    {
+      "Application": "compiler",
+      "Exports": [
+        "call/4"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/compiler/src/core_parse.hrl",
+          "Request": "core_parse.hrl",
+          "Sha256": "D990CA44736908B7C418051758BC94040636DB6C55567A764548866623F6E16A",
+          "Source": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/src/core_parse.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/ebin/sys_core_fold_lists.beam",
+      "ImageSha256": "59699D6807A6E1A475F0F252479DCEB163954B837477F04AAABDFD6362C8ECAB",
+      "Imports": [
+        "cerl:abstract/1",
+        "cerl:ann_c_primop/3",
+        "cerl:ann_make_list/2",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ],
+      "Module": "sys_core_fold_lists",
+      "Origin": "lib/compiler/src/sys_core_fold_lists.erl",
+      "Sha256": "5CE369EA01C73CEFF6ED361241EEB1EEBDEC2D16F295336BCE12437DDEA2EBC8",
+      "Source": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/src/sys_core_fold_lists.erl",
+      "StackFile": "sys_core_fold_lists.erl",
+      "Folded": [
+        "function_clause/2",
+        "match_fail/2"
+      ]
+    },
+    {
+      "Application": "xmerl",
+      "CallbackFingerprint": "D12224A1EC24F2A455E78DDA483E252F",
+      "Callbacks": [
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 0,
+          "Name": "-build_dom/2-fun-0-"
+        }
+      ],
+      "Exports": [
+        "event/3",
+        "get_dom/1",
+        "initial_state/0"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/xmerl/src/xmerl_sax_old_dom.hrl",
+          "Request": "xmerl_sax_old_dom.hrl",
+          "Sha256": "03944FAD56E045907ABD7531275D71BD10F3B1C321B6F25AF7074D555761FB5F",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_sax_old_dom.hrl"
+        },
+        {
+          "Origin": "lib/xmerl/src/xmerl_internal.hrl",
+          "Request": "xmerl_internal.hrl",
+          "Sha256": "1EF4605DAC7362232EDF5E73B18CEEC6E0BA37849AD1296DA6C81163DF4D3711",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_internal.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl_sax_old_dom.beam",
+      "ImageSha256": "C8BFEF24C28CECD94DE969B6903342904A5685F5EF9CC282E50C5818930BF401",
+      "Imports": [
+        "erlang:++/2",
+        "erlang:+/2",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:list_to_atom/1",
+        "erlang:throw/1",
+        "lists:filter/2",
+        "lists:keydelete/3",
+        "lists:keyfind/3",
+        "lists:keysearch/3",
+        "lists:reverse/1"
+      ],
+      "Module": "xmerl_sax_old_dom",
+      "Origin": "lib/xmerl/src/xmerl_sax_old_dom.erl",
+      "Sha256": "45D1A93E6BB8B1AECEA93D373F7A2A28BE23E558A59E2C6DC5A2E33B13E58721",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_sax_old_dom.erl",
+      "StackFile": "xmerl_sax_old_dom.erl"
+    },
+    {
+      "Application": "xmerl",
+      "Exports": [
+        "event/3",
+        "get_dom/1",
+        "initial_state/0"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/xmerl/src/xmerl_sax_old_dom.hrl",
+          "Request": "xmerl_sax_old_dom.hrl",
+          "Sha256": "03944FAD56E045907ABD7531275D71BD10F3B1C321B6F25AF7074D555761FB5F",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_sax_old_dom.hrl"
+        },
+        {
+          "Origin": "lib/xmerl/src/xmerl_internal.hrl",
+          "Request": "xmerl_internal.hrl",
+          "Sha256": "1EF4605DAC7362232EDF5E73B18CEEC6E0BA37849AD1296DA6C81163DF4D3711",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_internal.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl_sax_simple_dom.beam",
+      "ImageSha256": "9C16D788F7129230C617ED2B7872F19EA62337FA38709AE77291980ADB69D84A",
+      "Imports": [
+        "erlang:++/2",
+        "erlang:+/2",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:list_to_atom/1",
+        "erlang:throw/1",
+        "lists:keydelete/3",
+        "lists:keysearch/3",
+        "lists:reverse/1"
+      ],
+      "Module": "xmerl_sax_simple_dom",
+      "Origin": "lib/xmerl/src/xmerl_sax_simple_dom.erl",
+      "Sha256": "FDD55FE80F99050C9DB341FF8EA7C9DEB849D6DD2974472FA332A917444F95D9",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_sax_simple_dom.erl",
+      "StackFile": "xmerl_sax_simple_dom.erl"
+    }
+  ],
+  "Otp": "29.2.1"
+}

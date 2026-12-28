@@ -105,6 +105,16 @@ internal sealed unsafe partial class AtomicsArray
         }
     }
 
+    internal NativeBinaryInfoRow ReadMagicInfo(AtomicsBackingLease lease)
+    {
+        lock (gate)
+        {
+            RequireBackingRead586(lease);
+
+            return new((ulong)(nuint)memory, (ulong)Header->OriginalSize, Header->ReferenceCount);
+        }
+    }
+
     internal IReadOnlyList<uint> ReadMagicNumbers586(AtomicsBackingLease lease)
     {
         lock (gate)

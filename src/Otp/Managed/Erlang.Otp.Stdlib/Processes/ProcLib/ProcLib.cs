@@ -37,7 +37,6 @@ internal static class ProcLib
         ProcLibOptionStartup.Register(registry);
         ProcLibIntrospection.Register(registry);
         ProcLibStop.Register(registry);
-        SysTermination.Register(registry);
         ProcLibReportFormattingRegistrations.Register(registry);
         ProcLibLifecycle.Register(registry);
     }
@@ -54,19 +53,24 @@ internal static class ProcLib
         ).Pid;
     }
 
-    internal static async ValueTask<(Func<ProcessContext, ValueTask<Term>> Body, SequenceSpawnDescription Description)> PrepareSpawn(ProcessContext context, IReadOnlyList<Term> arguments, bool link)
+    internal static async ValueTask<(Func<ProcessContext, ValueTask<Term>> Body, SequenceSpawnDescription Description)> PrepareSpawn(
+        ProcessContext context,
+        IReadOnlyList<Term> arguments,
+        bool link,
+        IReadOnlyList<Term>? sourceArguments = null
+    )
     {
         FunctionTerm? callback = null;
         Atom? module = null;
         Atom? function = null;
         if (arguments.Count == 1)
         {
-            callback = arguments[0] as FunctionTerm ?? throw new ErlangException(ErlangErrorReasons.FunctionClause);
+            callback = arguments[0] as FunctionTerm ?? throw ProcLibSourceSites.FunctionClause(context, sourceArguments ?? arguments);
         }
         else
         {
             if (arguments[0] is not Atom requestedModule || arguments[1] is not Atom requestedFunction || arguments[2] is not Cons and not Nil)
-                throw new ErlangException(ErlangErrorReasons.FunctionClause);
+                throw ProcLibSourceSites.FunctionClause(context, sourceArguments ?? arguments);
             module = requestedModule;
             function = requestedFunction;
         }
@@ -104,11 +108,15 @@ internal static class ProcLib
         );
     }
 
-    internal static Term Parent(ProcessContext context)
+    internal static Term Parent(ProcessContext context, Term location)
     {
         Term ancestors = context.Dictionary.GetValueOrDefault(ProcLibAtoms.Ancestors, ProcessInfoAtoms.Undefined);
         if (ancestors is not Cons head)
-            throw new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.BadMatch), ancestors));
+        {
+            var error = new ErlangException(Term.Tuple(Term.A(ErlangErrorReasons.BadMatch), ancestors));
+            using var site = context.EnterSourceCallSite(ProcLibNames.Module, location);
+            throw site is null ? error : context.CaptureSourceFailure(error);
+        }
 
         return head.Head;
     }
@@ -124,9 +132,11 @@ internal static class ProcLib
         }
         else
         {
-            parent = Parent(context);
+            parent = Parent(context, ProcLibSourceSites.AckParent);
             result = arguments[0];
         }
+        using var frame = ProcLibSourceSites.TailCall(context, ProcLibNames.InitAck, 2);
+        using var site = context.EnterSourceCallSite(ProcLibNames.Module, ProcLibSourceSites.SendAck);
         await context.Runtime.Modules.Call(
             context,
             ProcLibNames.Erlang,

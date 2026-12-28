@@ -13,10 +13,12 @@ internal static class RuntimeStatisticsRegistrations
             if (arguments[0] is not Atom key)
                 throw InvalidArguments(context, arguments);
             if (key.Name == RuntimeStatisticsNames.Io)
-                return ValueTask.FromResult(context.Runtime.Statistics.SampleIo());
+                return context.Runtime.SampleIo(context);
             if (key.Name == RuntimeStatisticsNames.ContextSwitches)
                 return ValueTask.FromResult(context.Runtime.Statistics.SampleContextSwitches());
-            if (key.Name is RuntimeStatisticsNames.Reductions or RuntimeStatisticsNames.ExactReductions)
+            if (key.Name == RuntimeStatisticsNames.ExactReductions)
+                return SampleExactReductions(context);
+            if (key.Name == RuntimeStatisticsNames.Reductions)
                 return ValueTask.FromResult(context.Runtime.Statistics.Sample(key.Name));
             if (key.Name == RuntimeStatisticsNames.GarbageCollection)
                 return context.Runtime.SampleGarbageCollection(context);
@@ -43,6 +45,18 @@ internal static class RuntimeStatisticsRegistrations
             throw InvalidArguments(context, arguments);
         }
         );
+    }
+
+    private static async ValueTask<Term> SampleExactReductions(ProcessContext context)
+    {
+        // The requester's own turn may still be running. Other normal
+        // workers must have published their charges before this read.
+        using (await context.Runtime.AcquireExactReductionBarrier(context))
+        {
+            context.Cancellation.ThrowIfCancellationRequested();
+
+            return context.Runtime.Statistics.Sample(RuntimeStatisticsNames.ExactReductions);
+        }
     }
 
     private static ErlangException InvalidArguments(ProcessContext context, IReadOnlyList<Term> arguments) => new(ErlangErrorReasons.BadArgument)

@@ -2,10 +2,11 @@ using System.Diagnostics;
 
 namespace Erlang;
 
-internal sealed class RuntimeTimerEntry(long milliseconds, RuntimePendingPayload payload)
+internal sealed class RuntimeTimerEntry(RuntimeTimerSchedule schedule, RuntimePendingPayload payload)
 {
-    internal long Milliseconds { get; set; } = milliseconds;
-    internal long Started { get; set; } = Stopwatch.GetTimestamp();
+    internal RuntimeTimerSchedule Schedule { get; } = schedule;
+    internal long Milliseconds { get => Schedule.Milliseconds; set => Schedule.Milliseconds = value; }
+    internal long Started { get => Schedule.Started; set => Schedule.Started = value; }
     internal bool Paused { get; set; }
     internal RuntimePendingPayload Payload { get; } = payload;
     internal ReferenceTerm Reference => (ReferenceTerm)Payload.Value.Items[RuntimeTimerPayloadLayout.Reference];

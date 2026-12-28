@@ -25,7 +25,7 @@ internal sealed class ErlDriverRuntimePrimitiveHost : IErlDriverPrimitiveHost
 
     public long GetNowMicroseconds()
     {
-        var value = (TupleTerm)ErlangClockState.Timestamp(true);
+        var value = (TupleTerm)runtime.Clock.Timestamp(true);
         var mega = ((Integer)value.Items[0]).Value;
         var seconds = ((Integer)value.Items[1]).Value;
         var micro = ((Integer)value.Items[2]).Value;
@@ -45,7 +45,7 @@ internal sealed class ErlDriverRuntimePrimitiveHost : IErlDriverPrimitiveHost
             _ => 0
         };
         if (frequency == 0) return ErlDriverPrimitiveNames.TimeError;
-        var value = offset ? ErlangClockState.OffsetNanoseconds : ErlangClockState.MonotonicNanoseconds;
+        var value = offset ? runtime.Clock.OffsetNanoseconds : ErlangClockState.MonotonicNanoseconds;
 
         return checked((long)ErlangClockState.Floor(value * frequency, ErlangClockParameters.NanosecondsPerSecond));
     }

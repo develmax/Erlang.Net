@@ -60,8 +60,12 @@ internal sealed class BeamSourceLocationCache : IDisposable
         }
         try
         {
-            // Preparation must remain outside H; strict adoption is unchanged.
-            Term owned = Frame154.AdoptGuestInto507(slot, incoming);
+            // Decoded locations contain only immediate scalars. Construct
+            // those locally and publish once. General adoption remains
+            // outside H and keeps its full admission checks.
+            Term owned = BeamLineRecipe.Find(incoming) is { } recipe
+                ? Frame154.CreateBeamLocation(slot, recipe)
+                : Frame154.AdoptSourceLocation(slot, incoming);
             lock (heap.Gate)
             {
                 RequireActive154();

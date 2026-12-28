@@ -1,0 +1,99 @@
+{
+  "Otp": "29.2.1",
+  "Commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "Modules": [
+    {
+      "Application": "compiler",
+      "Module": "beam_flatten",
+      "Source": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/src/beam_flatten.erl",
+      "Origin": "lib/compiler/src/beam_flatten.erl",
+      "Sha256": "10C3D7AA83E28D128E1CF9D4C9DD33137F911CC4BAD82CB36373DB3E82A6C8AC",
+      "Headers": [],
+      "Image": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/ebin/beam_flatten.beam",
+      "ImageSha256": "4C9BA7B55D71BE71CB990DF7ADA1318B4A97C9C0C22DAA264B0715B6AA9BFC46",
+      "Exports": [
+        "module/2"
+      ],
+      "Imports": [
+        "erlang:error/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "lists:reverse/1",
+        "lists:reverse/2"
+      ],
+      "StackFile": "beam_flatten.erl"
+    },
+    {
+      "Application": "compiler",
+      "Module": "beam_utils",
+      "Source": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/src/beam_utils.erl",
+      "Origin": "lib/compiler/src/beam_utils.erl",
+      "Sha256": "7B9C30991085A433C29442419EEE165FA8B97DBCC6884DF142E2AC46FFF06414",
+      "Headers": [],
+      "Image": "src/Otp/Original/Development/Erlang.Otp.Compiler.Beam/Otp/ebin/beam_utils.beam",
+      "ImageSha256": "EDD6C768475C4BC22084AB3FB2AD0FADFA65EB4BEF4F550B3B489DFA50C0114C",
+      "Exports": [
+        "replace_labels/4",
+        "split_even/1"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "lists:map/2",
+        "lists:reverse/1"
+      ],
+      "StackFile": "beam_utils.erl",
+      "CallbackFingerprint": "81A741FE154E957F86BEE5A271ECD366"
+    },
+    {
+      "Application": "common_test",
+      "Module": "ct_master_status",
+      "Source": "src/Otp/Original/Development/Erlang.Otp.CommonTest.Beam/Otp/src/ct_master_status.erl",
+      "Origin": "lib/common_test/src/ct_master_status.erl",
+      "Sha256": "C6F2C11159092CC4974EB32F4572A8CF29E930B18548F03F9EB49C3A97A08AC7",
+      "Headers": [
+        {
+          "Request": "ct_event.hrl",
+          "Source": "src/Otp/Original/Development/Erlang.Otp.CommonTest.Beam/Otp/include/ct_event.hrl",
+          "Origin": "lib/common_test/include/ct_event.hrl",
+          "Sha256": "D8919FA6C52E88483EE9B35A37B2392D54007A670219552DFA5C5FD8CBC6E0D8"
+        }
+      ],
+      "Image": "src/Otp/Original/Development/Erlang.Otp.CommonTest.Beam/Otp/ebin/ct_master_status.beam",
+      "ImageSha256": "C7545D718CE34EAE77CE852FFB3496430D61F84D589029D8CFDE446C53443255",
+      "Exports": [
+        "code_change/3",
+        "handle_call/2",
+        "handle_event/2",
+        "handle_info/2",
+        "init/1",
+        "terminate/2"
+      ],
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2"
+      ],
+      "StackFile": "ct_master_status.erl"
+    },
+    {
+      "Application": "xmerl",
+      "Module": "xmerl_b64Bin_scan",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_b64Bin_scan.erl",
+      "Origin": "lib/xmerl/src/xmerl_b64Bin_scan.erl",
+      "Sha256": "FB5B541EF39619A79C299BF7B4F6BCD899B088C2C600518F04B3CCEFD11967FD",
+      "Headers": [],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl_b64Bin_scan.beam",
+      "ImageSha256": "7C507B90DFE7A42344201D9AA8E14B0D59C20C7EA6C4001107CDA54C9092A6A7",
+      "Exports": [
+        "scan/1"
+      ],
+      "Imports": [
+        "erlang:exit/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "lists:reverse/1"
+      ],
+      "StackFile": "xmerl_b64Bin_scan.erl"
+    }
+  ]
+}

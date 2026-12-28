@@ -1,0 +1,404 @@
+{
+  "captureSha256": "3EDF49DEA9DF23E9C4106641AEB0E3AFF5A96A8CD21304B0C7D8AD4F74723883",
+  "prefixRows": 1770,
+  "before": {
+    "module": "cerl_trees",
+    "backend": "Managed",
+    "exports": 12,
+    "imports": 125,
+    "beamSha256": "8CBD73D3E54AE075D06FC7AE6686874878297813BA17AC2C95A3715B23F680E8",
+    "total": 1770,
+    "passed": 1745,
+    "results": 1770,
+    "exceptions": 420,
+    "callbacks": 804,
+    "effects": 1770,
+    "traces": 395,
+    "owners": [
+      {
+        "Module": "cerl",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "b90b465d-e8f1-4e4a-a190-09d75c43fc87"
+          }
+        ]
+      },
+      {
+        "Module": "cerl_trees",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "b90b465d-e8f1-4e4a-a190-09d75c43fc87"
+          }
+        ]
+      },
+      {
+        "Module": "erlang",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "b90b465d-e8f1-4e4a-a190-09d75c43fc87"
+          },
+          {
+            "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "87780d1d-7d40-4735-a58c-8c62e0dfb7a8"
+          }
+        ]
+      },
+      {
+        "Module": "lists",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "b90b465d-e8f1-4e4a-a190-09d75c43fc87"
+          }
+        ]
+      },
+      {
+        "Module": "ordsets",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "b90b465d-e8f1-4e4a-a190-09d75c43fc87"
+          }
+        ]
+      }
+    ],
+    "ManagedOnly": true,
+    "BacktraceDepth": 32,
+    "InputSha256": null,
+    "ManagedAssemblies": [
+      {
+        "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "ModuleVersionId": "b90b465d-e8f1-4e4a-a190-09d75c43fc87"
+      }
+    ],
+    "allocatedProcessBytes": 141162048,
+    "peakWorkingSetBytes": 75345920,
+    "failures": [
+      {
+        "index": 1616,
+        "name": "map",
+        "input": "[{callback,throw,1},{c_literal,[],19}]",
+        "expected": "{exception,throw,marker,[]}",
+        "actual": "{exception,throw,marker,[{cerl_trees,map,2,[]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1620,
+        "name": "fold",
+        "input": "[{callback,throw,2},0,{c_literal,[],19}]",
+        "expected": "{exception,throw,marker,[]}",
+        "actual": "{exception,throw,marker,[{cerl_trees,fold,3,[]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1627,
+        "name": "mapfold",
+        "input": "[{callback,pre,2},{callback,throw,2},0,{c_literal,[],19}]",
+        "expected": "{exception,throw,marker,[]}",
+        "actual": "{exception,throw,marker,[{cerl_trees,mapfold,4,[]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1628,
+        "name": "mapfold",
+        "input": "[{callback,identity,1},{callback,post,2},0,{c_literal,[],19}]",
+        "expected": "{exception,error,{badarity,{{function,1},[{c_literal,[],19},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badarity,{{function,1},[{c_literal,[],19},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1629,
+        "name": "mapfold",
+        "input": "[bad,{callback,post,2},0,{c_literal,[],19}]",
+        "expected": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1634,
+        "name": "map",
+        "input": "[{callback,throw,1},{c_var,[],'X'}]",
+        "expected": "{exception,throw,marker,[]}",
+        "actual": "{exception,throw,marker,[{cerl_trees,map,2,[]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1638,
+        "name": "fold",
+        "input": "[{callback,throw,2},0,{c_var,[],'X'}]",
+        "expected": "{exception,throw,marker,[]}",
+        "actual": "{exception,throw,marker,[{cerl_trees,fold,3,[]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1645,
+        "name": "mapfold",
+        "input": "[{callback,pre,2},{callback,throw,2},0,{c_var,[],'X'}]",
+        "expected": "{exception,throw,marker,[]}",
+        "actual": "{exception,throw,marker,[{cerl_trees,mapfold,4,[]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1646,
+        "name": "mapfold",
+        "input": "[{callback,identity,1},{callback,post,2},0,{c_var,[],'X'}]",
+        "expected": "{exception,error,{badarity,{{function,1},[{c_var,[],'X'},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badarity,{{function,1},[{c_var,[],'X'},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1647,
+        "name": "mapfold",
+        "input": "[bad,{callback,post,2},0,{c_var,[],'X'}]",
+        "expected": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1652,
+        "name": "map",
+        "input": "[{callback,throw,1},{c_values,[],[]}]",
+        "expected": "{exception,throw,marker,[]}",
+        "actual": "{exception,throw,marker,[{cerl_trees,map,2,[]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1656,
+        "name": "fold",
+        "input": "[{callback,throw,2},0,{c_values,[],[]}]",
+        "expected": "{exception,throw,marker,[]}",
+        "actual": "{exception,throw,marker,[{cerl_trees,fold,3,[]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1663,
+        "name": "mapfold",
+        "input": "[{callback,pre,2},{callback,throw,2},0,{c_values,[],[]}]",
+        "expected": "{exception,throw,marker,[]}",
+        "actual": "{exception,throw,marker,[{cerl_trees,mapfold,4,[]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1664,
+        "name": "mapfold",
+        "input": "[{callback,identity,1},{callback,post,2},0,{c_values,[],[]}]",
+        "expected": "{exception,error,{badarity,{{function,1},[{c_values,[],[]},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badarity,{{function,1},[{c_values,[],[]},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1665,
+        "name": "mapfold",
+        "input": "[bad,{callback,post,2},0,{c_values,[],[]}]",
+        "expected": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1682,
+        "name": "mapfold",
+        "input": "[{callback,identity,1},{callback,post,2},0,{c_tuple,[],[{c_literal,[],19},{c_var,[],'X'}]}]",
+        "expected": "{exception,error,{badarity,{{function,1},[{c_tuple,[],[{c_literal,[],19},{c_var,[],'X'}]},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badarity,{{function,1},[{c_tuple,[],[{c_literal,[],19},{c_var,[],'X'}]},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1683,
+        "name": "mapfold",
+        "input": "[bad,{callback,post,2},0,{c_tuple,[],[{c_literal,[],19},{c_var,[],'X'}]}]",
+        "expected": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1700,
+        "name": "mapfold",
+        "input": "[{callback,identity,1},{callback,post,2},0,{c_alias,[],{c_var,[],'X'},{c_literal,[],alpha}}]",
+        "expected": "{exception,error,{badarity,{{function,1},[{c_alias,[],{c_var,[],'X'},{c_literal,[],alpha}},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badarity,{{function,1},[{c_alias,[],{c_var,[],'X'},{c_literal,[],alpha}},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1701,
+        "name": "mapfold",
+        "input": "[bad,{callback,post,2},0,{c_alias,[],{c_var,[],'X'},{c_literal,[],alpha}}]",
+        "expected": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1718,
+        "name": "mapfold",
+        "input": "[{callback,identity,1},{callback,post,2},0,{c_cons,[],{c_var,[],'X'},{c_literal,[],alpha}}]",
+        "expected": "{exception,error,{badarity,{{function,1},[{c_cons,[],{c_var,[],'X'},{c_literal,[],alpha}},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badarity,{{function,1},[{c_cons,[],{c_var,[],'X'},{c_literal,[],alpha}},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1719,
+        "name": "mapfold",
+        "input": "[bad,{callback,post,2},0,{c_cons,[],{c_var,[],'X'},{c_literal,[],alpha}}]",
+        "expected": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1736,
+        "name": "mapfold",
+        "input": "[{callback,identity,1},{callback,post,2},0,{c_letrec,[],[{{c_var,[],{go,1}},{c_fun,[],[{c_var,[],'X'}],{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_var,[],'X'}]}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,{badarity,{{function,1},[{c_letrec,[],[{{c_var,[],{go,1}},{c_fun,[],[{c_var,[],'X'}],{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_var,[],'X'}]}}}],{c_var,[],'X'}},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badarity,{{function,1},[{c_letrec,[],[{{c_var,[],{go,1}},{c_fun,[],[{c_var,[],'X'}],{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_var,[],'X'}]}}}],{c_var,[],'X'}},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1737,
+        "name": "mapfold",
+        "input": "[bad,{callback,post,2},0,{c_letrec,[],[{{c_var,[],{go,1}},{c_fun,[],[{c_var,[],'X'}],{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_var,[],'X'}]}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1754,
+        "name": "mapfold",
+        "input": "[{callback,identity,1},{callback,post,2},0,{c_module,[],{c_literal,[],19},[],[],[{{c_var,[],{go,1}},{c_fun,[],[{c_var,[],'X'}],{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_var,[],'X'}]}}}]}]",
+        "expected": "{exception,error,{badarity,{{function,1},[{c_module,[],{c_literal,[],19},[],[],[{{c_var,[],{go,1}},{c_fun,[],[{c_var,[],'X'}],{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_var,[],'X'}]}}}]},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badarity,{{function,1},[{c_module,[],{c_literal,[],19},[],[],[{{c_var,[],{go,1}},{c_fun,[],[{c_var,[],'X'}],{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_var,[],'X'}]}}}]},0]}},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      },
+      {
+        "index": 1755,
+        "name": "mapfold",
+        "input": "[bad,{callback,post,2},0,{c_module,[],{c_literal,[],19},[],[],[{{c_var,[],{go,1}},{c_fun,[],[{c_var,[],'X'}],{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_var,[],'X'}]}}}]}]",
+        "expected": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]},{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "actual": "{exception,error,{badfun,bad},[{cerl_trees,mapfold,4,[{file,[99,101,114,108,95,116,114,101,101,115,46,101,114,108]},{line,405}]}]}",
+        "traceOk": false,
+        "effectsOk": true
+      }
+    ]
+  },
+  "after": {
+    "module": "cerl_trees",
+    "backend": "Managed",
+    "exports": 12,
+    "imports": 125,
+    "beamSha256": "8CBD73D3E54AE075D06FC7AE6686874878297813BA17AC2C95A3715B23F680E8",
+    "total": 1770,
+    "passed": 1770,
+    "results": 1770,
+    "exceptions": 420,
+    "callbacks": 804,
+    "effects": 1770,
+    "traces": 420,
+    "owners": [
+      {
+        "Module": "cerl",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "cb235693-d889-426d-b9b2-1d976c2dfb2f"
+          }
+        ]
+      },
+      {
+        "Module": "cerl_trees",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "cb235693-d889-426d-b9b2-1d976c2dfb2f"
+          }
+        ]
+      },
+      {
+        "Module": "erlang",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "cb235693-d889-426d-b9b2-1d976c2dfb2f"
+          },
+          {
+            "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "87780d1d-7d40-4735-a58c-8c62e0dfb7a8"
+          }
+        ]
+      },
+      {
+        "Module": "lists",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "cb235693-d889-426d-b9b2-1d976c2dfb2f"
+          }
+        ]
+      },
+      {
+        "Module": "ordsets",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "cb235693-d889-426d-b9b2-1d976c2dfb2f"
+          }
+        ]
+      }
+    ],
+    "ManagedOnly": true,
+    "BacktraceDepth": 32,
+    "InputSha256": null,
+    "ManagedAssemblies": [
+      {
+        "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "ModuleVersionId": "cb235693-d889-426d-b9b2-1d976c2dfb2f"
+      }
+    ],
+    "allocatedProcessBytes": 140765888,
+    "peakWorkingSetBytes": 78225408,
+    "failures": []
+  }
+}

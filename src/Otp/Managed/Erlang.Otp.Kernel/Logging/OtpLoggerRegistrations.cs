@@ -14,13 +14,16 @@ internal static class OtpLoggerRegistrations
         Add(
             OtpLoggerNames.Allow,
             2,
-            (context, args) =>
+            async (context, args) =>
         {
             if (args[1] is not Atom module)
                 throw new ErlangException(ErlangErrorReasons.FunctionClause);
 
-            return ValueTask.FromResult<Term>(Term.A(OtpLoggerState.For(context.Runtime).Allow(args[0], module)
-                ? OtpLoggerNames.True : OtpLoggerNames.False));
+            bool allowed = OtpLoggerState.For(context.Runtime).Allow(args[0], module, out bool cached);
+            if (!cached)
+                await context.ChargeAsync(2); // Read primary level and cache it for this module.
+
+            return Term.A(allowed ? OtpLoggerNames.True : OtpLoggerNames.False);
         }
         );
         Add(
@@ -165,7 +168,7 @@ internal static class OtpLoggerRegistrations
             var state = OtpLoggerState.For(context.Runtime);
             lock (state.Gate)
                 foreach (Atom module in modules)
-                    state.ModuleLevels[module] = args[1];
+                    state.SetModuleLevel(module, args[1]);
 
             return ValueTask.FromResult<Term>(OtpLoggerTerms.Ok);
         }

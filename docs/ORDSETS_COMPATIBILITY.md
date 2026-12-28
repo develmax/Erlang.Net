@@ -1,5 +1,11 @@
 # ordsets compatibility
 
+## OTP 29.2.1
+
+All 168 deterministic native-layout outcomes match on each route. Six contracts remain verified and fifteen need verification, with no remaining known counterexample in this module. See [Part 2701](validation/part-2701/README.md).
+
+## Historical OTP 29.1.1 evidence
+
 Target: OTP-29.1.1, commit `ad05823719d77c8faee87348ea39513d4e2f99c5`.
 
 Current integration: the original12247-row corpus is executed as12 lossless raw partitions per backend; all input and expected row bytes reconstruct the unchanged full ETF. The190-term36100-pair matrix retains direct comparison/equality and public ordsets routes for every pair, with ten additional genuine guest probes. [Coordinated evidence](validation/integration-20261103/ordsets-owner-handoff/README.md) records their exact source windows.

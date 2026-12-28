@@ -1,0 +1,57 @@
+{
+  "mode": "pure",
+  "otp": "29.2.1",
+  "sdk": "10.0.400",
+  "oracle": {
+    "escript.exe": "076590541b3930133e32068d8d1700ababb52b3ffaeaa206a4c4d388a79afddf",
+    "erl.exe": "3297e71a7f56a434c8aaf0ebe0d9ff0999628c853b5dcedfe5e283bfb0279798",
+    "erlc.exe": "9fbe9f7fe94654665ae3b20dc3108d7a0e91e40ee0cfb6b35459b89929232d4d"
+  },
+  "inputs": {
+    "Erlang.Beam.Format.dll": "0b346ac907b7530d2a812c805a1c2ac5f813e86a030d5937ab5d9c3f6a0a5c39",
+    "Erlang.Otp.Kernel.dll": "333efc053edac7a19a0135f208f1f73beca5a81f47f9f79e6bf8c6a3cabd6538",
+    "Erlang.Otp.Stdlib.dll": "1b081a036715ca6ba5669bfffde1c2a506467bac7d695862a69a48d9f3697830",
+    "Erlang.Runtime.dll": "9e34684558dce9e3601fbef76044b8b9ed8b528db178eca0a9384706683e8a40",
+    "Erlang.Serialization.dll": "522c48875349886eb313ac546ceef65e40e5a5665589120cb50ba5290fc2eafe",
+    "Erlang.Terms.dll": "d62467f2d39d0678bf038b6f368d447bb39b82617879588a2b65772ce621465b"
+  },
+  "fixtures": {
+    "contract": {
+      "bytes": 152939,
+      "sha256": "79bfeb09201494ca180aaab79666ed3a66f941b19e033ad7a8ae0e5169378d75"
+    },
+    "lifetime": {
+      "bytes": 6551,
+      "sha256": "9bcdc6d45b8c335cf5a880d5b159ba2e20c8bd96b7df02ca6623984e041d1241"
+    },
+    "control": {
+      "bytes": 4659,
+      "sha256": "a50bd1ef2f8595a37c96c616f2fb89ee46871c4d3b3e1bd22ed490405bbec9e3"
+    },
+    "position": {
+      "bytes": 5053,
+      "sha256": "f4fd8c93b1af8f61c76ad65147603d699f6ea6864482ed2e42f68767f82289ca"
+    }
+  },
+  "routes": {
+    "Pure": {
+      "position": {
+        "bytes": 5053,
+        "sha256": "f4fd8c93b1af8f61c76ad65147603d699f6ea6864482ed2e42f68767f82289ca"
+      },
+      "contract": {
+        "bytes": 152939,
+        "sha256": "79bfeb09201494ca180aaab79666ed3a66f941b19e033ad7a8ae0e5169378d75"
+      },
+      "lifetime": {
+        "bytes": 6551,
+        "sha256": "9bcdc6d45b8c335cf5a880d5b159ba2e20c8bd96b7df02ca6623984e041d1241"
+      },
+      "control": {
+        "bytes": 4659,
+        "sha256": "a50bd1ef2f8595a37c96c616f2fb89ee46871c4d3b3e1bd22ed490405bbec9e3"
+      }
+    }
+  },
+  "targets": "25f09a1b31bd2327b3058098e1a43c34e871256e8049894a12858926ddf6ff0c"
+}

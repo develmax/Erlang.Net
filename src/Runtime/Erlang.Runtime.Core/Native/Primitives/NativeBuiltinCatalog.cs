@@ -356,6 +356,7 @@ internal static class NativeBuiltinCatalog
         ("erts_internal", "binary_to_integer", 2),
         ("erts_internal", "check_dirty_process_code", 2),
         ("erts_internal", "check_process_code", 1),
+        (ErtsInternalContract.Module, ErtsInternalFunctions.CmpTerm, 4),
         ("erts_internal", "counters_add", 3),
         ("erts_internal", "counters_get", 2),
         ("erts_internal", "counters_info", 1),
@@ -561,11 +562,10 @@ internal static class NativeBuiltinCatalog
         ("unicode", "characters_to_list", 2),
     ];
 
-    public static bool Contains(string module, string function, int arity)
-    {
-        if (module == ErtsInternalContract.Module && function == ErtsInternalFunctions.CmpTerm)
-            return arity == (StatisticsTrapResource.HasComparisonFlags ? 4 : 2);
+    // Keep the private binding list and is_builtin/3 on the same OTP 29.2.1 declarations.
+    internal static IEnumerable<(string Module, string Name, int Arity)> ErtsInternalEntries
+        => Entries.Where(entry => entry.Module == ErtsInternalContract.Module);
 
-        return Entries.Contains((module, function, arity));
-    }
+    public static bool Contains(string module, string function, int arity)
+        => Entries.Contains((module, function, arity));
 }

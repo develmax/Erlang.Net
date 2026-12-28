@@ -305,12 +305,23 @@ public static class CoreModules
          return await c.Runtime.ChangeSchedulerBinding(c, a[1]);
      if (a[0] is Atom { Name: ProcessMessageQueueDataNames.Flag })
          return ProcessMessageQueueData.ChangeSelf(c, a[1]);
+     if (a[0] is Atom { Name: ResourcePolicyNames.MinimumHeap or ResourcePolicyNames.MinimumBinaryHeap } minimum)
+         return c.ChangeMinimumHeap(minimum, a[1]);
+     if (a[0] is Atom { Name: ProcessSpawnResourceNames.MaximumHeap })
+         return c.ChangeMaximumHeap(a[1]);
      if (a[0] is Atom { Name: ProcessFullSweepNames.Flag })
          return ProcessFullSweepAfter.SetSelf(c, a[1]);
      if (a[0] is Atom { Name: ProcessPriorityNames.Flag })
          return c.Runtime.ChangeSchedulingPriority(c, a[1]);
      if (a[0] is Atom { Name: ProcessAsyncDistributionNames.Flag })
          return ProcessAsyncDistributionRegistration.ChangeSelf(c, a[1]);
+     if (a[0] is Atom { Name: ProcessFlagNames.Sensitive })
+     {
+         bool previousSensitive = c.Runtime.ChangeSensitivity(c, Bool(a[1]));
+         await c.BumpBifReductionsAsync(ProcessSchedulingLimits.CooperativeSlice);
+
+         return Boolean(previousSensitive);
+     }
      if (AtomName(a[0]) != ProcessFlagNames.TrapExit)
          throw new ErlangException(ErlangErrorReasons.BadArgument);
      bool previous = c.TrapExits;

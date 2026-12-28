@@ -5,10 +5,14 @@ public sealed partial class ProcessContext : ITermExecutionContext
     internal ProcessContext(
         ProcessRuntime runtime,
         Pid pid,
-        Term? initialCall = null
+        Term? initialCall = null,
+        ProcessResourcePolicy? heapPolicy = null
     )
     {
         Runtime = runtime;
+        // ProcessDictionary opens the first term frame and captures both heap minima.
+        if (heapPolicy is { } policy)
+            initialHeapPolicy = policy;
         Dictionary = new(this);
         SequentialTrace = new(this);
         InitialCall = initialCall ?? ProcessInfoAtoms.Undefined;
@@ -35,11 +39,17 @@ public sealed partial class ProcessContext : ITermExecutionContext
                 from,
                 publication
             ),
-            TraceReceived = (message, token, preserve) => Runtime.SequenceTracing.Received(
+            TraceReceived = (
+                message,
+                token,
+                preserve,
+                revision
+            ) => Runtime.SequenceTracing.Received(
                 this,
                 message,
                 token,
-                preserve
+                preserve,
+                revision
             ),
             ReceiveTimedOut = () =>
             {
@@ -72,6 +82,7 @@ public sealed partial class ProcessContext : ITermExecutionContext
     internal HashSet<ProcessInfoRequest> PendingInfoRequests { get; } = new();
     internal HashSet<ProcessDisplayRequest> PendingDisplayRequests { get; } = new();
     internal volatile bool WaitingForMessage;
+    internal volatile bool WaitingForHibernateTransfer;
     internal volatile bool ExecutionStarted;
     internal volatile bool Yielding;
     internal HashSet<ProcessSavedCallRequest> PendingSavedCallRequests { get; } = new();
@@ -251,6 +262,18 @@ public sealed partial class ProcessContext : ITermExecutionContext
 
     internal Term SnapshotCurrentFunction() => ProcessInfoFrames.Current(Volatile.Read(ref visibleExecutionFrame));
 
+    internal Term SnapshotCurrentLocation()
+    {
+        var frame = Volatile.Read(ref visibleExecutionFrame);
+
+        return frame is null ? ProcessInfoAtoms.Undefined : Term.Tuple(
+            Term.A(frame.Module),
+            Term.A(frame.Function),
+            Term.I(frame.Arity),
+            frame.SourceLocation ?? Nil.Value
+        );
+    }
+
     internal Term SnapshotCurrentStackTrace() => ProcessInfoFrames.Stack(Volatile.Read(ref visibleExecutionFrame), Runtime.BacktraceDepth);
 
     internal IReadOnlyList<ErlangExecutionFrame> SnapshotDisplayFrames()
@@ -423,6 +446,7 @@ public sealed partial class ProcessContext : ITermExecutionContext
     {
         get;
     }
+    internal Pid? SpawnParent { get; init; }
     public Pid Self
     {
         get;
@@ -451,8 +475,40 @@ public sealed partial class ProcessContext : ITermExecutionContext
 
     public ValueTask ReduceAsync() => ChargeAsync(1);
 
+    internal void BumpBeamReductions(int cost)
+    {
+        // No suspension between the committed move and heap budget check.
+        int charge = Math.Min(cost, Math.Max(0, ProcessSchedulingLimits.CooperativeSlice - reductions));
+        if (charge == 0) return;
+        Interlocked.Add(ref cumulativeReductions, charge);
+        ChargeScheduledReductions(charge);
+        reductions += charge;
+    }
+
+    // A light BIF that yields on the decrement restarts at its entry.
+    internal ValueTask BeamLightCall()
+        => reductions >= ProcessSchedulingLimits.CooperativeSlice - 1 ? RetryLightCall() : ReduceAsync();
+
+    private async ValueTask RetryLightCall()
+    {
+        await ReduceAsync();
+        await ReduceAsync();
+    }
+
+    // A forced process-info signal is one unit of signal handling, after
+    // taking the snapshot. Never reschedule under the admission lock.
+    internal void ChargeProcessInfoSignal()
+    {
+        if (guestStack is null) return;
+        Interlocked.Increment(ref cumulativeReductions);
+        ChargeScheduledReductions(1);
+    }
+
     public ProcessExecutionAwaitable ExecutionCheckpoint() => new(
         ChargeAsync(1), ActorTaskScheduler, ProcessExecutionAdmission.Continuation);
+
+    internal ProcessExecutionAwaitable BeamCheckpoint(int cost) => new(
+        ChargeAsync(cost), ActorTaskScheduler, ProcessExecutionAdmission.Continuation);
 
     public ProcessExecutionAwaitable YieldExecution() => new(
         ValueTask.CompletedTask, ActorTaskScheduler, ProcessExecutionAdmission.StackUnwind);
@@ -460,22 +516,34 @@ public sealed partial class ProcessContext : ITermExecutionContext
     private ProcessExecutionAwaitable YieldReduction() => new(
         ValueTask.CompletedTask, ActorTaskScheduler, ProcessExecutionAdmission.Reduction);
 
-    internal ValueTask ChargeAsync(int count) => ChargeAsync(count, capToRemainingSlice: false);
+    private enum ReductionCharge
+    {
+        Ordinary,
+        Cooperative,
+        BifReturn
+    }
 
-    internal ValueTask BumpReductionsAsync(int count) => ChargeAsync(count, capToRemainingSlice: true);
+    internal ValueTask ChargeAsync(int count) => ChargeAsync(count, ReductionCharge.Ordinary);
 
-    private ValueTask ChargeAsync(int count, bool capToRemainingSlice)
+    // A multi-slice native traversal has no BEAM return edge between
+    // chunks. It must hand back control when the current slice expires.
+    internal ValueTask BumpReductionsAsync(int count) => ChargeAsync(count, ReductionCharge.Cooperative);
+
+    internal ValueTask BumpBifReductionsAsync(int count) => ChargeAsync(count, ReductionCharge.BifReturn);
+
+    private ValueTask ChargeAsync(int count, ReductionCharge mode)
     {
         try
         {
             Runtime.ThrowIfHalted();
             Cancellation.ThrowIfCancellationRequested();
+            if (MaximumHeap.Size != 0) Runtime.CheckMaximumHeap(this);
             if (Mailbox.HasMessageQueuePolicyWork)
-                return ChargeAfterStoragePolicies(count, capToRemainingSlice);
+                return ChargeAfterStoragePolicies(count, mode);
             if (SuspensionRequested)
-                return ChargeAfterSuspension156(count, capToRemainingSlice);
+                return ChargeAfterSuspension156(count, mode);
 
-            return ChargeReady156(count, capToRemainingSlice);
+            return ChargeReady156(count, mode);
         }
         catch (Exception failure)
         {
@@ -488,7 +556,7 @@ public sealed partial class ProcessContext : ITermExecutionContext
         }
     }
 
-    private async ValueTask ChargeAfterStoragePolicies(int count, bool capToRemainingSlice)
+    private async ValueTask ChargeAfterStoragePolicies(int count, ReductionCharge mode)
     {
         Runtime.AdmitSignals(this);
         await Runtime.DrainMessageQueuePoliciesAsync(this);
@@ -496,22 +564,28 @@ public sealed partial class ProcessContext : ITermExecutionContext
         Cancellation.ThrowIfCancellationRequested();
         if (SuspensionRequested)
             await WaitIfSuspended();
-        await ChargeReady156(count, capToRemainingSlice);
+        await ChargeReady156(count, mode);
     }
 
-    private async ValueTask ChargeAfterSuspension156(int count, bool capToRemainingSlice)
+    private async ValueTask ChargeAfterSuspension156(int count, ReductionCharge mode)
     {
         await WaitIfSuspended();
-        await ChargeReady156(count, capToRemainingSlice);
+        await ChargeReady156(count, mode);
     }
 
-    private ValueTask ChargeReady156(int count, bool capToRemainingSlice)
+    private ValueTask ChargeReady156(int count, ReductionCharge mode)
     {
-        if (capToRemainingSlice)
-            count = Math.Min(count, ProcessSchedulingLimits.CooperativeSlice - reductions);
+        if (count == 0) return ValueTask.CompletedTask;
+        if (mode != ReductionCharge.Ordinary)
+            count = Math.Min(count, Math.Max(0, ProcessSchedulingLimits.CooperativeSlice - reductions));
+        if (count == 0)
+            return mode == ReductionCharge.Cooperative ? YieldCharged156() : ValueTask.CompletedTask;
         Interlocked.Add(ref cumulativeReductions, count);
-        Runtime.Statistics.RecordReductions(count);
+        ChargeScheduledReductions(count);
         reductions += count;
+        // BUMP_REDS saturates FCALLS. The next BEAM call/return check,
+        // not the BIF body itself, hands control back to the scheduler.
+        if (mode == ReductionCharge.BifReturn && InBeamExecution) return ValueTask.CompletedTask;
         if (reductions >= ProcessSchedulingLimits.CooperativeSlice)
             return YieldCharged156();
 
@@ -522,6 +596,7 @@ public sealed partial class ProcessContext : ITermExecutionContext
     {
         reductions = 0;
         Runtime.AdmitSignals(this);
+        if (InBeamExecution) Mailbox.FlushBeamSelfSignals();
         Yielding = true;
         try
         {

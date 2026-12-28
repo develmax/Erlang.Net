@@ -1,5 +1,5 @@
 {
-  "ComparisonTestReport": "validation/part-2636-literals/full.json",
+  "ComparisonTestReport": "validation/part-2748/full.json",
   "Components": [
     {
       "Status": "Partially compatible",
@@ -96,6 +96,7 @@
         "Direct loading of erl_ddll needs driver primitives. The six modules with on_load need their code, OS, library and native service dependencies before the isolated managed run can exercise them."
       ],
       "Implemented": [
+        "Part 2748. Copy the live hibernation roots into an exact-size arena where permitted. Bind binary scratch buffers, search hits and timer schedules to physical allocator owners. Compare all 48 threshold rows.",
         "Part 2591 checks projected list lifetimes, X0 reload order and heap reservation after frame scheduling with the Part 2590 frontend. The comparison snapshot remains Part 2129. Full release acceptance for this branch is pending.",
         "Part 2092 verifies checked tuple accumulator emission and xmerl native behavior. Part 2071 remains the full managed baseline.",
         "Part 2091 verifies complete eunit release byte parity. Part 2071 remains the full managed baseline.",
@@ -263,7 +264,12 @@
         "Part457: actual native port distribution owner through shared codec/queue, original net_kernel cookie authentication, two-way data and same-peer reconnect; finite Windows proof, not full module acceptance",
         "Part 2593. Verified the compiler outputs separately on the managed loader. Explicit ETS and regex providers bring preparation to 1,365 images and isolated module_info(module) execution to 1,359.",
         "Part 2650. Offline OTP 29.2.1 NuGet delivery and project resolution for Managed, Clr and Beam, with per-module backend snapshots. Package inventory is independent of execution coverage.",
-        "Part 2649. The BEAM interpreter, register file, call frames, binary execution and receive execution ship in Erlang.Runtime.Beam. A typed provider binds them to core services. Erlang.Beam.Format supplies structural readers without a runtime dependency."
+        "Part 2649. The BEAM interpreter, register file, call frames, binary execution and receive execution ship in Erlang.Runtime.Beam. A typed provider binds them to core services. Erlang.Beam.Format supplies structural readers without a runtime dependency.",
+        "Part 2744. Local PID, registered name and alias publication rechecks sender lifetime under the process table lock. A resumed host callback cannot enqueue after sender DOWN. Both mailbox modes retain shared backing through collection and retire it after teardown.",
+        "Part 2745. Managed-only VMs reject interpreter and external command entry. Windows loader diagnostics now match 41 missing-path and call-form cases on each execution route. Pending upgrades remain open.",
+        "Part 2746. Preserve ETS collision positions and selection direction, use the active Windows time-zone rule across equivalent years, materialize BEAM line entries from cached runes and avoid redundant literal-root scans under ownership checks.",
+        "PR 175 integration. Preserve the managed-only startup policy together with explicit scheduling strategy and seed selection. See validation/merge-pr-175.",
+        "Part 2747. Retain owned memory and trace state through inspection, relocation and process exit. Exchange scheduler and CPU settings atomically. Compare heap minima, alias cleanup and local spawn validation against OTP 29.2.1. See validation/part-2747/memory and validation/part-2747/spawn."
       ],
       "Id": "Runtime",
       "TestPrefixes": [
@@ -302,6 +308,7 @@
         "The Windows corpus exercises a finite set of inputs. Independent source programs, unselected external transforms, build options outside this set and other targets need further comparison."
       ],
       "Implemented": [
+        "Part 2748. Generate direct C# bodies for 113 pinned modules with 447 exports. Preserve the source manifest, import admission and independent BEAM selection.",
         "Part 2657 reads one terminated literal term for SDK application descriptors and configuration. No OTP export change.",
         "Windows OTP 29.1.1 produced 1,366 individually compiled and initialized C# modules on the default stack. Four direct sample calls and 30 P1 observations matched. Full execution parity is unverified.",
         "Part 2592 validates the PR 150 frame repair on 10,718 managed tests. A separate uncached 78-file release selection matches 50 whole BEAM images including the 12 original controls. Windows ERTS loads all 77 emitted files and 14 selected drivers agree.",
@@ -489,7 +496,8 @@
         "Part 2597. Cross-read ASN.1 ETS databases and compile recursive and parameterized BER schemas. Five focused whole-file comparisons passed. Full gate pending.",
         "Part 2596. The trusted compiler code path loads computed module calls on demand, runs on_load before publication and permits retry after a failed initializer.",
         "Part 2595. Explicit BEAM transform paths, translated ASN.1 generation and target-specific OTP recipe options. Deterministic whole-file equality on the 51 selected JSX, Ranch and Cowlib modules.",
-        "Part 2593. The C# file and string entry points use translated OTP 29.1.1 preprocessing, parsing, lint, Core, SSA, code generation and assembly. An uncached Windows release build matched 1,366 complete BEAM files from source and build inputs. Pinned ERTS also loaded the outputs and ran module_info(module)."
+        "Part 2593. The C# file and string entry points use translated OTP 29.1.1 preprocessing, parsing, lint, Core, SSA, code generation and assembly. An uncached Windows release build matched 1,366 complete BEAM files from source and build inputs. Pinned ERTS also loaded the outputs and ran module_info(module).",
+        "Part 2745. Fold direct literal apply forms of load_nif/2 and preserve the indirect-call denial for computed targets and argument lists. See validation/part-2745/nif."
       ],
       "Id": "Compiler",
       "TestPrefixes": [
@@ -509,6 +517,7 @@
         "default atom-map/HAMT traversal and comparator callback order are unspecified; opaque HAMT paths/full sort and map suites"
       ],
       "Implemented": [
+        "Part 2748. Add SOFS, Core Erlang, random state, zlib and local file operations. Test direct providers, original callers and stripped builds separately.",
         "erlang/lists/maps/io registered subset",
         "nth/nthtail/seq, keyfind/keymember/keysearch, last/split, append/1 and duplicate/flatten; member/2 exact/early-match boundaries",
         "source-directed asynchronous lists:sort/2 with natural-run/alternating merges; maps:iterator/2 FunctionTerm comparators",
@@ -633,7 +642,8 @@
         "platform_demo.erl uses supervision, gen_server, records, timers and collections; compiled into hybrid and real PackageReference consumer",
         "Integrated supervised record/timer/collection application verified against exact-source OTP at d713491 and same-head hybrid/package CI",
         "Part376: separate retained ErlangBeam and admitted fresh ErlangBeamSource targets; content/config-based skips, clean tracking and build/publish module manifest. Package task/tool uses dedicated tools/beam/net10.0; existing generated-C# route retained.",
-        "Part379 scoped local resource route: opt-in concrete .app/.app.src, exact BEAM/priv/ordered inert config snapshots, admitted original file:consult parser and relative manifest;40input/41parsed controls,16CLI scenarios,2actual child-phase mutation cases,7MSBuild groups and isolated PackageReference build/noop/publish/away pass. Final source/resource packets replay on the repaired runtime; fresh8081/8081 preserve all8080 prior names; no controller or config application/API promotion."
+        "Part379 scoped local resource route: opt-in concrete .app/.app.src, exact BEAM/priv/ordered inert config snapshots, admitted original file:consult parser and relative manifest;40input/41parsed controls,16CLI scenarios,2actual child-phase mutation cases,7MSBuild groups and isolated PackageReference build/noop/publish/away pass. Final source/resource packets replay on the repaired runtime; fresh8081/8081 preserve all8080 prior names; no controller or config application/API promotion.",
+        "PR 175 integration. Merge inline Erlang compilation, host frames, source maps, mixed-editor metadata and process examples. See validation/merge-pr-175/peripheral.json."
       ],
       "Id": "Hybrid and MSBuild",
       "TestPrefixes": [
@@ -650,7 +660,8 @@
       "Implemented": [
         "local CLI/compiler/preprocessor/inventory",
         "regenerated module readiness report",
-        "Parts 2648 and 2649. Local .erlproj SDK and templates, split CLR and BEAM application and library packages, OTP image export, and a standalone BEAM format consumer. Windows x64 delivery checks cover mixed calls and compiler exclusion."
+        "Parts 2648 and 2649. Local .erlproj SDK and templates, split CLR and BEAM application and library packages, OTP image export, and a standalone BEAM format consumer. Windows x64 delivery checks cover mixed calls and compiler exclusion.",
+        "Part 2744. Windows OTP 29.2.1 inventory joins installed exports, packaged images, source declarations, live C# registrations, dependency probes and the per-MFA ledger. The BIF reader includes quoted operator names."
       ],
       "Id": "Tooling and packages",
       "TestPrefixes": [
@@ -669,6 +680,7 @@
         "Part136: complete3291 comparable original cases,3290 pass/one pending alias signal admission mismatch at569cba8;six explicit unsafe-native exclusions remain. Implement pending signal admission before promotion;latest successful comparable134."
       ],
       "Implemented": [
+        "Part 2748. Run 11,131 Release cases. Keep failing supplementary comparisons in validation/part-2748 and retain the original scope of all 24 inherited contracts.",
         "Exact-source OTP-29.1.1 at44ca437:2408/2408=778 expressions/1546 compiled modules/84 diagnostics",
         "All historical114778/1371/84 sources,independent outcomes/generated hashes unchanged;175 new atom/float output modules match;no earlier fixture repairs",
         "Same-head2816/full CI,identical local/CI test names and296 direct MFA contracts;source build/version/completeness/independent outcomes/head/jobs/archive hashes checked",
@@ -737,7 +749,10 @@
         "Part269: Main6485/6485/full and59halt/packageguards, old6484 ordered names exact. Runtime-owned bounded pending distribution typed resources/generations/real owner death+halt+dispose cleanup, eighteen source paths; kernel role/admission/connected transport absent/no Core registrations. Separate Windows allocation8tool and node identity19tool (3transitions+pending1) source/target/controlled Main checks pass; nativefour pending. Actual old report selfhash defect reproduced/new root-only exclusion passes; raw native268 mismatch retained. Original2675774+fd8 verifies separately from failedCI2676483/6484 allocation12688/4096; CI2686484/full andnative9 observations archived, known-list/bound-target direct-fold hypotheses contradicted. Registry493/erlang33595.4% presence; whole module/resources/distribution/performance partial.",
         "Part270: Main6496 tests pass; initial integration failed at Roslyn OOM during HelloHybrid rebuild, preserved unchanged. Exact integration suffix resumed separately, cumulative completion verified; no single uninterrupted full-pass claim. Filtering precisely eleven new oracle cases preserves allold6485 ordered names;59 halt/package child controls separately verified. Source-guided PID serial/number/node/creation order and Unicode identifier names; six actual old failures and eleven repaired isolated passes. Native269 original5774+fd8/full exact historical rows, CI6485/full, four node observations and eight-process648sample allocation diagnostic archived. New270 original5785+fd8 and same-head CI pending publication; CI267 allocation failure cause remains unproved. Registry493/erlang335 of35195.4% presence only; whole module/distribution/physical/resources/upstream/performance partial.",
         "Part302: reviewed original-only raw on_load collection/typed-guard tooling; actual installed18-input closure,35 passive decoder and report-budget controls pass. Nine new original VM observations pending; no SDK comparison or runtime/compiler/test source change. Reuse published3016621/full/post-full trusted-native; registry503/erlang345, delta0 from immutable301. Source plan36F3 and separate execution seal97C447 are preserved.",
-        "Part304: passive oracle stack-schema repair accepts pinned valid function frames without changing raw observations or expectations; stack16/decoder35/report controls and same-raw9 local/independent review pass, certain/hypotheses matched. Failed302 workflow remains FAILED; no original rerun, SDK comparison or runtime change. Reuse published3036622/full/native/CI; registry503/erlang345 delta0 from immutable303."
+        "Part304: passive oracle stack-schema repair accepts pinned valid function frames without changing raw observations or expectations; stack16/decoder35/report controls and same-raw9 local/independent review pass, certain/hypotheses matched. Failed302 workflow remains FAILED; no original rerun, SDK comparison or runtime change. Reuse published3036622/full/native/CI; registry503/erlang345 delta0 from immutable303.",
+        "Part 2746. Replay 7,061 collection cases, 713 calendar rows per zone and 954 graph rows per route with upstream suites, 358 runtime observations, 19 memory controls and related sender and copying regressions.",
+        "PR 175 integration. Bind the combined process sources to the current plans. Validate unchanged assembly hashes, the listed catalog and whole disjoint test blocks. See validation/merge-pr-175/replay.py.",
+        "Part 2747. Replay mixed and image-free profiles on a single build per profile. Cover monitored startup, token propagation, trace callbacks and callback collection. Preserve differences in natural dictionary order, allocator thresholds and direct entry costs. See validation/part-2747."
       ],
       "Id": "Differential validation",
       "TestPrefixes": [
@@ -971,8 +986,12 @@
       ],
       "Id": "Runtime composition",
       "Implemented": [
+        "Part 2748. Measure 190 modules with a direct registration, including 184 in a single strict request. Track the six others separately.",
         "Explicit VM + stdlib project dependency and preserved runtime assembly name",
-        "Part520: math managed registration grows1->26 MFAs with explicit managed/original selection; 44 affected groups and the same248 original outcomes plus five stack profiles pass. Universal numerical/platform acceptance remains pending."
+        "Part520: math managed registration grows1->26 MFAs with explicit managed/original selection; 44 affected groups and the same248 original outcomes plus five stack profiles pass. Universal numerical/platform acceptance remains pending.",
+        "Part 2745. Carry opt-in managed-only selection through VM startup, manifests and dynamic publication. The first violation remains observable. Mixed startup is still available.",
+        "Part 2746. Allow explicit managed, BEAM and mixed graph selection and validate stripped collection, calendar and graph execution without retained helper images.",
+        "Part 2747. Expose 48 explicit managed choices at strict startup. Include the preloaded erl_tracer alongside scheduler and seq_trace. Reproduce with validation/part-2747/INTEGRATION.md."
       ],
       "TestPrefixes": [
         "runtime/library-selection/",
@@ -987,6 +1006,8 @@
       ],
       "Id": "C# stdlib",
       "Implemented": [
+        "Part 2748. Check startup and exit, handler identity, SOFS callbacks and local filesystem operations. Preserve the unannotated delayed-wake differences.",
+        "Part2720: 28 proc_lib exits and 24 local report field sets match including modeled lookup reductions. Part2716: managed proc_lib option stacks match 40 OTP failures with native metadata. Full lifecycle and heap parity remain open. Part2715: 906 signatures sampled, 777 unsampled. No ledger promotion. Part2714: repeated nonfatal warnings checked for 32 forced collection scenarios. Physical peaks and pre-sweep metadata remain open. Part2713: 698 selectable signatures sampled across 37 modules. Explicit GC details include binary generations. Original hibernate/0 no longer recursively dispatches its static wait. Full physical and lifecycle contracts remain open. Part2712: automatic young binary pressure checks at rooted calls and BEAM heap checks. Fourteen owned actor sequences exercise 168 minor counts. Other allocation points remain open. Part2711: promoted binary pressure can force a full sweep. Nine explicit request sequences cover 54 observed counts. Automatic collection timing remains open. Part2710: actor minor requests account for promotion space and full sweep fallback. The 64 retained-list scenarios match OTP. Exact heap geometry and binary pressure timing remain open. Part2709: major GC checks include a destination heap budget. Published atomics, counters, regex, binary pattern and prepared loader headers charge shared words. Exact ERTS layout and minor GC peaks remain open. Part2708: binary pressure starts at committed publication, including native resources, and tracks writable growth by whole words. Complete GC parity remains open. Part2707: local shared binary checks count retained headers after collection and exclude off-heap queues. Exact peak and NIF accounting remain open. Part2706: local max_heap_size checks, process storage metrics and proc_lib reports use owned words. Native GC timing, complete binary roots and NIF parity remain open. Part2705: shared spawn minimum heap policies, unlimited maximum flags and process GC projection. See validation/part-2705. Part2704: selectable erl_internal and otp_internal add 17 exports. See validation/part-2704. Part2703: selectable erl_anno and erl_posix_msg add 20 exports. See validation/part-2703. Part2701: opt-in orddict and base64 register 21 and 13 exports. Paired OTP 29.2.1 contracts and all eight native ordsets map layouts replayed on both backends. See validation/part-2701.",
         "Part603: fixed managed DETS scans read retained FREE collections and reject an unknown status at a recorded collection address as bad_object. The public select continuation regression exercises deletion between chunks. This does not expand the registered MFA surface or whole-module compatibility.",
         "Part592: shared deletion result boundary with Windows and Linux/macOS POSIX implementations. Windows native OTP comparison and cross-ABI/path checks are focused evidence; Unix syscall execution and full bootstrap/DETS startup remain unverified. No canonical readiness refresh.",
         "Part591 DETS: all64 explicit exports with selectable C#/original Erlang backend and native v9 incremental storage. Focused backend/upstream/file interchange and connected GC/filesystem evidence is recorded separately; no whole-module or canonical readiness promotion.",
@@ -994,7 +1015,10 @@
         "Existing collection, binary wrapper and process library implementations in their own assembly",
         "Unicode: complete optional 22-export managed surface beside original Erlang; focused acceptance tracked separately in validation/unicode-port-20261104/PUBLICATION.md. No default MFA or whole-contract status promotion.",
         "Part573: all71 string exports retain explicit C# and original Erlang/BEAM selection, source-correct errors/stacks and cooperative traversal checkpoints. Same-source8522 complete outcomes and six depth profiles independently match each backend;9706 full tests pass. Default registration and compatibility classifications are unchanged.",
-        "PR113:36 explicitly selectable timer exports; unchanged original Erlang/BEAM retained. Focused Windows comparisons are finite; no universal compatibility or full-regression promotion."
+        "PR113:36 explicitly selectable timer exports; unchanged original Erlang/BEAM retained. Focused Windows comparisons are finite; no universal compatibility or full-regression promotion.",
+        "Part 2745. Explicit gen selection exposes 30 exports with independent proc_lib selection. The stripped run matched 70 rows. Managed and BEAM mixed runs matched 431 rows each. Guest queue:in/2 and queue:out/1 retain the tested payload and tail edges. See validation/part-2745/gen and validation/part-2745/queue.",
+        "Part 2746. Add all 255 non-metadata exports of sets, dict, gb_sets, gb_trees, array, calendar, digraph and digraph_utils. See validation/part-2746 for representations, differential coverage and remaining limits.",
+        "Part 2747. Add erl_tracer, scheduler and seq_trace and retain a single fold accumulator in the calling frame. See validation/part-2747/collections and validation/part-2747/receipts."
       ],
       "TestPrefixes": [
         "otp/code/",
@@ -1016,10 +1040,12 @@
       ],
       "Id": "C# kernel",
       "Implemented": [
+        "Part 2748. Add explicit raw, RAM, buffered, delayed and compressed layers with device ownership checks. Keep local and distributed operation distinct.",
         "Part 2658 provides opt-in local application lifecycle, dependency rollback, callback phases and shutdown for SDK hosts. No default runtime export delta.",
         "Part 2626 adds five application and six application_controller exports for local specifications and temporary starts. Full OTP configuration and distributed control remain unverified.",
         "Application environment, logging and RPC implementations with a public registration entry",
-        "File: 69 selectable exports with unchanged original Erlang and explicit semantic literal owners. Both backends match 408 focused observations; no full compatibility or canonical readiness promotion."
+        "File: 69 selectable exports with unchanged original Erlang and explicit semantic literal owners. Both backends match 408 focused observations; no full compatibility or canonical readiness promotion.",
+        "Part 2745. Explicit kernel_refc selection exposes eight exports. Twelve clients exercised owner monitoring, cleanup and scheduler wall time. See validation/part-2745/kernel-refc."
       ],
       "TestPrefixes": [
         "runtime/erpc/",

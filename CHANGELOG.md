@@ -307,4 +307,7 @@ Parts already covered by the main volumes retain their integrated records. The f
 - [0219.md](docs/changelog/0219.md) — parts 2651–2657
 - [0220.md](docs/changelog/0220.md) — parts 2658–2663
 - [0221.md](docs/changelog/0221.md) — parts 2664–2683
-- [0222.md](docs/changelog/0222.md) — parts 2684 onward
+- [0222.md](docs/changelog/0222.md) — parts 2684–2694 and 2700–2721 on the managed OTP branch
+- [0222-main.md](docs/changelog/0222-main.md) — parallel main history through 2702, including 2695–2699 and separate embedding records for 2700–2702
+- [0223.md](docs/changelog/0223.md) — parts 2722–2746
+- [0224.md](docs/changelog/0224.md) — parts 2747 onward

@@ -1,0 +1,33 @@
+{
+  "mode": "pure",
+  "otp": "29.2.1",
+  "sdk": "10.0.400",
+  "oracle": {
+    "escript.exe": "076590541b3930133e32068d8d1700ababb52b3ffaeaa206a4c4d388a79afddf",
+    "erl.exe": "3297e71a7f56a434c8aaf0ebe0d9ff0999628c853b5dcedfe5e283bfb0279798",
+    "erlc.exe": "9fbe9f7fe94654665ae3b20dc3108d7a0e91e40ee0cfb6b35459b89929232d4d"
+  },
+  "inputs": {
+    "Erlang.Beam.Format.dll": "68ea696aeb48b92dbf7ac99420bb352bd92c865bc2d81d0df8c239e38b064e12",
+    "Erlang.Otp.Kernel.dll": "6223875b48858e0179cabb75c0a95906910f69898e5c932cb26b3f4ab5707d77",
+    "Erlang.Otp.Stdlib.dll": "610275786fc0d7be6a65e6c903900d036e4af0d2abcebe5071ef0299d2d895ae",
+    "Erlang.Runtime.dll": "62d1315bb5815a425daa0366dbb17f3c9bde025701080c8919cca54e789769e8",
+    "Erlang.Serialization.dll": "8cd65290ac8ecd9d1b39a8130b90e11361dd8f58de8355e0a7fed21f889f1e8f",
+    "Erlang.Terms.dll": "fe8b65478f4837925ba778e32f28309d4970a90db044d1dcac02e8d6bb398f07"
+  },
+  "fixtures": {
+    "relative": {
+      "bytes": 5053,
+      "sha256": "f4fd8c93b1af8f61c76ad65147603d699f6ea6864482ed2e42f68767f82289ca"
+    }
+  },
+  "routes": {
+    "Pure": {
+      "relative": {
+        "bytes": 5053,
+        "sha256": "f4fd8c93b1af8f61c76ad65147603d699f6ea6864482ed2e42f68767f82289ca"
+      }
+    }
+  },
+  "targets": "25f09a1b31bd2327b3058098e1a43c34e871256e8049894a12858926ddf6ff0c"
+}

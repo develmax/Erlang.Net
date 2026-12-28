@@ -33,9 +33,14 @@ internal sealed class ErlDriverPath
     internal static ErlDriverPath Parse(Term path, ErlDriverName name, CancellationToken cancellation)
     {
         cancellation.ThrowIfCancellationRequested();
-        if (!SourceLoadNifFilename.IsValidUtf8(path)) throw new ErlangException(ErlangErrorReasons.BadArgument);
+        if (!SourceLoadNifFilename.TryValidate(path, out byte[]? binary))
+            throw new ErlangException(ErlangErrorReasons.BadArgument);
+
         byte[] directory;
-        if (path is BitString binary) directory = binary.ToArray();
+        if (binary is not null)
+        {
+            directory = binary;
+        }
         else
         {
             var text = new StringBuilder();
@@ -61,8 +66,8 @@ internal sealed class ErlDriverPath
         name.Bytes.CopyTo(full.AsSpan(end + 1));
         cancellation.ThrowIfCancellationRequested();
 
-        // In the native source the name is appended using used byte length,
-        // then platform strlen truncates the completed path at its first NUL.
+        // erl_bif_ddll appends the driver name after validating the directory
+        // through the same filename conversion used by the NIF loader.
         return new(full);
     }
 

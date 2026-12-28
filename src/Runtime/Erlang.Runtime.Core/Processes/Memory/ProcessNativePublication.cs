@@ -42,7 +42,9 @@ internal sealed class ProcessNativePublication : IDisposable
 
     internal void Commit524()
     {
-        if (promoted is not null) foreach (var header in promoted) header.Published = true;
+        if (promoted is not null)
+            foreach (var header in promoted)
+                owner.PublishOffheapHeader(header);
         if (binaryPromoted is not null) foreach (var descriptor in binaryPromoted) descriptor.Published = true;
         if (functionPromoted is not null) foreach (var entry in functionPromoted) entry.Published = true;
         committed = true;

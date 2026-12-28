@@ -1,5 +1,45 @@
 # Next steps
 
+Continue from the [PR 175 correction](validation/part-2748/ci-windows/README.md). Check the exact head, platform results and outstanding review threads before merge. Keep the three [large binary reply cases](validation/part-2748/ci-windows/large.json) and the wake-size discrepancies open. Replay the [1,635 host dictionary calls](validation/part-2748/process/dictionary/run.py) and retain all 314 process inspection controls. Investigate the first wake allocation, literal ownership and the delayed unannotated callback. Compare physical atom order on an ordinary wire encoding and a deterministic encoding, with no reordering by the test. Extend direct generation and the archive and I/O providers, then repeat [the integration checks](validation/part-2748/INTEGRATION.md). The [work queue](remaining-work/AUTONOMOUS_PROGRESS.md) preserves the open process, native, memory and platform requirements.
+
+## Earlier plans
+
+Continue from [Part 2746](validation/part-2746/README.md). Check the process memory and reduction changes against identical entry paths in OTP and Erlang.Net. Include exception and dictionary fragments, minor promotion, heap minima, signal delivery, process info and scheduler observations. Keep [all inherited cases](remaining-work/divergences.json) and raw failed comparisons. Then integrate sets of sets, compiler syntax trees and filesystem dependencies as described in the [backlog](remaining-work/AUTONOMOUS_PROGRESS.md).
+
+Continue from [Part 2745](validation/part-2745/README.md). Integrate sets, dict, gb_trees, gb_sets, array, calendar and the two digraph modules. Validate their ETS traversal dependencies before accepting graph order. Use the [work queue](remaining-work/AUTONOMOUS_PROGRESS.md) for the process dictionary, heap promotion, trace and loader work. Keep exercising the stripped builds after each registration change. Preserve the queue and node discovery controls when changing heap storage. Investigate the recorded cold-start timeout of the maps and proplists workload across builds.
+
+Continue the [managed OTP work queue](remaining-work/AUTONOMOUS_PROGRESS.md) from [Part 2744](validation/part-2744/README.md). Enforce managed-only execution at startup and during dynamic loading. Validate the gen and proc_lib dependency chain, kernel_refc and NIF loading diagnostics against OTP 29.2.1. Reconcile process memory and remaining selectors with ERTS.
+
+[Part 2743](validation/part-2743/README.md) covered normal sender exit. Next interrupt the sender externally while the receiver retains a queued prefix.
+
+[Part 2742](validation/part-2742/README.md) covered local termination during send. Next test concurrent sender teardown and recipient exit.
+
+[Part 2741](validation/part-2741/README.md) covers queues filled before termination. Next race concurrent senders with kill and monitor removal.
+
+[Part 2740](validation/part-2740/README.md) covers normal and explicit exits. Next test external termination while messages and shared binaries remain queued.
+
+[Part 2739](validation/part-2739/README.md) shows warmup-sensitive timings. Measure cold starts and retained scratch storage across many workers.
+
+[Part 2738](validation/part-2738/README.md) shows mixed timing results. Profile the planning and commit phases and repeat the outstanding port checks on a suitable Windows host.
+
+[Part 2737](validation/part-2737/README.md) keeps a conservative staging threshold. Evaluate budgeting against actual planned destinations and outstanding port scenarios.
+
+[Part 2736](validation/part-2736/README.md) lists outstanding port scenarios. Recheck them on a Windows host that permits redirected process streams.
+
+[Part 2735](validation/part-2735/README.md) covers transient process arena budgets. Next measure native peak usage across pinned and fragmented heaps and run the complete suite.
+
+Measure [copying GC](validation/part-2734/README.md) peak memory under max_heap_size and binary pressure. Exercise mixed pinned and movable slabs and repeated promotion into a partially occupied old generation.
+
+Extend the [generation tests](validation/part-2733/README.md) to mixed slabs and repeated promotion under binary pressure. Preserve root identity and resource lifetime before enabling relocation.
+
+Extend [Part 2732](validation/part-2732/README.md) to shared subtrees and retained slabs. Compare handler elimination in source expressions, then test remote logger overload and neighbour reports.
+
+Expand the [Part 2731 matrix](validation/part-2731/README.md) to compound spawn arguments, larger line tables and retained binary views. Compare promoted survivors and fragment accounting on repeated minor attempts. Exercise remote neighbour crashes and logger overload, then run native filename and callback tests on Linux.
+
+Extend the [sleep heap comparison](validation/part-2730/README.md) to dynamic versus literal argument tails, compound terms, partially occupied slabs and large minima. Check hibernate/0 separately.
+
+Validate managed lookup costs against live code loading and concurrent replies. Extend nested allocation coverage to multiple sends, different exception graphs and larger envelopes. Check physical intermediate growth separately. Verify live roots at 376 even though the reduction counts match. Validate local send accounting during recipient exit. Extend remote coverage to disconnects and legacy dictionary queries. Verify max_heap_size at ERTS collection boundaries, including automatic collection across BEAM instructions, pre-sweep warning metadata, concurrent writable growth and pre-sweep root timing. Validate application_controller startup without ac_tab, confirm the full post-fix gate in one environment with named pipes available, and close the 24 remaining known default-ledger differences. Add paired cases for the other 777 selectable signatures and extend the module inventory beyond the 37 alternatives. See [Part 2717](validation/part-2717/README.md).
+
 When changing the inline emitter or direct preprocessor, run the [embedding checks](../examples/Embedding#verification) and repeat the external project walkthrough.
 
 For embedded Erlang, repeat the [host tests](validation/part-2701/README.md) in isolated IDE profiles with desktop access. Exercise mixed-file parsing, call breakpoints, stepping, completion, rename and stale maps across edits. Expand the typed subset only with explicit CLR and OTP semantic tests.

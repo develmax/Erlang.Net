@@ -1,0 +1,62 @@
+{
+  "summary": {
+    "tag": "OTP-29.2.1",
+    "commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+    "casesHash": "48F1C9CA4A69B0E227192BF28DF227D414E4186DA3FDD8AB68662B2AFA67ECCA",
+    "setsHash": "9E9C19CA453744D6DD509138B031CA77DC6964ECDF97C7189E1EC58F8C824055",
+    "casesPerBackend": 1835,
+    "modules": 33,
+    "exports": 1646,
+    "outsideLedger": 946,
+    "failures": [
+      "proplists/Managed",
+      "proplists/Beam"
+    ]
+  },
+  "mismatches": [
+    {
+      "backend": "Managed",
+      "function": "from_map",
+      "arity": 1,
+      "input": "[#{a=>true,b=>2}]",
+      "expected": "{ok,[{b,2},{a,true},{a,true}]}",
+      "actual": "{ok,[{a,true},{b,2}]}",
+      "rawEqual": false,
+      "unorderedItems": true,
+      "equal": false
+    },
+    {
+      "backend": "Managed",
+      "function": "get_keys",
+      "arity": 1,
+      "input": "[[{1,a},{1.0,b},{1,a}]]",
+      "expected": "{ok,[1,1]}",
+      "actual": "{ok,[1,1.0]}",
+      "rawEqual": false,
+      "unorderedItems": true,
+      "equal": false
+    },
+    {
+      "backend": "Beam",
+      "function": "from_map",
+      "arity": 1,
+      "input": "[#{a=>true,b=>2}]",
+      "expected": "{ok,[{b,2},{a,true},{a,true}]}",
+      "actual": "{ok,[{a,true},{b,2}]}",
+      "rawEqual": false,
+      "unorderedItems": true,
+      "equal": false
+    },
+    {
+      "backend": "Beam",
+      "function": "get_keys",
+      "arity": 1,
+      "input": "[[{1,a},{1.0,b},{1,a}]]",
+      "expected": "{ok,[1,1]}",
+      "actual": "{ok,[1,1.0]}",
+      "rawEqual": false,
+      "unorderedItems": true,
+      "equal": false
+    }
+  ]
+}

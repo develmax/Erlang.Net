@@ -16,5 +16,10 @@ public static class ProcessInfoNames
     public const string MonitoredBy = "monitored_by";
     public const string Status = "status";
     public const string CurrentFunction = "current_function";
+    public const string CatchLevel = "catchlevel";
+    public const string Parent = "parent";
+    public const string Label = "label";
+    internal const string LabelKey = "$process_label";
+    public const string CurrentLocation = "current_location";
     public const string CurrentStackTrace = "current_stacktrace";
 }

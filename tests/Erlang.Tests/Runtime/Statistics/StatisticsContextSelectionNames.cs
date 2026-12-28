@@ -5,6 +5,10 @@ internal static class StatisticsContextSelectionNames
     internal const string Interleaved = "runtime/statistics-context-selection/interleaved-same-epoch";
     internal const string Adjacent = "runtime/statistics-context-selection/adjacent-same-epoch";
     internal const string Inline = "runtime/statistics-context-selection/initializer-and-inline-excluded";
+    internal const string Dirty = "runtime/statistics-context-selection/normal-inline-and-dirty-resume";
+    internal const string DirtyWitness = "runtime/statistics-context-selection/physical-dirty-dispatch-before-result";
+    internal const int Iterations = 16;
+    internal const int DirtyDispatches = 2;
     internal const string Spawn = "SpawnTraced";
     internal const string InitialPriority = "initialPriority";
     internal const string High = "High";

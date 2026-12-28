@@ -20,6 +20,9 @@ internal sealed partial class RuntimeKnownNodes(
 
         void Enqueue(Term value)
         {
+            // A portable list can have a different boxed integer per cell.
+            // Nil and immediate integers carry neither names nor descendants.
+            if (ImmediateTermRoot.IsEmpty(value)) return;
             if (visited.Add(value))
                 pending.Push(value);
         }
@@ -32,6 +35,12 @@ internal sealed partial class RuntimeKnownNodes(
                 return;
             while (pending.TryPop(out var value))
             {
+                // A live, constructor-certified local list or tuple of small
+                // integers, nil and inline bits has no names to register.
+                if (value is Cons or TupleTerm && ProcessTermHeap.Storage(value) is ProcessTermSequence
+                    { HasNoIncomingNames: true, Owner: ProcessTermHeap heap } block
+                    && heap.CanSkipNameDiscovery(value, block, this))
+                    continue;
                 string? name = value switch
                 {
                     Pid pid => pid.Node,

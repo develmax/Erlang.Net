@@ -1,0 +1,52 @@
+{
+  "commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "inputs": {
+    "Erlang.Runtime.dll": "243194ceb7b7d08b41826e2e9a0d30e3a3b0787c3eaf28aea14f7101dfebab2f",
+    "Erlang.Runtime.Beam.dll": "9d9511f3850ce94b0e4c3fe8bb05b667d4d7a1d0c3370d72e4b5e4d81d30bb95",
+    "Erlang.Terms.dll": "58496922c9ad1a86b409c4f02ff8adb07ba6f2828da22ef1a0815a5a50679ad8",
+    "Erlang.Serialization.dll": "a2ab340c40660bd4280acd3374e14fc7a8b884db8016d5038dda0aa95e252aab",
+    "Erlang.Beam.Format.dll": "58b4d71c14d922f35820e7f0c8106debf481977f12ce0260d75bd62e47f0f6a3",
+    "Erlang.Otp.Stdlib.dll": "6afb74bd1d9b0f0bc794d9680ed847ee7adecb8772a8dc0dd7c9952255bf7057",
+    "Erlang.Tests.deps.json": "37b67f377b0fc9a38ba9fbec37a6d62ba8de1ed1a17eb8811ee5b778abb3cc7c"
+  },
+  "observations": {
+    "default/calendar_contract.etf": {
+      "bytes": 89818,
+      "otpManagedBeamSha256": "4557f0c897636e06ce4cac164a693fc110292a781ef4b78f0167cf24edde8b4b"
+    },
+    "default/calendar_local.etf": {
+      "bytes": 13241,
+      "otpManagedBeamSha256": "1348df86108bdb69179ab39f4789d8ca62cec423746b7ca17f92c2f576f15395"
+    },
+    "central/calendar_contract.etf": {
+      "bytes": 89818,
+      "otpManagedBeamSha256": "4557f0c897636e06ce4cac164a693fc110292a781ef4b78f0167cf24edde8b4b"
+    },
+    "central/calendar_local.etf": {
+      "bytes": 14124,
+      "otpManagedBeamSha256": "17a12a1835021e4c4274cfada6e285757b1e7f86545a6bb16ad694bba5a2bdf6"
+    },
+    "pacific/calendar_contract.etf": {
+      "bytes": 89818,
+      "otpManagedBeamSha256": "4557f0c897636e06ce4cac164a693fc110292a781ef4b78f0167cf24edde8b4b"
+    },
+    "pacific/calendar_local.etf": {
+      "bytes": 13241,
+      "otpManagedBeamSha256": "76ed139a236cbf25c76ede9ef3581bf69d19360e8985fa1f693a737fd87cace9"
+    },
+    "stress/calendar_contract.etf": {
+      "bytes": 119418,
+      "otpManagedBeamSha256": "c660d5dea4a719e4e106862812801eb926aa29c87d0bd6927ba0352af32a0bbd"
+    },
+    "stress/calendar_local.etf": {
+      "bytes": 148847,
+      "otpManagedBeamSha256": "de167b230db44246093fd929181262dd7ccc85e85c4cc57fcf4b8b610bda12b2"
+    },
+    "official/suite.etf": {
+      "bytes": 555,
+      "otpManagedBeamSha256": "ef2585564a6a056ebe2ad65f180173b6bbe87c01d7aa88df5f8898e404ac751a"
+    }
+  },
+  "calendarSuiteSourceSha256": "8a466705a2e754aca1eacb5b3f453b64685c6b5f513e80f0a9ed7d6d56a2e5fb",
+  "calendarSuiteBeamSha256": "e2a828bcc8cf1552fae1b4d778e34d13d05ef00bad8bc465ce5aaf75b1dc92b5"
+}

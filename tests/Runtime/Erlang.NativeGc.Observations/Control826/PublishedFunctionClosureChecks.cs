@@ -25,7 +25,13 @@ internal static class PublishedFunctionClosureChecks
                 FunctionTerm source = Source([Nil.Value], () => callbacks++);
                 // The ACTUAL import pipeline owns construction roots and creates
                 // the real dispatch entry. No Published bit/authority is forged.
-                using var import = (IDisposable)Call(frame, PrepareImport293, source)!;
+                using var import = (IDisposable)Call(
+                    heap,
+                    PrepareImport293,
+                    frame,
+                    source,
+                    false
+                )!;
                 var function = (FunctionTerm)Property(import, Value293);
                 object block = Property(function, FunctionStorage293);
                 object entry = ((IDictionary)Field(heap, Entries293))[Property(block, Identity293)]!;
@@ -274,7 +280,13 @@ internal static class PublishedFunctionClosureChecks
         object heap = Property(context, Heap);
         using var frame = (IDisposable)Call(heap, Enter)!;
         int callbacks = 0;
-        using var import = (IDisposable)Call(frame, PrepareImport293, Source([literal], () => callbacks++))!;
+        using var import = (IDisposable)Call(
+            heap,
+            PrepareImport293,
+            frame,
+            Source([literal], () => callbacks++),
+            false
+        )!;
         var function = (FunctionTerm)Property(import, Value293);
         object block = Property(function, FunctionStorage293);
         // Actual literal child custody was captured at function construction.

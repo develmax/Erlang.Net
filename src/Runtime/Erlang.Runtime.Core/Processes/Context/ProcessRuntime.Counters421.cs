@@ -28,7 +28,7 @@ public sealed partial class ProcessRuntime
             {
                 ObjectDisposedException.ThrowIf(countersAdmissionClosed421 || disposed || IsHaltRequested, this);
 
-                return counters421 ??= new();
+                return counters421 ??= new() { Blocks = StandardBlocks };
             }
         }
     }

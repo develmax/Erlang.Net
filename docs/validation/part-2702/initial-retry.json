@@ -1,0 +1,43 @@
+{
+  "Partial": true,
+  "SelectedCount": 5,
+  "TotalCount": 10746,
+  "Blocks": [],
+  "ExactCases": [
+    "runtime/dets/managed-public-otp-contracts",
+    "runtime/dets/managed-upstream-cases",
+    "runtime/dets/original-public-otp-contracts",
+    "runtime/dets/original-upstream-cases",
+    "runtime/string/original-jaro-indexed-resource-contract"
+  ],
+  "Passed": 4,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "runtime/string/original-jaro-indexed-resource-contract",
+      "Status": "Failed",
+      "Error": "System.TimeoutException: The operation has timed out.",
+      "Milliseconds": 15489
+    },
+    {
+      "Name": "runtime/dets/managed-public-otp-contracts",
+      "Status": "Passed",
+      "Milliseconds": 74451
+    },
+    {
+      "Name": "runtime/dets/original-public-otp-contracts",
+      "Status": "Passed",
+      "Milliseconds": 331754
+    },
+    {
+      "Name": "runtime/dets/managed-upstream-cases",
+      "Status": "Passed",
+      "Milliseconds": 88447
+    },
+    {
+      "Name": "runtime/dets/original-upstream-cases",
+      "Status": "Passed",
+      "Milliseconds": 95748
+    }
+  ]
+}

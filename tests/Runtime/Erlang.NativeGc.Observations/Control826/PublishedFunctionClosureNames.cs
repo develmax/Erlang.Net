@@ -5,7 +5,7 @@ internal static class PublishedFunctionClosureNames
     internal const string Failure293 = "Published function closure proof or real promotion differs.";
     internal const string IdentityModule293 = "function_closure293";
     internal const string UseProof293 = "CanUseImmutableClosure293";
-    internal const string PrepareImport293 = "PrepareImport";
+    internal const string PrepareImport293 = "PrepareHeapImport";
     internal const string FunctionStorage293 = "OwnedFunctionStorage";
     internal const string Published293 = "Published";
     internal const string NativePrepare293 = "PrepareNativeHeaders524";

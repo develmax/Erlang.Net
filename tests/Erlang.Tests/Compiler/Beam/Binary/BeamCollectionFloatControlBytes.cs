@@ -5,6 +5,36 @@ namespace Erlang.Tests;
 
 internal static class BeamCollectionFloatControlBytes
 {
+    internal static byte[] ConvertArgument()
+        => Image(
+            [.. Start(
+                1,
+                2,
+                2,
+                1
+            ),
+            FloatConvert, X(0), FloatRegister, U(0),
+            HeapTest, U(2), U(0), FloatMove, FloatRegister, U(0), X(0), Return],
+            labels: 3,
+            arity: 1
+        );
+
+    internal static byte[] DivideArguments()
+        => Image(
+            [.. Start(
+                1,
+                2,
+                2,
+                2
+            ),
+            FloatConvert, X(0), FloatRegister, U(0),
+            FloatConvert, X(1), FloatRegister, U(1),
+            FloatDivide, F(0), FloatRegister, U(0), FloatRegister, U(1), FloatRegister, U(0),
+            HeapTest, U(2), U(0), FloatMove, FloatRegister, U(0), X(0), Return],
+            labels: 3,
+            arity: 2
+        );
+
     internal static byte[] AcrossCall(bool native, bool reinitialize)
     {
         byte[] invocation = native

@@ -9,6 +9,7 @@ internal sealed class StatisticsTrapRequest : IAsyncDisposable
     private RuntimeSchedulerAuxiliaryBatch? observedBatch;
     private Action<Exception>? abortPreparation;
     private bool externalPreparation1171;
+    private bool ioReplies;
     internal Task Retirement => retirement.Task;
 
     internal void CompleteRetirement() => retirement.TrySetResult();
@@ -56,6 +57,20 @@ internal sealed class StatisticsTrapRequest : IAsyncDisposable
 
     internal void Reply(Term? payload = null)
         => runtime.SendSystem(caller.Self, payload is null ? Reference : Term.Tuple(Reference, payload), Term.A(StatisticsTrapNames.System));
+
+    internal void ExpectIoReplies() => ioReplies = true;
+
+    internal void ReplyIo(int identity, Term input, Term output)
+        => runtime.SendSystem(
+            caller.Self,
+            Term.Tuple(
+                Reference,
+                Term.I(identity),
+                input,
+                output
+            ),
+            Term.A(StatisticsTrapNames.System)
+        );
 
     internal async ValueTask<Term> RunHelper(
         StatisticsTrapAdmission admission,
@@ -167,7 +182,12 @@ internal sealed class StatisticsTrapRequest : IAsyncDisposable
                     try
                     {
                         if (reference is { } actual)
-                            caller.Mailbox.RemoveStatisticsTrapReplies(actual);
+                        {
+                            if (ioReplies)
+                                caller.Mailbox.RemoveIoStatisticsReplies(actual);
+                            else
+                                caller.Mailbox.RemoveStatisticsTrapReplies(actual);
+                        }
                     }
                     catch (Exception error)
                     {

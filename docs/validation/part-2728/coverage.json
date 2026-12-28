@@ -1,0 +1,130 @@
+{
+  "Head": "562e946182121719c824106acee73aad6d9ebfea",
+  "Host": "10.0.11",
+  "Total": 10746,
+  "Passed": 10599,
+  "Failed": 147,
+  "Lanes": {
+    "platform": {
+      "Blocks": [
+        "compiler",
+        "native",
+        "otp",
+        "ports-distribution",
+        "processes"
+      ],
+      "Passed": 7729,
+      "Failed": 132
+    },
+    "terms": {
+      "Blocks": [
+        "terms"
+      ],
+      "Passed": 1688,
+      "Failed": 8
+    },
+    "tooling": {
+      "Blocks": [
+        "tooling"
+      ],
+      "Passed": 1182,
+      "Failed": 7
+    }
+  },
+  "SHA256": {
+    "catalog.json": "5710cea333a559078631d6b61b4effb6ee25c1051a16c580a1a1761afd305f77",
+    "platform.json": "7d0782b425b000b4713abda6588b47653aee124771598a34a39abe5de1838b76",
+    "terms.json": "dec83ac40395e0f7a422f833507ede2751b12510833d8d467f1078ee8d5f53be",
+    "tooling.json": "6562e69c88a3fcaf35337425a6305b899f4b774df2f620d53417dacf729d7800",
+    "full.json": "9e3f06e5844cf0007b43d1322b09740861730cf73ee66dadc436719e58003e4a",
+    "fixed.json": "9d39f56302b31b992fb936cc5120f3e5b121a4a076466a3f1456095cad9607f0"
+  },
+  "Assemblies": {
+    "Erlang.Beam.Format.dll": "5019d9a701b072b5b619b71fccdf6685eb814d5d5b86d7a9d80b0ab909af035b",
+    "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+    "Erlang.Compiler.dll": "f849b724d62c92ba3bbf75f6b146292f2211018d688449a236e7813c8dfa12aa",
+    "Erlang.Differential.dll": "a16e8f228fb704585034a52543828e4c8e8af4d67b02d181bebd83f8b0175374",
+    "Erlang.HaltProbe.dll": "d3de2c44a8b187755fb8652377f8929bd9ea0c256cd216d04d2944dc696b0fbc",
+    "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+    "Erlang.NifNativeBackend.dll": "59aea47bb3d53763f77b11e75f03fc645f1b13a130a75a002313a1407a0369ea",
+    "Erlang.Otp.Behaviours.dll": "d98785bb58f301a99a7c039cceb40b314a94378e23fbd99402242072ee180eb0",
+    "Erlang.Otp.Kernel.dll": "dff11ecbb453cf1f1a29b0d3a20311c5e72af27c7a6e73d64c096d1c4e11b34e",
+    "Erlang.Otp.Stdlib.dll": "04e21bb73f419bdc013789da0e522b36bd28e633a38bd932ca05fcdb1f8a899d",
+    "Erlang.PortProbe.dll": "2a6731c3840827e02ccf89b007d4d216a33b599cc67d987fbfdc0a21b11a663f",
+    "Erlang.Runtime.Beam.dll": "cf0b6286a0e3eafc644826c50eedbfb5b680c93390ed481b26724e5f56a0fccc",
+    "Erlang.Runtime.Bundle.dll": "5600402fb507c0317a3e3cc55a063c5fa6b1b105285bbac6ad6c0a6c5bd2f2b5",
+    "Erlang.Runtime.Clr.dll": "4449c789b1e7a87c57714ed0a9173927b5ec4799a2415591c8340612f83b13da",
+    "Erlang.Runtime.dll": "3a2aa531aeb92e836eb4c42d8118afba034bd1f4fe19d04b7a175930a73c77ea",
+    "Erlang.Serialization.dll": "e1dabb5d1f5aa88e3cf732df2e8b5e78e3cc923d0442799f66c019578642e522",
+    "Erlang.Style.dll": "c92de048e4be23637a581daa7ce56d8e323e84d5fe3d04dfb9a2e479cc373b18",
+    "Erlang.Terms.dll": "0433f0f8340ebd3506223240a47c211ffe62b78a4b891525300cb46990d27160",
+    "Erlang.Tests.dll": "2b848b2c2b201ca28d5de0bcd42ce819551b752f55a94d404b22640575e21e5c",
+    "Erlang.Tool.dll": "c34e69117e794bb163ad8ced93dafce2e829a65d6bf0627acd2cde695f62bd5a",
+    "Humanizer.dll": "f927fdb729add36f28c51eb0d08dada0fb927b3c49fbaccb70816fd4bb8d2fa7",
+    "Microsoft.CodeAnalysis.CSharp.dll": "67a0eb75b94e092e543f5e4be35bec367b4cdb82b2c8754df3abe04d9120aefb",
+    "Microsoft.CodeAnalysis.CSharp.Workspaces.dll": "ab45a4e848ef69925980b3085359a3188948b8d44e67d4ad77caf8d56bd6900f",
+    "Microsoft.CodeAnalysis.dll": "f86c07c5cf7ccd8a023fece6a3e3bfed734fe01fd373b55d02b3d8406393a68e",
+    "Microsoft.CodeAnalysis.Workspaces.dll": "28e46a0fbcc57fdd429385b0aed1f4aee80b75aa4de2590e49f2ed6c2bf43b56",
+    "System.Composition.AttributedModel.dll": "32421e93c25519ba6599028b44d23546ea2928617e85776647376b8591519848",
+    "System.Composition.Hosting.dll": "2681f79e4fe4421d8e43853dea58335240fe8d913f30be338bc62118348123a8",
+    "System.Composition.Runtime.dll": "b725d72fc4b92a22c61ab2afa44a351eb07967d34deab595b886f30ddd37a3a3",
+    "System.Composition.TypedParts.dll": "bf2d1e05f7fec524a6660f5a93ab4879c814678d107c64776c940cd1c9f6e066"
+  },
+  "PostFix": [
+    {
+      "Name": "runtime/library390/maps-proplists-state-independent-complete-terms",
+      "Status": "Passed",
+      "Milliseconds": 9950
+    },
+    {
+      "Name": "runtime/library390/maps-own-atom-layout-and-hamt-chunks",
+      "Status": "Passed",
+      "Milliseconds": 2618
+    },
+    {
+      "Name": "runtime/library390/original-binary-whole-values-and-stacks",
+      "Status": "Passed",
+      "Milliseconds": 1966
+    },
+    {
+      "Name": "runtime/library390/original-collections-whole-values-and-stacks",
+      "Status": "Passed",
+      "Milliseconds": 4064
+    },
+    {
+      "Name": "runtime/library390/beam-only-and-missing-dependency-refused",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "runtime/library390/float/local-call-invalidates",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "runtime/library390/float/local-call-reinitialize",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "runtime/library390/float/native-call-invalidates",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "runtime/library390/float/native-call-reinitialize",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "runtime/library390/float/heap-retains",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "runtime/library390/float/uninitialized-refused",
+      "Status": "Passed",
+      "Milliseconds": 1
+    }
+  ]
+}

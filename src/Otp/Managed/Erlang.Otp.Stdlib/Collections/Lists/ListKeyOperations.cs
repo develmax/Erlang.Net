@@ -18,17 +18,17 @@ internal static class ListKeyOperations
         return value.Items[position - 1];
     }
 
-    public static Term Change(
-        string operation,
-        Term key,
-        Term position,
-        Term list,
-        Term? replacement = null
-    )
+    public static async ValueTask<Term> Change(ProcessContext context, string operation, IReadOnlyList<Term> arguments)
     {
+        using var frame = context.EnterSourceTailCall(ListModuleNames.Module, operation);
+        Term key = arguments[0];
+        Term position = arguments[1];
+        Term list = arguments[2];
+        Term? replacement = arguments.Count == 4 ? arguments[3] : null;
+        if (position is not Integer { Value.Sign: > 0 } || replacement is not null && replacement is not TupleTerm)
+            throw ListKeySource.Entry(operation).Clause(context, arguments);
         int index = Position(position);
-        if (replacement is not null && replacement is not TupleTerm)
-            throw new ErlangException(ErlangErrorReasons.FunctionClause);
+        await context.ChargeAsync(1);
         var prefix = new List<Term>();
         while (list is Cons cell)
         {
@@ -41,9 +41,16 @@ internal static class ListKeyOperations
             }
             prefix.Add(cell.Head);
             list = cell.Tail;
+            await context.ChargeAsync(1);
         }
         if (list is not Nil)
-            throw new ErlangException(ErlangErrorReasons.FunctionClause);
+            throw ListKeySource.InvalidTail(
+                context,
+                operation,
+                arguments,
+                prefix,
+                list
+            );
         if (operation == ListModuleNames.KeyTake)
             return Term.A(ListKeySearchAtoms.NotFound);
         if (operation == ListModuleNames.KeyStore)

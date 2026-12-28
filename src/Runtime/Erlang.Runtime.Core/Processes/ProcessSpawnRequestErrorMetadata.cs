@@ -10,34 +10,24 @@ internal static class ProcessSpawnRequestErrorMetadata
     )
     {
         RuntimeNativeMetadataImage? image = context.Runtime.NativeMetadataImage527;
-        if (image is null || function != ProcessSpawnRequestNames.Function)
-            return null;
-        Term? options = arguments.Count switch
-        {
-            2 when arguments[0] is FunctionTerm { Arity: 0 } => arguments[1],
-            3 when arguments[0] is Atom && arguments[1] is FunctionTerm { Arity: 0 } => arguments[2],
-            4 when arguments[0] is Atom && arguments[1] is Atom && arguments[2] is Cons or Nil => arguments[3],
-            5 when arguments[0] is Atom && arguments[1] is Atom && arguments[2] is Atom
-                && arguments[3] is Cons or Nil => arguments[4],
-            _ => null
-        };
-        if (options is null)
-            return null;
-        while (options is Cons cell)
-            options = cell.Tail;
-        if (options is Nil)
+        if (function != ProcessSpawnRequestNames.Function)
             return null;
 
-        // These are the source wrapper branches for an improper options tail.
-        // Other errors and their source partitions deliberately keep their policy.
+        // OTP 29.2.1 erlang.erl:11112-11120,11152-11167,11215-11228,
+        // 11268-11283,11455-11468. The node forms use different catch
+        // helpers from the direct local request BIF wrapper.
         return arguments.Count switch
         {
-            2 when badOption => image.InheritedErrorLocation545,
-            3 when !badOption => image.ErrorInfoLocation545,
-            4 when badOption => image.BadargCauseLocation545,
-            5 when badOption && arguments[0] is Atom node && node.Name == context.Runtime.Node
-                => image.InheritedErrorLocation545,
-            _ => null
+            1 when arguments[0] is FunctionTerm { Arity: 0 }
+                => image?.InheritedErrorLocation545 ?? ErlangErrorHelperMetadata.InheritedInfo,
+            2 when arguments[0] is FunctionTerm { Arity: 0 } || arguments[1] is FunctionTerm { Arity: 0 }
+                => image?.InheritedErrorLocation545 ?? ErlangErrorHelperMetadata.InheritedInfo,
+            3 => image?.ErrorInfoLocation545 ?? PortErrorSourceLocations.ErrorWithInfo,
+            4 when arguments[2] is Atom => image?.ErrorInfoLocation545 ?? PortErrorSourceLocations.ErrorWithInfo,
+            4 when badOption => image?.BadargCauseLocation545 ?? PortErrorSourceLocations.BadArgumentWithCause,
+            5 when arguments[0] is Atom node && node.Name == context.Runtime.Node
+                => image?.InheritedErrorLocation545 ?? ErlangErrorHelperMetadata.InheritedInfo,
+            _ => image?.BadargInfoLocation545 ?? ErlangErrorHelperMetadata.BadArgumentWithInfo
         };
     }
 }

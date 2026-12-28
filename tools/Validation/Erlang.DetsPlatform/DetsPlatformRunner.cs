@@ -15,8 +15,12 @@ internal static class DetsPlatformRunner
         var prepared = new List<PreparedBeamImage>();
         var assets = Directory.EnumerateFiles(Path.Combine(repository, "src/Otp/Original/Foundation"), "*.beam", SearchOption.AllDirectories)
             .GroupBy(Path.GetFileNameWithoutExtension).ToDictionary(group => group.Key!, group => group.First(), StringComparer.Ordinal);
-        var dependencies = new BeamDependencySelection(assets.Keys.Concat(new[] { "erlang", "erts_internal" }).Distinct());
-        string[] modules = { "dets", "dets_server", "dets_sup", "dets_utils", "dets_v9", "ets", "file", "file_server", "file_io_server", "timer", "os", "orddict", "dict", "file_sorter", "calendar", "prim_file", "prim_buffer", "ram_file", "raw_file_io", "raw_file_io_list", "raw_file_io_delayed", "raw_file_io_compressed", "raw_file_io_inflate", "filename", "lists", "gen", "gen_server", "supervisor", "proc_lib", "sys", "logger", "logger_config", "logger_filters", "logger_backend", "logger_handler_watcher", "logger_formatter", "io", "io_lib", "io_lib_format", "erl_stdlib_errors", "erl_kernel_errors", "erl_posix_msg", "init", "binary", "unicode", "unicode_util", "qlc", "maps", "ordsets", "gb_sets", "gb_trees", "sets", "queue", "proplists", "erl_anno", "erl_parse", "erl_scan" };
+        var foundation = assets.Keys.Concat(new[] { "erlang", "erts_internal" }).Distinct();
+        var dependencies = new BeamDependencySelection(foundation);
+        // Server reads reach net_kernel:dflag_unicode_io/1. Its original image
+        // also declares a crypto import outside Foundation for other operations.
+        var kernelDependencies = new BeamDependencySelection(foundation.Append("crypto"));
+        string[] modules = { "dets", "dets_server", "dets_sup", "dets_utils", "dets_v9", "ets", "file", "file_server", "file_io_server", "net_kernel", "timer", "os", "orddict", "dict", "file_sorter", "calendar", "prim_file", "prim_buffer", "ram_file", "raw_file_io", "raw_file_io_list", "raw_file_io_delayed", "raw_file_io_compressed", "raw_file_io_inflate", "filename", "lists", "gen", "gen_server", "supervisor", "proc_lib", "sys", "logger", "logger_config", "logger_filters", "logger_backend", "logger_handler_watcher", "logger_formatter", "io", "io_lib", "io_lib_format", "erl_stdlib_errors", "erl_kernel_errors", "erl_posix_msg", "init", "binary", "unicode", "unicode_util", "qlc", "maps", "ordsets", "gb_sets", "gb_trees", "sets", "queue", "proplists", "erl_anno", "erl_parse", "erl_scan" };
         await runtime.InitializeModulesAsync(registry =>
         {
             RuntimeBootstrapEtsLibrary.Register(runtime, registry);
@@ -31,7 +35,8 @@ internal static class DetsPlatformRunner
             if (name == "dets" && managed) continue;
             if (!assets.TryGetValue(name, out string? path)) continue;
             Console.WriteLine("Prepare original module " + name);
-            prepared.Add(runtime.Modules.PrepareBeam(File.ReadAllBytes(path), dependencies));
+            var imports = name == "net_kernel" ? kernelDependencies : dependencies;
+            prepared.Add(runtime.Modules.PrepareBeam(File.ReadAllBytes(path), imports));
         }
         prepared.Add(corpus.Prepare(runtime, dependencies));
         await runtime.InitializeModulesAsync(registry =>
@@ -104,89 +109,159 @@ internal static class DetsPlatformRunner
                     Term.String(folder + "-moved")
                 ), "directory rename");
                 Ok(await Call("file", "del_dir", Term.String(folder + "-moved")), "rmdir");
-                Term opened = await Call(
-                    "file",
-                    "open",
-                    Term.String(probe),
-                    Term.List(
-                        Term.A("read"),
-                        Term.A("write"),
-                        Term.A("raw"),
-                        Term.A("binary")
-                    )
-                );
-                Check(opened is TupleTerm { Items.Count: 2 } handle && handle.Items[0].Equals(Term.A("ok")), "raw open");
-                Term descriptor = ((TupleTerm)opened).Items[1];
-                Check(
-                    (await Call(
+
+                async Task CheckCursor(bool raw)
+                {
+                    var modes = raw
+                        ? Term.List(
+                            Term.A("read"),
+                            Term.A("write"),
+                            Term.A("raw"),
+                            Term.A("binary")
+                        )
+                        : Term.List(Term.A("read"), Term.A("write"), Term.A("binary"));
+                    Term opened = await Call(
                         "file",
-                        "read",
-                        descriptor,
-                        Term.I(2)
-                    )).Equals(Term.Tuple(Term.A("ok"), new BitString(new byte[] { 0, 7 }))),
-                    "sequential first read"
-                );
-                Check(
-                    (await Call(
-                        "file",
-                        "read",
-                        descriptor,
-                        Term.I(1)
-                    )).Equals(Term.Tuple(Term.A("ok"), new BitString(new byte[] { 255 }))),
-                    "sequential second read advances cursor"
-                );
-                Check(
-                    (await Call(
+                        "open",
+                        Term.String(probe),
+                        modes
+                    );
+                    Check(opened is TupleTerm { Items.Count: 2 } handle && handle.Items[0].Equals(Term.A("ok")), raw ? "raw open" : "file server open");
+                    Term descriptor = ((TupleTerm)opened).Items[1];
+
+                    async Task Position(int expected, string step)
+                    {
+                        var actual = await Call(
+                            "file",
+                            "position",
+                            descriptor,
+                            Term.Tuple(Term.A("cur"), Term.I(0))
+                        );
+                        Check(actual.Equals(Term.Tuple(Term.A("ok"), Term.I(expected))), step + ": " + actual);
+                    }
+
+                    Check(
+                        (await Call(
+                            "file",
+                            "read",
+                            descriptor,
+                            Term.I(2)
+                        )).Equals(Term.Tuple(Term.A("ok"), new BitString(new byte[] { 0, 7 }))),
+                        "sequential first read"
+                    );
+                    Check(
+                        (await Call(
+                            "file",
+                            "read",
+                            descriptor,
+                            Term.I(1)
+                        )).Equals(Term.Tuple(Term.A("ok"), new BitString(new byte[] { 255 }))),
+                        "sequential second read advances cursor"
+                    );
+                    await Position(3, "cursor after sequential reads");
+                    Check(
+                        (await Call(
+                            "file",
+                            "pread",
+                            descriptor,
+                            Term.I(0),
+                            Term.I(1)
+                        )).Equals(Term.Tuple(Term.A("ok"), new BitString(new byte[] { 0 }))),
+                        "positioned read"
+                    );
+                    // OTP uses positioned native I/O for raw files and an explicit
+                    // seek before reading through file_io_server.
+                    bool preservesOffset = raw && !OperatingSystem.IsWindows();
+                    int afterRead = preservesOffset ? 3 : 1;
+                    await Position(afterRead, "cursor after positioned read");
+                    Check((await Call(
                         "file",
                         "pread",
                         descriptor,
-                        Term.I(0),
+                        Term.I(8),
                         Term.I(1)
-                    )).Equals(Term.Tuple(Term.A("ok"), new BitString(new byte[] { 0 }))),
-                    "positioned read"
-                );
-                Check(
-                    (await Call(
+                    )).Equals(Term.A("eof")), "positioned read past EOF");
+                    await Position(raw ? afterRead : 8, "cursor after positioned EOF");
+                    Ok(await Call(
                         "file",
-                        "position",
+                        "pwrite",
                         descriptor,
-                        Term.Tuple(Term.A("cur"), Term.I(0))
-                    )).Equals(Term.Tuple(Term.A("ok"), Term.I(3))),
-                    "pread preserves cursor"
-                );
+                        Term.I(1),
+                        new BitString(new byte[] { 8 })
+                    ), "positioned write");
+                    await Position(preservesOffset ? 3 : 2, "cursor after positioned write");
+                    var following = await Call(
+                        "file",
+                        "read",
+                        descriptor,
+                        Term.I(1)
+                    );
+                    Term expected = preservesOffset ? Term.A("eof") : Term.Tuple(Term.A("ok"), new BitString(new byte[] { 255 }));
+                    Check(following.Equals(expected), "sequential read after positioned write");
+                    await Position(3, "cursor after following read");
+                    // read/2 can satisfy zero bytes from the buffer. In raw mode
+                    // pread/3 reaches the native call even for a zero-byte request.
+                    var empty = new BitString(Array.Empty<byte>());
+                    Term emptyRead = Term.Tuple(Term.A("ok"), empty);
+                    Check((await Call(
+                        "file",
+                        "read",
+                        descriptor,
+                        Term.I(0)
+                    )).Equals(emptyRead), "zero sequential read");
+                    await Position(3, "cursor after zero sequential read");
+                    foreach (int offset in new[] { 1, 8 })
+                    {
+                        var at = await Call(
+                            "file",
+                            "pread",
+                            descriptor,
+                            Term.I(offset),
+                            Term.I(0)
+                        );
+                        Check(at.Equals(raw ? Term.A("eof") : emptyRead), "zero positioned read");
+                        await Position(raw ? 3 : offset, "cursor after zero positioned read");
+                    }
+                    Term edge = raw ? Term.A("eof") : empty;
+                    Term vector = await Call(
+                        "file",
+                        "pread",
+                        descriptor,
+                        Term.List(
+                            Term.Tuple(Term.I(0), Term.I(0)),
+                            Term.Tuple(Term.I(2), Term.I(1)),
+                            Term.Tuple(Term.I(8), Term.I(0))
+                        )
+                    );
+                    Check(vector.Equals(Term.Tuple(Term.A("ok"), Term.List(edge, new BitString(new byte[] { 255 }), edge))), "mixed positioned reads");
+                    await Position(raw ? 3 : 8, "cursor after mixed positioned reads");
+                    Check(
+                        (await Call(
+                            "file",
+                            "position",
+                            descriptor,
+                            Term.Tuple(Term.A("bof"), Term.I(1))
+                        )).Equals(Term.Tuple(Term.A("ok"), Term.I(1))),
+                        "seek before truncate"
+                    );
+                    Ok(await Call("file", "truncate", descriptor), "truncate at cursor");
+                    Check((await Call(
+                        "file",
+                        "read",
+                        descriptor,
+                        Term.I(1)
+                    )).Equals(Term.A("eof")), "truncated EOF");
+                    Ok(await Call("file", "close", descriptor), raw ? "raw close" : "file server close");
+                }
+
+                await CheckCursor(true);
                 Ok(await Call(
                     "file",
-                    "pwrite",
-                    descriptor,
-                    Term.I(1),
-                    new BitString(new byte[] { 8 })
-                ), "positioned write");
-                Check(
-                    (await Call(
-                        "file",
-                        "position",
-                        descriptor,
-                        Term.Tuple(Term.A("cur"), Term.I(0))
-                    )).Equals(Term.Tuple(Term.A("ok"), Term.I(OperatingSystem.IsWindows() ? 2 : 3))),
-                    "native pwrite cursor"
-                );
-                Check(
-                    (await Call(
-                        "file",
-                        "position",
-                        descriptor,
-                        Term.Tuple(Term.A("bof"), Term.I(1))
-                    )).Equals(Term.Tuple(Term.A("ok"), Term.I(1))),
-                    "seek before truncate"
-                );
-                Ok(await Call("file", "truncate", descriptor), "truncate at cursor");
-                Check((await Call(
-                    "file",
-                    "read",
-                    descriptor,
-                    Term.I(1)
-                )).Equals(Term.A("eof")), "truncated EOF");
-                Ok(await Call("file", "close", descriptor), "raw close");
+                    "write_file",
+                    Term.String(probe),
+                    new BitString(new byte[] { 0, 7, 255 })
+                ), "restore file for server cursor");
+                await CheckCursor(false);
                 Ok(await Call("file", "delete", Term.String(probe)), "unlink");
                 Term environmentKey = Term.String("ERLANG_NET_DETS_PLATFORM_PROBE");
                 Check((await Call(

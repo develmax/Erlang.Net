@@ -1,0 +1,26 @@
+{
+  "inputs": {
+    "Erlang.Beam.Format.dll": "598c53f8a9b54258ba063ab19b444d8c78dd126ad51fce7e87e0253a295ab383",
+    "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+    "Erlang.Otp.Kernel.dll": "8f33fed2317e6bab1723e645d5aef0f98d0100e827256ca8c5f9c7498782801b",
+    "Erlang.Otp.Stdlib.dll": "e0d89aaba1b8fdbe286a842e958dc5f98e655041b90683cb68f43a499e0c46d4",
+    "Erlang.Runtime.dll": "8a6c1ba26e3543ae20b98f943ed4f4ea8e91b5f6cb160abf13d3d00421854007",
+    "Erlang.Serialization.dll": "53af1a2503bcb22c9dce7b2b1f0dd5e8af46631ef762a17a2696b49a9fd94562",
+    "Erlang.Terms.dll": "0b5d54d5d027ddf241f164bd43352b084ab147d8b3bf63d1cdaf785e61e764b5"
+  },
+  "targets": "25f09a1b31bd2327b3058098e1a43c34e871256e8049894a12858926ddf6ff0c",
+  "profiles": {
+    "default": {
+      "bytes": 85671,
+      "sha256": "810111cabdfa760ead278d7c0b641b4c8ff19b7a18c786f31f738bbee0b27178"
+    },
+    "central": {
+      "bytes": 86190,
+      "sha256": "8ebf5e06a0171b6524b306e8abd2655e6c6ff734f8340d1e873a86f12616dc33"
+    },
+    "pacific": {
+      "bytes": 85671,
+      "sha256": "98fbd3498f15df164acaa257754514b1a2b72d3ed3a4860ef0d2bf186a6f2ea6"
+    }
+  }
+}

@@ -20,6 +20,8 @@ internal sealed class DirtyNativeWorker
     internal bool Joined522 => Volatile.Read(ref joined522);
     internal TaskCompletionSource Quiesced { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
     internal DirtyNativeKind Kind { get; }
+    internal int Identity => identity;
+    internal bool CpuOnline { get; set; } = true;
     internal bool Alive => thread.IsAlive;
     internal int ThreadId => thread.ManagedThreadId;
 
@@ -58,7 +60,13 @@ internal sealed class DirtyNativeWorker
         started = true;
     }
 
-    internal void SignalLocked() => queue522.Signal.Release();
+    internal void SignalLocked()
+    {
+        if (Kind == DirtyNativeKind.Cpu)
+            owner.WakeCpuWorkersLocked();
+        else
+            queue522.Signal.Release();
+    }
 
     internal void EnsureWakeupsLocked(int pending)
     {
@@ -71,7 +79,7 @@ internal sealed class DirtyNativeWorker
 
     internal void CloseLocked()
     {
-        if (started) queue522.Signal.Release(); else Quiesced.TrySetResult();
+        if (started) SignalLocked(); else Quiesced.TrySetResult();
     }
 
     private void Run()
@@ -91,7 +99,8 @@ internal sealed class DirtyNativeWorker
             Started.TrySetResult();
             while (true)
             {
-                queue522.Signal.Wait();
+                if (Kind == DirtyNativeKind.Io)
+                    queue522.Signal.Wait();
                 if (!ExecuteOne()) break;
             }
         }

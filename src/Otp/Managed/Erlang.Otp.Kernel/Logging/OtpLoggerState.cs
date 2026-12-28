@@ -6,7 +6,18 @@ internal sealed class OtpLoggerState
 {
     private static readonly ConditionalWeakTable<ProcessRuntime, OtpLoggerState> States = new();
     public readonly object Gate = new();
-    public MapTerm Primary = OtpLoggerTerms.PrimaryDefaults();
+    private MapTerm primary = OtpLoggerTerms.PrimaryDefaults();
+    private readonly Dictionary<Atom, Term> inheritedLevels = new();
+
+    public MapTerm Primary
+    {
+        get => primary;
+        set
+        {
+            primary = value;
+            inheritedLevels.Clear();
+        }
+    }
     public readonly Dictionary<Term, MapTerm> Handlers = new();
     public readonly List<Term> HandlerOrder = new();
     public readonly Dictionary<Atom, Term> ModuleLevels = new();
@@ -22,16 +33,26 @@ internal sealed class OtpLoggerState
 
     public static OtpLoggerState For(ProcessRuntime runtime) => States.GetValue(runtime, _ => new());
 
-    public bool Allow(Term level, Atom? module)
+    public void SetModuleLevel(Atom module, Term level)
+    {
+        inheritedLevels.Remove(module);
+        ModuleLevels[module] = level;
+    }
+
+    public bool Allow(Term level, Atom module, out bool cached)
     {
         int severity = OtpLoggerTerms.Severity(level);
         lock (Gate)
         {
-            Term threshold = module is not null && ModuleLevels.TryGetValue(module, out var configured)
-                ? configured
-                : OtpLoggerTerms.Get(Primary, OtpLoggerNames.Level);
+            cached = ModuleLevels.TryGetValue(module, out var threshold)
+                || inheritedLevels.TryGetValue(module, out threshold);
+            if (!cached)
+            {
+                threshold = OtpLoggerTerms.Get(Primary, OtpLoggerNames.Level);
+                inheritedLevels[module] = threshold;
+            }
 
-            return severity <= OtpLoggerTerms.Severity(threshold, true);
+            return severity <= OtpLoggerTerms.Severity(threshold!, true);
         }
     }
 }

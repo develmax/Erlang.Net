@@ -93,7 +93,7 @@ internal sealed partial class NativeDriverPortRegistry
                     if (writable is null)
                     {
                         row.OutputBytes = checked(row.OutputBytes + bytes.LongLength);
-                        runtime.Statistics.RecordOutputBytes(bytes.LongLength);
+                        runtime.RecordOutputBytes(bytes.LongLength);
                         break;
                     }
                 }

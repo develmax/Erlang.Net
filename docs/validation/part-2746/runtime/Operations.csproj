@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(ReleaseDirectory)/Erlang.Terms.dll;$(ReleaseDirectory)/Erlang.Serialization.dll;$(ReleaseDirectory)/Erlang.Runtime.dll;$(ReleaseDirectory)/Erlang.Runtime.Beam.dll;$(ReleaseDirectory)/Erlang.Otp.Kernel.dll;$(ReleaseDirectory)/Erlang.Otp.Stdlib.dll" />
+  </ItemGroup>
+</Project>

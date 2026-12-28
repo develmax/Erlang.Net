@@ -1,0 +1,29 @@
+passive heap 233 capacity/survivor/old 610/0/0 610/194/0
+passive heap 233 capacity/survivor/old 610/0/0 610/194/0
+passive heap 376 capacity/survivor/old 610/0/0 610/194/0
+passive heap 610 capacity/survivor/old 610/0/0 610/102/0
+passive heap 987 capacity/survivor/old 987/0/0 987/0/0
+passive OTP and managed (minimum, inner reductions, heap, outer reductions, heap)
+(233, 32, 233, 194, 610) (233, 32, 233, 198, 610)
+Growth live words [117, 46] extra reductions OTP 15 managed 19
+(233, 30, 233, 192, 610) (233, 30, 233, 196, 610)
+Growth live words [117, 46] extra reductions OTP 15 managed 19
+(376, 30, 376, 196, 610) (376, 30, 376, 196, 610)
+Growth live words [196] extra reductions OTP 19 managed 19
+(610, 30, 610, 177, 610) (610, 30, 610, 177, 610)
+(987, 30, 987, 177, 987) (987, 30, 987, 177, 987)
+gc heap 233 capacity/survivor/old 610/0/0 610/194/0
+gc heap 233 capacity/survivor/old 610/0/0 610/194/0
+gc heap 376 capacity/survivor/old 610/0/0 610/194/0
+gc heap 610 capacity/survivor/old 610/0/0 610/102/0
+gc heap 987 capacity/survivor/old 987/0/0 987/0/0
+Send costs matched 13 lengths for both ! and send/2
+gc OTP and managed (minimum, inner reductions, heap, outer reductions, heap)
+(233, 32, 233, 198, 610) (233, 32, 233, 201, 610)
+Growth live words [117, 52] extra reductions OTP 16 managed 19
+(233, 30, 233, 196, 610) (233, 30, 233, 199, 610)
+Growth live words [117, 52] extra reductions OTP 16 managed 19
+(376, 30, 376, 199, 610) (376, 30, 376, 199, 610)
+Growth live words [199] extra reductions OTP 19 managed 19
+(610, 30, 610, 180, 610) (610, 30, 610, 180, 610)
+(987, 30, 987, 180, 987) (987, 30, 987, 180, 987)

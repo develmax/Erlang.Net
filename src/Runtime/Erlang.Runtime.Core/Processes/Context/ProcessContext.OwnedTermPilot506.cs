@@ -4,7 +4,21 @@ public sealed partial class ProcessContext
 {
     private ProcessTermHeap? termHeap506;
     private readonly AsyncLocal<OwnedTermInvocation?> currentOwned506 = new();
-    internal ProcessTermHeap TermHeap506 => LazyInitializer.EnsureInitialized(ref termHeap506, () => new(Runtime));
+    private readonly ProcessResourcePolicy initialHeapPolicy = new(
+        ResourcePolicyNames.InitialHeapWords,
+        ResourcePolicyNames.InitialBinaryHeapWords,
+        ProcessFullSweepNames.DefaultThreshold
+    );
+
+    internal ProcessTermHeap TermHeap506 => LazyInitializer.EnsureInitialized(
+        ref termHeap506,
+        () => new ProcessTermHeap(Runtime)
+        {
+            BeamStack = OwnedWords504,
+            MinimumHeapWords = initialHeapPolicy.MinimumHeapWords,
+            MinimumBinaryHeapWords = initialHeapPolicy.MinimumBinaryHeapWords
+        }
+    );
     internal OwnedTermInvocation? CurrentOwned506
     {
         get => currentOwned506.Value;

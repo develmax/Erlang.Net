@@ -41,7 +41,15 @@ internal static class EtsCorePlanner
                 var source = next[oldIndex];
                 var old = source.Incoming ? incoming[source.Index] : current[source.Index];
                 if (!SameKey(key, Key(old, keyPosition), kind)) continue;
-                if (kind is EtsCoreTableKind.Set or EtsCoreTableKind.OrderedSet) next.RemoveAt(oldIndex);
+                if (kind == EtsCoreTableKind.Set)
+                {
+                    // db_put_hash replaces a set row in place, even when the
+                    // earlier row came from this same batch of inserts.
+                    next[oldIndex] = new(true, index);
+                    duplicate = true;
+                    break;
+                }
+                if (kind == EtsCoreTableKind.OrderedSet) next.RemoveAt(oldIndex);
                 else if (kind == EtsCoreTableKind.Bag && row.Equals(old)) duplicate = true;
             }
             if (!duplicate) next.Add(new(true, index));

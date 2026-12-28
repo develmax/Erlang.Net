@@ -151,16 +151,17 @@ internal sealed class EtsPrimaryIndex
                 }
             }
         var selectedGroups = new List<EtsKeyGroup>(builders.Count + previousGroups.Count);
-        for (int index = builders.Count - 1; index >= 0; index--)
+        // OTP scans a bucket to its tail for a missing key. Existing groups
+        // retain their positions and new groups follow in insertion order.
+        selectedGroups.AddRange(previousGroups);
+        foreach (var created in builders)
         {
-            var created = builders[index];
             if (!consumed.Contains(created))
             {
                 selectedGroups.Add(new(created.Hash, created.Rows.ToArray(), null));
             }
         }
 
-        selectedGroups.AddRange(previousGroups);
         int rows = builders.Sum(group => group.Rows.Count);
         int count = previous?.BucketCount ?? EtsIndexNames.InitialBuckets;
         if (!fixedTable)

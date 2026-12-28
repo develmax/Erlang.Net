@@ -9,6 +9,8 @@ internal static class NifAdmissionHostNames
     internal const string Module = "nif_admission_host";
     internal const string Function = "fallback";
     internal const string Reserve = "ReserveNifImageAsync";
+    internal const string NativeReserve = "ReserveNativeNifImage544Async";
+    internal const string BadOwner = "OwnerMismatch";
     internal const string Initialize = "InitializeAndCommitAsync";
     internal const string InitializedType = "Erlang.NifImageInitialized";
     internal const string FactoryMethod = "MakeInitializer";

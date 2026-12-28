@@ -20,7 +20,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.Dispatch.cs",
-      "Sha256": "06644D726FC1190E587D73327C67B067D2138690B215EE2C544A80ED7AC4525E"
+      "Sha256": "BE550031394F44FCDBD673F5FDB01638D5ACFA24808C52CB5E9FD76430F34490"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.cs",
@@ -28,7 +28,19 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.cs",
-      "Sha256": "7D0B599B22BC5869508318C055D25A62C69773AF7F3612E4F8B938382AEE44DB"
+      "Sha256": "1B88B23751C8BB31E956ED75761597EB8FA35EAC0954A628F54B93D5548F2D00"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.HibernateEntry.cs",
+      "Sha256": "AD017AF369C6C4E32F81F44D6D9E8147735655E39D967809DEAABBC6C6F96AC7"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.StartupEnvironment.cs",
+      "Sha256": "F67CDB9B9C90378E99A0D70ADE994BAA16B522E37D9190349FA9DA2DB32DE6C4"
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.TraceEntries.cs",
+      "Sha256": "2EFA01F1152989BD847B25895F4F9AC52A7D5D8175E44A9A4FD9AD98C1BCB475"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/BeamFunAdmissionSite.cs",
@@ -44,7 +56,7 @@
     },
     {
       "Path": "tests/Erlang.Tests/Erlang.Tests.csproj",
-      "Sha256": "721ACEED3EAE44220D184498AC77074D31A56C63B7A055443181AF06CC2B5D60"
+      "Sha256": "FA8E6F8DB25046B820571FDDD1AD04ED499803F52A459FE01028F193C546D8E3"
     },
     {
       "Path": "tests/Erlang.Tests/Fixtures/BeamPassive647/abort-observed.etf",
@@ -104,7 +116,7 @@
     },
     {
       "Path": "tests/Erlang.Tests/Harness/Program.cs",
-      "Sha256": "48BC1570D50114BC1E7F361C26CD6D850C353E0B27EAE53CF70B4B5131995F98"
+      "Sha256": "6A0B0F219D9B68C1285E82643BE0EA15966A1A15CF2663177127BE665B9D4C03"
     },
     {
       "Path": "tests/Erlang.Tests/Runtime/Modules/CodeLifecycle/BeamPassiveChecks.cs",

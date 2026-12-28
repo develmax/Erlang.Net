@@ -5,9 +5,12 @@ namespace Erlang;
 internal static class NativeMapOwnedRoots
 {
     internal static NativeTermChildren SnapshotChildren542(Term value)
-        => value is Cons list
-            ? new NativeTermChildren(list.Head, list.Tail)
-            : new NativeTermChildren(Children(value));
+        => value switch
+        {
+            Cons list => new NativeTermChildren(list.Head, list.Tail),
+            TupleTerm { Items.Count: 2 } tuple => new NativeTermChildren(tuple.Items[0], tuple.Items[1]),
+            _ => new NativeTermChildren(Children(value))
+        };
 
     internal static Term[] Children(Term value)
     {

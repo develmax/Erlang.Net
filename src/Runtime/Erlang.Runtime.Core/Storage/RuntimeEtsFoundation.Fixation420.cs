@@ -14,7 +14,7 @@ internal sealed partial class RuntimeEtsFoundation
             if (value.Name == ErlangBooleanAtoms.True)
             {
                 var started = table.FixedCount420 == 0 ? ErlangClockState.MonotonicNanoseconds : table.FixedAtMonotonic420;
-                var offset = table.FixedCount420 == 0 ? ErlangClockState.OffsetNanoseconds : table.FixedOffset420;
+                var offset = table.FixedCount420 == 0 ? context.Runtime.Clock.OffsetNanoseconds : table.FixedOffset420;
                 long count = checked(table.FixedCount420 + 1);
                 if (table.Fixations420.TryGetValue(context.Self, out var previous))
                 {

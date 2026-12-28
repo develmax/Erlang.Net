@@ -1,0 +1,72 @@
+{
+  "Partial": true,
+  "SelectedCount": 10,
+  "TotalCount": 11121,
+  "Blocks": [],
+  "ExactCases": [
+    "oracle/compiled-module/default_load_nif_invalid_filename",
+    "oracle/compiled-module/erlang-load-nif-indirect-apply-missing-path",
+    "oracle/compiled-module/erlang-load-nif-ordinary-host-missing-binary",
+    "oracle/compiled-module/erlang-load-nif-ordinary-host-missing-string",
+    "runtime/default-nif-source-route-policy-filename-and-code-admission",
+    "runtime/nif-admission626/claimed-physical-scope-survives-cancellation-and-exit",
+    "runtime/nif-admission626/real-pending-barrier-cancellation-and-cleanup",
+    "runtime/nif-admission626/real-unclaimed-barrier-actor-exit-and-host-failure",
+    "runtime/nif-admission626/real-unclaimed-gate-actor-exit-and-host-failure",
+    "runtime/nif-caller-image-reservation-generation-and-cleanup"
+  ],
+  "Passed": 10,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/nif-caller-image-reservation-generation-and-cleanup",
+      "Status": "Passed",
+      "Milliseconds": 836
+    },
+    {
+      "Name": "runtime/nif-admission626/real-unclaimed-gate-actor-exit-and-host-failure",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "runtime/nif-admission626/claimed-physical-scope-survives-cancellation-and-exit",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "runtime/nif-admission626/real-unclaimed-barrier-actor-exit-and-host-failure",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "runtime/nif-admission626/real-pending-barrier-cancellation-and-cleanup",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-indirect-apply-missing-path",
+      "Status": "Passed",
+      "Milliseconds": 3456
+    },
+    {
+      "Name": "oracle/compiled-module/default_load_nif_invalid_filename",
+      "Status": "Passed",
+      "Milliseconds": 370
+    },
+    {
+      "Name": "runtime/default-nif-source-route-policy-filename-and-code-admission",
+      "Status": "Passed",
+      "Milliseconds": 1808
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-ordinary-host-missing-string",
+      "Status": "Passed",
+      "Milliseconds": 209
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-ordinary-host-missing-binary",
+      "Status": "Passed",
+      "Milliseconds": 128
+    }
+  ]
+}

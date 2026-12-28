@@ -12,7 +12,12 @@ public sealed partial class ProcessRuntime
     {
         if (dirtyNative419 is null)
         {
-            var owner = new DirtyNativeOwner(dirtyIoSchedulerCount522, Statistics.Microstates);
+            var owner = new DirtyNativeOwner(
+                dirtyIoSchedulerCount522,
+                Statistics.Microstates,
+                workerCreation,
+                dirtyCpuSchedulerCount
+            );
             if (multiSchedulingDirtyPaused)
             {
                 _ = owner.PauseScheduling();

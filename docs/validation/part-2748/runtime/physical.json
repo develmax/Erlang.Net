@@ -1,0 +1,198 @@
+{
+  "Partial": true,
+  "SelectedCount": 31,
+  "TotalCount": 11131,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/binary/search/seven-contracts-and-error-callers",
+    "oracle/compiled-module/erlang-data-fold-accumulator-binary",
+    "oracle/compiled-module/erlang-data-fold-accumulator-collection",
+    "oracle/compiled-module/erlang-data-iolist-deep",
+    "oracle/compiled-module/erlang-data-map-retained-callbacks",
+    "runtime/allocator-control/concurrent-retirement-reuse-and-owner-isolation",
+    "runtime/allocator-control/ets-threshold-batch-storage-and-independent-retirement",
+    "runtime/allocator-control/fixed-schedule-cancel-reconfigure-and-close",
+    "runtime/allocator-control/hibernation-shrink-keeps-root-handles-and-neighbour",
+    "runtime/allocator-control/native-heap-copy-promotion-and-fragment-ownership",
+    "runtime/allocator-control/nif-driver-threshold-resize-and-bulk-retirement",
+    "runtime/allocator-control/search-scratch-hit-growth-cancellation-and-retirement",
+    "runtime/allocator-control/shared-atomic-and-counter-carriers-with-live-reconfiguration",
+    "runtime/allocator-control/shared-binary-leases-shrink-and-abandoned-replacement",
+    "runtime/allocator-control/shared-pairs-tables-snapshot-and-retirement",
+    "runtime/allocator-control/typed-request-and-backend-capability",
+    "runtime/allocator434/actual-array-and-persistent-owned-carriers",
+    "runtime/allocator434/actual-aux-request-kill-physical-join",
+    "runtime/allocator434/actual-nif-span-histogram-and-realloc",
+    "runtime/binary/search/compiled-resource-owner-etf-and-forgery",
+    "runtime/binary/search/cooperative-cancellation-unwind",
+    "runtime/binary/search/options-leftmost-longest-and-trimming",
+    "runtime/ordinary-binary-move/alias-chain-promotion-and-sweep",
+    "runtime/ordinary-binary-move/borrow-and-published-address",
+    "runtime/ordinary-binary-move/hibernate-slices-independent-headers-and-pins",
+    "runtime/ordinary-binary-move/hibernate-unpublished-recipient-retirement",
+    "runtime/ordinary-binary-move/nif-resource-chain-address-and-retirement",
+    "runtime/ordinary-binary-move/portable-return-isolation-across-actors",
+    "runtime/ordinary-binary-move/portable-return-slice-copy-and-retirement",
+    "runtime/timer539/actual-fire-claim-before-cancel",
+    "runtime/timer539/actual-vm-close-during-publication"
+  ],
+  "Passed": 31,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/ordinary-binary-move/alias-chain-promotion-and-sweep",
+      "Status": "Passed",
+      "Milliseconds": 792
+    },
+    {
+      "Name": "runtime/ordinary-binary-move/portable-return-slice-copy-and-retirement",
+      "Status": "Passed",
+      "Milliseconds": 123
+    },
+    {
+      "Name": "runtime/ordinary-binary-move/portable-return-isolation-across-actors",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "runtime/ordinary-binary-move/borrow-and-published-address",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "runtime/ordinary-binary-move/nif-resource-chain-address-and-retirement",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "runtime/ordinary-binary-move/hibernate-slices-independent-headers-and-pins",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "runtime/ordinary-binary-move/hibernate-unpublished-recipient-retirement",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "runtime/allocator434/actual-nif-span-histogram-and-realloc",
+      "Status": "Passed",
+      "Milliseconds": 111
+    },
+    {
+      "Name": "runtime/allocator434/actual-array-and-persistent-owned-carriers",
+      "Status": "Passed",
+      "Milliseconds": 122
+    },
+    {
+      "Name": "runtime/allocator434/actual-aux-request-kill-physical-join",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-data-iolist-deep",
+      "Status": "Passed",
+      "Milliseconds": 5326
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-data-fold-accumulator-collection",
+      "Status": "Passed",
+      "Milliseconds": 333
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-data-fold-accumulator-binary",
+      "Status": "Passed",
+      "Milliseconds": 290
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-data-map-retained-callbacks",
+      "Status": "Passed",
+      "Milliseconds": 207
+    },
+    {
+      "Name": "runtime/allocator-control/typed-request-and-backend-capability",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "runtime/allocator-control/ets-threshold-batch-storage-and-independent-retirement",
+      "Status": "Passed",
+      "Milliseconds": 244
+    },
+    {
+      "Name": "runtime/allocator-control/shared-atomic-and-counter-carriers-with-live-reconfiguration",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "runtime/allocator-control/nif-driver-threshold-resize-and-bulk-retirement",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "runtime/allocator-control/native-heap-copy-promotion-and-fragment-ownership",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "runtime/allocator-control/hibernation-shrink-keeps-root-handles-and-neighbour",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "runtime/allocator-control/shared-binary-leases-shrink-and-abandoned-replacement",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "runtime/allocator-control/search-scratch-hit-growth-cancellation-and-retirement",
+      "Status": "Passed",
+      "Milliseconds": 490
+    },
+    {
+      "Name": "runtime/allocator-control/fixed-schedule-cancel-reconfigure-and-close",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "runtime/allocator-control/shared-pairs-tables-snapshot-and-retirement",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "runtime/allocator-control/concurrent-retirement-reuse-and-owner-isolation",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "runtime/binary/search/compiled-resource-owner-etf-and-forgery",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "runtime/binary/search/options-leftmost-longest-and-trimming",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "runtime/binary/search/cooperative-cancellation-unwind",
+      "Status": "Passed",
+      "Milliseconds": 919
+    },
+    {
+      "Name": "compiler/binary/search/seven-contracts-and-error-callers",
+      "Status": "Passed",
+      "Milliseconds": 575
+    },
+    {
+      "Name": "runtime/timer539/actual-fire-claim-before-cancel",
+      "Status": "Passed",
+      "Milliseconds": 214
+    },
+    {
+      "Name": "runtime/timer539/actual-vm-close-during-publication",
+      "Status": "Passed",
+      "Milliseconds": 153
+    }
+  ]
+}

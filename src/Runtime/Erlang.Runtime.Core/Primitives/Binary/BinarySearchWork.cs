@@ -4,6 +4,8 @@ internal sealed class BinarySearchWork(ProcessContext context)
 {
     private int pending;
 
+    internal BinaryScratchWords Scratch(long count) => new(context.Runtime.TemporaryStorage, count);
+
     internal ValueTask Step()
     {
         if (++pending < BinarySearchParameters.WorkPerReduction)

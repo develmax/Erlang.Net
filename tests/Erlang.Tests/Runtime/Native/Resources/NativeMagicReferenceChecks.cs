@@ -25,6 +25,9 @@ internal static class NativeMagicReferenceChecks
             slot,
             Term.Tuple(source, source, second)
         )!;
+        ulong expected = 2 * (ulong)((long)Property(payload, "ReferencedBytes527") / IntPtr.Size);
+        Verify(expected > 0 && (ulong)Property(heap, "BinaryPressureWords") == expected);
+        Verify((ulong)Call(heap, "SharedBinaryWords")! == expected);
         var firstOwned = (ReferenceTerm)tuple.Items[0];
         var secondOwned = (ReferenceTerm)tuple.Items[2];
         Verify(ReferenceEquals(firstOwned, tuple.Items[1]) && !ReferenceEquals(firstOwned, secondOwned));

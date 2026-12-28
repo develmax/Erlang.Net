@@ -39,10 +39,17 @@ internal static class ProcLibNodeSpawn
     )
     {
         int localCount = arguments.Count - 1 - (options ? 1 : 0);
-        var initialization = await ProcLib.PrepareSpawn(context, arguments.Skip(1).Take(localCount).ToArray(), false);
+        var initialization = await ProcLib.PrepareSpawn(
+            context,
+            arguments.Skip(1).Take(localCount).ToArray(),
+            false,
+            arguments
+        );
         Term[] builtinArguments = options
             ? [arguments[0], ProcLibAtoms.Module, ProcLibAtoms.Initializer, initialization.Description.Arguments, arguments[^1]]
             : [arguments[0], ProcLibAtoms.Module, ProcLibAtoms.Initializer, initialization.Description.Arguments];
+
+        using var tail = options ? context.EnterSourceCallSite(ProcLibNames.Module, null) : null;
 
         return await context.Runtime.Modules.Call(
             context,

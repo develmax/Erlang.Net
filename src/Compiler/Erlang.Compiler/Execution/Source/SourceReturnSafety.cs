@@ -10,9 +10,26 @@ internal static class SourceReturnSafety
         }
 
         return !module.Functions.SelectMany(value => LocalFunctionEntries.ClauseExpressions(value.Clauses)).SelectMany(Walk)
-            .OfType<Expr.Call>().Any(value => value.Function == SourceLoadNifNames.Function
-                && value.Arguments.Count == SourceLoadNifNames.Arity
-                && value.Module is null or ErlangModuleNames.Module);
+            .Any(MayLoadNif);
+    }
+
+    private static bool MayLoadNif(Expr expression)
+    {
+        Expr.Call? call = expression switch
+        {
+            Expr.Call { Module: null or ErlangModuleNames.Module, Function: ErlangBasicBifNames.Apply } apply =>
+                StaticApplySyntax.Lower(apply, ErlangModuleNames.Module),
+            Expr.Apply apply => StaticApplySyntax.LowerLoadNif(apply),
+            Expr.Call direct => direct,
+            _ => null
+        };
+
+        return call is
+        {
+            Module: null or ErlangModuleNames.Module,
+            Function: SourceLoadNifNames.Function,
+            Arguments.Count: SourceLoadNifNames.Arity
+        };
     }
 
     internal static bool HasNativeOverrides(ModuleDefinition module, ProcessContext context)

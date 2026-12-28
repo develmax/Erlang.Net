@@ -21,6 +21,7 @@ public sealed partial class ProcessRuntime
             long policy = 0;
             lock (gate)
             {
+                CheckLocalSender(sender);
                 Pid? traceOwner = ResolveAliasOwner(reference);
                 sequenceEvent = sender is not null && traceOwner is not null && processes.ContainsKey(traceOwner);
                 aliases.TryGetValue(reference, out expectedAlias);
@@ -74,6 +75,7 @@ public sealed partial class ProcessRuntime
                     {
                         lock (gate)
                         {
+                            CheckLocalSender(sender);
                             if (!aliases.TryGetValue(reference, out var currentAlias) || !ReferenceEquals(currentAlias, expectedAlias)
                                 || !processes.TryGetValue(currentAlias.Owner, out var currentOwner)
                                 || !ReferenceEquals(currentOwner, recipient)) continue;
@@ -85,6 +87,7 @@ public sealed partial class ProcessRuntime
                 using var publication = prepared is null ? null : MailboxPublicationScope.Forward(this, prepared.Graph);
                 lock (gate)
                 {
+                    CheckLocalSender(sender);
                     Pid? traceOwner = ResolveAliasOwner(reference);
                     bool currentSequenceEvent = sender is not null && traceOwner is not null && processes.ContainsKey(traceOwner);
                     if (sequenceEvent != currentSequenceEvent || sequence is not null && !sequence.IsCurrent()) continue;

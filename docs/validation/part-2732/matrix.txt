@@ -1,0 +1,15 @@
+wait 2 0
+nested 4 0
+caught 4 1
+guarded 4 1
+both 6 2
+recovered 2 0
+source 0
+source 1
+source 2
+source 0
+source 1
+build 65535 [{612,843,2,2},{466,466,2,2}]
+pair 65535 [{614,843,4,2},{466,466,4,2}]
+build 0 [{466,466,2,2}]
+pair 0 [{466,466,4,2}]

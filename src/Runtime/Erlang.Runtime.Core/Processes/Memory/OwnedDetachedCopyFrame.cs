@@ -24,7 +24,7 @@ internal sealed class OwnedDetachedCopyFrame
             Children = (portable.FlatKeys426 is null ? portable.ArithmeticKeyEntries : portable.FlatPairs())
                 .SelectMany(pair => new[] { pair.Key, pair.Value }).ToArray();
         else
-            Children = new DebugDirtyCopyFrame(source).Children;
+            Children = DebugDirtyCopyFrame.ReadChildren(source);
         Copied = new Term[Children.Length];
     }
 }

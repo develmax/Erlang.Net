@@ -33,16 +33,15 @@ internal static class NodeSpawnRegistrations
         {
             if (arguments[1] is not Atom module || arguments[2] is not Atom name)
                 throw Invalid(context, function, arguments);
-            Term[] values;
             try
             {
-                values = Cons.Items(arguments[3]).ToArray();
+                _ = Cons.Items(arguments[3]).Count();
             }
             catch (ErlangException)
             {
                 throw Invalid(context, function, arguments);
             }
-            body = RuntimeVmSpawnInput.Mfa641(module.Name, name.Name, values);
+            body = RuntimeVmSpawnInput.Mfa641(module.Name, name.Name, arguments[3]);
             description = SequenceSpawnDescription.Module(
                 module,
                 name,

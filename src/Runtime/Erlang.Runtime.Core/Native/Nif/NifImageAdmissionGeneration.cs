@@ -4,6 +4,7 @@ internal sealed record NifImageAdmissionGeneration(
     ProcessContext Context,
     SourceCodeEntry Caller,
     NifImageAdmissionOrigin Origin,
+    ModuleCodeImage TargetImage,
     ModuleCodeDescriptor TargetDescriptor,
     ModuleCodeImage? CurrentImage,
     ModuleCodeImage? OldImage,

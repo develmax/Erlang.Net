@@ -9,7 +9,12 @@ public sealed partial class ProcessRuntime
         actorDispatcher.StartNormalWorkers();
         // The constructor still owns this unpublished runtime. Keep the owner
         // before starting any worker so partial startup always has a close path.
-        dirtyNative419 = new(dirtyIoSchedulerCount522, Statistics.Microstates, workerCreation);
+        dirtyNative419 = new(
+            dirtyIoSchedulerCount522,
+            Statistics.Microstates,
+            workerCreation,
+            dirtyCpuSchedulerCount
+        );
         dirtyNative419.EnsureWallTimeReady(CancellationToken.None).GetAwaiter().GetResult();
         StartDescriptorPolling558();
     }

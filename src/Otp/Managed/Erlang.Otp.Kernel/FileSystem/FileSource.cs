@@ -16,8 +16,8 @@ internal static class FileSource
             new object()
         );
 
-    private static Term Location(int line) => Term.List(
-        Term.Tuple(Term.A(FileProtocol.SourceLocationFile), Term.String(FileProtocol.SourceFile)),
+    private static Term Location(int line, string source = FileProtocol.SourceFile) => Term.List(
+        Term.Tuple(Term.A(FileProtocol.SourceLocationFile), Term.String(source)),
         Term.Tuple(Term.A(FileProtocol.SourceLocationLine), Term.I(line))
     );
 
@@ -41,12 +41,14 @@ internal static class FileSource
         IReadOnlyList<Term> arguments,
         Term reason,
         int line,
-        int? arity = null
+        int? arity = null,
+        string module = FileModule.Name,
+        string source = FileProtocol.SourceFile
     )
     {
-        Term location = Location(line);
+        Term location = Location(line, source);
         var frames = new List<Term> { Term.Tuple(
-            Term.A(FileModule.Name),
+            Term.A(module),
             Term.A(function),
             arity is null ? Cons.From(arguments) : Term.I(arity.Value),
             location

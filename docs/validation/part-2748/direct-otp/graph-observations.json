@@ -1,0 +1,845 @@
+{
+  "otp": "29.2.1",
+  "scope": "Uncontrolled atom admission in the original compiler fixture. Detailed result terms retain list ordering. This is not a count of independent functional defects.",
+  "implementation": "graph",
+  "inputs": "492b04f189485007f069e4266370a2bed3876bc0c874f346db1034407f8a0af5",
+  "differences": {
+    "components/1": {
+      "Managed": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[[e],[d],[a],[b],[c]]}",
+          "actual": "{value,[[a],[b],[c],[d],[e]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[[e,d,b,a,c]]}",
+          "actual": "{value,[[d,c,a,b,e]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[[e],[d,b,a,c]]}",
+          "actual": "{value,[[c,a,b,d],[e]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[[e],[b,d,a,c]]}",
+          "actual": "{value,[[c,a,b,d],[e]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[[e],[a,b],[d,c]]}",
+          "actual": "{value,[[a,b],[c,d],[e]]}"
+        }
+      ],
+      "Beam": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[[e],[d],[a],[b],[c]]}",
+          "actual": "{value,[[e],[d],[c],[b],[a]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[[e,d,b,a,c]]}",
+          "actual": "{value,[[c,e,d,b,a]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[[e],[d,b,a,c]]}",
+          "actual": "{value,[[e],[c,d,b,a]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[[e],[b,d,a,c]]}",
+          "actual": "{value,[[e],[c,b,d,a]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[[e],[a,b],[d,c]]}",
+          "actual": "{value,[[e],[d,c],[b,a]]}"
+        }
+      ],
+      "Isolated": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[[e],[d],[a],[b],[c]]}",
+          "actual": "{value,[[a],[b],[c],[d],[e]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[[e,d,b,a,c]]}",
+          "actual": "{value,[[d,c,a,b,e]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[[e],[d,b,a,c]]}",
+          "actual": "{value,[[c,a,b,d],[e]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[[e],[b,d,a,c]]}",
+          "actual": "{value,[[c,a,b,d],[e]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[[e],[a,b],[d,c]]}",
+          "actual": "{value,[[a,b],[c,d],[e]]}"
+        }
+      ]
+    },
+    "condensation/1": {
+      "Managed": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,{graph,#{[b,d,a,c]=>[],[e]=>[]},#{},#{},true,0}}",
+          "actual": "{value,{graph,#{[c,a,b,d]=>[],[e]=>[]},#{},#{},true,0}}"
+        }
+      ],
+      "Beam": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,{graph,#{[b,d,a,c]=>[],[e]=>[]},#{},#{},true,0}}",
+          "actual": "{value,{graph,#{[c,b,d,a]=>[],[e]=>[]},#{},#{},true,0}}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,{graph,#{[a,b]=>[],[c]=>[],[d]=>[],[e]=>[]},#{[d]=>[{[c],[d],[]}]},#{[c]=>[{[c],[d],[]}]},true,0}}",
+          "actual": "{value,{graph,#{[b,a]=>[],[c]=>[],[d]=>[],[e]=>[]},#{[d]=>[{[c],[d],[]}]},#{[c]=>[{[c],[d],[]}]},true,0}}"
+        }
+      ],
+      "Isolated": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,{graph,#{[b,d,a,c]=>[],[e]=>[]},#{},#{},true,0}}",
+          "actual": "{value,{graph,#{[c,a,b,d]=>[],[e]=>[]},#{},#{},true,0}}"
+        }
+      ]
+    },
+    "cyclic_strong_components/1": {
+      "Managed": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[[e],[b,d,a,c]]}",
+          "actual": "{value,[[c,a,b,d],[e]]}"
+        }
+      ],
+      "Beam": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[[e],[b,d,a,c]]}",
+          "actual": "{value,[[e],[c,b,d,a]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[[a,b]]}",
+          "actual": "{value,[[b,a]]}"
+        }
+      ],
+      "Isolated": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[[e],[b,d,a,c]]}",
+          "actual": "{value,[[c,a,b,d],[e]]}"
+        }
+      ]
+    },
+    "edges/1": {
+      "Managed": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[{e,e,loop},{d,a,back},{a,b,left},{a,c,right},{b,d,merge},{c,d,merge}]}",
+          "actual": "{value,[{a,b,left},{a,c,right},{b,d,merge},{c,d,merge},{d,a,back},{e,e,loop}]}"
+        }
+      ],
+      "Beam": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[{a,b,left},{a,c,right},{b,d,left},{b,e,right}]}",
+          "actual": "{value,[{b,d,left},{b,e,right},{a,b,left},{a,c,right}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[{a,b,left},{a,c,right},{b,d,merge},{c,d,merge}]}",
+          "actual": "{value,[{c,d,merge},{b,d,merge},{a,b,left},{a,c,right}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[{e,e,loop},{d,a,back},{a,b,left},{a,c,right},{b,d,merge},{c,d,merge}]}",
+          "actual": "{value,[{e,e,loop},{d,a,back},{c,d,merge},{b,d,merge},{a,b,left},{a,c,right}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[{a,b,x},{a,b,y},{b,a,back},{c,d,forward}]}",
+          "actual": "{value,[{c,d,forward},{b,a,back},{a,b,x},{a,b,y}]}"
+        }
+      ],
+      "Isolated": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[{e,e,loop},{d,a,back},{a,b,left},{a,c,right},{b,d,merge},{c,d,merge}]}",
+          "actual": "{value,[{a,b,left},{a,c,right},{b,d,merge},{c,d,merge},{d,a,back},{e,e,loop}]}"
+        }
+      ]
+    },
+    "postorder/1": {
+      "Managed": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[d,b,c,a,e]}",
+          "actual": "{value,[e,d,b,c,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[e,c,a,d,b]}",
+          "actual": "{value,[b,a,d,c,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[d,c,e,b,a]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        }
+      ],
+      "Beam": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[e,c,a,d,b]}",
+          "actual": "{value,[e,b,a,d,c]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[d,c,e,b,a]}",
+          "actual": "{value,[d,c,e,a,b]}"
+        }
+      ],
+      "Isolated": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[d,b,c,a,e]}",
+          "actual": "{value,[e,d,b,c,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[e,c,a,d,b]}",
+          "actual": "{value,[b,a,d,c,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[d,c,e,b,a]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        }
+      ]
+    },
+    "preorder/1": {
+      "Managed": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[a,b,d,c,e]}",
+          "actual": "{value,[e,a,b,d,c]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[e,b,d,a,c]}",
+          "actual": "{value,[c,d,a,b,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[c,d,e,a,b]}",
+          "actual": "{value,[e,c,d,a,b]}"
+        }
+      ],
+      "Beam": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[e,b,d,a,c]}",
+          "actual": "{value,[e,c,d,a,b]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[c,d,e,a,b]}",
+          "actual": "{value,[c,d,e,b,a]}"
+        }
+      ],
+      "Isolated": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[a,b,d,c,e]}",
+          "actual": "{value,[e,a,b,d,c]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[e,b,d,a,c]}",
+          "actual": "{value,[c,d,a,b,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[c,d,e,a,b]}",
+          "actual": "{value,[e,c,d,a,b]}"
+        }
+      ]
+    },
+    "reverse_postorder/1": {
+      "Managed": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[e,d,a,b,c]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[e,a,c,b,d]}",
+          "actual": "{value,[a,c,b,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[b,d,a,c,e]}",
+          "actual": "{value,[e,c,d,a,b]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[a,b,e,c,d]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        }
+      ],
+      "Beam": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[e,d,a,b,c]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[b,d,a,c,e]}",
+          "actual": "{value,[c,d,a,b,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[a,b,e,c,d]}",
+          "actual": "{value,[b,a,e,c,d]}"
+        }
+      ],
+      "Isolated": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[e,d,a,b,c]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[e,a,c,b,d]}",
+          "actual": "{value,[a,c,b,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[b,d,a,c,e]}",
+          "actual": "{value,[e,c,d,a,b]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[a,b,e,c,d]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        }
+      ]
+    },
+    "roots/1": {
+      "Managed": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[a,e]}",
+          "actual": "{value,[e,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[e,b]}",
+          "actual": "{value,[c,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[c,e,a]}",
+          "actual": "{value,[e,c,a]}"
+        }
+      ],
+      "Beam": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[e,b]}",
+          "actual": "{value,[e,c]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[c,e,a]}",
+          "actual": "{value,[c,e,b]}"
+        }
+      ],
+      "Isolated": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[a,e]}",
+          "actual": "{value,[e,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[e,b]}",
+          "actual": "{value,[c,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[c,e,a]}",
+          "actual": "{value,[e,c,a]}"
+        }
+      ]
+    },
+    "sink_vertices/1": {
+      "Managed": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[e,d,a,b,c]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[e,d,c]}",
+          "actual": "{value,[c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[e,d]}",
+          "actual": "{value,[d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[e,d]}",
+          "actual": "{value,[d,e]}"
+        }
+      ],
+      "Beam": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[e,d,a,b,c]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        }
+      ],
+      "Isolated": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[e,d,a,b,c]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[e,d,c]}",
+          "actual": "{value,[c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[e,d]}",
+          "actual": "{value,[d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[e,d]}",
+          "actual": "{value,[d,e]}"
+        }
+      ]
+    },
+    "source_vertices/1": {
+      "Managed": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[e,d,a,b,c]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[e,a]}",
+          "actual": "{value,[a,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[e,c]}",
+          "actual": "{value,[c,e]}"
+        }
+      ],
+      "Beam": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[e,d,a,b,c]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        }
+      ],
+      "Isolated": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[e,d,a,b,c]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[e,a]}",
+          "actual": "{value,[a,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[e,c]}",
+          "actual": "{value,[c,e]}"
+        }
+      ]
+    },
+    "strong_components/1": {
+      "Managed": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[[c],[b],[a],[d],[e]]}",
+          "actual": "{value,[[e],[d],[c],[b],[a]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[[c],[d],[e],[b],[a]]}",
+          "actual": "{value,[[e],[d],[c],[b],[a]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[[d],[c],[b],[a],[e]]}",
+          "actual": "{value,[[e],[d],[c],[b],[a]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[[b,d,a,c],[e]]}",
+          "actual": "{value,[[e],[c,a,b,d]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[[d],[c],[a,b],[e]]}",
+          "actual": "{value,[[e],[d],[c],[a,b]]}"
+        }
+      ],
+      "Beam": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[[c],[b],[a],[d],[e]]}",
+          "actual": "{value,[[a],[b],[c],[d],[e]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[[c],[d],[e],[b],[a]]}",
+          "actual": "{value,[[d],[e],[b],[c],[a]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[[d],[c],[b],[a],[e]]}",
+          "actual": "{value,[[d],[b],[c],[a],[e]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[[b,d,a,c],[e]]}",
+          "actual": "{value,[[c,b,d,a],[e]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[[d],[c],[a,b],[e]]}",
+          "actual": "{value,[[b,a],[d],[c],[e]]}"
+        }
+      ],
+      "Isolated": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[[c],[b],[a],[d],[e]]}",
+          "actual": "{value,[[e],[d],[c],[b],[a]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[[c],[d],[e],[b],[a]]}",
+          "actual": "{value,[[e],[d],[c],[b],[a]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[[d],[c],[b],[a],[e]]}",
+          "actual": "{value,[[e],[d],[c],[b],[a]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[[b,d,a,c],[e]]}",
+          "actual": "{value,[[e],[c,a,b,d]]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[[d],[c],[a,b],[e]]}",
+          "actual": "{value,[[e],[d],[c],[a,b]]}"
+        }
+      ]
+    },
+    "topsort/1": {
+      "Managed": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[e,d,a,b,c]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[e,a,c,b,d]}",
+          "actual": "{value,[a,c,b,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[b,d,a,c,e]}",
+          "actual": "{value,[e,c,d,a,b]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[a,b,e,c,d]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        }
+      ],
+      "Beam": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[e,d,a,b,c]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[b,d,a,c,e]}",
+          "actual": "{value,[c,d,a,b,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[a,b,e,c,d]}",
+          "actual": "{value,[b,a,e,c,d]}"
+        }
+      ],
+      "Isolated": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[e,d,a,b,c]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[e,a,c,b,d]}",
+          "actual": "{value,[a,c,b,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[b,d,a,c,e]}",
+          "actual": "{value,[e,c,d,a,b]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[a,b,e,c,d]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        }
+      ]
+    },
+    "vertices/1": {
+      "Managed": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        }
+      ],
+      "Beam": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[a,b,c,d,e]}"
+        }
+      ],
+      "Isolated": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[c,b,a,d,e]}",
+          "actual": "{value,[e,d,c,b,a]}"
+        }
+      ]
+    },
+    "vertices_with_labels/1": {
+      "Managed": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{e,{vertex,e}},{d,{vertex,d}},{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{e,{vertex,e}},{d,{vertex,d}},{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{e,{vertex,e}},{d,{vertex,d}},{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{e,{vertex,e}},{d,{vertex,d}},{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{e,{vertex,e}},{d,{vertex,d}},{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}}]}"
+        }
+      ],
+      "Beam": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{a,{vertex,a}},{b,{vertex,b}},{c,{vertex,c}},{d,{vertex,d}},{e,{vertex,e}}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{a,{vertex,a}},{b,{vertex,b}},{c,{vertex,c}},{d,{vertex,d}},{e,{vertex,e}}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{a,{vertex,a}},{b,{vertex,b}},{c,{vertex,c}},{d,{vertex,d}},{e,{vertex,e}}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{a,{vertex,a}},{b,{vertex,b}},{c,{vertex,c}},{d,{vertex,d}},{e,{vertex,e}}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{a,{vertex,a}},{b,{vertex,b}},{c,{vertex,c}},{d,{vertex,d}},{e,{vertex,e}}]}"
+        }
+      ],
+      "Isolated": [
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{},#{},true,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{e,{vertex,e}},{d,{vertex,d}},{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,left}],e=>[{b,e,right}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,left},{b,e,right}]},false,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{e,{vertex,e}},{d,{vertex,d}},{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}]},false,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{e,{vertex,e}},{d,{vertex,d}},{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{d,a,back}],b=>[{a,b,left}],c=>[{a,c,right}],d=>[{b,d,merge},{c,d,merge}],e=>[{e,e,loop}]},#{a=>[{a,b,left},{a,c,right}],b=>[{b,d,merge}],c=>[{c,d,merge}],d=>[{d,a,back}],e=>[{e,e,loop}]},true,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{e,{vertex,e}},{d,{vertex,d}},{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}}]}"
+        },
+        {
+          "args": "[{graph,#{a=>{vertex,a},b=>{vertex,b},c=>{vertex,c},d=>{vertex,d},e=>{vertex,e}},#{a=>[{b,a,back}],b=>[{a,b,x},{a,b,y}],d=>[{c,d,forward}]},#{a=>[{a,b,x},{a,b,y}],b=>[{b,a,back}],c=>[{c,d,forward}]},true,0}]",
+          "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+          "actual": "{value,[{e,{vertex,e}},{d,{vertex,d}},{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}}]}"
+        }
+      ]
+    }
+  }
+}

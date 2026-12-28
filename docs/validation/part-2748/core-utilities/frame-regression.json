@@ -1,0 +1,110 @@
+{
+  "initialImageSha256": "B7A81F3369ABF300A577C41BF184574213CC2D2C926F7E1293BCABEA396084E7",
+  "initialRejection": "Unhandled exception. System.IO.InvalidDataException: The BEAM frame or Y-register ownership is unsupported",
+  "deterministicImageSha256": "39949CF0934EC8B64FD3D0213238C0A1B10F3697847588B8FF1CC1D4E0D7754E",
+  "earlierValidatorOnDeterministicImage": "Fault BeamLinkedFunction { Module = core_fold_fixture, Name = opt_lc_body_1, Arity = 3, InfoLabel = 729, EntryLabel = 730, FirstInstructionIndex = 5335, EndInstructionIndex = 5396 }: Frame 5392 3 -> 4 join at BeamInstruction { Offset = 21480, Definition = BeamOpcodeDefinition { Opcode = 1, Name = label, Arity = 1, Obsolete = False }, Operands = System.Collections.ObjectModel.ReadOnlyCollection`1[Erlang.BeamOperand] } then move",
+  "source": "lib/compiler/src/sys_core_fold.erl",
+  "line": 2265,
+  "callee": "erlang:throw/1",
+  "class": "throw",
+  "reason": "impossible",
+  "beforeTrimSlots": 4,
+  "afterTrimSlots": 3,
+  "after": {
+    "module": "cerl_clauses",
+    "backend": "Managed",
+    "ManagedOnly": false,
+    "helpers": [
+      "core_fold_fixture"
+    ],
+    "total": 14,
+    "passed": 14,
+    "cases": [
+      {
+        "name": "will_match",
+        "group": "core_fold_fixture",
+        "passed": true,
+        "milliseconds": 467.5916
+      },
+      {
+        "name": "will_match",
+        "group": "core_fold_fixture",
+        "passed": true,
+        "milliseconds": 3.8128
+      },
+      {
+        "name": "will_match",
+        "group": "core_fold_fixture",
+        "passed": true,
+        "milliseconds": 5.5361
+      },
+      {
+        "name": "will_match",
+        "group": "core_fold_fixture",
+        "passed": true,
+        "milliseconds": 4.1256
+      },
+      {
+        "name": "will_match",
+        "group": "core_fold_fixture",
+        "passed": true,
+        "milliseconds": 1.997
+      },
+      {
+        "name": "case_will_var_match",
+        "group": "core_fold_fixture",
+        "passed": true,
+        "milliseconds": 27.6518
+      },
+      {
+        "name": "case_will_var_match",
+        "group": "core_fold_fixture",
+        "passed": true,
+        "milliseconds": 2.3663
+      },
+      {
+        "name": "case_opt_nomatch",
+        "group": "core_fold_fixture",
+        "passed": true,
+        "milliseconds": 10.0449
+      },
+      {
+        "name": "case_opt_nomatch",
+        "group": "core_fold_fixture",
+        "passed": true,
+        "milliseconds": 26.5734
+      },
+      {
+        "name": "case_opt_nomatch",
+        "group": "core_fold_fixture",
+        "passed": true,
+        "milliseconds": 12.3873
+      },
+      {
+        "name": "case_opt_lit",
+        "group": "core_fold_fixture",
+        "passed": true,
+        "milliseconds": 8.5816
+      },
+      {
+        "name": "case_opt_lit",
+        "group": "core_fold_fixture",
+        "passed": true,
+        "milliseconds": 8.5564
+      },
+      {
+        "name": "opt_lc_body_1",
+        "group": "core_fold_fixture",
+        "passed": true,
+        "milliseconds": 4.5352
+      },
+      {
+        "name": "opt_lc_body_1",
+        "group": "core_fold_fixture",
+        "passed": true,
+        "milliseconds": 3.0364
+      }
+    ],
+    "failures": []
+  }
+}

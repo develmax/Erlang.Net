@@ -11,6 +11,7 @@ public static partial class SourceLoadNifHostChecks
     {
         await RoutesAndOwnership();
         await GeneratedIndirectRoutes();
+        await StaticAndComputedTargets();
         await OwnedCompletion(false);
         await OwnedCompletion(true);
         await PendingImage();
@@ -105,13 +106,19 @@ public static partial class SourceLoadNifHostChecks
             runtime,
             async context =>
         {
-            Term direct = await runtime.Modules.Call(
-                context,
-                artifact.Definition.Name,
-                SourceLoadNifHostNames.Direct,
-                Term.I(SourceLoadNifHostNames.Value)
-            );
-            Require(direct.Equals(Term.I(SourceLoadNifHostNames.Value)) && handlerCalls == 1);
+            string[] directRoutes = [SourceLoadNifHostNames.Direct, SourceLoadNifHostNames.ConstantApply];
+            foreach (string route in directRoutes)
+            {
+                int before = handlerCalls;
+                Term direct = await runtime.Modules.Call(
+                    context,
+                    artifact.Definition.Name,
+                    route,
+                    Term.I(SourceLoadNifHostNames.Value)
+                );
+                Require(direct.Equals(Term.I(SourceLoadNifHostNames.Value)) && handlerCalls == before + 1);
+            }
+
             foreach (string route in new[] { SourceLoadNifHostNames.Dynamic, SourceLoadNifHostNames.Reference })
             {
                 Term result = await runtime.Modules.Call(
@@ -120,7 +127,7 @@ public static partial class SourceLoadNifHostChecks
                     route,
                     Term.I(SourceLoadNifHostNames.Value)
                 );
-                Require(result.Equals(rejection) && handlerCalls == 1);
+                Require(result.Equals(rejection) && handlerCalls == directRoutes.Length);
             }
         }
         );
@@ -200,7 +207,14 @@ public static partial class SourceLoadNifHostChecks
             Require(calls == 0);
         }
         );
-        foreach (string route in new[] { SourceLoadNifHostNames.Direct, SourceLoadNifHostNames.Last, SourceLoadNifHostNames.NonTail, SourceLoadNifHostNames.Cross })
+        string[] directRoutes = [
+            SourceLoadNifHostNames.Direct,
+            SourceLoadNifHostNames.Last,
+            SourceLoadNifHostNames.NonTail,
+            SourceLoadNifHostNames.Cross,
+            SourceLoadNifHostNames.ConstantApply
+        ];
+        foreach (string route in directRoutes)
         {
             await NifAdmissionHostBridge.Context(
                 runtime,
@@ -219,6 +233,7 @@ public static partial class SourceLoadNifHostChecks
             );
         }
         int directCalls = calls;
+        Require(directCalls == directRoutes.Length);
         foreach (string route in new[] { SourceLoadNifHostNames.Dynamic, SourceLoadNifHostNames.Reference })
         {
             await NifAdmissionHostBridge.Context(

@@ -54,12 +54,14 @@ public sealed partial class ProcessRuntime
             if (active.Kind == DirtyNativeKind.Normal)
             {
                 var scheduler = context.ActorTaskScheduler ?? throw new InvalidOperationException(DebugDirtyNames.NormalScheduler);
-                // Queue an actual normal actor turn, including after dirty IO.
-                // Task.Run/ambient scheduler flags cannot implement this edge.
+                // beam_debug.c executes an initial normal request directly.
+                // A reschedule or a call made off-turn still needs the actual
+                // normal actor scheduler, including after dirty IO.
                 string currentFunction = sourceFunction;
                 IReadOnlyList<Term> currentArguments = sourceArguments;
                 bool scheduledContinuation = rescheduled;
-                result = await scheduler.Invoke(() =>
+
+                ValueTask<Term> InvokeNormal()
                 {
                     lock (gate)
                     {
@@ -81,7 +83,11 @@ public sealed partial class ProcessRuntime
                             currentArguments
                         );
                     }
-                }).ConfigureAwait(false);
+                }
+
+                result = !scheduledContinuation && RuntimeActorExecutionTurn.IsOwnedBy(context)
+                    ? await InvokeNormal()
+                    : await scheduler.Invoke(InvokeNormal);
             }
             else
             {
@@ -92,7 +98,7 @@ public sealed partial class ProcessRuntime
                     sourceFunction,
                     sourceArguments,
                     (owner, _) => DebugDirtyOperations.Execute(this, owner, active)
-                ).ConfigureAwait(false);
+                );
             }
             if (active.Next is null) return result;
             step = active.Next;

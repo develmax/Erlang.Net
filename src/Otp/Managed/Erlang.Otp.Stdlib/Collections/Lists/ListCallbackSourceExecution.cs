@@ -73,6 +73,10 @@ internal static class ListCallbackSourceExecution
         while (set is Cons cell)
         {
             await context.ReduceAsync();
+            // lists:foldl/3 passes only the last result to the next call.
+            // The caller's return slot keeps it live until the next argument
+            // frame owns it. Detaching an ever-growing list here recopies
+            // the entire prefix at every step.
             accumulator = await OrdsetFullTrace.Invoke(
                 context,
                 callback,
@@ -83,7 +87,8 @@ internal static class ListCallbackSourceExecution
                     3,
                     first ? OrdsetFullNames.ListsFoldCall : OrdsetFullNames.ListsFoldHelperCall
                 ),
-                []
+                [],
+                singleAccumulator: true
             );
             first = false;
             set = cell.Tail;
@@ -210,7 +215,9 @@ internal static class ListCallbackSourceExecution
             if (map)
             {
                 values.Add(result);
-                OrdsetFullTrace.Push(pending, frame);
+                // F(Hd) and map_1(F, Tail) share a line but have distinct
+                // return sites. Repeated tails share the second site.
+                OrdsetFullTrace.Push(pending, frame with { ContinuationKind = OrdsetFullContinuationKind.MapConsReturn });
             }
             else if (result is Atom { Name: ErlangBooleanAtoms.True })
             {

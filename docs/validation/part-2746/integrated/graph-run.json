@@ -1,0 +1,83 @@
+{
+  "commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "inputs": {
+    "Erlang.Runtime.dll": "243194ceb7b7d08b41826e2e9a0d30e3a3b0787c3eaf28aea14f7101dfebab2f",
+    "Erlang.Runtime.Beam.dll": "9d9511f3850ce94b0e4c3fe8bb05b667d4d7a1d0c3370d72e4b5e4d81d30bb95",
+    "Erlang.Otp.Stdlib.dll": "6afb74bd1d9b0f0bc794d9680ed847ee7adecb8772a8dc0dd7c9952255bf7057",
+    "Erlang.Otp.Kernel.dll": "59a5713b4897c339df4d5bf3a6ace48a2499fb3cc0cf7a4ee79a2348215094a8",
+    "Erlang.Terms.dll": "58496922c9ad1a86b409c4f02ff8adb07ba6f2828da22ef1a0815a5a50679ad8",
+    "Erlang.Serialization.dll": "a2ab340c40660bd4280acd3374e14fc7a8b884db8016d5038dda0aa95e252aab",
+    "Erlang.Beam.Format.dll": "58b4d71c14d922f35820e7f0c8106debf481977f12ce0260d75bd62e47f0f6a3",
+    "Erlang.Runtime.Bundle.deps.json": "712064d4d65a72eb4a31deb75fd68021a740bb626c11b6faa2717512f257f64e"
+  },
+  "sources": {
+    "digraph.erl": "374df538d41734bad836ab3f1e2f9d1478d79a306ee6fc767d033e46dd722927",
+    "digraph_SUITE.erl": "5f543e4cdd946b68fa658750dace38c81d5acdb02e8084ba534eeedabc645f97",
+    "digraph_utils.erl": "5e6b3f73550deec93759e5ccb5d68e00161880057f880bf15f56611bedcc49b8",
+    "digraph_utils_SUITE.erl": "08ab850b9e3acb5519f54d53d1489118a51abce7a1b7b0ceb7012825147861e7",
+    "erl_db_hash.c": "5718c98f5681a754173d8bf60e90487aef0cd5681d4dfd02b97bf7e65988e78f"
+  },
+  "images": {
+    "digraph_SUITE.beam": "b4abdfbcfe3a368c9ef13a49e551ca97c6d41fe2320d98769005711b258c15bb",
+    "digraph_utils_SUITE.beam": "11341c31423af5d41810103e40b6df15cd140901fc59168d12094ba1a8048fad",
+    "digraph.beam": "e23c92446d3c663bdd510e90da00991033d73a3dfb495601bb29858e5e215639",
+    "digraph_utils.beam": "cd94ce35d87ebf130bfc3ac929d675370b16790a6e5588ed39871ea5e2d7350f",
+    "io.beam": "3d6bb9fe8d202fd283376522a8f66e9d09d60d95f2a64235cb0fb4ab4b13fe23"
+  },
+  "fixtures": {
+    "digraph_contract.etf": {
+      "bytes": 80587,
+      "sha256": "626e270e80d760193b43815f607b72df0a5cfe9167faac15a87f0ccae3edf864"
+    },
+    "ets_traversal_order.etf": {
+      "bytes": 33663,
+      "sha256": "4cfe3a0ac89beca6438ff2790be7c7360b6c1d30eebc6960bda0cb16dcf7e213"
+    },
+    "suite.etf": {
+      "bytes": 406,
+      "sha256": "7ada1fb04e3b4fca28555e771b2cc8c4ae1016df78d423da59042c32acb8a076"
+    }
+  },
+  "routes": {
+    "Managed": {
+      "contract": {
+        "bytes": 80587,
+        "sha256": "626e270e80d760193b43815f607b72df0a5cfe9167faac15a87f0ccae3edf864"
+      },
+      "suite": {
+        "bytes": 406,
+        "sha256": "7ada1fb04e3b4fca28555e771b2cc8c4ae1016df78d423da59042c32acb8a076"
+      }
+    },
+    "Beam": {
+      "contract": {
+        "bytes": 80587,
+        "sha256": "626e270e80d760193b43815f607b72df0a5cfe9167faac15a87f0ccae3edf864"
+      },
+      "suite": {
+        "bytes": 406,
+        "sha256": "7ada1fb04e3b4fca28555e771b2cc8c4ae1016df78d423da59042c32acb8a076"
+      }
+    },
+    "ManagedGraph": {
+      "contract": {
+        "bytes": 80587,
+        "sha256": "626e270e80d760193b43815f607b72df0a5cfe9167faac15a87f0ccae3edf864"
+      },
+      "suite": {
+        "bytes": 406,
+        "sha256": "7ada1fb04e3b4fca28555e771b2cc8c4ae1016df78d423da59042c32acb8a076"
+      }
+    },
+    "ManagedUtils": {
+      "contract": {
+        "bytes": 80587,
+        "sha256": "626e270e80d760193b43815f607b72df0a5cfe9167faac15a87f0ccae3edf864"
+      },
+      "suite": {
+        "bytes": 406,
+        "sha256": "7ada1fb04e3b4fca28555e771b2cc8c4ae1016df78d423da59042c32acb8a076"
+      }
+    }
+  }
+}

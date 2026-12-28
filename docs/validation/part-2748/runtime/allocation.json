@@ -1,0 +1,119 @@
+{
+  "assemblies": {
+    "mixed": {
+      "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+      "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+      "Erlang.Compiler.dll": "8a8598b917a4a7503bba59787cf5d0521a5db1f457b3f8309027281e57dcb0a1",
+      "Erlang.Differential.dll": "55f5985b0544d805132e9fc3910b0995e8aa51932bc832b60fa504bc4973f6c1",
+      "Erlang.HaltProbe.dll": "7a2084b8f38b1ab39d0aafdbe003b75072730ef188727ffe2558b25236c58997",
+      "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+      "Erlang.NifNativeBackend.dll": "e94b34ae9afdc237380a60b4167c95ff0027f7b05d92eab0b0d0c5748678fde3",
+      "Erlang.Otp.Behaviours.dll": "63ca462b1beb5c686a421485c5a8e6c6edaf943edd1d2874a55d160eab292c1d",
+      "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+      "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+      "Erlang.PortProbe.dll": "78b67e7fd1bd860bb364bdeb47a4d71350f1ec5fd5f63e9eafc8d32b1391dad2",
+      "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+      "Erlang.Runtime.Bundle.dll": "b20e5cc3bc836929eefcd5097bab901eab04ceccdfc1b231e485906305c9b6ec",
+      "Erlang.Runtime.Clr.dll": "e7bfa6443f4b598a679494165c069c5e7b467cd7d0716ada656242bae050fac1",
+      "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+      "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+      "Erlang.Style.dll": "380c1011cf01d53745075d2de28e39ba4b941ea5940864003761713506664289",
+      "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78",
+      "Erlang.Tests.dll": "c4315a5a99e969dd5a59d0e98a1f4b3c7dd4b0c10b5209e5220bc6a4dc0e2d91",
+      "Erlang.Tool.dll": "aa92f3b3b416ac455be4004cf137d64cd21a8bf20753cacf2f92dc42a560853f"
+    },
+    "stripped": {
+      "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+      "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+      "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+      "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+      "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+      "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+    }
+  },
+  "results": {
+    "flagaudit-owners": {
+      "exit": 0,
+      "arguments": [
+        "--include-open",
+        "--unbound",
+        "--owners"
+      ],
+      "launcher": "93ac0a6a699bee0012680ffae456a1021cb2166551e4915829f121caa74e376b",
+      "builds": {
+        "beam/bin/Probe/release": {
+          "profile": "mixed",
+          "hashes": {
+            "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+            "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+            "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+            "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+            "Erlang.Runtime.Beam.dll": "42ca7dc62043c01c1fbe12a8855738b676492ced532d25343e3c9d9b7e1e310f",
+            "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+            "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+            "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+          }
+        },
+        "strict/bin/Probe/release": {
+          "profile": "stripped",
+          "hashes": {
+            "Erlang.Beam.Format.dll": "26450ed0628b73b808b1b42b66aba0bdd6f4ec4a33c697db14218fcbc0cb71ab",
+            "Erlang.Otp.Kernel.dll": "0052d273b93030676483c7c803d4765b53b1621fdeea6c9e1114b2123116ab57",
+            "Erlang.Otp.Stdlib.dll": "37046c3d9326656c8d97f5672d3931bd3891bfc8810a7c18b4716b757b0e6870",
+            "Erlang.Runtime.dll": "d8f8dfc7eaf8a2ee3e52a1b50c9e88eb810fdb555650f11b45b0085387bea47f",
+            "Erlang.Serialization.dll": "9be7a228b30fc5a211b875eadf28878f37a5c5c50870f3fb9552236c8a804f06",
+            "Erlang.Terms.dll": "40e6fd8dc2d3913e2f0a3d1dadf0dc2e7dbd496ecd71f2130a770b00baba92c2"
+          }
+        }
+      },
+      "logSha256": "285f48e189c879788c9da442f33dfd373929517d9b4199c5cadf2f36983a842a"
+    }
+  },
+  "observations": [
+    "ok oracle rows=423 errors=276",
+    "ok oracle rows=423 errors=276",
+    "ok oracle rows=96 errors=44",
+    "ok oracle rows=20 errors=5",
+    "ok oracle rows=11 errors=5",
+    "ok oracle rows=25 errors=1",
+    "ok oracle rows=48 errors=12",
+    "ok strict rows=423 errors=276",
+    "ok OTP exact terms and deterministic encoding",
+    "raw strict normal=2 equal=False otp=26c9e4f658acf9eda3be0e92fa7f5aaa066e2b110898c380cadb6306d1b6d322 observed=762bf0e7b6a164fa6fa0fd92732cfa51b48022e74e965f3c10f0e0c2f5481db3",
+    "ok strict rows=423 errors=276",
+    "ok OTP exact terms and deterministic encoding",
+    "raw strict normal=1 equal=False otp=c0efac2e9ba6ab75f6dec2ffa3b0191ba9a74bee954da4dc74042fb487152995 observed=5c83b2670faf513d37808e8e9faa0dee0999aaaea34a1b58dbe2481225bee226",
+    "ok strict rows=96 errors=44",
+    "ok OTP exact terms and deterministic encoding",
+    "raw strict normal=2 equal=True otp=acf3ae7dbb29b412007c1dbf0e5a0ee4fc8d77a92141983c5b869ef08f8e10cc observed=acf3ae7dbb29b412007c1dbf0e5a0ee4fc8d77a92141983c5b869ef08f8e10cc",
+    "ok strict rows=20 errors=5",
+    "ok OTP exact terms and deterministic encoding",
+    "raw strict normal=2 equal=True otp=2b7b93e07d3123185cd882a9c089448f90a9a7bdacb4d60428fe7c489857dcd2 observed=2b7b93e07d3123185cd882a9c089448f90a9a7bdacb4d60428fe7c489857dcd2",
+    "ok strict rows=11 errors=5",
+    "ok OTP exact terms and deterministic encoding",
+    "raw strict normal=2 equal=True otp=4c68713d843195291a490947c55e45c7b452483c5017a6ab39fd0cac17aeba0f observed=4c68713d843195291a490947c55e45c7b452483c5017a6ab39fd0cac17aeba0f",
+    "open remaining strict rows=25 differences=0",
+    "ok OTP exact terms and deterministic encoding",
+    "owners remaining strict rows=48 differences=0",
+    "ok OTP exact terms and deterministic encoding",
+    "ok beam rows=423 errors=276",
+    "ok OTP exact terms and deterministic encoding",
+    "raw beam normal=2 equal=False otp=26c9e4f658acf9eda3be0e92fa7f5aaa066e2b110898c380cadb6306d1b6d322 observed=762bf0e7b6a164fa6fa0fd92732cfa51b48022e74e965f3c10f0e0c2f5481db3",
+    "ok beam rows=423 errors=276",
+    "ok OTP exact terms and deterministic encoding",
+    "raw beam normal=1 equal=False otp=c0efac2e9ba6ab75f6dec2ffa3b0191ba9a74bee954da4dc74042fb487152995 observed=5c83b2670faf513d37808e8e9faa0dee0999aaaea34a1b58dbe2481225bee226",
+    "ok beam rows=96 errors=44",
+    "ok OTP exact terms and deterministic encoding",
+    "raw beam normal=2 equal=True otp=acf3ae7dbb29b412007c1dbf0e5a0ee4fc8d77a92141983c5b869ef08f8e10cc observed=acf3ae7dbb29b412007c1dbf0e5a0ee4fc8d77a92141983c5b869ef08f8e10cc",
+    "ok beam rows=20 errors=5",
+    "ok OTP exact terms and deterministic encoding",
+    "raw beam normal=2 equal=True otp=2b7b93e07d3123185cd882a9c089448f90a9a7bdacb4d60428fe7c489857dcd2 observed=2b7b93e07d3123185cd882a9c089448f90a9a7bdacb4d60428fe7c489857dcd2",
+    "ok beam rows=11 errors=5",
+    "ok OTP exact terms and deterministic encoding",
+    "raw beam normal=2 equal=True otp=4c68713d843195291a490947c55e45c7b452483c5017a6ab39fd0cac17aeba0f observed=4c68713d843195291a490947c55e45c7b452483c5017a6ab39fd0cac17aeba0f",
+    "open remaining beam rows=25 differences=0",
+    "ok OTP exact terms and deterministic encoding",
+    "owners remaining beam rows=48 differences=0",
+    "ok OTP exact terms and deterministic encoding"
+  ]
+}

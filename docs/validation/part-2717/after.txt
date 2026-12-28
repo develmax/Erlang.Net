@@ -1,0 +1,52 @@
+crasher: initial call: otp_audit_absent:missing/0, pid: <0.1.0>, registered_name: [], error: {undef,[{otp_audit_absent,missing,[],[]},{proc_lib,init_p,3,[{file,"proc_lib.erl"},{line,317}]}]}, ancestors: [parent], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 233, stack_size: 0, reductions: 0; neighbours: 
+1 init_p True {undef,[{otp_audit_absent,missing,[],[]},{proc_lib,init_p,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,317}]}]}
+crasher: initial call: erlang:hd/1, pid: <0.2.0>, registered_name: [], error: {{badarity,{fun erlang:hd/1,[]}},[{proc_lib,init_p,3,[{file,"proc_lib.erl"},{line,317}]},{proc_lib,init_p,3,[{file,"proc_lib.erl"},{line,317}]}]}, ancestors: [parent], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 233, stack_size: 0, reductions: 1; neighbours: 
+2 init_p True {{badarity,{#Fun<2/1>,[]}},[{proc_lib,init_p,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,317}]},{proc_lib,init_p,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,317}]}]}
+crasher: initial call: erlang:element/2, pid: <0.3.0>, registered_name: [], error: {{badarity,{fun erlang:element/2,[]}},[{proc_lib,init_p,3,[{file,"proc_lib.erl"},{line,317}]},{proc_lib,init_p,3,[{file,"proc_lib.erl"},{line,317}]}]}, ancestors: [parent], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 233, stack_size: 0, reductions: 2; neighbours: 
+3 init_p True {{badarity,{#Fun<3/2>,[]}},[{proc_lib,init_p,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,317}]},{proc_lib,init_p,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,317}]}]}
+4 init_p True normal
+crasher: initial call: erlang:error/1, pid: <0.5.0>, registered_name: [], error: {boom,[{proc_lib,init_p_do_apply,3,[{file,"proc_lib.erl"},{line,333}]}]}, ancestors: [parent], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 233, stack_size: 0, reductions: 1; neighbours: 
+5 init_p True {boom,[{proc_lib,init_p_do_apply,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,333}]}]}
+crasher: initial call: erlang:throw/1, pid: <0.6.0>, registered_name: [], throw: {boom,[{proc_lib,init_p_do_apply,3,[{file,"proc_lib.erl"},{line,333}]}]}, ancestors: [parent], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 233, stack_size: 0, reductions: 1; neighbours: 
+6 init_p True {{nocatch,boom},[{proc_lib,init_p_do_apply,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,333}]}]}
+crasher: initial call: erlang:exit/1, pid: <0.7.0>, registered_name: [], exit: {boom,[{proc_lib,init_p_do_apply,3,[{file,"proc_lib.erl"},{line,333}]}]}, ancestors: [parent], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 233, stack_size: 0, reductions: 1; neighbours: 
+7 init_p True boom
+crasher: initial call: erlang:hd/1, pid: <0.8.0>, registered_name: [], error: {badarg,[{erlang,hd,[[]],[{error_info,#{module => erl_erts_errors}}]},{proc_lib,init_p_do_apply,3,[{file,"proc_lib.erl"},{line,333}]}]}, ancestors: [parent], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 233, stack_size: 0, reductions: 1; neighbours: 
+8 init_p True {badarg,[{erlang,hd,[[]],[{error_info,#{module=>erl_erts_errors}}]},{proc_lib,init_p_do_apply,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,333}]}]}
+9 init_p True normal
+crasher: initial call: erlang:raise/3, pid: <0.10.0>, registered_name: [], error: {custom,[{user_module,entry,1,[]}]}, ancestors: [parent], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 233, stack_size: 0, reductions: 3; neighbours: 
+10 init_p True {custom,[{user_module,entry,1,[]}]}
+crasher: initial call: erlang:raise/3, pid: <0.11.0>, registered_name: [], throw: {custom,[]}, ancestors: [parent], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 233, stack_size: 0, reductions: 3; neighbours: 
+11 init_p True {{nocatch,custom},[]}
+crasher: initial call: otp_audit_absent:missing/2, pid: <0.12.0>, registered_name: [], error: {undef,[{otp_audit_absent,missing,[1,2],[]},{proc_lib,init_p_do_apply,3,[{file,"proc_lib.erl"},{line,333}]}]}, ancestors: [parent], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 233, stack_size: 0, reductions: 2; neighbours: 
+12 init_p True {undef,[{otp_audit_absent,missing,[1,2],[]},{proc_lib,init_p_do_apply,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,333}]}]}
+crasher: pid: <0.13.0>, registered_name: [], error: {boom,[{proc_lib,wake_up,3,[{file,"proc_lib.erl"},{line,344}]}]}, ancestors: [], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 0, stack_size: 0, reductions: 0; neighbours: 
+13 wake_up True {boom,[{proc_lib,wake_up,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,344}]}]}
+crasher: pid: <0.14.0>, registered_name: [], throw: {boom,[{proc_lib,wake_up,3,[{file,"proc_lib.erl"},{line,344}]}]}, ancestors: [], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 0, stack_size: 0, reductions: 0; neighbours: 
+14 wake_up True {{nocatch,boom},[{proc_lib,wake_up,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,344}]}]}
+crasher: pid: <0.15.0>, registered_name: [], exit: {boom,[{proc_lib,wake_up,3,[{file,"proc_lib.erl"},{line,344}]}]}, ancestors: [], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 0, stack_size: 0, reductions: 0; neighbours: 
+15 wake_up True boom
+crasher: pid: <0.16.0>, registered_name: [], error: {badarg,[{erlang,hd,[[]],[{error_info,#{module => erl_erts_errors}}]},{proc_lib,wake_up,3,[{file,"proc_lib.erl"},{line,344}]}]}, ancestors: [], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 0, stack_size: 0, reductions: 0; neighbours: 
+16 wake_up True {badarg,[{erlang,hd,[[]],[{error_info,#{module=>erl_erts_errors}}]},{proc_lib,wake_up,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,344}]}]}
+17 wake_up True normal
+crasher: pid: <0.18.0>, registered_name: [], error: {custom,[{user_module,entry,1,[]}]}, ancestors: [], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 0, stack_size: 0, reductions: 0; neighbours: 
+18 wake_up True {custom,[{user_module,entry,1,[]}]}
+crasher: pid: <0.19.0>, registered_name: [], throw: {custom,[]}, ancestors: [], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 0, stack_size: 0, reductions: 0; neighbours: 
+19 wake_up True {{nocatch,custom},[]}
+crasher: pid: <0.20.0>, registered_name: [], error: {undef,[{otp_audit_absent,missing,[1,2],[]},{proc_lib,wake_up,3,[{file,"proc_lib.erl"},{line,344}]}]}, ancestors: [], message_queue_len: 0, messages: [], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 0, stack_size: 0, reductions: 0; neighbours: 
+20 wake_up True {undef,[{otp_audit_absent,missing,[1,2],[]},{proc_lib,wake_up,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,344}]}]}
+crasher: pid: <0.21.0>, registered_name: [], error: {boom,[{proc_lib,wake_up,3,[{file,"proc_lib.erl"},{line,344}]}]}, ancestors: [], message_queue_len: 1, messages: [wake], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 0, stack_size: 0, reductions: 0; neighbours: 
+21 hibernate True {boom,[{proc_lib,wake_up,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,344}]}]}
+crasher: pid: <0.22.0>, registered_name: [], throw: {boom,[{proc_lib,wake_up,3,[{file,"proc_lib.erl"},{line,344}]}]}, ancestors: [], message_queue_len: 1, messages: [wake], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 0, stack_size: 0, reductions: 0; neighbours: 
+22 hibernate True {{nocatch,boom},[{proc_lib,wake_up,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,344}]}]}
+crasher: pid: <0.23.0>, registered_name: [], exit: {boom,[{proc_lib,wake_up,3,[{file,"proc_lib.erl"},{line,344}]}]}, ancestors: [], message_queue_len: 1, messages: [wake], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 0, stack_size: 0, reductions: 0; neighbours: 
+23 hibernate True boom
+crasher: pid: <0.24.0>, registered_name: [], error: {badarg,[{erlang,hd,[[]],[{error_info,#{module => erl_erts_errors}}]},{proc_lib,wake_up,3,[{file,"proc_lib.erl"},{line,344}]}]}, ancestors: [], message_queue_len: 1, messages: [wake], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 0, stack_size: 0, reductions: 0; neighbours: 
+24 hibernate True {badarg,[{erlang,hd,[[]],[{error_info,#{module=>erl_erts_errors}}]},{proc_lib,wake_up,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,344}]}]}
+25 hibernate True normal
+crasher: pid: <0.26.0>, registered_name: [], error: {custom,[{user_module,entry,1,[]}]}, ancestors: [], message_queue_len: 1, messages: [wake], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 0, stack_size: 0, reductions: 0; neighbours: 
+26 hibernate True {custom,[{user_module,entry,1,[]}]}
+crasher: pid: <0.27.0>, registered_name: [], throw: {custom,[]}, ancestors: [], message_queue_len: 1, messages: [wake], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 0, stack_size: 0, reductions: 0; neighbours: 
+27 hibernate True {{nocatch,custom},[]}
+crasher: pid: <0.28.0>, registered_name: [], error: {undef,[{otp_audit_absent,missing,[1,2],[]},{proc_lib,wake_up,3,[{file,"proc_lib.erl"},{line,344}]}]}, ancestors: [], message_queue_len: 1, messages: [wake], links: [], dictionary: [], trap_exit: false, status: running, heap_size: 0, stack_size: 0, reductions: 0; neighbours: 
+28 hibernate True {undef,[{otp_audit_absent,missing,[1,2],[]},{proc_lib,wake_up,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,344}]}]}

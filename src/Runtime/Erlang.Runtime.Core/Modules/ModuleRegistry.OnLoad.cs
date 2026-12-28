@@ -16,6 +16,7 @@ public sealed partial class ModuleRegistry
 
     public BeamOnLoadTicket StagePreparedOnLoad(PreparedBeamImage image)
     {
+        owningRuntime?.RequireMixedExecution(ManagedOnlyDiagnostics.OnLoad, image?.Name);
         using var source = EnterSourceMutation();
         using var modification = CodeModification.Enter();
         ArgumentNullException.ThrowIfNull(image);
@@ -54,6 +55,11 @@ public sealed partial class ModuleRegistry
     {
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(ticket);
+        if (ticket.Source is null)
+        {
+            owningRuntime?.RequireMixedExecution(ManagedOnlyDiagnostics.OnLoad, ticket.Module);
+            runtime.RequireMixedExecution(ManagedOnlyDiagnostics.OnLoad, ticket.Module);
+        }
         if (!ReferenceEquals(runtime.Modules, this))
             throw new ArgumentException(BeamOnLoadDiagnostics.ForeignRuntime, nameof(runtime));
         lock (gate)
@@ -177,6 +183,8 @@ public sealed partial class ModuleRegistry
 
     public bool FinishPendingOnLoad(BeamOnLoadTicket ticket, bool keep)
     {
+        if (keep && ticket is { Source: null })
+            owningRuntime?.RequireMixedExecution(ManagedOnlyDiagnostics.Publish, ticket.Module);
         using var source = keep ? EnterSourceMutation() : null;
         using var modification = CodeModification.Enter();
         ArgumentNullException.ThrowIfNull(ticket);
@@ -248,6 +256,11 @@ public sealed partial class ModuleRegistry
 
     public async Task<BeamOnLoadResult> LoadPreparedOnLoadAsync(ProcessRuntime runtime, PreparedBeamImage image)
     {
+        // Staging consumes the image. Check the supplied callback VM before
+        // its ownership is validated by StartPendingOnLoad, even on a mixed registry.
+        ArgumentNullException.ThrowIfNull(runtime);
+        runtime.RequireMixedExecution(ManagedOnlyDiagnostics.OnLoad, image?.Name);
+        ArgumentNullException.ThrowIfNull(image);
         BeamOnLoadTicket ticket = await ModifySourceCodeAsync(() => StagePreparedOnLoad(image)).ConfigureAwait(false);
 
         return await LoadTicketAsync(runtime, ticket).ConfigureAwait(false);

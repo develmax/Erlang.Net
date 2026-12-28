@@ -22,12 +22,11 @@ internal static class InternalSpawnRequestNative
             // Public erlang wrappers own their distinct exception/error-info boundary.
             if (arguments[0] is not Atom targetModule || arguments[1] is not Atom targetFunction)
                 return ValueTask.FromResult<Term>(Term.A(InternalSpawnRequestNames.BadArgument));
-            var values = new List<Term>();
             Term tail = arguments[2];
             while (tail is Cons item)
             {
                 context.Cancellation.ThrowIfCancellationRequested();
-                values.Add(item.Head);
+                _ = item.Head;
                 tail = item.Tail;
             }
             if (tail is not Nil)
@@ -42,23 +41,13 @@ internal static class InternalSpawnRequestNative
             }
             if (tail is not Nil)
                 return ValueTask.FromResult<Term>(Term.A(InternalSpawnRequestNames.BadOptions));
-            ProcessSpawnResourceValidation resources = ProcessSpawnResourceOptions.Analyze(
-                options,
-                IntPtr.Size * ProcessSpawnResourceNames.BitsPerByte
-            );
-            // Validate all ordinary options and keep reply/tag processing even
-            // when a resource value is malformed. A valid unsupported policy
-            // is refused only after every independent validation has passed.
             ProcessSpawnRequestOptions parsed = ProcessSpawnRequestOptions.Parse(
-                options.Where(option => !ProcessSpawnResourceOptions.IsResourceOption(option)).ToArray(),
+                options,
                 false,
                 owner.ActorDispatchCapacity
             );
-            bool badOptions = parsed.BadOptions || resources.Invalid;
-            if (resources.HasResourceOption && !badOptions)
-                throw new NotSupportedException(InternalSpawnRequestNames.HeapPartition);
+            bool badOptions = parsed.BadOptions;
             Term? failure = badOptions ? Term.A(InternalSpawnRequestNames.BadOptions) : null;
-            Term[] copiedArguments = values.ToArray();
             SequenceSpawnDescription description = SequenceSpawnDescription.Module(
                 targetModule,
                 targetFunction,
@@ -70,7 +59,7 @@ internal static class InternalSpawnRequestNative
 
             return ValueTask.FromResult<Term>(owner.SpawnRequest(
                 context,
-                RuntimeVmSpawnInput.Mfa641(targetModule.Name, targetFunction.Name, copiedArguments),
+                RuntimeVmSpawnInput.Mfa641(targetModule.Name, targetFunction.Name, arguments[2]),
                 parsed,
                 failure,
                 description

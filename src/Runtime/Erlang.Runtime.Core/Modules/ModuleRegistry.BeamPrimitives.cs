@@ -4,7 +4,23 @@ namespace Erlang;
 
 public sealed partial class ModuleRegistry
 {
-    internal IReadOnlyDictionary<(string Function, int Arity), ErlangFunction> CaptureBeamPrimitives(BeamLinkedCode code)
+    internal IReadOnlyDictionary<(string Function, int Arity), ErlangFunction> CaptureBeamPrimitives(BeamLinkedCode code, string originalBeamSha256)
+    {
+        // Only the pinned erlang image may shadow a real Erlang body (e.g. apply or min).
+        bool pinned = originalBeamSha256 == GcStatisticsNames.ImageSha256;
+        var required = code.Functions
+            .Where(function => pinned && function.Module == ErlangModuleNames.Module
+                && NativeBuiltinCatalog.Contains(function.Module, function.Name, function.Arity)
+                || BeamNativePrimitives.IsStub(code, function))
+            .Select(function => (function.Module, function.Name, function.Arity));
+
+        return CaptureNativePrimitives(required, code);
+    }
+
+    private IReadOnlyDictionary<(string Function, int Arity), ErlangFunction> CaptureNativePrimitives(
+        IEnumerable<(string Module, string Name, int Arity)> required,
+        BeamLinkedCode? code
+    )
     {
         var primitives = new Dictionary<(string Function, int Arity), ErlangFunction>();
         var unbound = new List<(string Module, string Name, int Arity)>();
@@ -12,9 +28,9 @@ public sealed partial class ModuleRegistry
             ? new Dictionary<ErlangFunction, OwnedBindingKind>(ReferenceEqualityComparer.Instance) : null;
         lock (gate)
         {
-            foreach (BeamLinkedFunction function in code.Functions.Where(function => BeamNativePrimitives.IsStub(code, function)))
+            foreach (var function in required)
             {
-                var signature = (function.Module, function.Name, function.Arity);
+                var signature = function;
                 if (!sourceOwners.ContainsKey(signature) && IsNativeEntry(signature.Module, signature.Name, signature.Arity))
                 {
                     ErlangFunction canonical = functions[signature];
@@ -49,6 +65,7 @@ public sealed partial class ModuleRegistry
                         signature.Arity,
                         out ErlangFunction unicode
                     )
+                    && code is not null
                     && code.Exports.Any(export => export.Name == UnicodeNativeNames.ToBinaryTrap && export.Arity == 2)
                     && code.Exports.Any(export => export.Name == UnicodeNativeNames.ToListTrap && export.Arity == 2))
                 {

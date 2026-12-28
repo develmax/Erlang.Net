@@ -136,9 +136,11 @@ internal static class ProcLibIntrospection
             2
         );
         Term result = Nil.Value;
+        await context.ReduceAsync(); // make_dummy_args/2, including its base case
         while (arity is not Integer integer || !integer.Value.IsZero)
         {
-            await context.ReduceAsync();
+            // integer_to_list, ++, list_to_atom and the recursive call.
+            await context.ChargeAsync(4);
             Term digits = await context.Runtime.Modules.Call(
                 context,
                 ProcLibNames.Erlang,

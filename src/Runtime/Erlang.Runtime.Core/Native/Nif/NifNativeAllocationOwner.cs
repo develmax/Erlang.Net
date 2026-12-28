@@ -5,7 +5,8 @@ namespace Erlang;
 internal sealed unsafe partial class NifNativeAllocationOwner
 {
     private readonly object gate = new();
-    private readonly Dictionary<nint, nuint> owned = new();
+    private readonly Dictionary<nint, (nuint Size, NativeBlockCarrier? Carrier)> owned = new();
+    private NativeBlockPool? blocks;
     private NifNativeAllocationSnapshot snapshot;
     private NifNativeAllocationDomain? domain;
     private long domainMembership;
@@ -75,6 +76,56 @@ internal sealed unsafe partial class NifNativeAllocationOwner
         }
     }
 
+    // Sample the VM limit once under this owner's gate. Carriers never span
+    // owners, so a concurrent scan cannot observe a retired range twice.
+    private NativeBlockPool? DriverBlocks()
+    {
+        ulong limit = domain?.DriverThreshold?.Bytes ?? 0;
+        if (limit == 0)
+            return null;
+        if (blocks is null)
+            blocks = new NativeBlockPool(limit);
+        else
+            blocks.SetThreshold(limit);
+
+        return blocks;
+    }
+
+    private nint Admit(
+        NativeBlockPool? pool,
+        nuint size,
+        ulong backing,
+        NifNativeAllocationMutation? pointers
+    )
+    {
+        nint pointer = NativeBlockPool.Allocate(
+            pool,
+            backing,
+            out var carrier,
+            clear: false
+        );
+        try
+        {
+            owned.Add(pointer, (size, carrier));
+            try
+            {
+                pointers?.Add528(pointer);
+            }
+            catch
+            {
+                owned.Remove(pointer);
+                throw;
+            }
+        }
+        catch
+        {
+            NativeBlockPool.Free(pointer, backing, carrier);
+            throw;
+        }
+
+        return pointer;
+    }
+
     internal nint Allocate(nuint size)
     {
         lock (gate)
@@ -97,24 +148,14 @@ internal sealed unsafe partial class NifNativeAllocationOwner
             owned.EnsureCapacity(checked(owned.Count + 1));
             using var change = domain?.BeginChange(domainMembership, snapshot, next);
             using var pointers = domain?.BeginPointerMutation528(domainMembership, this, 1);
-            nint pointer = (nint)NativeMemory.Alloc((nuint)backing);
-            if (pointer != 0)
-            {
-                try
-                {
-                    owned.Add(pointer, size);
-                    pointers?.Add528(pointer);
-                }
-                catch
-                {
-                    owned.Remove(pointer);
-                    pointers?.Remove528(pointer);
-                    NativeMemory.Free((void*)pointer);
-                    throw;
-                }
-                snapshot = next;
-                change?.Commit();
-            }
+            nint pointer = Admit(
+                DriverBlocks(),
+                size,
+                backing,
+                pointers
+            );
+            snapshot = next;
+            change?.Commit();
 
             return pointer;
         }
@@ -129,8 +170,9 @@ internal sealed unsafe partial class NifNativeAllocationOwner
         lock (gate)
         {
             RejectMutexAllocationMutation795(pointer);
-            if (!owned.TryGetValue(pointer, out nuint previous))
+            if (!owned.TryGetValue(pointer, out var old))
                 throw new InvalidOperationException(NifNativeDiagnostics.ForeignAllocationReallocate);
+            nuint previous = old.Size;
             ulong backing = BackingRequest(size);
             var next = snapshot with
             {
@@ -149,19 +191,37 @@ internal sealed unsafe partial class NifNativeAllocationOwner
             owned.EnsureCapacity(checked(owned.Count + 1));
             using var change = domain?.BeginChange(domainMembership, snapshot, next);
             using var pointers = domain?.BeginPointerMutation528(domainMembership, this, 1);
-            nint resized = (nint)NativeMemory.Realloc((void*)pointer, (nuint)backing);
-            if (resized == 0)
-                return 0;
-            if (resized == pointer)
-                owned[pointer] = size;
-            else
+            nint resized;
+            if (DriverBlocks() is { } pool)
             {
-                // Capacity and all arithmetic were checked before destructive native resize.
-                // The default nint comparer has no user callback; no rollback can revive pointer.
-                owned.Add(resized, size);
+                // Reserve both indexes and admit the replacement before touching
+                // the old span. A failed allocation leaves the original usable.
+                resized = Admit(
+                    pool,
+                    size,
+                    backing,
+                    pointers
+                );
+                NativeMemory.Copy((void*)pointer, (void*)resized, nuint.Min(previous, size));
                 owned.Remove(pointer);
                 pointers?.Remove528(pointer);
-                pointers?.Add528(resized);
+                NativeBlockPool.Free(pointer, BackingRequest(previous), old.Carrier);
+            }
+            else
+            {
+                // Before the first configuration every request is standalone.
+                resized = (nint)NativeMemory.Realloc((void*)pointer, (nuint)backing);
+                if (resized == 0)
+                    return 0;
+                if (resized == pointer)
+                    owned[pointer] = (size, null);
+                else
+                {
+                    owned.Add(resized, (size, null));
+                    owned.Remove(pointer);
+                    pointers?.Remove528(pointer);
+                    pointers?.Add528(resized);
+                }
             }
             snapshot = next;
             change?.Commit();
@@ -177,8 +237,9 @@ internal sealed unsafe partial class NifNativeAllocationOwner
         lock (gate)
         {
             RejectMutexAllocationMutation795(pointer);
-            if (!owned.TryGetValue(pointer, out nuint size))
+            if (!owned.TryGetValue(pointer, out var allocation))
                 throw new InvalidOperationException(NifNativeDiagnostics.ForeignAllocationFree);
+            nuint size = allocation.Size;
             var next = snapshot with
             {
                 Count = checked(snapshot.Count - 1),
@@ -192,7 +253,7 @@ internal sealed unsafe partial class NifNativeAllocationOwner
             using var pointers = domain?.BeginPointerMutation528(domainMembership, this, 0);
             owned.Remove(pointer);
             pointers?.Remove528(pointer);
-            NativeMemory.Free((void*)pointer);
+            NativeBlockPool.Free(pointer, BackingRequest(size), allocation.Carrier);
             snapshot = next;
             change?.Commit();
         }
@@ -216,10 +277,10 @@ internal sealed unsafe partial class NifNativeAllocationOwner
             };
             using var change = domain?.BeginChange(domainMembership, snapshot, next);
             using var pointers = domain?.BeginPointerMutation528(domainMembership, this, 0);
-            foreach (nint pointer in owned.Keys)
+            foreach (var (pointer, allocation) in owned)
             {
                 pointers?.Remove528(pointer);
-                NativeMemory.Free((void*)pointer);
+                NativeBlockPool.Free(pointer, BackingRequest(allocation.Size), allocation.Carrier);
             }
             owned.Clear();
             snapshot = next;

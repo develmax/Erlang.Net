@@ -1,0 +1,28 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)../../../../Directory.Build.targets" />
+  <!-- Optional replay with explicitly supplied production outputs. Only the
+       compatibility drivers and the small behaviour facade compile here. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Erlang.CerlCompatibility'
+                            Or '$(MSBuildProjectName)' == 'Erlang.CoreUtilitiesCompatibility'
+                            Or '$(MSBuildProjectName)' == 'Erlang.SofsCompatibility'
+                            Or '$(MSBuildProjectName)' == 'Erlang.Otp.Behaviours'">
+    <_ReplayStripped Condition="'$(CerlManagedOnly)' == 'true' Or '$(SofsManagedOnly)' == 'true'
+                               Or '$(CoreUtilitiesManagedOnly)' == 'true'">true</_ReplayStripped>
+    <_ReplaySource Condition="'$(_ReplayStripped)' == 'true'">$(ErlangValidationStripped)</_ReplaySource>
+    <_ReplaySource Condition="'$(_ReplayStripped)' != 'true'">$(ErlangValidationMixed)</_ReplaySource>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_ReplaySource)' != ''">
+    <ProjectReference Remove="@(ProjectReference)" />
+    <Reference Include="$(_ReplaySource)/Erlang.Runtime.dll;$(_ReplaySource)/Erlang.Terms.dll;$(_ReplaySource)/Erlang.Serialization.dll" />
+    <Reference Include="$(_ReplaySource)/Erlang.Beam.Format.dll;$(_ReplaySource)/Erlang.Otp.Stdlib.dll;$(_ReplaySource)/Erlang.Otp.Kernel.dll" />
+    <Reference Include="$(_ReplaySource)/Erlang.Runtime.Beam.dll" Condition="'$(_ReplayStripped)' != 'true'" />
+    <Reference Include="$(_ReplaySource)/Erlang.Otp.Behaviours.dll" Condition="'$(_ReplayStripped)' != 'true'" />
+    <ProjectReference Include="../../../src/Otp/Managed/Erlang.Otp.Behaviours/Erlang.Otp.Behaviours.csproj"
+                      Condition="'$(_ReplayStripped)' == 'true' And '$(MSBuildProjectName)' != 'Erlang.Otp.Behaviours'" />
+  </ItemGroup>
+  <Target Name="CheckReplayInputs" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(_ReplaySource)' == '' Or !Exists('$(_ReplaySource)/Erlang.Runtime.dll')" Text="Supply both runtime outputs." />
+    <Error Condition="'$(_ReplayStripped)' == 'true' And Exists('$(_ReplaySource)/Erlang.Runtime.Beam.dll')" Text="Unexpected BEAM engine." />
+    <Error Condition="'$(_ReplayStripped)' != 'true' And !Exists('$(_ReplaySource)/Erlang.Runtime.Beam.dll')" Text="Missing BEAM engine." />
+  </Target>
+</Project>

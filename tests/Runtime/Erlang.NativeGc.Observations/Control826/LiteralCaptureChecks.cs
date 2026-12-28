@@ -10,9 +10,16 @@ internal static class LiteralCaptureChecks
     private static readonly MethodInfo CaptureMethod = typeof(ProcessRuntime).Assembly.GetType(CaptureType, true)!
         .GetMethod(Capture, BindingFlags.NonPublic | BindingFlags.Static)!;
 
+    internal static async Task AllocationChildren()
+    {
+        await EmptyLiteralProofChecks.Run();
+        foreach (bool profile in new[] { false, true }) await RootAuthority487(profile);
+    }
+
     internal static async Task Run()
     {
         await DistributionNoBackingChecks.Run();
+        await ImmediateLeafChecks.Run();
         foreach (bool profile in new[] { false, true })
         {
             await RootAuthority487(profile);
@@ -167,6 +174,12 @@ internal static class LiteralCaptureChecks
                         null
                     )!;
                     int before = (int)Field441(leaf, References487);
+                    using (IDisposable? retained = EmptyLiteralProofChecks.CaptureChildren(heap!, [literal, literal, Nil.Value]))
+                    {
+                        Require(retained is not null && (bool)Call(retained, Owns487, block)!);
+                        Require((int)Field441(leaf, References487) == before + 1);
+                    }
+                    Require((int)Field441(leaf, References487) == before);
                     using (IDisposable actual = CaptureValue(heap!, literal)!)
                     {
                         Require(ReferenceEquals(actual, leaf));
@@ -233,8 +246,28 @@ internal static class LiteralCaptureChecks
                 )!);
                 await (Task)typeof(ModuleLiteral801Checks).GetMethod(AwaitReply487, BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, [context])!;
                 Require(!retired.IsCompleted && literal.Equals(portable));
-                survivor!.Dispose();
-                survivor = null;
+                ImmediateLeafChecks.AssertLive(runtime, literal, portable);
+                // Give the repeated inner literal independent custody and
+                // retain it across the release of the last original holder.
+                IDisposable? wrapped;
+                Term wrapper = Term.List(
+                    Term.I(1),
+                    literal,
+                    Term.A(EmptyLiteralProofNames.ConstructorAtom),
+                    literal
+                );
+                lock (Property(heap!, Gate))
+                {
+                    using ((IDisposable)Call(heap!, Admission487, survivor!)!)
+                        wrapped = CaptureValue(heap!, wrapper);
+                }
+                using (wrapped)
+                {
+                    Require(wrapped is not null && (bool)Call(wrapped, Owns487, StorageOf(heap!, literal))!);
+                    survivor!.Dispose();
+                    survivor = null;
+                    Require(!retired.IsCompleted && literal.Equals(portable));
+                }
 
                 return Nil.Value;
             });
@@ -255,6 +288,7 @@ internal static class LiteralCaptureChecks
                     disposed = true;
                 }
                 Require(disposed);
+                ImmediateLeafChecks.AssertRetired(runtime, literal);
 
                 return Task.FromResult(true);
             });
@@ -465,8 +499,13 @@ internal static class LiteralCaptureChecks
             // Import the COMPLETE input graph, including the actual Nil tail.
             // Its genuine construction transaction creates and roots this Cons
             // itself; do not manufacture a new child outside the input custody.
-            using var import = (IDisposable)Call(frame, PrepareImport441,
-                new Cons(new BitString(bytes), Nil.Value))!;
+            using var import = (IDisposable)Call(
+                heap,
+                PrepareImport441,
+                frame,
+                new Cons(new BitString(bytes), Nil.Value),
+                false
+            )!;
             Term uncommitted = (Term)Property(import, Value441);
             var binary = (BitString)((Cons)uncommitted).Head;
             lock (Property(heap, Gate))

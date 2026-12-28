@@ -1,0 +1,621 @@
+{
+  "scope": "Chronological Windows development observations. Catalog outputs and focused runs remain separate. Only the final assembly set can qualify for the accepted coverage report. Source hashes identify local reports with their original stacks and paths. Error fields retain the first line.",
+  "runs": [
+    {
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "39cc5e9bb511d1119923309cce8dd6216c8185a66b392d89fd7220ee522b4cb1",
+        "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+        "Erlang.Compiler.dll": "dc20b2527952183ea4407688eadcbf4736f5fd9d7764cbc6129a229d432bfd67",
+        "Erlang.Differential.dll": "0db2e07769198e5eac36e9d42eb5dcef0abeded52a68386d292c929d48889e75",
+        "Erlang.HaltProbe.dll": "e15890e718d2b5c94ed751d525cd7604719c820a6fb5bde2e4cd5874cb6b691e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.NifNativeBackend.dll": "c197038aee84d405c6552b2f0aa0c6c49e16e10c89976512d25f37f8675e7577",
+        "Erlang.Otp.Behaviours.dll": "b3c1d3582778f8ff78209cca85ed679bceeaa5dbb09ca9294604493af61cd78f",
+        "Erlang.Otp.Kernel.dll": "1db7dd42b861b649db4080de11618403bf7b8398c9faad7e69b516f08354d508",
+        "Erlang.Otp.Stdlib.dll": "e550862d923e9f42f11788a5029d8a7b44aab1acb04c3ba9cb7ab6454ae62dec",
+        "Erlang.PortProbe.dll": "9249c83a0c2a44c8fdf484171ff303ab3455bd74386df185cdd4368f78f1c6f2",
+        "Erlang.Runtime.Beam.dll": "b9c6f4952b83db0baa01316a8306e0642872fec437fdf03c083334d503bdfbb6",
+        "Erlang.Runtime.Bundle.dll": "6c8b47d24e67a52bdb843528f5bdd636fac9574e8206ec05369ab28248638138",
+        "Erlang.Runtime.Clr.dll": "606bea99ab06c0d2e81b48924df9738f94b49ddf7bec6814db43ae0cf36e35ee",
+        "Erlang.Runtime.dll": "edd92db76516203b04b260f51da239c178ad4be8f328904232e7a5fb17a096ff",
+        "Erlang.Serialization.dll": "4902121f67ddbd180da58a65a58f9403dbc731e4d34284e0fe68d214ae4c6f23",
+        "Erlang.Style.dll": "ba1832d8b9928ad743bddccabaff71b0c289b42cb066cdc1eedb178b52a588fc",
+        "Erlang.Terms.dll": "f83508bb298cdfd0d50f6935cf6bae942763d36ac103235dad3ebd020790c957",
+        "Erlang.Tests.dll": "a8643826f7a78247abf9a4bd7ea0131c116f582fa87affdf0c47b20af6ee34e4",
+        "Erlang.Tool.dll": "45c6aefe1f738544200a0cf26c98e7edfc5ada79710d98fec10930e799847f05"
+      },
+      "focused": {},
+      "catalogSha256": "0bf6c7f8c1be661786779b6958d081bbe281ed032704f1d8d10198a5e3782102",
+      "groups": {
+        "platform": {
+          "source": "e7d193f5cc1b6296cfd6715f6d579ec68faf9f937e3cdb461f6136c1add42dfe",
+          "passed": 7934,
+          "failed": 5,
+          "catalog": 10915,
+          "errors": [
+            {
+              "name": "oracle/compiled-module/ets442-compressed-mutations324-values-stacks-and-own-cursors",
+              "ms": 12515,
+              "error": "System.InvalidOperationException: ETS442 compressed complete original cohort differs; inspect raw and typed retained observations"
+            },
+            {
+              "name": "HOST/message-queue411/invalid-immediate-and-remote-parser",
+              "ms": 51,
+              "error": "System.InvalidOperationException: Logical mailbox policy contract HOST failed"
+            },
+            {
+              "name": "runtime/library390/maps-proplists-state-independent-complete-terms",
+              "ms": 10629,
+              "error": "System.TimeoutException: The operation has timed out."
+            },
+            {
+              "name": "otp/digraph-and-digraph_utils-mixed-selections",
+              "ms": 15063,
+              "error": "System.TimeoutException: The operation has timed out."
+            },
+            {
+              "name": "oracle/compiled-module/erlang-seq-exit-repair-live-self-tracer-send-print-suppression-then-death-advance",
+              "ms": 216,
+              "error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,{badmatch,<nonode@nohost.2.0>}}"
+            }
+          ]
+        },
+        "terms": {
+          "source": "ec0e59d9d314b33a6c51d4c0899670aa493f979084037a9c17825208b864dd3b",
+          "passed": 1703,
+          "failed": 5,
+          "catalog": 10915,
+          "errors": [
+            {
+              "name": "runtime/library453/unicode-trap-active-conversion-cancel-and-close",
+              "ms": 13857,
+              "error": "System.InvalidOperationException: Original Unicode re trap full-outcome comparison failed"
+            },
+            {
+              "name": "runtime/library392/unicode-real-traversal-cancellation-settles",
+              "ms": 906,
+              "error": "System.InvalidOperationException: Unicode traversal cancellation/settlement control failed"
+            },
+            {
+              "name": "oracle/compiled-module/erlang-data-iolist-deep",
+              "ms": 15158,
+              "error": "System.TimeoutException: The operation has timed out."
+            },
+            {
+              "name": "oracle/compiled-module/erlang-length-comprehension-filters",
+              "ms": 15234,
+              "error": "System.TimeoutException: The operation has timed out."
+            },
+            {
+              "name": "runtime/binary/search/cooperative-cancellation-unwind",
+              "ms": 15054,
+              "error": "System.TimeoutException: The operation has timed out."
+            }
+          ]
+        },
+        "tooling": {
+          "source": "b0a5cb689f0f550deb07d7f575b0371781ae0ae67b7280d25bad8e9bc7306959",
+          "passed": 1267,
+          "failed": 1,
+          "catalog": 10915,
+          "errors": [
+            {
+              "name": "cpu topology configured state isolation and exchange",
+              "ms": 1150,
+              "error": "System.InvalidOperationException: CPU topology state/atomic exchange contract failed"
+            }
+          ]
+        }
+      },
+      "aggregate": {
+        "total": 10915,
+        "passed": 10904,
+        "failed": 11,
+        "sha256": "60846056c5962a1b21d5b644477d892af264d055d98b49bea3c9873e66475373"
+      }
+    },
+    {
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "39cc5e9bb511d1119923309cce8dd6216c8185a66b392d89fd7220ee522b4cb1",
+        "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+        "Erlang.Compiler.dll": "dc20b2527952183ea4407688eadcbf4736f5fd9d7764cbc6129a229d432bfd67",
+        "Erlang.Differential.dll": "0db2e07769198e5eac36e9d42eb5dcef0abeded52a68386d292c929d48889e75",
+        "Erlang.HaltProbe.dll": "e15890e718d2b5c94ed751d525cd7604719c820a6fb5bde2e4cd5874cb6b691e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.NifNativeBackend.dll": "c197038aee84d405c6552b2f0aa0c6c49e16e10c89976512d25f37f8675e7577",
+        "Erlang.Otp.Behaviours.dll": "b3c1d3582778f8ff78209cca85ed679bceeaa5dbb09ca9294604493af61cd78f",
+        "Erlang.Otp.Kernel.dll": "1db7dd42b861b649db4080de11618403bf7b8398c9faad7e69b516f08354d508",
+        "Erlang.Otp.Stdlib.dll": "a08689326ce6028d6a05d14964b201d2e064c12acfb050b9ca5b66810d46fdfa",
+        "Erlang.PortProbe.dll": "9249c83a0c2a44c8fdf484171ff303ab3455bd74386df185cdd4368f78f1c6f2",
+        "Erlang.Runtime.Beam.dll": "8084eda083fdf09b165349a612bda191fb09b66f7ea25ee8af7915e8d522ee12",
+        "Erlang.Runtime.Bundle.dll": "6c8b47d24e67a52bdb843528f5bdd636fac9574e8206ec05369ab28248638138",
+        "Erlang.Runtime.Clr.dll": "606bea99ab06c0d2e81b48924df9738f94b49ddf7bec6814db43ae0cf36e35ee",
+        "Erlang.Runtime.dll": "76559d89df0476df1ad283391192722fdd43bfd66d31a87997b0c2acdd9edb58",
+        "Erlang.Serialization.dll": "4902121f67ddbd180da58a65a58f9403dbc731e4d34284e0fe68d214ae4c6f23",
+        "Erlang.Style.dll": "ba1832d8b9928ad743bddccabaff71b0c289b42cb066cdc1eedb178b52a588fc",
+        "Erlang.Terms.dll": "f83508bb298cdfd0d50f6935cf6bae942763d36ac103235dad3ebd020790c957",
+        "Erlang.Tests.dll": "79a2f0427d6c52b9c8abdd0bf8b98f0132481744a15ed38b6da7d77100f51222",
+        "Erlang.Tool.dll": "45c6aefe1f738544200a0cf26c98e7edfc5ada79710d98fec10930e799847f05"
+      },
+      "focused": {
+        "mailbox": {
+          "source": "4b52c3ea64dca88e427283a81d13b96539c63dc87b0b3b151f2d2176a828a824",
+          "passed": 2,
+          "failed": 0,
+          "catalog": 10915,
+          "errors": []
+        },
+        "linked": {
+          "source": "46629293fb18f29e94ce1a4b84fd39026bfb98e0bb9bce80083a94d3fff258ce",
+          "passed": 1,
+          "failed": 1,
+          "catalog": 10915,
+          "errors": [
+            {
+              "name": "oracle/compiled-module/erlang-seq-exit-repair-live-self-tracer-send-print-suppression-then-death-advance",
+              "ms": 412,
+              "error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,{badmatch,<nonode@nohost.2.0>}}"
+            }
+          ]
+        }
+      },
+      "catalogSha256": "0bf6c7f8c1be661786779b6958d081bbe281ed032704f1d8d10198a5e3782102",
+      "groups": {
+        "platform": {
+          "source": "c8862799661ca2d09c0a0caaff3e8a5e78918cbcb00a242cfad1d16bf2b10596",
+          "passed": 7936,
+          "failed": 3,
+          "catalog": 10915,
+          "errors": [
+            {
+              "name": "oracle/compiled-module/debug-dirty424-all948-full-typed-raw",
+              "ms": 120050,
+              "error": "System.TimeoutException: The operation has timed out."
+            },
+            {
+              "name": "runtime/library390/maps-proplists-state-independent-complete-terms",
+              "ms": 11954,
+              "error": "System.TimeoutException: The operation has timed out."
+            },
+            {
+              "name": "oracle/compiled-module/erlang-seq-exit-repair-live-self-tracer-send-print-suppression-then-death-advance",
+              "ms": 169,
+              "error": "System.InvalidOperationException: Expected {ok,done}, got {error,error,{badmatch,<nonode@nohost.2.0>}}"
+            }
+          ]
+        },
+        "terms": {
+          "source": "34597a93924e544c680dfa7cf5a2edb1dae00adf8d28709f660ce1e3d912ec0b",
+          "passed": 1703,
+          "failed": 5,
+          "catalog": 10915,
+          "errors": [
+            {
+              "name": "runtime/library453/unicode-trap-active-conversion-cancel-and-close",
+              "ms": 15828,
+              "error": "System.InvalidOperationException: Original Unicode re trap full-outcome comparison failed"
+            },
+            {
+              "name": "runtime/library404/original-printable-range-unicode-whole-terms",
+              "ms": 15291,
+              "error": "System.TimeoutException: The operation has timed out."
+            },
+            {
+              "name": "runtime/library392/unicode-real-traversal-cancellation-settles",
+              "ms": 1110,
+              "error": "System.InvalidOperationException: Unicode traversal cancellation/settlement control failed"
+            },
+            {
+              "name": "oracle/compiled-module/erlang-data-iolist-deep",
+              "ms": 15116,
+              "error": "System.TimeoutException: The operation has timed out."
+            },
+            {
+              "name": "runtime/binary/search/cooperative-cancellation-unwind",
+              "ms": 15060,
+              "error": "System.TimeoutException: The operation has timed out."
+            }
+          ]
+        },
+        "tooling": {
+          "source": "a31e85740968e0ff36da20647c16a42778abb7246d79379f9a17975c30382996",
+          "passed": 1266,
+          "failed": 2,
+          "catalog": 10915,
+          "errors": [
+            {
+              "name": "runtime/dets/original-public-otp-contracts",
+              "ms": 339091,
+              "error": "System.TimeoutException: The operation has timed out."
+            },
+            {
+              "name": "cpu topology configured state isolation and exchange",
+              "ms": 98,
+              "error": "System.InvalidOperationException: CPU topology state/atomic exchange contract failed"
+            }
+          ]
+        }
+      },
+      "aggregate": {
+        "total": 10915,
+        "passed": 10905,
+        "failed": 10,
+        "sha256": "c759c533a915bd53b34d0cb5665587f617111cbebb19576ca2646b528b11eb20"
+      }
+    },
+    {
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "39cc5e9bb511d1119923309cce8dd6216c8185a66b392d89fd7220ee522b4cb1",
+        "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+        "Erlang.Compiler.dll": "dc20b2527952183ea4407688eadcbf4736f5fd9d7764cbc6129a229d432bfd67",
+        "Erlang.Differential.dll": "8bd79ce3fe4be774bfe91670c906d6e44776874ff40d0b25199f331b8df23b18",
+        "Erlang.HaltProbe.dll": "e15890e718d2b5c94ed751d525cd7604719c820a6fb5bde2e4cd5874cb6b691e",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.NifNativeBackend.dll": "c197038aee84d405c6552b2f0aa0c6c49e16e10c89976512d25f37f8675e7577",
+        "Erlang.Otp.Behaviours.dll": "b3c1d3582778f8ff78209cca85ed679bceeaa5dbb09ca9294604493af61cd78f",
+        "Erlang.Otp.Kernel.dll": "1db7dd42b861b649db4080de11618403bf7b8398c9faad7e69b516f08354d508",
+        "Erlang.Otp.Stdlib.dll": "a08689326ce6028d6a05d14964b201d2e064c12acfb050b9ca5b66810d46fdfa",
+        "Erlang.PortProbe.dll": "9249c83a0c2a44c8fdf484171ff303ab3455bd74386df185cdd4368f78f1c6f2",
+        "Erlang.Runtime.Beam.dll": "8084eda083fdf09b165349a612bda191fb09b66f7ea25ee8af7915e8d522ee12",
+        "Erlang.Runtime.Bundle.dll": "6c8b47d24e67a52bdb843528f5bdd636fac9574e8206ec05369ab28248638138",
+        "Erlang.Runtime.Clr.dll": "606bea99ab06c0d2e81b48924df9738f94b49ddf7bec6814db43ae0cf36e35ee",
+        "Erlang.Runtime.dll": "9e54e968d3648931f8a5e45f61224f8b4b8bbb0121dd0cb2fad8b3b14c037d74",
+        "Erlang.Serialization.dll": "4902121f67ddbd180da58a65a58f9403dbc731e4d34284e0fe68d214ae4c6f23",
+        "Erlang.Style.dll": "ba1832d8b9928ad743bddccabaff71b0c289b42cb066cdc1eedb178b52a588fc",
+        "Erlang.Terms.dll": "f83508bb298cdfd0d50f6935cf6bae942763d36ac103235dad3ebd020790c957",
+        "Erlang.Tests.dll": "79a2f0427d6c52b9c8abdd0bf8b98f0132481744a15ed38b6da7d77100f51222",
+        "Erlang.Tool.dll": "45c6aefe1f738544200a0cf26c98e7edfc5ada79710d98fec10930e799847f05"
+      },
+      "focused": {
+        "cancel-pre": {
+          "source": "20226a71aa8d921b01f101c0059f0589163844f72d31de233757bdb4fd3a1f00",
+          "passed": 1,
+          "failed": 3,
+          "catalog": 10921,
+          "errors": [
+            {
+              "name": "runtime/library453/unicode-trap-active-conversion-cancel-and-close",
+              "ms": 18986,
+              "error": "System.InvalidOperationException: Original Unicode re trap full-outcome comparison failed"
+            },
+            {
+              "name": "runtime/library392/unicode-real-traversal-cancellation-settles",
+              "ms": 1496,
+              "error": "System.InvalidOperationException: Unicode traversal cancellation/settlement control failed"
+            },
+            {
+              "name": "runtime/binary/search/cooperative-cancellation-unwind",
+              "ms": 15051,
+              "error": "System.TimeoutException: The operation has timed out."
+            }
+          ]
+        },
+        "linked": {
+          "source": "3e48f806c112309cb266eb07d9a0159d0fc4a352a6441fb487c56b1427711df4",
+          "passed": 10,
+          "failed": 0,
+          "catalog": 10921,
+          "errors": []
+        }
+      },
+      "catalogSha256": "616e4946205f41e7360645d9858606d8d8a96ff299158adb01784fc8f687ed1d",
+      "groups": {
+        "platform": {
+          "source": "24bc69bd1e6d614b0ef3aa82343b187e46a17c5b2306ab34630e8a24965d555c",
+          "passed": 7945,
+          "failed": 0,
+          "catalog": 10921,
+          "errors": []
+        },
+        "terms": {
+          "source": "d16ed117e0fab240e81c085677b36aad0b01bb10866d0848913516ddec0cb6d0",
+          "passed": 1702,
+          "failed": 6,
+          "catalog": 10921,
+          "errors": [
+            {
+              "name": "runtime/library453/unicode-trap-active-conversion-cancel-and-close",
+              "ms": 13518,
+              "error": "System.InvalidOperationException: Original Unicode re trap full-outcome comparison failed"
+            },
+            {
+              "name": "runtime/library392/unicode-real-traversal-cancellation-settles",
+              "ms": 850,
+              "error": "System.InvalidOperationException: Unicode traversal cancellation/settlement control failed"
+            },
+            {
+              "name": "oracle/compiled-module/erlang-data-iolist-deep",
+              "ms": 15165,
+              "error": "System.TimeoutException: The operation has timed out."
+            },
+            {
+              "name": "oracle/compiled-module/erlang-length-comprehension-filters",
+              "ms": 15222,
+              "error": "System.TimeoutException: The operation has timed out."
+            },
+            {
+              "name": "oracle/compiled-module/erlang-length-dynamic-patterns",
+              "ms": 15349,
+              "error": "System.TimeoutException: The operation has timed out."
+            },
+            {
+              "name": "runtime/binary/search/cooperative-cancellation-unwind",
+              "ms": 15079,
+              "error": "System.TimeoutException: The operation has timed out."
+            }
+          ]
+        },
+        "tooling": {
+          "source": "996cbd7c53ace0e64753b76b02f078b8f8e2d1e1fc1b1a4ca8ad40887463b308",
+          "passed": 1266,
+          "failed": 2,
+          "catalog": 10921,
+          "errors": [
+            {
+              "name": "runtime/dets/original-public-otp-contracts",
+              "ms": 357237,
+              "error": "System.TimeoutException: The operation has timed out."
+            },
+            {
+              "name": "cpu topology configured state isolation and exchange",
+              "ms": 93,
+              "error": "System.InvalidOperationException: CPU topology state/atomic exchange contract failed"
+            }
+          ]
+        }
+      },
+      "aggregate": {
+        "total": 10921,
+        "passed": 10913,
+        "failed": 8,
+        "sha256": "a04f373ce157b304cf9229a41355c1d6d230067fb56d9127350e7c0f4a9317c0"
+      }
+    },
+    {
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "39cc5e9bb511d1119923309cce8dd6216c8185a66b392d89fd7220ee522b4cb1",
+        "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+        "Erlang.Compiler.dll": "3e3a358ef7e81dc143888c3fed614aebf885c762c0dcbfaa56543cd2eeb58706",
+        "Erlang.Differential.dll": "549c29251ba02812368187ddaeef13260e611a7425e2f0be2544792a36b36a87",
+        "Erlang.HaltProbe.dll": "fb22732cff64aa25531352c50d7a399b3f8dc7db2e2517084f16b980804aef77",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.NifNativeBackend.dll": "e90362fab00e1d5d97197fcf973e96138c52284281da6b535691b4da7c3327fe",
+        "Erlang.Otp.Behaviours.dll": "67b45e3bf305a2d57cb0db7726ff95df4e0b2ebef14d7685ae742e2304442bb2",
+        "Erlang.Otp.Kernel.dll": "9661038739f7451097cc55fb6133ef350ddc0a8cc21533b7311a53ea44188296",
+        "Erlang.Otp.Stdlib.dll": "e353ba2a94ed6aa7b83fb524612e3c73fec77b9eb29750936ede03ad8efd14da",
+        "Erlang.PortProbe.dll": "9249c83a0c2a44c8fdf484171ff303ab3455bd74386df185cdd4368f78f1c6f2",
+        "Erlang.Runtime.Beam.dll": "aad5883b18933391d3e43ddd75d35fa1ddbf65b4a526b86cff133a82dadea1e4",
+        "Erlang.Runtime.Bundle.dll": "434304fda26b7b7cc5d52f016870f7a522dd48508b4b5c6286a0a505e84dc224",
+        "Erlang.Runtime.Clr.dll": "c6f20690dbbd07f52d039144f5ddd013e8446fee5fd2f6585affdc473e495703",
+        "Erlang.Runtime.dll": "6667f0b3fbe6a231cc88cae27d21ba97457ea70b19e04ebb0e379ff08dcea919",
+        "Erlang.Serialization.dll": "4902121f67ddbd180da58a65a58f9403dbc731e4d34284e0fe68d214ae4c6f23",
+        "Erlang.Style.dll": "ba1832d8b9928ad743bddccabaff71b0c289b42cb066cdc1eedb178b52a588fc",
+        "Erlang.Terms.dll": "f83508bb298cdfd0d50f6935cf6bae942763d36ac103235dad3ebd020790c957",
+        "Erlang.Tests.dll": "a908705fe7e3869c7d11838866584a960886730e49aaa6db122ddeb62f3331d0",
+        "Erlang.Tool.dll": "5ebd6c02458e8e443bf66e3e14bd8b75c3984bf3d2c84baabbcca72cdb381c79"
+      },
+      "focused": {
+        "cancel": {
+          "source": "40e8a9674632cc550bd8e7f9048709d8882a69003ec6924dae8665c138799bd8",
+          "passed": 3,
+          "failed": 1,
+          "catalog": 10921,
+          "errors": [
+            {
+              "name": "runtime/binary/search/cooperative-cancellation-unwind",
+              "ms": 15131,
+              "error": "System.TimeoutException: The operation has timed out."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "39cc5e9bb511d1119923309cce8dd6216c8185a66b392d89fd7220ee522b4cb1",
+        "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+        "Erlang.Compiler.dll": "3e3a358ef7e81dc143888c3fed614aebf885c762c0dcbfaa56543cd2eeb58706",
+        "Erlang.Differential.dll": "549c29251ba02812368187ddaeef13260e611a7425e2f0be2544792a36b36a87",
+        "Erlang.HaltProbe.dll": "fb22732cff64aa25531352c50d7a399b3f8dc7db2e2517084f16b980804aef77",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.NifNativeBackend.dll": "e90362fab00e1d5d97197fcf973e96138c52284281da6b535691b4da7c3327fe",
+        "Erlang.Otp.Behaviours.dll": "67b45e3bf305a2d57cb0db7726ff95df4e0b2ebef14d7685ae742e2304442bb2",
+        "Erlang.Otp.Kernel.dll": "9661038739f7451097cc55fb6133ef350ddc0a8cc21533b7311a53ea44188296",
+        "Erlang.Otp.Stdlib.dll": "e353ba2a94ed6aa7b83fb524612e3c73fec77b9eb29750936ede03ad8efd14da",
+        "Erlang.PortProbe.dll": "9249c83a0c2a44c8fdf484171ff303ab3455bd74386df185cdd4368f78f1c6f2",
+        "Erlang.Runtime.Beam.dll": "aad5883b18933391d3e43ddd75d35fa1ddbf65b4a526b86cff133a82dadea1e4",
+        "Erlang.Runtime.Bundle.dll": "434304fda26b7b7cc5d52f016870f7a522dd48508b4b5c6286a0a505e84dc224",
+        "Erlang.Runtime.Clr.dll": "c6f20690dbbd07f52d039144f5ddd013e8446fee5fd2f6585affdc473e495703",
+        "Erlang.Runtime.dll": "6667f0b3fbe6a231cc88cae27d21ba97457ea70b19e04ebb0e379ff08dcea919",
+        "Erlang.Serialization.dll": "4902121f67ddbd180da58a65a58f9403dbc731e4d34284e0fe68d214ae4c6f23",
+        "Erlang.Style.dll": "ba1832d8b9928ad743bddccabaff71b0c289b42cb066cdc1eedb178b52a588fc",
+        "Erlang.Terms.dll": "f83508bb298cdfd0d50f6935cf6bae942763d36ac103235dad3ebd020790c957",
+        "Erlang.Tests.dll": "78ff0915eab3455863f624e26990e04a5270fe7d802c69812df18eb2c9b41ede",
+        "Erlang.Tool.dll": "5ebd6c02458e8e443bf66e3e14bd8b75c3984bf3d2c84baabbcca72cdb381c79"
+      },
+      "focused": {
+        "cancel": {
+          "source": "d0e0a8384e6585c9da7e8a713ce48ee42eb8979ae03956d5282d39a376675bee",
+          "passed": 7,
+          "failed": 1,
+          "catalog": 10921,
+          "errors": [
+            {
+              "name": "oracle/compiled-module/erlang-data-iolist-deep",
+              "ms": 18411,
+              "error": "System.TimeoutException: The operation has timed out."
+            }
+          ]
+        },
+        "linked": {
+          "source": "7b2f9c206357f99348312f203ca6b5b1a7b38a8a7ff36a76c8c9822d91b58abe",
+          "passed": 10,
+          "failed": 0,
+          "catalog": 10921,
+          "errors": []
+        },
+        "deep": {
+          "source": "6f26c85c9b85fcc2b8a6faa1bff81e73801457d44d948c907b7312690c7adb71",
+          "passed": 0,
+          "failed": 1,
+          "catalog": 10921,
+          "errors": [
+            {
+              "name": "oracle/compiled-module/erlang-data-iolist-deep",
+              "ms": 18830,
+              "error": "System.TimeoutException: The operation has timed out."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "39cc5e9bb511d1119923309cce8dd6216c8185a66b392d89fd7220ee522b4cb1",
+        "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+        "Erlang.Compiler.dll": "37e31ee427fc61a6f3e79a0f47e76bc4860f1e648f050294be9048d8201e3ce7",
+        "Erlang.Differential.dll": "66f4940cb1bbd143426c9abf1f62062eb5fb54ac576dadf5f8e3d595168fc52d",
+        "Erlang.HaltProbe.dll": "767310dd0fbb70c1becb02d3d03c1986bf406201859f9945f49ad629862d4bbe",
+        "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+        "Erlang.NifNativeBackend.dll": "7b4a8482b249a5d83e89dac811917797b21c2fd1bf4a5c5799befb5ccd24ade4",
+        "Erlang.Otp.Behaviours.dll": "aab3e92eff093d9559d101fe8a660fc8d2f851b3198c1ae3f8c4d8d7e4022cd2",
+        "Erlang.Otp.Kernel.dll": "eadbc5360eed1acb5c391130517ef2e3b8dda836cd3534160ee620c14cf19c18",
+        "Erlang.Otp.Stdlib.dll": "028e77f870c0a83d2708f208e3c06e480b8706c80f042e98bfdd1cde01a1be1f",
+        "Erlang.PortProbe.dll": "9249c83a0c2a44c8fdf484171ff303ab3455bd74386df185cdd4368f78f1c6f2",
+        "Erlang.Runtime.Beam.dll": "aad5883b18933391d3e43ddd75d35fa1ddbf65b4a526b86cff133a82dadea1e4",
+        "Erlang.Runtime.Bundle.dll": "98f12078cfdb68c08b35b1999520064a4710636866790a8a50b8fe23ce0fc6c4",
+        "Erlang.Runtime.Clr.dll": "f5323fd1983f23eb617240d9ff812178ef6364006d167d0200989b5b4d1e2ffb",
+        "Erlang.Runtime.dll": "6667f0b3fbe6a231cc88cae27d21ba97457ea70b19e04ebb0e379ff08dcea919",
+        "Erlang.Serialization.dll": "4902121f67ddbd180da58a65a58f9403dbc731e4d34284e0fe68d214ae4c6f23",
+        "Erlang.Style.dll": "ba1832d8b9928ad743bddccabaff71b0c289b42cb066cdc1eedb178b52a588fc",
+        "Erlang.Terms.dll": "f83508bb298cdfd0d50f6935cf6bae942763d36ac103235dad3ebd020790c957",
+        "Erlang.Tests.dll": "06f60b8d4c20bade3b436464ef5a6a8fc4a83061f7badfbf673e0983bd20ae32",
+        "Erlang.Tool.dll": "c694601e64bae6d46290ea1de1f56b383840707e7bfd303de15e123c7c6d6a3d"
+      },
+      "focused": {
+        "cancel": {
+          "source": "a3e6376cf83dff027582bbfc000c701c49dde535a68b55e35c022f1414039909",
+          "passed": 11,
+          "failed": 0,
+          "catalog": 10924,
+          "errors": []
+        },
+        "linked": {
+          "source": "af47e68f5a814c6e4455898d2d625aa4f7557ec049134316821debb061016518",
+          "passed": 10,
+          "failed": 0,
+          "catalog": 10924,
+          "errors": []
+        }
+      },
+      "catalogSha256": "ee98b20f77daf5205aa39d3daf7cc4eff9bf9eb94ab35906c0c4e20f71263141",
+      "groups": {
+        "platform": {
+          "source": "b0b5ed5a06158c51a0fd5570d7119502515a54a49dc9b6247ff09cde4ff9e940",
+          "passed": 7945,
+          "failed": 1,
+          "catalog": 10924,
+          "errors": [
+            {
+              "name": "oracle/compiled-module/debug-dirty424-all948-full-typed-raw",
+              "ms": 120043,
+              "error": "System.TimeoutException: The operation has timed out."
+            }
+          ]
+        },
+        "terms": {
+          "source": "45548810e19bc09af72cb6e1ea20f7f017f4075ba1592d68e53fc5b559ea63fc",
+          "passed": 1710,
+          "failed": 0,
+          "catalog": 10924,
+          "errors": []
+        },
+        "tooling": {
+          "source": "f0e696d9934a80242261870be468f5985fc78df328da5ee16eb88a7a46fe69f6",
+          "passed": 1266,
+          "failed": 2,
+          "catalog": 10924,
+          "errors": [
+            {
+              "name": "runtime/library392/original-catch-whole-terms",
+              "ms": 11330,
+              "error": "System.TimeoutException: The operation has timed out."
+            },
+            {
+              "name": "runtime/library391/original-gen-sys-whole-values-and-stacks",
+              "ms": 15261,
+              "error": "System.TimeoutException: The operation has timed out."
+            }
+          ]
+        }
+      },
+      "aggregate": {
+        "total": 10924,
+        "passed": 10921,
+        "failed": 3,
+        "sha256": "6ad37277bf416b4b8bca001c25bb7229a80fc4ad0ac59b72e1bc0ec0cdf831c8"
+      }
+    }
+  ],
+  "finalFirstDebugDirty": {
+    "Expected": 948,
+    "Examined": 948,
+    "Equal": 948,
+    "WholeTerms": {
+      "values.etf": true,
+      "stacks.etf": true
+    },
+    "WholeRawEtf": {
+      "values.etf": true,
+      "stacks.etf": true
+    },
+    "Differences": [],
+    "OwnStateProtocol": false,
+    "OwnStateRows": 12,
+    "RawOwnStateRetained": true,
+    "OwnStateRawCrossVmEquality": false,
+    "WholeOriginalDebugClaim": false,
+    "PhysicalNumericEqualityClaim": false,
+    "Projection": false,
+    "source": "43d48fffc0b87eed1b793104f4a6336406602e543178fc68ff7deacd95274e7a",
+    "failures": [
+      {
+        "route": "own-state.etf",
+        "error": "System.TimeoutException: The operation has timed out."
+      },
+      {
+        "route": "OwnStateProtocol",
+        "error": "System.Collections.Generic.KeyNotFoundException: The given key 'own-state.etf' was not present in the dictionary."
+      }
+    ]
+  },
+  "replayDebugDirty": {
+    "source": "c6fbe1efb7a27cb095cfd902e70a15d53da58684f8f799f4680b0eda2be4a5a9",
+    "Expected": 948,
+    "Examined": 948,
+    "Equal": 948,
+    "WholeTerms": {
+      "values.etf": true,
+      "stacks.etf": true
+    },
+    "WholeRawEtf": {
+      "values.etf": true,
+      "stacks.etf": true
+    },
+    "Errors": [],
+    "Differences": [],
+    "OwnStateProtocol": true,
+    "OwnStateRows": 12,
+    "RawOwnStateRetained": true,
+    "OwnStateRawCrossVmEquality": false,
+    "SourceDerivedPartialDebug": true,
+    "WholeOriginalDebugClaim": false,
+    "PhysicalNumericEqualityClaim": false,
+    "OriginalFailedReceiptPreserved": true,
+    "AcceptedPassiveGateSuccessor": true,
+    "ActualRunningStateComparedBySeparateHostControls": true,
+    "ProfileArity": 3,
+    "Projection": false,
+    "ApiOrFullContractPromotion": false
+  }
+}

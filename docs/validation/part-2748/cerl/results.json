@@ -1,0 +1,2648 @@
+{
+  "erts": "17.1.4",
+  "focusedTestsPassed": [
+    "runtime/library390/original-collections-whole-values-and-stacks",
+    "runtime/library390/beam-only-and-missing-dependency-refused",
+    "runtime/managed-sets/linear-split-contract-order",
+    "runtime/managed-sets/mixed-exact-callbacks",
+    "runtime/managed-sets/concurrent-immutable-branches",
+    "runtime/managed-dict/exact-pairs-split-and-merge",
+    "runtime/managed-dict/update-throw-and-errors",
+    "runtime/managed-dict/concurrent-counters",
+    "runtime/managed-gb-trees/numeric-keys-and-callback-order",
+    "runtime/managed-gb-trees/iterator-and-deletion",
+    "runtime/managed-gb-trees/concurrent-path-copying",
+    "runtime/managed-gb-sets/merge-shape-and-numeric-representative",
+    "runtime/managed-gb-sets/traversal-and-callback-errors",
+    "runtime/managed-gb-sets/concurrent-immutable-difference",
+    "runtime/managed-array/cache-shape-and-pruning",
+    "runtime/managed-array/sparse-traversal-and-callback-errors",
+    "runtime/managed-array/concurrent-immutable-cache",
+    "runtime/managed-sofs/owner-and-dependencies",
+    "runtime/managed-sofs/type-refinement-and-relations",
+    "runtime/managed-sofs/numbered-fields-and-callback-failure",
+    "runtime/managed-sofs/graph-round-trip-and-rollback",
+    "runtime/managed-sofs/concurrent-family-transformations",
+    "runtime/managed-cerl/owner-and-dependencies",
+    "runtime/managed-cerl/literals-annotations-and-tree-round-trip",
+    "runtime/managed-cerl/map-folding-and-pattern-order",
+    "runtime/managed-cerl/quoting-and-binary-size",
+    "runtime/managed-cerl/record-and-inlined-continuations",
+    "runtime/managed-cerl/concurrent-skeleton-folds"
+  ],
+  "isolatedAssemblies": [
+    "Erlang.Beam.Format.dll",
+    "Erlang.CerlCompatibility.dll",
+    "Erlang.Nif.WindowsVariadic.dll",
+    "Erlang.Otp.Behaviours.dll",
+    "Erlang.Otp.Kernel.dll",
+    "Erlang.Otp.Stdlib.dll",
+    "Erlang.Runtime.dll",
+    "Erlang.Serialization.dll",
+    "Erlang.Terms.dll"
+  ],
+  "modules": [
+    {
+      "beamSha256": "14D405D2F92FB52A45197271011B5DAC68FBD970F6320E1AE896F86B22694897",
+      "captureSha256": "2539714A2F09382002C6B31860214CB53FDAF5F939BA679AB31684349FE06EA5",
+      "corpusByMfa": [
+        {
+          "cases": 55,
+          "exceptions": 0,
+          "mfa": "cerl:abstract/1",
+          "values": 55
+        },
+        {
+          "cases": 55,
+          "exceptions": 2,
+          "mfa": "cerl:add_ann/2",
+          "values": 53
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:alias_pat/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:alias_var/1",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_abstract/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_alias/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_apply/3",
+          "values": 2
+        },
+        {
+          "cases": 6,
+          "exceptions": 1,
+          "mfa": "cerl:ann_c_atom/2",
+          "values": 5
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_binary/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_bitstr/5",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_bitstr/6",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_call/4",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_case/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_catch/2",
+          "values": 2
+        },
+        {
+          "cases": 3,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_char/2",
+          "values": 3
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_clause/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_clause/4",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_cons/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_cons_skel/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_float/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_fname/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_fun/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_int/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_let/4",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_letrec/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:ann_c_map/2",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_map/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_map_pair/4",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_map_pattern/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_module/4",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_module/5",
+          "values": 2
+        },
+        {
+          "cases": 55,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_nil/1",
+          "values": 55
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_primop/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_receive/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_receive/4",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_record/4",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_record_pair/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_seq/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_string/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_try/6",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:ann_c_tuple/2",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_tuple_skel/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_values/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:ann_c_var/2",
+          "values": 2
+        },
+        {
+          "cases": 29,
+          "exceptions": 22,
+          "mfa": "cerl:ann_make_data/3",
+          "values": 7
+        },
+        {
+          "cases": 29,
+          "exceptions": 20,
+          "mfa": "cerl:ann_make_data_skel/3",
+          "values": 9
+        },
+        {
+          "cases": 29,
+          "exceptions": 9,
+          "mfa": "cerl:ann_make_list/2",
+          "values": 20
+        },
+        {
+          "cases": 29,
+          "exceptions": 9,
+          "mfa": "cerl:ann_make_list/3",
+          "values": 20
+        },
+        {
+          "cases": 105,
+          "exceptions": 67,
+          "mfa": "cerl:ann_make_tree/3",
+          "values": 38
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:apply_args/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:apply_arity/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:apply_op/1",
+          "values": 1
+        },
+        {
+          "cases": 58,
+          "exceptions": 53,
+          "mfa": "cerl:atom_lit/1",
+          "values": 5
+        },
+        {
+          "cases": 58,
+          "exceptions": 53,
+          "mfa": "cerl:atom_name/1",
+          "values": 5
+        },
+        {
+          "cases": 54,
+          "exceptions": 38,
+          "mfa": "cerl:atom_val/1",
+          "values": 16
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:binary_segments/1",
+          "values": 1
+        },
+        {
+          "cases": 198,
+          "exceptions": 91,
+          "mfa": "cerl:bitstr_bitsize/1",
+          "values": 107
+        },
+        {
+          "cases": 54,
+          "exceptions": 51,
+          "mfa": "cerl:bitstr_flags/1",
+          "values": 3
+        },
+        {
+          "cases": 54,
+          "exceptions": 51,
+          "mfa": "cerl:bitstr_size/1",
+          "values": 3
+        },
+        {
+          "cases": 54,
+          "exceptions": 51,
+          "mfa": "cerl:bitstr_type/1",
+          "values": 3
+        },
+        {
+          "cases": 54,
+          "exceptions": 51,
+          "mfa": "cerl:bitstr_unit/1",
+          "values": 3
+        },
+        {
+          "cases": 54,
+          "exceptions": 51,
+          "mfa": "cerl:bitstr_val/1",
+          "values": 3
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_alias/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_apply/2",
+          "values": 2
+        },
+        {
+          "cases": 62,
+          "exceptions": 57,
+          "mfa": "cerl:c_atom/1",
+          "values": 5
+        },
+        {
+          "cases": 55,
+          "exceptions": 0,
+          "mfa": "cerl:c_binary/1",
+          "values": 55
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_bitstr/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_bitstr/4",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_bitstr/5",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_call/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_case/2",
+          "values": 2
+        },
+        {
+          "cases": 55,
+          "exceptions": 0,
+          "mfa": "cerl:c_catch/1",
+          "values": 55
+        },
+        {
+          "cases": 56,
+          "exceptions": 55,
+          "mfa": "cerl:c_char/1",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_clause/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_clause/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_cons/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_cons_skel/2",
+          "values": 2
+        },
+        {
+          "cases": 55,
+          "exceptions": 0,
+          "mfa": "cerl:c_float/1",
+          "values": 55
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_fname/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_fun/2",
+          "values": 2
+        },
+        {
+          "cases": 55,
+          "exceptions": 0,
+          "mfa": "cerl:c_int/1",
+          "values": 55
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_let/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_letrec/2",
+          "values": 2
+        },
+        {
+          "cases": 55,
+          "exceptions": 54,
+          "mfa": "cerl:c_map/1",
+          "values": 1
+        },
+        {
+          "cases": 32,
+          "exceptions": 3,
+          "mfa": "cerl:c_map/2",
+          "values": 29
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_map_pair/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_map_pair_exact/2",
+          "values": 2
+        },
+        {
+          "cases": 55,
+          "exceptions": 0,
+          "mfa": "cerl:c_map_pattern/1",
+          "values": 55
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_module/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_module/4",
+          "values": 2
+        },
+        {
+          "cases": 1,
+          "exceptions": 0,
+          "mfa": "cerl:c_nil/0",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_primop/2",
+          "values": 2
+        },
+        {
+          "cases": 55,
+          "exceptions": 0,
+          "mfa": "cerl:c_receive/1",
+          "values": 55
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_receive/3",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_record/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_record_pair/2",
+          "values": 2
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_seq/2",
+          "values": 2
+        },
+        {
+          "cases": 55,
+          "exceptions": 0,
+          "mfa": "cerl:c_string/1",
+          "values": 55
+        },
+        {
+          "cases": 2,
+          "exceptions": 0,
+          "mfa": "cerl:c_try/5",
+          "values": 2
+        },
+        {
+          "cases": 56,
+          "exceptions": 55,
+          "mfa": "cerl:c_tuple/1",
+          "values": 1
+        },
+        {
+          "cases": 55,
+          "exceptions": 0,
+          "mfa": "cerl:c_tuple_skel/1",
+          "values": 55
+        },
+        {
+          "cases": 55,
+          "exceptions": 0,
+          "mfa": "cerl:c_values/1",
+          "values": 55
+        },
+        {
+          "cases": 55,
+          "exceptions": 0,
+          "mfa": "cerl:c_var/1",
+          "values": 55
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:call_args/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:call_arity/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:call_module/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:call_name/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:case_arg/1",
+          "values": 1
+        },
+        {
+          "cases": 76,
+          "exceptions": 75,
+          "mfa": "cerl:case_arity/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:case_clauses/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:catch_body/1",
+          "values": 1
+        },
+        {
+          "cases": 319,
+          "exceptions": 54,
+          "mfa": "cerl:char_lit/1",
+          "values": 265
+        },
+        {
+          "cases": 54,
+          "exceptions": 38,
+          "mfa": "cerl:char_val/1",
+          "values": 16
+        },
+        {
+          "cases": 54,
+          "exceptions": 52,
+          "mfa": "cerl:clause_arity/1",
+          "values": 2
+        },
+        {
+          "cases": 54,
+          "exceptions": 52,
+          "mfa": "cerl:clause_body/1",
+          "values": 2
+        },
+        {
+          "cases": 54,
+          "exceptions": 52,
+          "mfa": "cerl:clause_guard/1",
+          "values": 2
+        },
+        {
+          "cases": 54,
+          "exceptions": 52,
+          "mfa": "cerl:clause_pats/1",
+          "values": 2
+        },
+        {
+          "cases": 55,
+          "exceptions": 52,
+          "mfa": "cerl:clause_vars/1",
+          "values": 3
+        },
+        {
+          "cases": 54,
+          "exceptions": 38,
+          "mfa": "cerl:concrete/1",
+          "values": 16
+        },
+        {
+          "cases": 54,
+          "exceptions": 50,
+          "mfa": "cerl:cons_hd/1",
+          "values": 4
+        },
+        {
+          "cases": 54,
+          "exceptions": 50,
+          "mfa": "cerl:cons_tl/1",
+          "values": 4
+        },
+        {
+          "cases": 55,
+          "exceptions": 2,
+          "mfa": "cerl:copy_ann/2",
+          "values": 53
+        },
+        {
+          "cases": 54,
+          "exceptions": 34,
+          "mfa": "cerl:data_arity/1",
+          "values": 20
+        },
+        {
+          "cases": 59,
+          "exceptions": 34,
+          "mfa": "cerl:data_es/1",
+          "values": 25
+        },
+        {
+          "cases": 54,
+          "exceptions": 34,
+          "mfa": "cerl:data_type/1",
+          "values": 20
+        },
+        {
+          "cases": 60,
+          "exceptions": 52,
+          "mfa": "cerl:float_lit/1",
+          "values": 8
+        },
+        {
+          "cases": 54,
+          "exceptions": 38,
+          "mfa": "cerl:float_val/1",
+          "values": 16
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:fname_arity/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:fname_id/1",
+          "values": 1
+        },
+        {
+          "cases": 335,
+          "exceptions": 12,
+          "mfa": "cerl:fold_literal/1",
+          "values": 323
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:from_records/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:fun_arity/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:fun_body/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:fun_vars/1",
+          "values": 1
+        },
+        {
+          "cases": 55,
+          "exceptions": 1,
+          "mfa": "cerl:get_ann/1",
+          "values": 54
+        },
+        {
+          "cases": 319,
+          "exceptions": 51,
+          "mfa": "cerl:int_lit/1",
+          "values": 268
+        },
+        {
+          "cases": 54,
+          "exceptions": 38,
+          "mfa": "cerl:int_val/1",
+          "values": 16
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_alias/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_apply/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_atom/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_binary/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_bitstr/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_call/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_case/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_catch/1",
+          "values": 54
+        },
+        {
+          "cases": 319,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_char/1",
+          "values": 319
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_clause/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_cons/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_float/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_fname/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_fun/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_int/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_let/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_letrec/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_list/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_map/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_map_empty/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 51,
+          "mfa": "cerl:is_c_map_pattern/1",
+          "values": 3
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_module/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_nil/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_primop/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_receive/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_record/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_seq/1",
+          "values": 54
+        },
+        {
+          "cases": 62,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_string/1",
+          "values": 62
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_try/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_tuple/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_values/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_c_var/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_data/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 1,
+          "mfa": "cerl:is_leaf/1",
+          "values": 53
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:is_literal/1",
+          "values": 54
+        },
+        {
+          "cases": 66,
+          "exceptions": 0,
+          "mfa": "cerl:is_literal_term/1",
+          "values": 66
+        },
+        {
+          "cases": 319,
+          "exceptions": 0,
+          "mfa": "cerl:is_print_char/1",
+          "values": 319
+        },
+        {
+          "cases": 62,
+          "exceptions": 0,
+          "mfa": "cerl:is_print_string/1",
+          "values": 62
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:let_arg/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:let_arity/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:let_body/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:let_vars/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:letrec_body/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:letrec_defs/1",
+          "values": 1
+        },
+        {
+          "cases": 85,
+          "exceptions": 84,
+          "mfa": "cerl:letrec_vars/1",
+          "values": 1
+        },
+        {
+          "cases": 81,
+          "exceptions": 76,
+          "mfa": "cerl:list_elements/1",
+          "values": 5
+        },
+        {
+          "cases": 81,
+          "exceptions": 76,
+          "mfa": "cerl:list_length/1",
+          "values": 5
+        },
+        {
+          "cases": 29,
+          "exceptions": 22,
+          "mfa": "cerl:make_data/2",
+          "values": 7
+        },
+        {
+          "cases": 29,
+          "exceptions": 20,
+          "mfa": "cerl:make_data_skel/2",
+          "values": 9
+        },
+        {
+          "cases": 82,
+          "exceptions": 62,
+          "mfa": "cerl:make_list/1",
+          "values": 20
+        },
+        {
+          "cases": 29,
+          "exceptions": 9,
+          "mfa": "cerl:make_list/2",
+          "values": 20
+        },
+        {
+          "cases": 131,
+          "exceptions": 93,
+          "mfa": "cerl:make_tree/2",
+          "values": 38
+        },
+        {
+          "cases": 57,
+          "exceptions": 48,
+          "mfa": "cerl:map_arg/1",
+          "values": 9
+        },
+        {
+          "cases": 62,
+          "exceptions": 48,
+          "mfa": "cerl:map_es/1",
+          "values": 14
+        },
+        {
+          "cases": 54,
+          "exceptions": 52,
+          "mfa": "cerl:map_pair_key/1",
+          "values": 2
+        },
+        {
+          "cases": 54,
+          "exceptions": 52,
+          "mfa": "cerl:map_pair_op/1",
+          "values": 2
+        },
+        {
+          "cases": 54,
+          "exceptions": 52,
+          "mfa": "cerl:map_pair_val/1",
+          "values": 2
+        },
+        {
+          "cases": 628,
+          "exceptions": 408,
+          "mfa": "cerl:meta/1",
+          "values": 220
+        },
+        {
+          "cases": 54,
+          "exceptions": 52,
+          "mfa": "cerl:module_attrs/1",
+          "values": 2
+        },
+        {
+          "cases": 54,
+          "exceptions": 52,
+          "mfa": "cerl:module_defs/1",
+          "values": 2
+        },
+        {
+          "cases": 54,
+          "exceptions": 52,
+          "mfa": "cerl:module_exports/1",
+          "values": 2
+        },
+        {
+          "cases": 54,
+          "exceptions": 52,
+          "mfa": "cerl:module_name/1",
+          "values": 2
+        },
+        {
+          "cases": 85,
+          "exceptions": 80,
+          "mfa": "cerl:module_vars/1",
+          "values": 5
+        },
+        {
+          "cases": 57,
+          "exceptions": 56,
+          "mfa": "cerl:pat_list_vars/1",
+          "values": 1
+        },
+        {
+          "cases": 334,
+          "exceptions": 270,
+          "mfa": "cerl:pat_vars/1",
+          "values": 64
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:primop_args/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:primop_arity/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:primop_name/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 52,
+          "mfa": "cerl:receive_action/1",
+          "values": 2
+        },
+        {
+          "cases": 54,
+          "exceptions": 52,
+          "mfa": "cerl:receive_clauses/1",
+          "values": 2
+        },
+        {
+          "cases": 54,
+          "exceptions": 52,
+          "mfa": "cerl:receive_timeout/1",
+          "values": 2
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:record_arg/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:record_es/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:record_id/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:record_pair_key/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:record_pair_val/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:seq_arg/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:seq_body/1",
+          "values": 1
+        },
+        {
+          "cases": 55,
+          "exceptions": 1,
+          "mfa": "cerl:set_ann/2",
+          "values": 54
+        },
+        {
+          "cases": 62,
+          "exceptions": 54,
+          "mfa": "cerl:string_lit/1",
+          "values": 8
+        },
+        {
+          "cases": 54,
+          "exceptions": 38,
+          "mfa": "cerl:string_val/1",
+          "values": 16
+        },
+        {
+          "cases": 325,
+          "exceptions": 7,
+          "mfa": "cerl:subtrees/1",
+          "values": 318
+        },
+        {
+          "cases": 54,
+          "exceptions": 0,
+          "mfa": "cerl:to_records/1",
+          "values": 54
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:try_arg/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:try_body/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:try_evars/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:try_handler/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:try_vars/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 50,
+          "mfa": "cerl:tuple_arity/1",
+          "values": 4
+        },
+        {
+          "cases": 54,
+          "exceptions": 50,
+          "mfa": "cerl:tuple_es/1",
+          "values": 4
+        },
+        {
+          "cases": 294,
+          "exceptions": 1,
+          "mfa": "cerl:type/1",
+          "values": 293
+        },
+        {
+          "cases": 63,
+          "exceptions": 1,
+          "mfa": "cerl:unfold_literal/1",
+          "values": 62
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_alias/3",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_apply/3",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_binary/2",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_bitstr/5",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_bitstr/6",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_call/4",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_case/3",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_catch/2",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_clause/4",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_cons/3",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_cons_skel/3",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_fname/2",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_fname/3",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_fun/3",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_let/4",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_letrec/3",
+          "values": 1
+        },
+        {
+          "cases": 32,
+          "exceptions": 14,
+          "mfa": "cerl:update_c_map/3",
+          "values": 18
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_map_pair/4",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_module/5",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_primop/3",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_receive/4",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_record/4",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_record_pair/3",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_seq/3",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_try/6",
+          "values": 1
+        },
+        {
+          "cases": 3,
+          "exceptions": 2,
+          "mfa": "cerl:update_c_tuple/2",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_tuple_skel/2",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_values/2",
+          "values": 1
+        },
+        {
+          "cases": 2,
+          "exceptions": 1,
+          "mfa": "cerl:update_c_var/2",
+          "values": 1
+        },
+        {
+          "cases": 29,
+          "exceptions": 22,
+          "mfa": "cerl:update_data/3",
+          "values": 7
+        },
+        {
+          "cases": 29,
+          "exceptions": 20,
+          "mfa": "cerl:update_data_skel/3",
+          "values": 9
+        },
+        {
+          "cases": 29,
+          "exceptions": 9,
+          "mfa": "cerl:update_list/2",
+          "values": 20
+        },
+        {
+          "cases": 29,
+          "exceptions": 9,
+          "mfa": "cerl:update_list/3",
+          "values": 20
+        },
+        {
+          "cases": 107,
+          "exceptions": 76,
+          "mfa": "cerl:update_tree/2",
+          "values": 31
+        },
+        {
+          "cases": 53,
+          "exceptions": 22,
+          "mfa": "cerl:update_tree/3",
+          "values": 31
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:values_arity/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 53,
+          "mfa": "cerl:values_es/1",
+          "values": 1
+        },
+        {
+          "cases": 54,
+          "exceptions": 51,
+          "mfa": "cerl:var_name/1",
+          "values": 3
+        }
+      ],
+      "exports": [
+        "abstract/1",
+        "add_ann/2",
+        "alias_pat/1",
+        "alias_var/1",
+        "ann_abstract/2",
+        "ann_c_alias/3",
+        "ann_c_apply/3",
+        "ann_c_atom/2",
+        "ann_c_binary/2",
+        "ann_c_bitstr/5",
+        "ann_c_bitstr/6",
+        "ann_c_call/4",
+        "ann_c_case/3",
+        "ann_c_catch/2",
+        "ann_c_char/2",
+        "ann_c_clause/3",
+        "ann_c_clause/4",
+        "ann_c_cons/3",
+        "ann_c_cons_skel/3",
+        "ann_c_float/2",
+        "ann_c_fname/3",
+        "ann_c_fun/3",
+        "ann_c_int/2",
+        "ann_c_let/4",
+        "ann_c_letrec/3",
+        "ann_c_map/2",
+        "ann_c_map/3",
+        "ann_c_map_pair/4",
+        "ann_c_map_pattern/2",
+        "ann_c_module/4",
+        "ann_c_module/5",
+        "ann_c_nil/1",
+        "ann_c_primop/3",
+        "ann_c_receive/2",
+        "ann_c_receive/4",
+        "ann_c_record/4",
+        "ann_c_record_pair/3",
+        "ann_c_seq/3",
+        "ann_c_string/2",
+        "ann_c_try/6",
+        "ann_c_tuple/2",
+        "ann_c_tuple_skel/2",
+        "ann_c_values/2",
+        "ann_c_var/2",
+        "ann_make_data/3",
+        "ann_make_data_skel/3",
+        "ann_make_list/2",
+        "ann_make_list/3",
+        "ann_make_tree/3",
+        "apply_args/1",
+        "apply_arity/1",
+        "apply_op/1",
+        "atom_lit/1",
+        "atom_name/1",
+        "atom_val/1",
+        "binary_segments/1",
+        "bitstr_bitsize/1",
+        "bitstr_flags/1",
+        "bitstr_size/1",
+        "bitstr_type/1",
+        "bitstr_unit/1",
+        "bitstr_val/1",
+        "c_alias/2",
+        "c_apply/2",
+        "c_atom/1",
+        "c_binary/1",
+        "c_bitstr/3",
+        "c_bitstr/4",
+        "c_bitstr/5",
+        "c_call/3",
+        "c_case/2",
+        "c_catch/1",
+        "c_char/1",
+        "c_clause/2",
+        "c_clause/3",
+        "c_cons/2",
+        "c_cons_skel/2",
+        "c_float/1",
+        "c_fname/2",
+        "c_fun/2",
+        "c_int/1",
+        "c_let/3",
+        "c_letrec/2",
+        "c_map/1",
+        "c_map/2",
+        "c_map_pair/2",
+        "c_map_pair_exact/2",
+        "c_map_pattern/1",
+        "c_module/3",
+        "c_module/4",
+        "c_nil/0",
+        "c_primop/2",
+        "c_receive/1",
+        "c_receive/3",
+        "c_record/2",
+        "c_record_pair/2",
+        "c_seq/2",
+        "c_string/1",
+        "c_try/5",
+        "c_tuple/1",
+        "c_tuple_skel/1",
+        "c_values/1",
+        "c_var/1",
+        "call_args/1",
+        "call_arity/1",
+        "call_module/1",
+        "call_name/1",
+        "case_arg/1",
+        "case_arity/1",
+        "case_clauses/1",
+        "catch_body/1",
+        "char_lit/1",
+        "char_val/1",
+        "clause_arity/1",
+        "clause_body/1",
+        "clause_guard/1",
+        "clause_pats/1",
+        "clause_vars/1",
+        "concrete/1",
+        "cons_hd/1",
+        "cons_tl/1",
+        "copy_ann/2",
+        "data_arity/1",
+        "data_es/1",
+        "data_type/1",
+        "float_lit/1",
+        "float_val/1",
+        "fname_arity/1",
+        "fname_id/1",
+        "fold_literal/1",
+        "from_records/1",
+        "fun_arity/1",
+        "fun_body/1",
+        "fun_vars/1",
+        "get_ann/1",
+        "int_lit/1",
+        "int_val/1",
+        "is_c_alias/1",
+        "is_c_apply/1",
+        "is_c_atom/1",
+        "is_c_binary/1",
+        "is_c_bitstr/1",
+        "is_c_call/1",
+        "is_c_case/1",
+        "is_c_catch/1",
+        "is_c_char/1",
+        "is_c_clause/1",
+        "is_c_cons/1",
+        "is_c_float/1",
+        "is_c_fname/1",
+        "is_c_fun/1",
+        "is_c_int/1",
+        "is_c_let/1",
+        "is_c_letrec/1",
+        "is_c_list/1",
+        "is_c_map/1",
+        "is_c_map_empty/1",
+        "is_c_map_pattern/1",
+        "is_c_module/1",
+        "is_c_nil/1",
+        "is_c_primop/1",
+        "is_c_receive/1",
+        "is_c_record/1",
+        "is_c_seq/1",
+        "is_c_string/1",
+        "is_c_try/1",
+        "is_c_tuple/1",
+        "is_c_values/1",
+        "is_c_var/1",
+        "is_data/1",
+        "is_leaf/1",
+        "is_literal/1",
+        "is_literal_term/1",
+        "is_print_char/1",
+        "is_print_string/1",
+        "let_arg/1",
+        "let_arity/1",
+        "let_body/1",
+        "let_vars/1",
+        "letrec_body/1",
+        "letrec_defs/1",
+        "letrec_vars/1",
+        "list_elements/1",
+        "list_length/1",
+        "make_data/2",
+        "make_data_skel/2",
+        "make_list/1",
+        "make_list/2",
+        "make_tree/2",
+        "map_arg/1",
+        "map_es/1",
+        "map_pair_key/1",
+        "map_pair_op/1",
+        "map_pair_val/1",
+        "meta/1",
+        "module_attrs/1",
+        "module_defs/1",
+        "module_exports/1",
+        "module_name/1",
+        "module_vars/1",
+        "pat_list_vars/1",
+        "pat_vars/1",
+        "primop_args/1",
+        "primop_arity/1",
+        "primop_name/1",
+        "receive_action/1",
+        "receive_clauses/1",
+        "receive_timeout/1",
+        "record_arg/1",
+        "record_es/1",
+        "record_id/1",
+        "record_pair_key/1",
+        "record_pair_val/1",
+        "seq_arg/1",
+        "seq_body/1",
+        "set_ann/2",
+        "string_lit/1",
+        "string_val/1",
+        "subtrees/1",
+        "to_records/1",
+        "try_arg/1",
+        "try_body/1",
+        "try_evars/1",
+        "try_handler/1",
+        "try_vars/1",
+        "tuple_arity/1",
+        "tuple_es/1",
+        "type/1",
+        "unfold_literal/1",
+        "update_c_alias/3",
+        "update_c_apply/3",
+        "update_c_binary/2",
+        "update_c_bitstr/5",
+        "update_c_bitstr/6",
+        "update_c_call/4",
+        "update_c_case/3",
+        "update_c_catch/2",
+        "update_c_clause/4",
+        "update_c_cons/3",
+        "update_c_cons_skel/3",
+        "update_c_fname/2",
+        "update_c_fname/3",
+        "update_c_fun/3",
+        "update_c_let/4",
+        "update_c_letrec/3",
+        "update_c_map/3",
+        "update_c_map_pair/4",
+        "update_c_module/5",
+        "update_c_primop/3",
+        "update_c_receive/4",
+        "update_c_record/4",
+        "update_c_record_pair/3",
+        "update_c_seq/3",
+        "update_c_try/6",
+        "update_c_tuple/2",
+        "update_c_tuple_skel/2",
+        "update_c_values/2",
+        "update_c_var/2",
+        "update_data/3",
+        "update_data_skel/3",
+        "update_list/2",
+        "update_list/3",
+        "update_tree/2",
+        "update_tree/3",
+        "values_arity/1",
+        "values_es/1",
+        "var_name/1"
+      ],
+      "headerSha256": "D990CA44736908B7C418051758BC94040636DB6C55567A764548866623F6E16A",
+      "imports": [
+        "erlang:'*'/2",
+        "erlang:'+'/2",
+        "erlang:'++'/2",
+        "erlang:'=:='/2",
+        "erlang:'>='/2",
+        "erlang:atom_to_list/1",
+        "erlang:element/2",
+        "erlang:error/1",
+        "erlang:float_to_list/1",
+        "erlang:fun_info/2",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:hd/1",
+        "erlang:integer_to_list/1",
+        "erlang:is_atom/1",
+        "erlang:is_float/1",
+        "erlang:is_integer/1",
+        "erlang:is_map/1",
+        "erlang:is_tuple/1",
+        "erlang:length/1",
+        "erlang:list_to_atom/1",
+        "erlang:list_to_tuple/1",
+        "erlang:map_size/1",
+        "erlang:setelement/3",
+        "erlang:tuple_size/1",
+        "erlang:tuple_to_list/1",
+        "erts_internal:mc_iterator/1",
+        "erts_internal:mc_refill/1",
+        "io_lib:write_char/1",
+        "io_lib:write_string/1",
+        "io_lib:write_string/2",
+        "lists:delete/2",
+        "lists:member/2",
+        "lists:reverse/1",
+        "maps:to_list/1"
+      ],
+      "ioSourceSha256": "405712C271CF40E410D5BBBC1E72A4DC1377FE657DC108E6A8854DC2F30E903F",
+      "isolated": {
+        "BacktraceDepth": 32,
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "9ebc86e5-0d47-4fd5-b97c-7f3eb03c3f97"
+          }
+        ],
+        "ManagedOnly": true,
+        "allocatedProcessBytes": 161368584,
+        "backend": "Managed",
+        "exceptions": 6258,
+        "owners": [
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "9ebc86e5-0d47-4fd5-b97c-7f3eb03c3f97"
+              }
+            ],
+            "Module": "cerl",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "9ebc86e5-0d47-4fd5-b97c-7f3eb03c3f97"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "8ca8d6fa-38fa-4a15-b18d-e56fba4ee937"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "9ebc86e5-0d47-4fd5-b97c-7f3eb03c3f97"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Managed"
+          }
+        ],
+        "passed": 12572,
+        "peakWorkingSetBytes": 105979904,
+        "results": 12572,
+        "total": 12572,
+        "traces": 6258
+      },
+      "managed": {
+        "BacktraceDepth": 32,
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "916a1973-1400-4b18-ba72-f3c89165e86b"
+          }
+        ],
+        "ManagedOnly": true,
+        "allocatedProcessBytes": 161375024,
+        "backend": "Managed",
+        "exceptions": 6258,
+        "owners": [
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "916a1973-1400-4b18-ba72-f3c89165e86b"
+              }
+            ],
+            "Module": "cerl",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "916a1973-1400-4b18-ba72-f3c89165e86b"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "a45aa9c6-7eec-47c9-8fc9-7634cdd163fc"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "916a1973-1400-4b18-ba72-f3c89165e86b"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Managed"
+          }
+        ],
+        "passed": 12572,
+        "peakWorkingSetBytes": 107298816,
+        "results": 12572,
+        "total": 12572,
+        "traces": 6258
+      },
+      "mixedHelpers": [
+        {
+          "beamSha256": "8CBD73D3E54AE075D06FC7AE6686874878297813BA17AC2C95A3715B23F680E8",
+          "imports": ["cerl","erlang","lists","ordsets"],
+          "module": "cerl_trees"
+        },
+        {
+          "beamSha256": "A30B314051B6E8F3E48C7C73CB43DB9EE6AE1B852D57862F6A90EDD9099FC7D2",
+          "imports": ["cerl","code","compile","erlang","filename","io","lists","proplists","test_lib"],
+          "module": "core_SUITE"
+        },
+        {
+          "beamSha256": "5787091C5DC9B5BA1451C16575C2FA75F3372785FE0817A4CCAE447F5F8CFF71",
+          "imports": ["application","attributes","beam_lib","beam_listing","binary","c","cerl","cerl_trees",
+            "code","compile","core_lint","core_pp","ct","dbg","deterministic_module","dialyzer_test",
+            "dict","do_utf8_atom","erl_anno","erl_features","erl_parse","erlang","erpc","exceptions",
+            "file","filelib","filename","io","io_lib","lists","ordsets","os","peer","proplists","re",
+            "record_access","simple","string","sys_messages","test_lib","test_server","tuple_calls_false",
+            "tuple_calls_true","unicode","utf8_function"],
+          "module": "compile_SUITE"
+        }
+      ],
+      "mixedSuitePassed": [
+        {
+          "index": 1,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 2,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 3,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 4,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 5,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 6,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 7,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 8,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 9,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 10,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 11,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 12,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 13,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 14,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 15,
+          "mfa": "core_SUITE:nif_first_instruction_is_nif_start/3"
+        },
+        {
+          "index": 16,
+          "mfa": "compile_SUITE:map_var/1"
+        },
+        {
+          "index": 17,
+          "mfa": "compile_SUITE:map_var/1"
+        },
+        {
+          "index": 18,
+          "mfa": "compile_SUITE:map_var/1"
+        },
+        {
+          "index": 19,
+          "mfa": "compile_SUITE:map_var/1"
+        },
+        {
+          "index": 20,
+          "mfa": "compile_SUITE:map_var/1"
+        },
+        {
+          "index": 21,
+          "mfa": "compile_SUITE:map_var/1"
+        },
+        {
+          "index": 22,
+          "mfa": "compile_SUITE:map_var/1"
+        },
+        {
+          "index": 23,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 24,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 25,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 26,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 27,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 28,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 29,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 30,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 31,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 32,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 33,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 34,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 35,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 36,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 37,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 38,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 39,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 40,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 41,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 42,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 43,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 44,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 45,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 46,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 47,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 48,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 49,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 50,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 51,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 52,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 53,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 54,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 55,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 56,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 57,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 58,
+          "mfa": "compile_SUITE:diff_var/2"
+        },
+        {
+          "index": 59,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 60,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 61,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 62,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 63,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 64,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 65,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 66,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 67,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 68,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 69,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 70,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 71,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 72,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 73,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 74,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 75,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 76,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 77,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 78,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 79,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 80,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 81,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 82,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 83,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 84,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 85,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 86,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 87,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 88,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 89,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 90,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 91,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 92,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 93,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 94,
+          "mfa": "compile_SUITE:diff_map/2"
+        },
+        {
+          "index": 95,
+          "mfa": "compile_SUITE:remove_compiler_gen/1"
+        },
+        {
+          "index": 96,
+          "mfa": "compile_SUITE:remove_compiler_gen/1"
+        },
+        {
+          "index": 97,
+          "mfa": "compile_SUITE:remove_compiler_gen/1"
+        },
+        {
+          "index": 98,
+          "mfa": "compile_SUITE:remove_compiler_gen/1"
+        },
+        {
+          "index": 99,
+          "mfa": "compile_SUITE:remove_compiler_gen/1"
+        },
+        {
+          "index": 100,
+          "mfa": "compile_SUITE:remove_compiler_gen/1"
+        },
+        {
+          "index": 101,
+          "mfa": "compile_SUITE:remove_compiler_gen_1/1"
+        },
+        {
+          "index": 102,
+          "mfa": "compile_SUITE:remove_compiler_gen_1/1"
+        },
+        {
+          "index": 103,
+          "mfa": "compile_SUITE:remove_compiler_gen_1/1"
+        },
+        {
+          "index": 104,
+          "mfa": "compile_SUITE:remove_compiler_gen_1/1"
+        },
+        {
+          "index": 105,
+          "mfa": "compile_SUITE:remove_compiler_gen_1/1"
+        },
+        {
+          "index": 106,
+          "mfa": "compile_SUITE:remove_compiler_gen_1/1"
+        },
+        {
+          "index": 107,
+          "mfa": "compile_SUITE:diff/2"
+        },
+        {
+          "index": 108,
+          "mfa": "compile_SUITE:diff/2"
+        },
+        {
+          "index": 109,
+          "mfa": "compile_SUITE:diff/2"
+        },
+        {
+          "index": 110,
+          "mfa": "compile_SUITE:diff/2"
+        },
+        {
+          "index": 111,
+          "mfa": "compile_SUITE:diff/2"
+        },
+        {
+          "index": 112,
+          "mfa": "compile_SUITE:undo_var_translation/1"
+        },
+        {
+          "index": 113,
+          "mfa": "compile_SUITE:undo_var_translation/1"
+        },
+        {
+          "index": 114,
+          "mfa": "compile_SUITE:undo_var_translation/1"
+        },
+        {
+          "index": 115,
+          "mfa": "compile_SUITE:undo_var_translation/1"
+        }
+      ],
+      "module": "cerl",
+      "original": {
+        "BacktraceDepth": 32,
+        "InputSha256": "14D405D2F92FB52A45197271011B5DAC68FBD970F6320E1AE896F86B22694897",
+        "ManagedAssemblies": [],
+        "ManagedOnly": false,
+        "allocatedProcessBytes": 4730157080,
+        "backend": "Beam",
+        "exceptions": 6258,
+        "owners": [
+          {
+            "InputSha256": "14D405D2F92FB52A45197271011B5DAC68FBD970F6320E1AE896F86B22694897",
+            "ManagedAssemblies": [],
+            "Module": "cerl",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "916a1973-1400-4b18-ba72-f3c89165e86b"
+              },
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "a45aa9c6-7eec-47c9-8fc9-7634cdd163fc"
+              }
+            ],
+            "Module": "erlang",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": null,
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "a45aa9c6-7eec-47c9-8fc9-7634cdd163fc"
+              }
+            ],
+            "Module": "erts_internal",
+            "backend": "Managed"
+          },
+          {
+            "InputSha256": "09E8E663D41D1D882529E56A1E20858C4D8CD7421B0362FC2119D32EB81A7D03",
+            "ManagedAssemblies": [],
+            "Module": "io_lib",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "8941092DC34F0470CD404979E1890DF514D83F2EEB3B0AA8A276553E76471262",
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "916a1973-1400-4b18-ba72-f3c89165e86b"
+              }
+            ],
+            "Module": "lists",
+            "backend": "Beam"
+          },
+          {
+            "InputSha256": "DCDBAF8551AE63258BDA7BC1415C7DCD2D3310AAA9036A34BD09F24E90966454",
+            "ManagedAssemblies": [
+              {
+                "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "ModuleVersionId": "916a1973-1400-4b18-ba72-f3c89165e86b"
+              }
+            ],
+            "Module": "maps",
+            "backend": "Beam"
+          }
+        ],
+        "passed": 12572,
+        "peakWorkingSetBytes": 168419328,
+        "results": 12572,
+        "total": 12572,
+        "traces": 6258
+      },
+      "sourceSha256": "98C7CC3CA9D7560A9B0FE44C405045AA1EAF13C8B400F9F7C2D9CDFF83B7C2D7",
+      "suiteSourceSha256": {
+        "compile_SUITE.erl": "3EBB5D7F3520F3E27C0AF5EE67E53469DD86A970BB93384D55A3BC7BA2F96EDA",
+        "core_SUITE.erl": "E60BA736453060AA7F10C6996F26A2DD4E47325A14C48A8644D6CCE935780056",
+        "nif.erl": "9A89E1622BFDCB73675B8E7E61ECCC2035F5B83098E6451F39B93A22AA39E7B5"
+      }
+    }
+  ],
+  "otp": "29.2.1",
+  "sdk": "10.0.400",
+  "sourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
+}

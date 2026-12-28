@@ -6,7 +6,7 @@ Compatibility is tracked per command in an explicit, baseline-bound audited ledg
 
 Pinned baseline: OTP-29.2.1 (`6c3c93a67d57d665c2fe204fcf587cb22eaf328f`).
 
-[Source ledger](../../../automation/update/repo/docs/mfa-compatibility.json) retains every evidence path, SHA-256, scope and limit. Identical evidence sequences share a linked record; their order and full contents are preserved.
+[Source ledger](mfa-compatibility.json) retains every evidence path, SHA-256, scope and limit. Identical evidence sequences share a linked record; their order and full contents are preserved.
 
 [Generation and verification](api/README.md).
 
@@ -27,7 +27,7 @@ Pinned baseline: OTP-29.2.1 (`6c3c93a67d57d665c2fe204fcf587cb22eaf328f`).
 | [logger](api/logger/index.md) | 26 | 0 | 0 | 26 |
 | [maps](api/maps/index.md) | 34 | 0 | 0 | 34 |
 | [math](api/math/index.md) | 26 | 0 | 0 | 26 |
-| [ordsets](api/ordsets/index.md) | 21 | 6 | 15 | 0 |
+| [ordsets](api/ordsets/index.md) | 21 | 6 | 0 | 15 |
 | [proc_lib](api/proc_lib/index.md) | 39 | 0 | 11 | 28 |
 | [proplists](api/proplists/index.md) | 22 | 22 | 0 | 0 |
 | [queue](api/queue/index.md) | 38 | 38 | 0 | 0 |
@@ -60,9 +60,6 @@ Pinned baseline: OTP-29.2.1 (`6c3c93a67d57d665c2fe204fcf587cb22eaf328f`).
 <a id="erlang-1"></a>
 
 - [erlang](api/erlang/index.md): 13 commands.
-<a id="ordsets-1"></a>
-
-- [ordsets](api/ordsets/index.md): 15 commands.
 <a id="proc_lib"></a>
 
 - [proc_lib](api/proc_lib/index.md): 11 commands.
@@ -90,6 +87,9 @@ Pinned baseline: OTP-29.2.1 (`6c3c93a67d57d665c2fe204fcf587cb22eaf328f`).
 <a id="records"></a>
 
 - [records](api/records/index.md): 8 commands.
+<a id="ordsets-1"></a>
+
+- [ordsets](api/ordsets/index.md): 15 commands.
 <a id="io"></a>
 
 - [io](api/io/index.md): 1 commands.

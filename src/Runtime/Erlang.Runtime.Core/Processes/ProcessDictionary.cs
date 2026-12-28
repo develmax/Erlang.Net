@@ -10,7 +10,7 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
     private readonly ProcessContext context;
     private readonly object gate = new();
     private Dictionary<Term, Term> data = new();
-    private Dictionary<Term, (int Key, int Value)> slots = new();
+    private Dictionary<Term, (int Key, int Value, uint Hash)> slots = new();
     private ProcessTermFrame? frame;
     private bool closed;
 
@@ -38,7 +38,7 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
             try
             {
                 var copied = new Dictionary<Term, Term>();
-                var copiedSlots = new Dictionary<Term, (int Key, int Value)>();
+                var copiedSlots = new Dictionary<Term, (int Key, int Value, uint Hash)>();
                 // Actual import, map planning and typed capture are outside D.
                 foreach (var pair in snapshot)
                 {
@@ -46,8 +46,10 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
                     selected.SetPrepared(keySlot, pair.Key);
                     selected.SetPrepared(valueSlot, pair.Value);
                     Term key = selected.Read(keySlot);
-                    copied.Add(key, selected.Read(valueSlot));
-                    copiedSlots.Add(key, (keySlot, valueSlot));
+                    Term value = selected.Read(valueSlot);
+                    selected.CreateDictionaryPair(valueSlot, key, value);
+                    copied.Add(key, value);
+                    copiedSlots.Add(key, (keySlot, valueSlot, KeyHash(key)));
                 }
                 lock (gate)
                 {
@@ -57,10 +59,25 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
                     if (data.Count != snapshot.Length || snapshot.Any(pair =>
                         !data.TryGetValue(pair.Key, out Term? current) || !ReferenceEquals(current, pair.Value)))
                         continue;
-                    // Assignments only: every failed attempt preserves old data.
+                    // No callback can observe a partially projected index.
+                    // On failure the staged frame retires with the new cells.
+                    var staged = new Bucket?[arraySize];
+                    frame = selected;
+                    buckets = staged;
+                    try
+                    {
+                        foreach (var pair in copiedSlots)
+                            InsertBucket(new Entry(pair.Key, pair.Value.Value, pair.Value.Hash));
+                    }
+                    catch
+                    {
+                        frame = null;
+                        buckets = [];
+                        spareBucketRoots.Clear();
+                        throw;
+                    }
                     data = copied;
                     slots = copiedSlots;
-                    frame = selected;
                     selected = null;
 
                     return;
@@ -194,8 +211,10 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
             }
             // All callable construction/rebinding over actual copied children
             // completes before D; these are temporary REAL process roots.
-            using PreparedHeapImport? keyImport = target?.PrepareImport(portableKey);
-            using PreparedHeapImport? valueImport = target?.PrepareImport(portableValue);
+            bool reuseExport = RuntimeActorExecutionTurn.IsOwnedBy(context);
+            using PreparedHeapImport? keyImport = target?.PrepareDictionaryImport(portableKey, reuseExport);
+            using PreparedHeapImport? valueImport = target?.PrepareDictionaryImport(portableValue, reuseExport);
+            uint hash = keyImport is null ? 0 : KeyHash(keyImport.Value);
             lock (gate)
             {
                 CheckOpen();
@@ -209,13 +228,19 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
                 if (target is null)
                 {
                     data[portableKey] = portableValue;
+                    if (!exists)
+                        ResizeHostStorage(true);
 
                     return true;
                 }
                 if (slots.TryGetValue(portableKey, out var existing))
                 {
-                    target.SetLocalGraph507(existing.Value, valueImport!.Value);
-                    data[portableKey] = target.Read(existing.Value);
+                    UpdatePair(
+                        existing.Key,
+                        existing.Value,
+                        existing.Hash,
+                        valueImport!.Value
+                    );
 
                     return true;
                 }
@@ -223,16 +248,18 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
                 try
                 {
                     target.SetLocalGraph507(keySlot, keyImport!.Value);
-                    target.SetLocalGraph507(valueSlot, valueImport!.Value);
                     Term storedKey = target.Read(keySlot);
-                    data.Add(storedKey, target.Read(valueSlot));
+                    // The process dictionary owns a two-element tuple per entry.
+                    target.CreateDictionaryPair(valueSlot, storedKey, valueImport!.Value);
+                    data.Add(storedKey, valueImport.Value);
                     try
                     {
-                        slots.Add(storedKey, (keySlot, valueSlot));
+                        slots.Add(storedKey, (keySlot, valueSlot, hash));
+                        EntryAdded(new Entry(storedKey, valueSlot, hash));
                     }
                     catch
                     {
-                        data.Remove(storedKey);
+                        RollBackEntry(storedKey);
                         throw;
                     }
                 }
@@ -275,13 +302,26 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
 
     private bool RemoveUnderGate(Term key)
     {
-        if (!data.Remove(key))
+        if (!data.ContainsKey(key))
             return false;
-        if (slots.Remove(key, out var removed))
+        if (frame is null)
         {
-            frame!.Clear(removed.Key);
+            data.Remove(key);
+            ResizeHostStorage(false);
+        }
+        else
+        {
+            int index = BucketIndex(slots[key].Hash, usedSlots);
+            var prior = buckets[index]!;
+            int slot = slots[key].Value;
+            var next = BuildBucket(prior.Entries.Where(entry => entry.PairSlot != slot).ToArray());
+            ReplaceBucket(index, next);
+            data.Remove(key);
+            slots.Remove(key, out var removed);
+            frame.Clear(removed.Key);
             frame.Clear(removed.Value);
-            reusableDictionarySlots507.Push(removed);
+            reusableDictionarySlots507.Push((removed.Key, removed.Value));
+            EntryRemoved();
         }
 
         return true;
@@ -293,6 +333,7 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
         {
             CheckOpen();
             data.Clear();
+            ResetStorage();
             slots.Clear();
             reusableDictionarySlots507.Clear();
             if (frame is not null)
@@ -354,6 +395,7 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
                 return;
             closed = true;
             data.Clear();
+            ResetStorage();
             slots.Clear();
             reusableDictionarySlots507.Clear();
             frame?.Dispose();

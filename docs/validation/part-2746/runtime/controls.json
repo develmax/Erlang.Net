@@ -1,0 +1,51 @@
+{
+  "capacity": {
+    "otp": "29.2.1",
+    "generator": "363b91d9b95537f7c516051735cc240b29d990f8fb94b3cb776cd140bb4ebc05",
+    "original": "acb24f697135987e66698a19140867d132527ae5899fef17d6f4103f2270990c",
+    "images": {
+      "register_capacity273_boundary.beam": "69ce6f13e15c7cdeb67b95bd23270a9320a879e61ce605a64c7551a938467d30",
+      "register_capacity273_live.beam": "c4a63ae839cd2d65dd42459e680ecbef318665c5c8056794ef88b10eb23741d5",
+      "register_capacity273_observer.beam": "3891e5f72e1db14c787a1f2ccd378aecb32536a5049b866d75bb6ca4707c8b8a",
+      "register_capacity273_wide.beam": "9ce76d1ed456e28a61c55e05cd75869759800b402335b0ac149eca03b34f4a6e"
+    }
+  },
+  "driver": "350505d219a9c9c4ebc1b9ad98b17e74c14065af50798cb899e4fe39c501aa2f",
+  "support": "23b31b0114ff1455ae0cafb93c8109e4e0d879f3e01b0cbed27815a06eebaa58",
+  "release": {
+    "Erlang.Beam.Format.dll": "58b4d71c14d922f35820e7f0c8106debf481977f12ce0260d75bd62e47f0f6a3",
+    "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+    "Erlang.Compiler.dll": "cfa02aafa7642657aaa3bf58c6a8253f8fed5f1ebc5b1f711733ad7e28ec46e1",
+    "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+    "Erlang.Otp.Behaviours.dll": "00b4bb1e56bf9480fee1750106bc92bbaa557870bab74e5df0c205ec203a9766",
+    "Erlang.Otp.Kernel.dll": "59a5713b4897c339df4d5bf3a6ace48a2499fb3cc0cf7a4ee79a2348215094a8",
+    "Erlang.Otp.Stdlib.dll": "6afb74bd1d9b0f0bc794d9680ed847ee7adecb8772a8dc0dd7c9952255bf7057",
+    "Erlang.Runtime.Beam.dll": "9d9511f3850ce94b0e4c3fe8bb05b667d4d7a1d0c3370d72e4b5e4d81d30bb95",
+    "Erlang.Runtime.Bundle.dll": "b98bc9d0e14a1b888777a7fe2c34da454c07705cb60fd25bb8f2d6da26437e86",
+    "Erlang.Runtime.Clr.dll": "8537505ca256decae7b67bc54d66d60c3173bff4f7946a2948485c3e0f2c70d0",
+    "Erlang.Runtime.dll": "243194ceb7b7d08b41826e2e9a0d30e3a3b0787c3eaf28aea14f7101dfebab2f",
+    "Erlang.Serialization.dll": "a2ab340c40660bd4280acd3374e14fc7a8b884db8016d5038dda0aa95e252aab",
+    "Erlang.Terms.dll": "58496922c9ad1a86b409c4f02ff8adb07ba6f2828da22ef1a0815a5a50679ad8"
+  },
+  "status": {
+    "sourceLocation146": true,
+    "hostCopy827": true,
+    "functionUnique212": true,
+    "controlRoots826": true,
+    "capacity273": true,
+    "literal800": true,
+    "lifetime801": true,
+    "empty803": true,
+    "binary805": true,
+    "tokenMutable550": true,
+    "tokenLiteral814": true,
+    "trace817": true,
+    "prefix817": true,
+    "priority817": true,
+    "onheap817": true,
+    "sourceLiteral819": true,
+    "suspensionRoot821": true,
+    "nativeBinaryInfo822": true,
+    "binaryOwner823": true
+  }
+}

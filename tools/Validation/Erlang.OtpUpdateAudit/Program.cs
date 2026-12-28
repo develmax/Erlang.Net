@@ -12,7 +12,7 @@ if (args is ["--check-pin", var imagePath, "2" or "4"])
     return await ComparisonPinAudit.Run(imagePath, args[2] == "4");
 }
 
-if (args is not [var admission, var output, ..] || args.Length > 4)
+if (args is not [var admission, var output, ..] || args.Length > 4 || admission == "--contracts" && args.Length != 4)
 {
     return 2;
 }
@@ -32,6 +32,7 @@ var dependencies = new Dictionary<string, string[]>
     ["dets_server"] = ["gen_server", "supervisor", "ets"],
     ["dets_sup"] = ["supervisor"],
     ["code_server"] = ["maps"],
+    ["calendar"] = Required("CalendarLibraryNames"),
     ["code"] = Required("CodeLibraryDependencies"),
     ["dets"] = Required("DetsLibraryModuleNames"),
     ["io"] = Required("IoLibraryDependencies"),
@@ -39,7 +40,7 @@ var dependencies = new Dictionary<string, string[]>
     ["string"] = ["erlang", "lists", "unicode", "unicode_util"],
     ["erl_comment_scan"] = ["string"]
 };
-async Task<ProcessRuntime> Start(IEnumerable<string> requested)
+async Task<ProcessRuntime> Start(IEnumerable<string> requested, string? original = null)
 {
     var names = requested.ToHashSet(StringComparer.Ordinal);
     int before;
@@ -50,22 +51,67 @@ async Task<ProcessRuntime> Start(IEnumerable<string> requested)
     }
     while (names.Count != before);
 
-    var choices = names.Intersect(selectable).Select(name => RuntimeModuleSelection.Managed(name, dependencies.GetValueOrDefault(name))).ToList();
-    foreach (string name in names.Except(selectable))
+    // The original spawn_request wrapper enters the erts_internal native stub.
+    var managed = names.Intersect(selectable)
+        .Where(name => name != original && !(original == "erlang" && name == "erts_internal"))
+        .ToArray();
+    var choices = managed.Select(name => RuntimeModuleSelection.Managed(name, dependencies.GetValueOrDefault(name))).ToList();
+    foreach (string name in names.Except(managed))
     {
         choices.Add(RuntimeModuleSelection.BeamWithRegistryImports(name, Image(name), names));
     }
 
+    if (names.Contains("prim_file") && names.Contains("code"))
+        return await ProcessRuntime.CreateWithOptionsAsync(
+            new RuntimeLibrarySelection(choices),
+            new RuntimeLibraryStartupOptions(
+                RuntimeNativePrimitives.PersistentTermCore,
+                bootstrapFileSystem: true),
+            CancellationToken.None
+        );
+
     return await ProcessRuntime.CreateAsync(
         new RuntimeLibrarySelection(choices),
-        RuntimeNativePrimitives.InternalScalars413 | RuntimeNativePrimitives.PersistentTermCore,
+        names.Contains("persistent_term") && original is null
+            ? RuntimeNativePrimitives.InternalScalars413
+            : RuntimeNativePrimitives.InternalScalars413 | RuntimeNativePrimitives.PersistentTermCore,
         CancellationToken.None
     );
 }
 
 var libraryRoot = Path.Combine(Path.GetDirectoryName(admission)!, "installed", "lib");
-byte[] Image(string name) => File.ReadAllBytes(Directory.GetFiles(libraryRoot, name + ".beam", SearchOption.AllDirectories)
-    .Single(path => Path.GetFileName(Path.GetDirectoryName(path)) == "ebin"));
+Dictionary<string, string>? pinnedImages = null;
+if (args is ["--contracts", var repository, var inputs, var report])
+{
+    libraryRoot = Path.Combine(
+        repository,
+        "src",
+        "Otp",
+        "Original"
+    );
+    pinnedImages = Directory.EnumerateFiles(libraryRoot, "*.beam", SearchOption.AllDirectories)
+        .Where(path => Path.GetFileName(Path.GetDirectoryName(path)) is "Otp" or "ebin")
+        .ToDictionary(path => Path.GetFileNameWithoutExtension(path), StringComparer.Ordinal);
+
+    return await ManagedContractAudit.Run(
+        repository,
+        inputs,
+        report,
+        selectable,
+        pinnedImages,
+        Start
+    );
+}
+
+byte[] Image(string name)
+{
+    string path = pinnedImages is not null
+        ? pinnedImages[name]
+        : Directory.GetFiles(libraryRoot, name + ".beam", SearchOption.AllDirectories)
+            .Single(candidate => Path.GetFileName(Path.GetDirectoryName(candidate)) == "ebin");
+
+    return File.ReadAllBytes(path);
+}
 
 bool strictRejected = false;
 try

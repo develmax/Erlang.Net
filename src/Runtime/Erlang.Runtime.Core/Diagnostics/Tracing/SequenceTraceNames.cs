@@ -2,6 +2,7 @@ namespace Erlang;
 
 public static class SequenceTraceNames
 {
+    public const string Module = "seq_trace";
     public const string Set = "seq_trace";
     public const string Info = "seq_trace_info";
     public const string Print = "seq_trace_print";
@@ -22,4 +23,5 @@ public static class SequenceTraceNames
     public const string SystemFlag = "system_flag";
     public const string SystemInfo = "system_info";
     public const string SystemTracer = "sequential_tracer";
+    public const string DefaultTracer = "erl_tracer";
 }

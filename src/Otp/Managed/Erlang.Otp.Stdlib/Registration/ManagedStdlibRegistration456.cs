@@ -2,12 +2,42 @@ using static Erlang.CoreModules;
 
 namespace Erlang;
 
-public sealed class ManagedStdlibRegistration456 : IRuntimeManagedLibrary456
+public sealed class ManagedStdlibRegistration456 : IRuntimeManagedLibrary456, IRuntimeDirectOtp, IRuntimeManagedLocalFunctions
 {
+    void IRuntimeDirectOtp.RegisterDirect(ModuleRegistry registry, string module)
+        => DirectOtpCatalog.Register(registry, module);
+
+    void IRuntimeManagedLocalFunctions.RegisterLocalFunctions(ProcessRuntime runtime, RuntimeManagedLibraryStage456 stage)
+    {
+        if (stage != RuntimeManagedLibraryStage456.Rand) throw new ArgumentOutOfRangeException(nameof(stage));
+        RandModule.RegisterHandlers(runtime);
+    }
+
     public void Register(ModuleRegistry r, RuntimeManagedLibraryStage456 stage)
     {
         switch (stage)
         {
+            case RuntimeManagedLibraryStage456.ErlAnno: ErlAnnoModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.PosixMessage: PosixMessageModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.OtpInternal: OtpInternalModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.ErlInternal: ErlInternalModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Calendar: CalendarModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Rand: RandModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Array: ArrayModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Digraph: DigraphModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.DigraphUtils: DigraphUtilsModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Sofs: SofsModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Cerl: CerlModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.CerlTrees: CerlTreesModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.CerlClauses: CerlClausesModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Base64: Base64Module.Register(r); break;
+            case RuntimeManagedLibraryStage456.Orddict: OrddictModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.GbSets: GbSetsModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.GbTrees: GbTreesModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Dict: DictModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Sets: SetsModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Filename: FilenameModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Filelib: FilelibModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Collections: RegisterCollections(r); break;
             case RuntimeManagedLibraryStage456.Dets: DetsModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Code: CodeModule.Register(r); break;
@@ -17,13 +47,21 @@ public sealed class ManagedStdlibRegistration456 : IRuntimeManagedLibrary456
             case RuntimeManagedLibraryStage456.String: StringModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Unicode: UnicodeModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Io: IoLibrary.Register(r); break;
+            case RuntimeManagedLibraryStage456.FileIoRequests: IoLibrary.RegisterFileRequests(r); break;
             case RuntimeManagedLibraryStage456.GenEvent: GenEventModule.Register(r); break;
             case RuntimeManagedLibraryStage456.GenStatem: GenStatemModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Supervisor: SupervisorModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Timer: TimerLibrary.Register(r); break;
             case RuntimeManagedLibraryStage456.UnicodeUtil: UnicodeUtilModule.Register(r); break;
             case RuntimeManagedLibraryStage456.Sys: SysModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.ProcLib:
+                r.InstallPreloaded(preloaded => preloaded.InstallSourceWrappers(Otp.ProcLib.Register));
+                break;
+            case RuntimeManagedLibraryStage456.Gen:
+                GenModule.RegisterModule(r);
+                break;
             case RuntimeManagedLibraryStage456.GenServer: GenServerModule.Register(r); break;
+            case RuntimeManagedLibraryStage456.Scheduler: SchedulerModule.Register(r); break;
             default: throw new ArgumentOutOfRangeException(nameof(stage));
         }
     }

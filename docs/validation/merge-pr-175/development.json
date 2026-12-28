@@ -1,0 +1,709 @@
+{
+  "base": "e458f36ce892796971d09b34d67e778742c9bc81",
+  "main": "3f59e3890b6fe0e9a06315b6a41ffa6d06175837",
+  "initialBindings": [
+    {
+      "Label": "VerifiedSourceFiles[38]",
+      "Path": "src/Compiler/Erlang.Compiler/Execution/Execution.cs",
+      "Expected": "A54D6F1262E5C13731436BE80DD4EB67AA65D12B908BEE63FE5272245BDD5C3C",
+      "Actual": "E91FD76C1014AC5679324C771090C9821DA04B17A8385DF8BBE59E53912D1FC8"
+    },
+    {
+      "Label": "VerifiedSourceFiles[1450]",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
+      "Expected": "229B664D6D4DAD13FFA03F791A29400A215314D5FFACAB04E5771BE51E50E16E",
+      "Actual": "D3AE59B90E616046A60A23F2BB8279374B9E76FD356F83FB429011A23ECC22F3"
+    },
+    {
+      "Label": "VerifiedSourceFiles[1451]",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntimeOptions.cs",
+      "Expected": "2C3EFA612FE78519A07B80FF723DEDC6E9C00E8B67F3F0C192FA11E6F3FF2799",
+      "Actual": "30127CD60F1E48F9D299A8FB90C0E4431C99CB090C74BE989C9C463F890F598C"
+    },
+    {
+      "Label": "VerifiedSourceFiles[1680]",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSchedulerNames.cs",
+      "Expected": "0EB4AB42835F27166E591A65748E723F0396BE82ED9F688C3A10AA48A3559712",
+      "Actual": "468BF48109548862AB496504DB0D318E1A703DAB05F43124F34283856F3A0E8E"
+    },
+    {
+      "Label": "VerifiedSourceFiles[1742]",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeActorDispatcher.cs",
+      "Expected": "1F56F9F2FF4785B0FB4EE981777F71D0743CB1F15E9E93F65F0B5678E60EC8B9",
+      "Actual": "2C9F7672C4397DABEB0C6384C30674587A31850F37E1BED9BBD557159A956CF2"
+    },
+    {
+      "Label": "VerifiedSourceFiles[1749]",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Scheduling/RuntimeSchedulerLane.cs",
+      "Expected": "BCC8815C1D572F6A884473A28DD2A018904FE38B2CC783BF5C378244FA8F0C22",
+      "Actual": "2B0B3C6360D51D7F6161CE5FF2B9D2CA34580158BBE231E0F2FA5F43E9FAF193"
+    },
+    {
+      "Label": "Entries[18].SourceBindings[11]",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.cs",
+      "Expected": "229B664D6D4DAD13FFA03F791A29400A215314D5FFACAB04E5771BE51E50E16E",
+      "Actual": "D3AE59B90E616046A60A23F2BB8279374B9E76FD356F83FB429011A23ECC22F3"
+    },
+    {
+      "Label": "Entries[18].SourceBindings[12]",
+      "Path": "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntimeOptions.cs",
+      "Expected": "2C3EFA612FE78519A07B80FF723DEDC6E9C00E8B67F3F0C192FA11E6F3FF2799",
+      "Actual": "30127CD60F1E48F9D299A8FB90C0E4431C99CB090C74BE989C9C463F890F598C"
+    },
+    {
+      "Label": "Entries[21].SourceBindings[0]",
+      "Path": "src/Compiler/Erlang.Compiler/Execution/Execution.cs",
+      "Expected": "A54D6F1262E5C13731436BE80DD4EB67AA65D12B908BEE63FE5272245BDD5C3C",
+      "Actual": "E91FD76C1014AC5679324C771090C9821DA04B17A8385DF8BBE59E53912D1FC8"
+    },
+    {
+      "Label": "Entries[21].SourceBindings[173]",
+      "Path": "tools/Native/Erlang.NifMapFamily504Observations/source-plan.json",
+      "Expected": "6FEA7C5737E95F49DFCC0DD8789B8BA64EE1C3D586E1A8C890FCD09F57025CCB",
+      "Actual": "BD980B63E3223D27F3313324781BCAC484992A15A97437F555FDAF97780E83DD"
+    }
+  ],
+  "initialResourceFailureCount": 130,
+  "initialPlans": [
+    {
+      "name": "Erlang.NifMapFamily504Observations",
+      "passed": false
+    },
+    {
+      "name": "Erlang.NifMapMaterialized505Observations",
+      "passed": false
+    },
+    {
+      "name": "Erlang.NifMapReentry505Observations",
+      "passed": false
+    },
+    {
+      "name": "tools/Runtime/Erlang.OwnedGuest506Observations",
+      "passed": false
+    },
+    {
+      "name": "tools/Native/Erlang.NifVariadic526Observations",
+      "passed": false
+    },
+    {
+      "name": "Pending",
+      "passed": false
+    },
+    {
+      "name": "Reallocation",
+      "passed": false
+    },
+    {
+      "name": "Private557",
+      "passed": false
+    },
+    {
+      "name": "Erlang.Dictionary537Observations",
+      "passed": true
+    },
+    {
+      "name": "Erlang.MatchSaved634Observations",
+      "passed": false
+    },
+    {
+      "name": "Erlang.EtsDispatch540Observations",
+      "passed": false
+    },
+    {
+      "name": "Erlang.MonitorOriginalObservations",
+      "passed": false
+    },
+    {
+      "name": "Erlang.BeamFunction542Observations",
+      "passed": false
+    }
+  ],
+  "priorLengthMismatches": {
+    "src/Runtime/Erlang.Runtime.Beam/BeamRegisterState.cs": [
+      14759,
+      14765
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.OwnedTerms506.cs": [
+      2681,
+      2672
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.OwnedCollection508.cs": [
+      745,
+      739
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.OwnedTermPilot506.cs": [
+      3053,
+      3026
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Primitives/Binary/BinaryProgramArena.cs": [
+      13718,
+      13424
+    ],
+    "tests/Erlang.Tests/Otp/Stdlib/Binary/BinaryArenaChecks.cs": [
+      9007,
+      8998
+    ],
+    "tests/Erlang.Tests/Runtime/Processes/Lifecycle/ProcessLivenessTokenNames.cs": [
+      763,
+      765
+    ],
+    "tests/Erlang.Tests/Runtime/Native/Regex/RegexCustodyChecks.cs": [
+      8280,
+      8231
+    ],
+    "tests/Erlang.Tests/Erlang.Tests.csproj": [
+      79292,
+      79189
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Bootstrap/RuntimeInitializer.cs": [
+      6048,
+      5897
+    ],
+    "tests/Erlang.Tests/Runtime/Storage/Counters/CountersCustodyFixture.cs": [
+      3872,
+      3870
+    ],
+    "tests/Erlang.Tests/Runtime/Storage/Counters/CountersMagicChecks.cs": [
+      6343,
+      6294
+    ],
+    "src/Compiler/Erlang.Compiler/Execution/Execution.cs": [
+      51802,
+      52065
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessContext.cs": [
+      21227,
+      21236
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/Mailbox.cs": [
+      34638,
+      34622
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/MailboxPayloadLease.cs": [
+      11582,
+      11465
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/ProcessDictionary.cs": [
+      11504,
+      11468
+    ],
+    "tests/Erlang.Tests/Runtime/Storage/Atomics/AtomicsMagicChecks.cs": [
+      6266,
+      6217
+    ],
+    "tests/Erlang.Tests/Runtime/Storage/Atomics/AtomicsP2aFixture.cs": [
+      3820,
+      3818
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeOffheapHeader.cs": [
+      7720,
+      7516
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.BeamPrimitives.cs": [
+      28743,
+      28532
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.PreparedBeam.cs": [
+      6756,
+      7516
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Allocation567.cs": [
+      941,
+      935
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.Generations508.cs": [
+      6132,
+      6105
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermSequence.cs": [
+      6106,
+      6079
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermHeap.cs": [
+      22281,
+      22038
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.Guest507.cs": [
+      6347,
+      6299
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/Memory/NativeTermCellBuffer.cs": [
+      5260,
+      5209
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSpawnRequestOptions.cs": [
+      3752,
+      3737
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/Internal/InternalSpawnRequestNative.cs": [
+      3657,
+      3615
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSpawnOptionRegistrations.cs": [
+      5246,
+      5237
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/ProcessSpawnOptions.cs": [
+      7768,
+      7723
+    ],
+    "tests/Erlang.Tests/Harness/Program.cs": [
+      527872,
+      524353
+    ],
+    "tests/Erlang.Tests/Runtime/Processes/Spawn/SpawnResourceChecks.cs": [
+      8298,
+      8518
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Primitives/CoreModules.cs": [
+      20161,
+      20137
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Primitives/ErlangBasicRegistrations.cs": [
+      7638,
+      7626
+    ],
+    "tools/Runtime/Erlang.EtsDispatch540Observations/inputs.json": [
+      24756,
+      24505
+    ],
+    "src/Otp/Managed/Erlang.Otp.Stdlib/Registration/ManagedStdlibRegistration456.cs": [
+      15389,
+      15736
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Native/Drivers/RuntimeDriverFrontend.cs": [
+      9639,
+      9530
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.ConnectedSpawn.cs": [
+      6116,
+      6107
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Processes/ProcessHibernateRegistrations.cs": [
+      1647,
+      1644
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Services/RuntimePorts.cs": [
+      34692,
+      34659
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterInterpreter.Dispatch.cs": [
+      1899,
+      1870
+    ],
+    "src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.cs": [
+      36421,
+      36379
+    ],
+    "tools/Runtime/Erlang.BeamFunction542Observations/inputs.json": [
+      7337,
+      7316
+    ],
+    "src/Runtime/Erlang.Runtime.Beam/BeamExecutionEngine.cs": [
+      84531,
+      84429
+    ]
+  },
+  "initialPlatform": {
+    "sha256": "1c57f004d21e7f091bf8b7c22d17f1cfc785e7d8ea06aebbbbd19cb741f43644",
+    "passed": 7874,
+    "failed": [
+      {
+        "Name": "oracle/compiled-module/ets442-compressed-mutations324-values-stacks-and-own-cursors",
+        "Status": "Failed",
+        "Error": "System.TimeoutException: The operation has timed out.\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18445",
+        "Milliseconds": 15394
+      },
+      {
+        "Name": "oracle/compiled-module/hamt430-native3-all258-raw-full-stacks-and-own4",
+        "Status": "Failed",
+        "Error": "System.InvalidOperationException: Actual native HAMT traversal/header protocol differs\r\n   at Erlang.Tests.HamtNativeAccess.Require(Boolean condition) in tests\\Erlang.Tests\\Otp\\Stdlib\\Maps\\HamtNativeAccess.cs:line 7\r\n   at Erlang.Tests.HamtOriginalChecks.Run() in tests\\Erlang.Tests\\Otp\\Stdlib\\Maps\\HamtOriginalChecks.cs:line 152\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18445",
+        "Milliseconds": 13255
+      },
+      {
+        "Name": "oracle/compiled-module/debug-dirty424-all948-full-typed-raw",
+        "Status": "Failed",
+        "Error": "System.TimeoutException: The operation has timed out.\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18445",
+        "Milliseconds": 120050
+      },
+      {
+        "Name": "runtime/library390/maps-proplists-state-independent-complete-terms",
+        "Status": "Failed",
+        "Error": "System.TimeoutException: The operation has timed out.\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.InvokeAsync[T](Func`2 command) in tests\\Erlang.Tests\\Runtime\\Execution\\RuntimeNodeFoundationHostActor.cs:line 51\r\n   at Erlang.Tests.LibraryMapProtocolHostChecks.RunIndependent() in tests\\Erlang.Tests\\Compiler\\Integration\\LibraryMapProtocolHostChecks.cs:line 18\r\n   at Erlang.Tests.LibraryMapProtocolHostChecks.RunIndependent() in tests\\Erlang.Tests\\Compiler\\Integration\\LibraryMapProtocolHostChecks.cs:line 18\r\n   at Erlang.Tests.LibraryMapProtocolHostChecks.RunIndependent() in tests\\Erlang.Tests\\Compiler\\Integration\\LibraryMapProtocolHostChecks.cs:line 18\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18445",
+        "Milliseconds": 12636
+      }
+    ]
+  },
+  "innerHamtFirst": {
+    "Expected": 258,
+    "Examined": 43,
+    "Equal": 43,
+    "Unexpected": 0,
+    "OriginalAccepted": true,
+    "OwnState4WholeRawAndTermEqual": true,
+    "WholeTerms": {
+      "values.etf": true,
+      "own.etf": true
+    },
+    "WholeRawEtf": {
+      "values.etf": true,
+      "own.etf": true
+    },
+    "ExactCompatible": false,
+    "PhysicalDifferencesHeld": false,
+    "Differences": [],
+    "Errors": [
+      {
+        "Route": "stacks.etf",
+        "Failure": "System.TimeoutException: The operation has timed out.\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.InvokeAsync[T](Func`2 command)\r\n   at Erlang.Tests.HamtOriginalChecks.Run() in tests\\Erlang.Tests\\Otp\\Stdlib\\Maps\\HamtOriginalChecks.cs:line 23"
+      },
+      {
+        "MissingRoute": "stacks.etf"
+      }
+    ],
+    "SourceProtocol": "Actual own64 word/view/immutable HAMT storage; not physical CLR or raw ERTS storage identity",
+    "ProjectedFields": false,
+    "GoldenRewritten": false,
+    "FullInternal71Claim": false,
+    "FullDebug20Claim": false,
+    "ApiOrFullContractPromotion": false
+  },
+  "innerHamtFocused": {
+    "Expected": 258,
+    "Examined": 258,
+    "Equal": 258,
+    "Unexpected": 0,
+    "OriginalAccepted": true,
+    "OwnState4WholeRawAndTermEqual": true,
+    "WholeTerms": {
+      "values.etf": true,
+      "stacks.etf": true,
+      "own.etf": true
+    },
+    "WholeRawEtf": {
+      "values.etf": true,
+      "stacks.etf": true,
+      "own.etf": true
+    },
+    "ExactCompatible": true,
+    "PhysicalDifferencesHeld": false,
+    "Differences": [],
+    "Errors": [],
+    "SourceProtocol": "Actual own64 word/view/immutable HAMT storage; not physical CLR or raw ERTS storage identity",
+    "ProjectedFields": false,
+    "GoldenRewritten": false,
+    "FullInternal71Claim": false,
+    "FullDebug20Claim": false,
+    "ApiOrFullContractPromotion": false
+  },
+  "releaseLabels": {
+    "p64b": "Part 2746",
+    "m175": "PR 175 integration"
+  },
+  "focused": {
+    "ets442-load": [
+      {
+        "process": {
+          "Release": "m175",
+          "Started": "2026-12-27T11:32:02.3967974Z",
+          "Exit": 1,
+          "TotalMs": 16942.0,
+          "CpuMs": 23844.0,
+          "Equal": null,
+          "Errors": 0
+        },
+        "result": {
+          "SelectedCount": 1,
+          "Passed": 0,
+          "Failed": 1,
+          "Tests": [
+            {
+              "Name": "oracle/compiled-module/ets442-compressed-mutations324-values-stacks-and-own-cursors",
+              "Status": "Failed",
+              "Error": "System.TimeoutException: The operation has timed out.\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18445",
+              "Milliseconds": 15674
+            }
+          ]
+        }
+      },
+      {
+        "process": {
+          "Release": "p64b",
+          "Started": "2026-12-27T11:32:19.6429414Z",
+          "Exit": 0,
+          "TotalMs": 20347.0,
+          "CpuMs": 23219.0,
+          "Equal": 324,
+          "Errors": 0
+        },
+        "result": {
+          "SelectedCount": 1,
+          "Passed": 1,
+          "Failed": 0,
+          "Tests": [
+            {
+              "Name": "oracle/compiled-module/ets442-compressed-mutations324-values-stacks-and-own-cursors",
+              "Status": "Passed",
+              "Milliseconds": 15881
+            }
+          ]
+        }
+      },
+      {
+        "process": {
+          "Release": "p64b",
+          "Started": "2026-12-27T11:32:40.0402194Z",
+          "Exit": 0,
+          "TotalMs": 17136.0,
+          "CpuMs": 25359.0,
+          "Equal": 324,
+          "Errors": 0
+        },
+        "result": {
+          "SelectedCount": 1,
+          "Passed": 1,
+          "Failed": 0,
+          "Tests": [
+            {
+              "Name": "oracle/compiled-module/ets442-compressed-mutations324-values-stacks-and-own-cursors",
+              "Status": "Passed",
+              "Milliseconds": 15473
+            }
+          ]
+        }
+      },
+      {
+        "process": {
+          "Release": "m175",
+          "Started": "2026-12-27T11:32:57.1894731Z",
+          "Exit": 1,
+          "TotalMs": 17064.0,
+          "CpuMs": 23953.0,
+          "Equal": null,
+          "Errors": 0
+        },
+        "result": {
+          "SelectedCount": 1,
+          "Passed": 0,
+          "Failed": 1,
+          "Tests": [
+            {
+              "Name": "oracle/compiled-module/ets442-compressed-mutations324-values-stacks-and-own-cursors",
+              "Status": "Failed",
+              "Error": "System.TimeoutException: The operation has timed out.\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18445",
+              "Milliseconds": 15686
+            }
+          ]
+        }
+      }
+    ],
+    "ets442-quiet": [
+      {
+        "process": {
+          "Release": "m175",
+          "Started": "2026-12-27T11:42:18.6548725Z",
+          "Exit": 0,
+          "TotalMs": 9431.0,
+          "CpuMs": 16297.0,
+          "Equal": 324,
+          "Errors": 0
+        },
+        "result": {
+          "SelectedCount": 1,
+          "Passed": 1,
+          "Failed": 0,
+          "Tests": [
+            {
+              "Name": "oracle/compiled-module/ets442-compressed-mutations324-values-stacks-and-own-cursors",
+              "Status": "Passed",
+              "Milliseconds": 8658
+            }
+          ]
+        }
+      },
+      {
+        "process": {
+          "Release": "p64b",
+          "Started": "2026-12-27T11:42:28.1969211Z",
+          "Exit": 0,
+          "TotalMs": 11576.0,
+          "CpuMs": 15578.0,
+          "Equal": 324,
+          "Errors": 0
+        },
+        "result": {
+          "SelectedCount": 1,
+          "Passed": 1,
+          "Failed": 0,
+          "Tests": [
+            {
+              "Name": "oracle/compiled-module/ets442-compressed-mutations324-values-stacks-and-own-cursors",
+              "Status": "Passed",
+              "Milliseconds": 9131
+            }
+          ]
+        }
+      },
+      {
+        "process": {
+          "Release": "p64b",
+          "Started": "2026-12-27T11:42:39.7872755Z",
+          "Exit": 0,
+          "TotalMs": 9360.0,
+          "CpuMs": 14984.0,
+          "Equal": 324,
+          "Errors": 0
+        },
+        "result": {
+          "SelectedCount": 1,
+          "Passed": 1,
+          "Failed": 0,
+          "Tests": [
+            {
+              "Name": "oracle/compiled-module/ets442-compressed-mutations324-values-stacks-and-own-cursors",
+              "Status": "Passed",
+              "Milliseconds": 8469
+            }
+          ]
+        }
+      },
+      {
+        "process": {
+          "Release": "m175",
+          "Started": "2026-12-27T11:42:49.1548711Z",
+          "Exit": 0,
+          "TotalMs": 9974.0,
+          "CpuMs": 15109.0,
+          "Equal": 324,
+          "Errors": 0
+        },
+        "result": {
+          "SelectedCount": 1,
+          "Passed": 1,
+          "Failed": 0,
+          "Tests": [
+            {
+              "Name": "oracle/compiled-module/ets442-compressed-mutations324-values-stacks-and-own-cursors",
+              "Status": "Passed",
+              "Milliseconds": 9004
+            }
+          ]
+        }
+      }
+    ],
+    "maps-quiet": [
+      {
+        "process": {
+          "Release": "m175",
+          "Started": "2026-12-27T11:46:08.4189507Z",
+          "Exit": 0,
+          "TotalMs": 9996.0,
+          "CpuMs": 18906.0
+        },
+        "result": {
+          "SelectedCount": 1,
+          "Passed": 1,
+          "Failed": 0,
+          "Tests": [
+            {
+              "Name": "runtime/library390/maps-proplists-state-independent-complete-terms",
+              "Status": "Passed",
+              "Milliseconds": 9034
+            }
+          ]
+        }
+      },
+      {
+        "process": {
+          "Release": "p64b",
+          "Started": "2026-12-27T11:46:18.4890442Z",
+          "Exit": 0,
+          "TotalMs": 9340.0,
+          "CpuMs": 17562.0
+        },
+        "result": {
+          "SelectedCount": 1,
+          "Passed": 1,
+          "Failed": 0,
+          "Tests": [
+            {
+              "Name": "runtime/library390/maps-proplists-state-independent-complete-terms",
+              "Status": "Passed",
+              "Milliseconds": 8551
+            }
+          ]
+        }
+      },
+      {
+        "process": {
+          "Release": "p64b",
+          "Started": "2026-12-27T11:46:27.8320126Z",
+          "Exit": 0,
+          "TotalMs": 9919.0,
+          "CpuMs": 18406.0
+        },
+        "result": {
+          "SelectedCount": 1,
+          "Passed": 1,
+          "Failed": 0,
+          "Tests": [
+            {
+              "Name": "runtime/library390/maps-proplists-state-independent-complete-terms",
+              "Status": "Passed",
+              "Milliseconds": 9130
+            }
+          ]
+        }
+      },
+      {
+        "process": {
+          "Release": "m175",
+          "Started": "2026-12-27T11:46:37.7535233Z",
+          "Exit": 0,
+          "TotalMs": 10004.0,
+          "CpuMs": 18562.0
+        },
+        "result": {
+          "SelectedCount": 1,
+          "Passed": 1,
+          "Failed": 0,
+          "Tests": [
+            {
+              "Name": "runtime/library390/maps-proplists-state-independent-complete-terms",
+              "Status": "Passed",
+              "Milliseconds": 9154
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "firstFourCaseReplay": {
+    "SelectedCount": 4,
+    "Passed": 3,
+    "Failed": 1,
+    "Tests": [
+      {
+        "Name": "oracle/compiled-module/ets442-compressed-mutations324-values-stacks-and-own-cursors",
+        "Status": "Passed",
+        "Milliseconds": 8209
+      },
+      {
+        "Name": "oracle/compiled-module/hamt430-native3-all258-raw-full-stacks-and-own4",
+        "Status": "Passed",
+        "Milliseconds": 6447
+      },
+      {
+        "Name": "oracle/compiled-module/debug-dirty424-all948-full-typed-raw",
+        "Status": "Passed",
+        "Milliseconds": 110289
+      },
+      {
+        "Name": "runtime/library390/maps-proplists-state-independent-complete-terms",
+        "Status": "Failed",
+        "Error": "System.TimeoutException: The operation has timed out.\r\n   at Program.<Main>$(String[] args) in tests\\Erlang.Tests\\Harness\\Program.cs:line 18445",
+        "Milliseconds": 15101
+      }
+    ]
+  }
+}

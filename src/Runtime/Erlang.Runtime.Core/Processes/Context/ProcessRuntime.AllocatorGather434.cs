@@ -22,6 +22,11 @@ public sealed partial class ProcessRuntime
 
         return allocator switch
         {
+            AllocatorBackendNames.Temporary => TemporaryStorage.CaptureWindow(),
+            AllocatorBackendNames.ShortLived => ShortLivedStorage.CaptureWindow(),
+            AllocatorBackendNames.FixedSize => FixedSizeStorage.CaptureWindow(),
+            AllocatorBackendNames.Binary => BinaryStorage.CaptureWindow(),
+            AllocatorBackendNames.ProcessHeap => HeapStorage.CaptureWindow(),
             AllocatorBackendNames.Driver => nif?.CaptureWindow434() ?? [],
             AllocatorBackendNames.Standard => atomics413.CaptureWindow434().Concat(counters?.CaptureWindow434() ?? []).ToArray(),
             AllocatorBackendNames.Literal or AllocatorBackendNames.LongLived => persistent?.CaptureAllocatorWindow434().Where(block => block.Allocator == allocator).ToArray() ?? [],
@@ -46,11 +51,18 @@ public sealed partial class ProcessRuntime
             // Real own backend has global, thread-safe owner instances, no
             // separate per-normal/dirty allocator instances. No invented lanes.
             if (index != 0) return Term.I(0);
-            if (allocator.Name == AllocatorBackendNames.Binary) throw new NotSupportedException(AllocatorGatherNames.Frontier);
+            if (allocator.Name == AllocatorBackendNames.Binary
+                && (!BinaryStorage.Enabled || driverFrontend422 is not null || driverFrontendInstalling422 is not null))
+                throw new NotSupportedException(AllocatorGatherNames.Frontier);
             if (allocator.Name == AllocatorBackendNames.Driver && driverFrontend422 is not null)
                 throw new NotSupportedException(AllocatorGatherNames.Frontier);
             bool enabled = allocator.Name switch
             {
+                AllocatorBackendNames.Temporary => TemporaryStorage.Enabled,
+                AllocatorBackendNames.ShortLived => ShortLivedStorage.Enabled,
+                AllocatorBackendNames.FixedSize => FixedSizeStorage.Enabled,
+                AllocatorBackendNames.Binary => BinaryStorage.Enabled,
+                AllocatorBackendNames.ProcessHeap => HeapStorage.Enabled,
                 AllocatorBackendNames.Standard => true,
                 AllocatorBackendNames.Driver => nativeAllocationDomain is not null,
                 AllocatorBackendNames.Literal or AllocatorBackendNames.LongLived => persistentTerms is not null,

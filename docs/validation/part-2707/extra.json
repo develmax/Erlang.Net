@@ -1,0 +1,1746 @@
+{
+  "Partial": true,
+  "SelectedCount": 289,
+  "TotalCount": 10746,
+  "Blocks": [],
+  "ExactCases": [
+    "BEAM receive actual mailbox, native value and controlled lifecycle",
+    "HOST/beam410/original-prim-file-exact33-nif-declarations",
+    "HOST/beam410/raw-nif-marker-eligibility-and-entry",
+    "Mailbox callbacks outside lock with precedence, identity and lifecycle revalidation",
+    "compiler/nif-declaration-control-metadata-and-ownership",
+    "host/mailbox427-published-halt-before-completed-control-return",
+    "host/nif-map-creation501-actual-slot-and-environment-ownership",
+    "host/nif-map-creation501-invalid-and-retired-environments",
+    "host/nif-map-creation501-process-and-independent-thread-ownership",
+    "host/nif-map-family504/arrays-aliases",
+    "host/nif-map-family504/copy-boundaries-owners",
+    "host/nif-map-family504/invalid-owners-threads",
+    "host/nif-map-family504/mutation-output",
+    "host/nif-map-family504/pending-values-replacement",
+    "host/nif-map-iterator504-all-slots-shapes-and-boundaries",
+    "host/nif-map-iterator504-borrowed-pending-value-graphs",
+    "host/nif-map-iterator504-hints-owner-and-clear-lifetime",
+    "host/nif-map-iterator504-invalid-owner-and-thread-controls",
+    "host/nif-map-materialized505/buffer-release-and-saved-index",
+    "host/nif-map-materialized505/cross-runtime-and-closed-owner",
+    "host/nif-map-materialized505/deep-map-equality",
+    "host/nif-map-materialized505/duplicate-reference-factory-and-peer-equality",
+    "host/nif-map-materialized505/duplicate-reference-reentry",
+    "host/nif-map-materialized505/physical-flat-layout-and-equality",
+    "host/nif-map-review504/collision-cmp-actual-first-role",
+    "host/nif-map-review504/local-fun-unique-and-comparison-preconditions",
+    "host/nif-map-review504/static-indexed-lookup-allocation-scaling",
+    "host/nif-map-review504/static-indexed-misses-and-output-guards",
+    "host/nif-map-value503-exact-keys-and-unchanged-output",
+    "host/nif-map-value503-fresh-pending-binary-key-graphs",
+    "host/nif-map-value503-invalid-owner-and-thread-controls",
+    "host/nif-map-value503-map-owner-lifetime-and-hints",
+    "mailbox/actual-start-timer-wrapped-backing",
+    "mailbox/actual-timer-off-heap-backing",
+    "mailbox/actual-timer-on-heap-backing",
+    "mailbox/cancel",
+    "mailbox/concurrent-arrival",
+    "mailbox/deferred-off-heap-actual-value",
+    "mailbox/deferred-on-heap-actual-value",
+    "mailbox/deferred-release-mode-revalidation",
+    "mailbox/language-exit-pending-off-heap-backing",
+    "mailbox/language-exit-pending-on-heap-backing",
+    "mailbox/later-match-preserves-order",
+    "mailbox/local-down-off-heap-actual-backing",
+    "mailbox/local-down-on-heap-actual-backing",
+    "mailbox/local-exit-off-heap-actual-backing",
+    "mailbox/local-exit-on-heap-actual-backing",
+    "mailbox/monitor-down-pending-off-heap-backing",
+    "mailbox/monitor-down-pending-on-heap-backing",
+    "mailbox/plain-portable-preparation-keeps-real-copy-and-occurrence-ownership",
+    "mailbox/policy-off-to-on-gc-adoption",
+    "mailbox/policy-on-to-off-existing-physical-message",
+    "mailbox/policy-real-marker-fences-later-admission-until-batched-movement",
+    "mailbox/policy-requested-reversal-keeps-effective-off-until-real-move-and-post-gc-import",
+    "mailbox/raw-owner-off-heap-actual-value",
+    "mailbox/raw-owner-on-heap-actual-value",
+    "mailbox/raw-priority-actual-value",
+    "mailbox/sender-order-stress",
+    "mailbox/timeout",
+    "mailbox/zero-timeout-retains",
+    "mfa/erlang:garbage_collect/0",
+    "mfa/erlang:garbage_collect/1",
+    "mfa/erlang:garbage_collect/2",
+    "mfa/erlang:garbage_collect_message_area/0",
+    "mfa/erlang:load_nif/2",
+    "native-resource535/managed-nif-provider-opaque",
+    "oracle/compiled-module/default_load_nif_accepted_domain",
+    "oracle/compiled-module/default_load_nif_invalid_filename",
+    "oracle/compiled-module/erlang-error-metadata-export-nif_error-1",
+    "oracle/compiled-module/erlang-error-metadata-export-nif_error-2",
+    "oracle/compiled-module/erlang-gc-mailbox-preserved",
+    "oracle/compiled-module/erlang-load-nif-indirect-apply-argument-failure-before-bif",
+    "oracle/compiled-module/erlang-load-nif-indirect-apply-argument-order",
+    "oracle/compiled-module/erlang-load-nif-indirect-apply-improper-path-before-validation",
+    "oracle/compiled-module/erlang-load-nif-indirect-apply-invalid-path",
+    "oracle/compiled-module/erlang-load-nif-indirect-apply-missing-path",
+    "oracle/compiled-module/erlang-load-nif-indirect-apply-opaque-map-and-fun-arguments",
+    "oracle/compiled-module/erlang-load-nif-indirect-fun-reference-invalid-path",
+    "oracle/compiled-module/erlang-load-nif-ordinary-host-badarg",
+    "oracle/compiled-module/erlang-load-nif-ordinary-host-missing-binary",
+    "oracle/compiled-module/erlang-load-nif-ordinary-host-missing-string",
+    "oracle/compiled-module/erlang-module-information-nifs",
+    "oracle/compiled-module/erlang-nif-declaration-absent-fallback",
+    "oracle/compiled-module/erlang-nif-declaration-duplicate-function-fallback",
+    "oracle/compiled-module/erlang-nif-declaration-empty-fallback",
+    "oracle/compiled-module/erlang-nif-declaration-empty-then-nonempty-fallback",
+    "oracle/compiled-module/erlang-nif-declaration-nonempty-then-empty-fallback",
+    "oracle/compiled-module/erlang-nif-declaration-private-fallback",
+    "oracle/compiled-module/erlang-nif-declaration-repeated-attribute-fallback",
+    "oracle/compiled-module/erlang-nif-declaration-tuple-form-fallback",
+    "oracle/compiled-module/erlang-process-display-owner-unrelated-mailbox",
+    "oracle/compiled-module/erlang-process-info-changed-child-group",
+    "oracle/compiled-module/erlang-process-info-dead-target",
+    "oracle/compiled-module/erlang-process-info-empty-options",
+    "oracle/compiled-module/erlang-process-info-group-leader",
+    "oracle/compiled-module/erlang-process-info-improper-options",
+    "oracle/compiled-module/erlang-process-info-invalid-key",
+    "oracle/compiled-module/erlang-process-info-invalid-key-before-dead",
+    "oracle/compiled-module/erlang-process-info-invalid-list-key",
+    "oracle/compiled-module/erlang-process-info-invalid-option-value",
+    "oracle/compiled-module/erlang-process-info-invalid-pid",
+    "oracle/compiled-module/erlang-process-info-linked-child",
+    "oracle/compiled-module/erlang-process-info-links-self",
+    "oracle/compiled-module/erlang-process-info-monitor-context-duplicate-observers-remove-individually",
+    "oracle/compiled-module/erlang-process-info-monitor-context-parent-observer-install-remove",
+    "oracle/compiled-module/erlang-process-info-monitor-context-reciprocal-origin-target-shapes",
+    "oracle/compiled-module/erlang-process-info-monitor-context-self-monitor-retains-real-observer",
+    "oracle/compiled-module/erlang-process-info-name-change",
+    "oracle/compiled-module/erlang-process-info-observable-clock-monitor",
+    "oracle/compiled-module/erlang-process-info-observable-current-other",
+    "oracle/compiled-module/erlang-process-info-observable-current-self",
+    "oracle/compiled-module/erlang-process-info-observable-dead-34",
+    "oracle/compiled-module/erlang-process-info-observable-dead-35",
+    "oracle/compiled-module/erlang-process-info-observable-dead-36",
+    "oracle/compiled-module/erlang-process-info-observable-dead-37",
+    "oracle/compiled-module/erlang-process-info-observable-dead-38",
+    "oracle/compiled-module/erlang-process-info-observable-dead-39",
+    "oracle/compiled-module/erlang-process-info-observable-dead-40",
+    "oracle/compiled-module/erlang-process-info-observable-dead-41",
+    "oracle/compiled-module/erlang-process-info-observable-dead-42",
+    "oracle/compiled-module/erlang-process-info-observable-dead-43",
+    "oracle/compiled-module/erlang-process-info-observable-dictionary-absent",
+    "oracle/compiled-module/erlang-process-info-observable-dictionary-empty",
+    "oracle/compiled-module/erlang-process-info-observable-dictionary-exact",
+    "oracle/compiled-module/erlang-process-info-observable-dictionary-lookup",
+    "oracle/compiled-module/erlang-process-info-observable-dictionary-lookup-list",
+    "oracle/compiled-module/erlang-process-info-observable-dictionary-other",
+    "oracle/compiled-module/erlang-process-info-observable-dictionary-real",
+    "oracle/compiled-module/erlang-process-info-observable-dictionary-update",
+    "oracle/compiled-module/erlang-process-info-observable-duplicate-monitors",
+    "oracle/compiled-module/erlang-process-info-observable-foreign",
+    "oracle/compiled-module/erlang-process-info-observable-invalid-44",
+    "oracle/compiled-module/erlang-process-info-observable-invalid-45",
+    "oracle/compiled-module/erlang-process-info-observable-invalid-46",
+    "oracle/compiled-module/erlang-process-info-observable-invalid-47",
+    "oracle/compiled-module/erlang-process-info-observable-invalid-48",
+    "oracle/compiled-module/erlang-process-info-observable-lookup-other",
+    "oracle/compiled-module/erlang-process-info-observable-messages-duplicates",
+    "oracle/compiled-module/erlang-process-info-observable-messages-empty",
+    "oracle/compiled-module/erlang-process-info-observable-messages-nil",
+    "oracle/compiled-module/erlang-process-info-observable-messages-other",
+    "oracle/compiled-module/erlang-process-info-observable-messages-queue-len-first",
+    "oracle/compiled-module/erlang-process-info-observable-messages-real",
+    "oracle/compiled-module/erlang-process-info-observable-messages-selective",
+    "oracle/compiled-module/erlang-process-info-observable-monitor-death-admission",
+    "oracle/compiled-module/erlang-process-info-observable-monitors-empty",
+    "oracle/compiled-module/erlang-process-info-observable-monitors-other",
+    "oracle/compiled-module/erlang-process-info-observable-named-monitor",
+    "oracle/compiled-module/erlang-process-info-observable-self-monitor",
+    "oracle/compiled-module/erlang-process-info-observable-signal-exit-before-query",
+    "oracle/compiled-module/erlang-process-info-observable-signal-exit-before-status",
+    "oracle/compiled-module/erlang-process-info-observable-stack-default-depth",
+    "oracle/compiled-module/erlang-process-info-observable-stack-other",
+    "oracle/compiled-module/erlang-process-info-observable-stack-self",
+    "oracle/compiled-module/erlang-process-info-observable-status-self",
+    "oracle/compiled-module/erlang-process-info-observable-status-snapshot-waiting",
+    "oracle/compiled-module/erlang-process-info-observable-status-waiting",
+    "oracle/compiled-module/erlang-process-info-observable-suspended-snapshot",
+    "oracle/compiled-module/erlang-process-info-observable-trapped-exit-before-status",
+    "oracle/compiled-module/erlang-process-info-observable-trapped-exit-messages",
+    "oracle/compiled-module/erlang-process-info-ordered-duplicates",
+    "oracle/compiled-module/erlang-process-info-trap-self",
+    "oracle/compiled-module/erlang-process-info-trapped-linked-exit-admission",
+    "oracle/compiled-module/erlang-process-info-unnamed-list",
+    "oracle/compiled-module/erlang-process-info-unnamed-singleton",
+    "oracle/compiled-module/proc-lib-metadata-full-process-info-list-projection",
+    "oracle/compiled-module/proc-lib-metadata-specific-process-info-list-projection",
+    "oracle/compiled-module/proc-lib-stop-mailbox-order",
+    "oracle/compiled-module/process-info-async-dist-dead-target-and-full-item-validation",
+    "oracle/compiled-module/process-info-async-dist-default-false",
+    "oracle/compiled-module/process-info-async-dist-list-order-duplicates-and-default-query-exclusion",
+    "oracle/compiled-module/process-info-async-dist-other-process-transitions-and-child-noninheritance",
+    "oracle/compiled-module/process-info-async-dist-self-transitions-and-invalid-no-mutation",
+    "oracle/compiled-module/process-info-async-dist-unknown-local-valid-max-pid-and-remote-domain",
+    "oracle/compiled-module/process-info-default-subset-common-fields",
+    "oracle/compiled-module/process-info-default-subset-common-types",
+    "oracle/compiled-module/process-info-default-subset-dead-local",
+    "oracle/compiled-module/process-info-default-subset-invalid-targets",
+    "oracle/compiled-module/process-info-default-subset-query2-stable-projection",
+    "oracle/compiled-module/process-info-default-subset-registered-name",
+    "oracle/compiled-module/process-info-default-subset-remote-target",
+    "oracle/compiled-module/process-info-default-subset-stale-local",
+    "oracle/compiled-module/process-info-logical-bump-after-yield",
+    "oracle/compiled-module/process-info-logical-bump-error-domain",
+    "oracle/compiled-module/process-info-logical-charged-reductions-monotonic",
+    "oracle/compiled-module/process-info-logical-logical-list-order-and-duplicates",
+    "oracle/compiled-module/process-info-logical-small-bump",
+    "oracle/compiled-module/process-info-logical-spawn-callback-initial-mfa",
+    "oracle/compiled-module/process-info-logical-spawn-module-initial-mfa",
+    "oracle/compiled-module/process-info-logical-suspending-active-counts",
+    "oracle/compiled-module/process-info-logical-suspending-empty",
+    "oracle/compiled-module/receive483-binary-and-function-guards-whole-mailbox",
+    "oracle/compiler-diagnostic/nif-declaration-invalid-integer-entry",
+    "oracle/compiler-diagnostic/nif-declaration-undefined-local",
+    "process-info-owner-request-and-death-races",
+    "runtime/alias-priority-mailbox-removal-and-wakeup",
+    "runtime/allocator-query-owned-mailbox-transport",
+    "runtime/allocator434/actual-nif-span-histogram-and-realloc",
+    "runtime/beam/receive484/length-plus-whole-mailbox",
+    "runtime/configured-load-nif-common-capture",
+    "runtime/counters611/component-real-queue-process-info-public-projection",
+    "runtime/counters611/public-mailbox-snapshot-host-custody",
+    "runtime/counters611/public-process-info-dictionary-key-host-custody",
+    "runtime/counters611/public-process-info-full-host-custody",
+    "runtime/counters611/public-process-info-list-host-custody",
+    "runtime/counters611/public-process-info-messages-host-custody",
+    "runtime/default-nif-source-route-policy-filename-and-code-admission",
+    "runtime/direct-source-load-nif-exact-caller-capability",
+    "runtime/dist-spawn430-genuine-notalive-and-badopt-mailbox-protocol",
+    "runtime/initializer615/terminal-mailbox-before-stop-cancel",
+    "runtime/mailbox-actual-off-heap-value-and-host-escape",
+    "runtime/mailbox-actual-on-heap-value-and-host-escape",
+    "runtime/mailbox/callback399/cancellation-reset",
+    "runtime/mailbox/callback399/current-save-priority",
+    "runtime/mailbox/callback399/deferred-priority",
+    "runtime/mailbox/callback399/exception-nested-save",
+    "runtime/mailbox/callback399/marker-priority",
+    "runtime/mailbox/callback399/nested-current-consume",
+    "runtime/mailbox/callback399/priority-source-repeats",
+    "runtime/mailbox/deferred-backed-partial-complete-error-drain",
+    "runtime/mailbox/deferred-backed-release-complete-errors-drain",
+    "runtime/mailbox/deferred-prepare-release-complete-errors-drain",
+    "runtime/mailbox/receive-markers381/control-only-wait",
+    "runtime/mailbox/receive-markers381/deferred-physical-order",
+    "runtime/mailbox/receive-markers381/deferred-priority-refused",
+    "runtime/mailbox/receive-markers381/duplicate-binding-refused",
+    "runtime/mailbox/receive-markers381/invalid-and-foreign",
+    "runtime/mailbox/receive-markers381/pass-expiration",
+    "runtime/mailbox/receive-markers381/position-and-clear",
+    "runtime/mailbox/receive-markers381/priority-refusal-after-await",
+    "runtime/mailbox/receive-markers381/priority-refusal-after-execution-wait",
+    "runtime/mailbox/receive-markers381/priority-refusal-before-use",
+    "runtime/mailbox/receive-markers381/removal-and-expiration",
+    "runtime/mailbox593/drain-does-not-join-other-recipient",
+    "runtime/mailbox593/final-recipient-settles-actual-roots",
+    "runtime/mailbox593/recipient-ready-fallback-and-errors",
+    "runtime/mailbox593/specific-ready-root-fallback-retains-failure",
+    "runtime/mailbox601/cancel-after-native-reply-publication-and-target-exit",
+    "runtime/mailbox601/cancel-before-target-capture-releases-request",
+    "runtime/mailbox601/cancel-during-real-ets-target-retirement-gap",
+    "runtime/mailbox601/default-mixed-process-info-preserves-public-callback",
+    "runtime/mailbox601/default-process-info-private-reply-no-owned-heap",
+    "runtime/mailbox601/mixed-native-and-plain-snapshot-identity",
+    "runtime/mailbox601/mutual-process-info-control-signal-liveness",
+    "runtime/mailbox601/opaque-remove-releases-all-operations-before-callback",
+    "runtime/mailbox601/plain-public-callback-snapshot-identity",
+    "runtime/mailbox601/public-reregister-process-info-stays-opaque",
+    "runtime/mailbox601/public-snapshot-retains-origin-across-dequeue",
+    "runtime/mailbox601/remote-process-info-original-reply-order",
+    "runtime/mailbox601/source-remote-process-info-roots-native-messages",
+    "runtime/mailbox601/source-self-process-info-and-trusted-receive",
+    "runtime/mailbox601/target-done-before-requester-consumes-native-reply",
+    "runtime/mailbox601/target-exit-before-capture-replies-undefined",
+    "runtime/mailbox606/bulk-commit-observer-close-exact-removal-and-cleanup",
+    "runtime/mailbox606/deferred-release-self-exit-complete-and-discard-once",
+    "runtime/mailbox606/foreign-runtime-dispose-inside-actor-settles",
+    "runtime/mailbox606/late-deferred-send-after-owner-done-releases-outside-monitor",
+    "runtime/mailbox606/pending-admission-self-exit-normal-and-bounded",
+    "runtime/nif/compare-ordering",
+    "runtime/nif/compare-pending-live-writes",
+    "runtime/nif/compare-reference-ownership",
+    "runtime/nif/exact-identity",
+    "runtime/nif/linux-capsule-metadata",
+    "runtime/nif/map-size-owner-lifetime",
+    "runtime/nif/map-size-pure-environment",
+    "runtime/nif/map-size-shape-output",
+    "runtime/nif/reference-counter-boundaries",
+    "runtime/nif/reference-counter-concurrent-boundaries",
+    "runtime/nif/reference-environment-lifetime",
+    "runtime/nif/reference-foreign-threads",
+    "runtime/nif/reference-uniqueness",
+    "runtime/nif516/append-only-hidden-map-and-new-composite",
+    "runtime/nif516/environment-retains-real-slab-until-disposal",
+    "runtime/nif516/ordinary-profile-preserves-existing-static-path",
+    "runtime/nif516/pending-static-roots-independent-copy-magic-custody",
+    "runtime/nif516/static-list-tail-root-walk-scaling",
+    "runtime/nif516/unknown-static-graph-remains-conservative",
+    "runtime/nif526/windows-variadic-slots-never-null",
+    "runtime/nif686/genuine-source-independent-ordinary-env-counter-host-export",
+    "runtime/owned-guest506/process-info-dictionary-races-return-and-kill",
+    "runtime/payload641/rootless-publication-after-mailbox-close-settles",
+    "runtime/process-info-logical-mfa-defaults-cumulative-reductions",
+    "runtime/resource-bits577/actual-sub-bits-binref-readers-and-corruption",
+    "runtime/resource-bits577/slice-recipe-shared-binref-minor-major",
+    "runtime/resource-bits583/nested-portable-recipe-keeps-original-binref",
+    "runtime/statistics-walltime-gather-wait-services-owner-process-info",
+    "runtime/statistics-walltime-native-wait-services-owner-process-info",
+    "scheduler/initializer-mailbox-readmission-reentry",
+    "scheduler/physical-mailbox-retirement-finishes-with-bound-lane-offline607"
+  ],
+  "Passed": 289,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/mailbox601/opaque-remove-releases-all-operations-before-callback",
+      "Status": "Passed",
+      "Milliseconds": 346
+    },
+    {
+      "Name": "runtime/mailbox601/public-snapshot-retains-origin-across-dequeue",
+      "Status": "Passed",
+      "Milliseconds": 148
+    },
+    {
+      "Name": "runtime/mailbox601/plain-public-callback-snapshot-identity",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "runtime/mailbox601/mixed-native-and-plain-snapshot-identity",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "runtime/mailbox601/default-mixed-process-info-preserves-public-callback",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "runtime/mailbox601/cancel-after-native-reply-publication-and-target-exit",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "runtime/mailbox601/target-exit-before-capture-replies-undefined",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "runtime/mailbox601/target-done-before-requester-consumes-native-reply",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "scheduler/physical-mailbox-retirement-finishes-with-bound-lane-offline607",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "runtime/mailbox606/foreign-runtime-dispose-inside-actor-settles",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "runtime/mailbox606/bulk-commit-observer-close-exact-removal-and-cleanup",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "runtime/mailbox606/pending-admission-self-exit-normal-and-bounded",
+      "Status": "Passed",
+      "Milliseconds": 249
+    },
+    {
+      "Name": "runtime/mailbox606/deferred-release-self-exit-complete-and-discard-once",
+      "Status": "Passed",
+      "Milliseconds": 170
+    },
+    {
+      "Name": "runtime/mailbox606/late-deferred-send-after-owner-done-releases-outside-monitor",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "runtime/mailbox601/cancel-during-real-ets-target-retirement-gap",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "runtime/mailbox601/source-remote-process-info-roots-native-messages",
+      "Status": "Passed",
+      "Milliseconds": 1733
+    },
+    {
+      "Name": "runtime/mailbox601/source-self-process-info-and-trusted-receive",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "runtime/mailbox601/public-reregister-process-info-stays-opaque",
+      "Status": "Passed",
+      "Milliseconds": 148
+    },
+    {
+      "Name": "runtime/mailbox601/default-process-info-private-reply-no-owned-heap",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "runtime/mailbox601/mutual-process-info-control-signal-liveness",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "runtime/mailbox601/remote-process-info-original-reply-order",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "runtime/mailbox601/cancel-before-target-capture-releases-request",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "runtime/mailbox593/recipient-ready-fallback-and-errors",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "runtime/mailbox593/drain-does-not-join-other-recipient",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "runtime/mailbox593/final-recipient-settles-actual-roots",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "runtime/mailbox593/specific-ready-root-fallback-retains-failure",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "runtime/resource-bits583/nested-portable-recipe-keeps-original-binref",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "runtime/resource-bits577/actual-sub-bits-binref-readers-and-corruption",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "runtime/resource-bits577/slice-recipe-shared-binref-minor-major",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "runtime/beam/receive484/length-plus-whole-mailbox",
+      "Status": "Passed",
+      "Milliseconds": 5552
+    },
+    {
+      "Name": "oracle/compiled-module/receive483-binary-and-function-guards-whole-mailbox",
+      "Status": "Passed",
+      "Milliseconds": 282
+    },
+    {
+      "Name": "HOST/beam410/original-prim-file-exact33-nif-declarations",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "HOST/beam410/raw-nif-marker-eligibility-and-entry",
+      "Status": "Passed",
+      "Milliseconds": 230
+    },
+    {
+      "Name": "host/mailbox427-published-halt-before-completed-control-return",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "runtime/allocator434/actual-nif-span-histogram-and-realloc",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "runtime/dist-spawn430-genuine-notalive-and-badopt-mailbox-protocol",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "runtime/mailbox/callback399/current-save-priority",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "runtime/mailbox/callback399/priority-source-repeats",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "runtime/mailbox/callback399/exception-nested-save",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "runtime/mailbox/callback399/cancellation-reset",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "runtime/mailbox/callback399/marker-priority",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "runtime/mailbox/callback399/deferred-priority",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "runtime/mailbox/callback399/nested-current-consume",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/nif-declaration-control-metadata-and-ownership",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "runtime/direct-source-load-nif-exact-caller-capability",
+      "Status": "Passed",
+      "Milliseconds": 962
+    },
+    {
+      "Name": "process-info-owner-request-and-death-races",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "runtime/alias-priority-mailbox-removal-and-wakeup",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "mailbox/later-match-preserves-order",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "mailbox/zero-timeout-retains",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "mailbox/timeout",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "mailbox/concurrent-arrival",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "mailbox/cancel",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "mailbox/sender-order-stress",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "mfa/erlang:garbage_collect/0",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "mfa/erlang:garbage_collect/1",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "mfa/erlang:garbage_collect/2",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "mfa/erlang:garbage_collect_message_area/0",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "mfa/erlang:load_nif/2",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-error-metadata-export-nif_error-1",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-error-metadata-export-nif_error-2",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-links-self",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-empty-options",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-trap-self",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-group-leader",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-unnamed-singleton",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-unnamed-list",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-name-change",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-ordered-duplicates",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-linked-child",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-changed-child-group",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-dead-target",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-invalid-pid",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-invalid-key",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-invalid-list-key",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-invalid-option-value",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-improper-options",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-invalid-key-before-dead",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-trapped-linked-exit-admission",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-module-information-nifs",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-gc-mailbox-preserved",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dictionary-empty",
+      "Status": "Passed",
+      "Milliseconds": 112
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dictionary-real",
+      "Status": "Passed",
+      "Milliseconds": 197
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dictionary-lookup",
+      "Status": "Passed",
+      "Milliseconds": 124
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dictionary-absent",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dictionary-exact",
+      "Status": "Passed",
+      "Milliseconds": 157
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dictionary-lookup-list",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dictionary-update",
+      "Status": "Passed",
+      "Milliseconds": 113
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-messages-empty",
+      "Status": "Passed",
+      "Milliseconds": 134
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-messages-real",
+      "Status": "Passed",
+      "Milliseconds": 140
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-messages-selective",
+      "Status": "Passed",
+      "Milliseconds": 280
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-messages-duplicates",
+      "Status": "Passed",
+      "Milliseconds": 160
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-messages-nil",
+      "Status": "Passed",
+      "Milliseconds": 154
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-status-self",
+      "Status": "Passed",
+      "Milliseconds": 144
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-current-self",
+      "Status": "Passed",
+      "Milliseconds": 153
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-stack-self",
+      "Status": "Passed",
+      "Milliseconds": 148
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-stack-default-depth",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-monitors-empty",
+      "Status": "Passed",
+      "Milliseconds": 222
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-self-monitor",
+      "Status": "Passed",
+      "Milliseconds": 201
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-clock-monitor",
+      "Status": "Passed",
+      "Milliseconds": 149
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dictionary-other",
+      "Status": "Passed",
+      "Milliseconds": 163
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-lookup-other",
+      "Status": "Passed",
+      "Milliseconds": 239
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-messages-other",
+      "Status": "Passed",
+      "Milliseconds": 181
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-messages-queue-len-first",
+      "Status": "Passed",
+      "Milliseconds": 180
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-status-waiting",
+      "Status": "Passed",
+      "Milliseconds": 157
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-status-snapshot-waiting",
+      "Status": "Passed",
+      "Milliseconds": 205
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-current-other",
+      "Status": "Passed",
+      "Milliseconds": 168
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-stack-other",
+      "Status": "Passed",
+      "Milliseconds": 221
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-suspended-snapshot",
+      "Status": "Passed",
+      "Milliseconds": 261
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-monitors-other",
+      "Status": "Passed",
+      "Milliseconds": 196
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-duplicate-monitors",
+      "Status": "Passed",
+      "Milliseconds": 190
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-named-monitor",
+      "Status": "Passed",
+      "Milliseconds": 267
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-monitor-death-admission",
+      "Status": "Passed",
+      "Milliseconds": 173
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-signal-exit-before-query",
+      "Status": "Passed",
+      "Milliseconds": 186
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-trapped-exit-messages",
+      "Status": "Passed",
+      "Milliseconds": 178
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dead-34",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dead-35",
+      "Status": "Passed",
+      "Milliseconds": 152
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dead-36",
+      "Status": "Passed",
+      "Milliseconds": 162
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dead-37",
+      "Status": "Passed",
+      "Milliseconds": 167
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dead-38",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dead-39",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dead-40",
+      "Status": "Passed",
+      "Milliseconds": 138
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dead-41",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dead-42",
+      "Status": "Passed",
+      "Milliseconds": 190
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-dead-43",
+      "Status": "Passed",
+      "Milliseconds": 158
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-invalid-44",
+      "Status": "Passed",
+      "Milliseconds": 135
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-invalid-45",
+      "Status": "Passed",
+      "Milliseconds": 143
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-invalid-46",
+      "Status": "Passed",
+      "Milliseconds": 148
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-invalid-47",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-invalid-48",
+      "Status": "Passed",
+      "Milliseconds": 126
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-foreign",
+      "Status": "Passed",
+      "Milliseconds": 222
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-signal-exit-before-status",
+      "Status": "Passed",
+      "Milliseconds": 183
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-observable-trapped-exit-before-status",
+      "Status": "Passed",
+      "Milliseconds": 187
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-monitor-context-parent-observer-install-remove",
+      "Status": "Passed",
+      "Milliseconds": 169
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-monitor-context-self-monitor-retains-real-observer",
+      "Status": "Passed",
+      "Milliseconds": 184
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-monitor-context-duplicate-observers-remove-individually",
+      "Status": "Passed",
+      "Milliseconds": 140
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-info-monitor-context-reciprocal-origin-target-shapes",
+      "Status": "Passed",
+      "Milliseconds": 133
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-process-display-owner-unrelated-mailbox",
+      "Status": "Passed",
+      "Milliseconds": 111
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-logical-small-bump",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-logical-bump-after-yield",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-logical-bump-error-domain",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-logical-charged-reductions-monotonic",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-logical-spawn-module-initial-mfa",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-logical-spawn-callback-initial-mfa",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-logical-logical-list-order-and-duplicates",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-logical-suspending-empty",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-logical-suspending-active-counts",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-nif-declaration-absent-fallback",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-nif-declaration-empty-fallback",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-nif-declaration-private-fallback",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-nif-declaration-tuple-form-fallback",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-nif-declaration-duplicate-function-fallback",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-nif-declaration-repeated-attribute-fallback",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-nif-declaration-empty-then-nonempty-fallback",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-nif-declaration-nonempty-then-empty-fallback",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-default-subset-common-fields",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-default-subset-common-types",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-default-subset-registered-name",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-default-subset-query2-stable-projection",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-default-subset-invalid-targets",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-default-subset-dead-local",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-default-subset-stale-local",
+      "Status": "Passed",
+      "Milliseconds": 133
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-default-subset-remote-target",
+      "Status": "Passed",
+      "Milliseconds": 141
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-indirect-apply-invalid-path",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-indirect-apply-missing-path",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-indirect-apply-opaque-map-and-fun-arguments",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-indirect-apply-improper-path-before-validation",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-indirect-apply-argument-order",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-indirect-apply-argument-failure-before-bif",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-indirect-fun-reference-invalid-path",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-async-dist-default-false",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-async-dist-self-transitions-and-invalid-no-mutation",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-async-dist-list-order-duplicates-and-default-query-exclusion",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-async-dist-other-process-transitions-and-child-noninheritance",
+      "Status": "Passed",
+      "Milliseconds": 133
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-async-dist-dead-target-and-full-item-validation",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "oracle/compiled-module/process-info-async-dist-unknown-local-valid-max-pid-and-remote-domain",
+      "Status": "Passed",
+      "Milliseconds": 122
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-full-process-info-list-projection",
+      "Status": "Passed",
+      "Milliseconds": 179
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-metadata-specific-process-info-list-projection",
+      "Status": "Passed",
+      "Milliseconds": 143
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-stop-mailbox-order",
+      "Status": "Passed",
+      "Milliseconds": 164
+    },
+    {
+      "Name": "oracle/compiler-diagnostic/nif-declaration-undefined-local",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "oracle/compiler-diagnostic/nif-declaration-invalid-integer-entry",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "BEAM receive actual mailbox, native value and controlled lifecycle",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "Mailbox callbacks outside lock with precedence, identity and lifecycle revalidation",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "runtime/process-info-logical-mfa-defaults-cumulative-reductions",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "runtime/allocator-query-owned-mailbox-transport",
+      "Status": "Passed",
+      "Milliseconds": 286
+    },
+    {
+      "Name": "scheduler/initializer-mailbox-readmission-reentry",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "oracle/compiled-module/default_load_nif_accepted_domain",
+      "Status": "Passed",
+      "Milliseconds": 150
+    },
+    {
+      "Name": "oracle/compiled-module/default_load_nif_invalid_filename",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "runtime/configured-load-nif-common-capture",
+      "Status": "Passed",
+      "Milliseconds": 307
+    },
+    {
+      "Name": "runtime/default-nif-source-route-policy-filename-and-code-admission",
+      "Status": "Passed",
+      "Milliseconds": 754
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-ordinary-host-missing-string",
+      "Status": "Passed",
+      "Milliseconds": 166
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-ordinary-host-missing-binary",
+      "Status": "Passed",
+      "Milliseconds": 162
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-ordinary-host-badarg",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "runtime/nif/compare-ordering",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "runtime/nif/exact-identity",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "runtime/nif/compare-pending-live-writes",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "runtime/nif/reference-uniqueness",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "runtime/nif/compare-reference-ownership",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "runtime/nif/map-size-shape-output",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "runtime/nif/map-size-pure-environment",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "runtime/nif/map-size-owner-lifetime",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "runtime/nif/reference-environment-lifetime",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "runtime/nif/reference-foreign-threads",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "runtime/nif/reference-counter-boundaries",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "runtime/nif/reference-counter-concurrent-boundaries",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "runtime/nif/linux-capsule-metadata",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "runtime/mailbox/receive-markers381/position-and-clear",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "runtime/mailbox/receive-markers381/removal-and-expiration",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "runtime/mailbox/receive-markers381/invalid-and-foreign",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "runtime/mailbox/receive-markers381/pass-expiration",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "runtime/mailbox/receive-markers381/duplicate-binding-refused",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "runtime/mailbox/receive-markers381/control-only-wait",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "runtime/mailbox/receive-markers381/priority-refusal-before-use",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "runtime/mailbox/receive-markers381/priority-refusal-after-await",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "runtime/mailbox/receive-markers381/deferred-physical-order",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "runtime/mailbox/receive-markers381/deferred-priority-refused",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "runtime/mailbox/receive-markers381/priority-refusal-after-execution-wait",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "host/nif-map-creation501-actual-slot-and-environment-ownership",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "host/nif-map-creation501-invalid-and-retired-environments",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "host/nif-map-creation501-process-and-independent-thread-ownership",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "host/nif-map-value503-exact-keys-and-unchanged-output",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "host/nif-map-value503-map-owner-lifetime-and-hints",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "host/nif-map-value503-fresh-pending-binary-key-graphs",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "host/nif-map-value503-invalid-owner-and-thread-controls",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "host/nif-map-review504/local-fun-unique-and-comparison-preconditions",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "host/nif-map-review504/static-indexed-lookup-allocation-scaling",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "host/nif-map-review504/static-indexed-misses-and-output-guards",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "host/nif-map-review504/collision-cmp-actual-first-role",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "host/nif-map-materialized505/physical-flat-layout-and-equality",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "host/nif-map-materialized505/buffer-release-and-saved-index",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "host/nif-map-materialized505/deep-map-equality",
+      "Status": "Passed",
+      "Milliseconds": 135
+    },
+    {
+      "Name": "host/nif-map-materialized505/cross-runtime-and-closed-owner",
+      "Status": "Passed",
+      "Milliseconds": 167
+    },
+    {
+      "Name": "host/nif-map-materialized505/duplicate-reference-reentry",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "host/nif-map-materialized505/duplicate-reference-factory-and-peer-equality",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "runtime/nif526/windows-variadic-slots-never-null",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "native-resource535/managed-nif-provider-opaque",
+      "Status": "Passed",
+      "Milliseconds": 119
+    },
+    {
+      "Name": "runtime/nif516/static-list-tail-root-walk-scaling",
+      "Status": "Passed",
+      "Milliseconds": 127
+    },
+    {
+      "Name": "runtime/nif516/append-only-hidden-map-and-new-composite",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "runtime/nif516/unknown-static-graph-remains-conservative",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "runtime/nif516/pending-static-roots-independent-copy-magic-custody",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "runtime/nif516/environment-retains-real-slab-until-disposal",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "runtime/nif516/ordinary-profile-preserves-existing-static-path",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "runtime/owned-guest506/process-info-dictionary-races-return-and-kill",
+      "Status": "Passed",
+      "Milliseconds": 160
+    },
+    {
+      "Name": "host/nif-map-family504/mutation-output",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "host/nif-map-family504/arrays-aliases",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "host/nif-map-family504/pending-values-replacement",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "host/nif-map-family504/copy-boundaries-owners",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "host/nif-map-family504/invalid-owners-threads",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "host/nif-map-iterator504-all-slots-shapes-and-boundaries",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "host/nif-map-iterator504-hints-owner-and-clear-lifetime",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "host/nif-map-iterator504-borrowed-pending-value-graphs",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "host/nif-map-iterator504-invalid-owner-and-thread-controls",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "runtime/initializer615/terminal-mailbox-before-stop-cancel",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "runtime/counters611/public-process-info-dictionary-key-host-custody",
+      "Status": "Passed",
+      "Milliseconds": 140
+    },
+    {
+      "Name": "runtime/counters611/component-real-queue-process-info-public-projection",
+      "Status": "Passed",
+      "Milliseconds": 176
+    },
+    {
+      "Name": "runtime/counters611/public-mailbox-snapshot-host-custody",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "runtime/counters611/public-process-info-messages-host-custody",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "runtime/counters611/public-process-info-full-host-custody",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "runtime/counters611/public-process-info-list-host-custody",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "runtime/nif686/genuine-source-independent-ordinary-env-counter-host-export",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "runtime/payload641/rootless-publication-after-mailbox-close-settles",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "runtime/mailbox-actual-on-heap-value-and-host-escape",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "runtime/mailbox-actual-off-heap-value-and-host-escape",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "mailbox/deferred-on-heap-actual-value",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "mailbox/deferred-off-heap-actual-value",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "mailbox/deferred-release-mode-revalidation",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "mailbox/raw-owner-on-heap-actual-value",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "mailbox/raw-owner-off-heap-actual-value",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "mailbox/raw-priority-actual-value",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "mailbox/local-exit-on-heap-actual-backing",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "mailbox/local-exit-off-heap-actual-backing",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "mailbox/local-down-on-heap-actual-backing",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "mailbox/local-down-off-heap-actual-backing",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "mailbox/language-exit-pending-on-heap-backing",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "mailbox/language-exit-pending-off-heap-backing",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "mailbox/monitor-down-pending-on-heap-backing",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "mailbox/monitor-down-pending-off-heap-backing",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "mailbox/policy-on-to-off-existing-physical-message",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "mailbox/policy-off-to-on-gc-adoption",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "mailbox/policy-requested-reversal-keeps-effective-off-until-real-move-and-post-gc-import",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "mailbox/policy-real-marker-fences-later-admission-until-batched-movement",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "runtime/mailbox/deferred-prepare-release-complete-errors-drain",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "runtime/mailbox/deferred-backed-release-complete-errors-drain",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "runtime/mailbox/deferred-backed-partial-complete-error-drain",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "mailbox/actual-timer-on-heap-backing",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "mailbox/actual-timer-off-heap-backing",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "mailbox/actual-start-timer-wrapped-backing",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "runtime/statistics-walltime-native-wait-services-owner-process-info",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "runtime/statistics-walltime-gather-wait-services-owner-process-info",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "mailbox/plain-portable-preparation-keeps-real-copy-and-occurrence-ownership",
+      "Status": "Passed",
+      "Milliseconds": 63
+    }
+  ]
+}

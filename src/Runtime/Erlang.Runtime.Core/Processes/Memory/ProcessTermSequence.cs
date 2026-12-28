@@ -19,7 +19,8 @@ internal sealed class ProcessTermSequence(
     bool immutableNoBinaryClosure192 = false,
     bool emptyLiteralCapture200 = false,
     bool immutableLiteralEdges397 = false,
-    bool immutableNativePublishedClosure441 = false
+    bool immutableNativePublishedClosure441 = false,
+    bool dictionaryPair = false
 ) : IOwnedFloatStorage, IOwnedIntegerStorage, IOwnedReferenceStorage, IOwnedResourceBitsStorage, IOwnedHeapBitStringStorage, IOwnedFunctionStorage, IOwnedExternalIdentifierStorage, IOwnedNativeRecordStorage
 {
     // Immutable construction certificate for Cons-only/immediate-leaf chains.
@@ -33,6 +34,18 @@ internal sealed class ProcessTermSequence(
     // Fresh physical Cons/Tuple graph, with only immediate leaves and already
     // certified live blocks from THIS heap. Collectors still visit every edge.
     internal bool HasImmutablePlainClosure550 { get; } = immutablePlainClosure550;
+
+    // Only fresh tuple and cons constructors can establish an immutable
+    // tree containing neither atoms nor distributed identifiers.
+    internal bool HasNoIncomingNames { get; init; }
+
+    // Only for immutable cons/tuple trees with a real inline bitstring,
+    // local integers and nil. A missing exclusion proof is not a witness.
+    internal bool ContainsInlineBits { get; init; }
+
+    // Stable identity of the last cons with a proved inline head in a
+    // non-empty prefix. No guest pointer, copied tail or retained payload.
+    internal long InlinePrefixEnd { get; init; }
 
     // Immutable same-heap numeric/inline-heap-binary closure. This metadata-only
     // proof does not skip binary handle discovery or physical collector edges.
@@ -55,6 +68,7 @@ internal sealed class ProcessTermSequence(
     // Set only by the typed token allocator. An uncertified ordinary tuple
     // is not a mutable state capability merely because its shape matches.
     internal bool IsMutableSequenceToken814 { get; } = mutableSequenceToken814;
+    internal bool IsPrivateDictionaryPair { get; } = dictionaryPair;
 
     // Constructor proof for EMPTY native-header/binary descendant discovery
     // only. Literal custody, validation and real collectors still walk edges.
@@ -65,10 +79,29 @@ internal sealed class ProcessTermSequence(
     internal bool HasImmutableReadonlyCaptureClosure138 { get; } = immutableReadonlyCaptureClosure138;
 
     public object Owner => owner;
+    internal bool SourceLocationMetadata => Slab.SourceLocations;
     public long Identity { get; } = identity;
     public int Count { get; } = length;
-    internal ProcessTermSlab Slab { get; } = slab;
-    internal int Offset { get; } = offset;
+    internal ProcessTermSlab Slab { get; private set; } = slab;
+    internal int Offset { get; private set; } = offset;
+    internal bool AddressPublished { get; private set; }
+
+    internal void PinAddress() => AddressPublished = true;
+
+    // Only the heap may redirect a sequence while holding Gate. Every term
+    // and every parent cell keeps the very same sequence and block identity.
+    internal void Relocate(ProcessTermSlab destination, int start)
+    {
+        Slab.Cells.MoveTo(
+            destination.Cells,
+            AllocationOffset526,
+            start,
+            AllocationWords526
+        );
+        Slab = destination;
+        Offset = start + HeaderWords526 + RawPayloadWords556;
+    }
+
     internal int HeaderWords526 { get; } = headerWords526;
     internal int RawPayloadWords556 { get; } = rawPayloadWords556;
     internal int AllocationOffset526 => Offset - HeaderWords526 - RawPayloadWords556;

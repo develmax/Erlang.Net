@@ -188,7 +188,10 @@ internal sealed class PortOpenOptions
         }
         if (specification is not TupleTerm { Items.Count: 2 } name)
             throw new ErlangException(ErlangErrorReasons.BadArgument);
-        options.Name = Text(name.Items[1]);
+        // erl_bif_port.c accepts deep Unicode command lists for {spawn,Command}.
+        options.Name = name.Items[0] is Atom { Name: PortNames.Spawn } && name.Items[1] is Cons
+            ? Encoding.UTF8.GetString(DriverOpenCommand.Read(name.Items[1], cancellation))
+            : Text(name.Items[1]);
         if (name.Items[0] is Atom { Name: PortNames.SpawnExecutable })
         {
             options.SearchExecutableInPath = false;

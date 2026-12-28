@@ -45,10 +45,37 @@ internal sealed partial class RuntimeActorDispatcher
             driverAuxiliaryYield422[lane.Identity - ProcessSchedulerNames.First] = auxiliary;
     }
 
-    internal Task DispatchDriverPort422(ProcessRuntime runtime, DriverDispatcherLease owner, Func<Task> callback)
+    // The round-robin fallback can enqueue while every worker is occupied.
+    // Under the dispatcher lock, move only unselected driver jobs. An ETS,
+    // allocator, microstate or native-resource callback must keep its lane.
+    private static bool TryMoveQueuedDriverTurn422(RuntimeSchedulerLane source, RuntimeSchedulerLane destination)
+    {
+        if (!source.HasRunningWork420 || destination.Auxiliary420.Count != 0)
+            return false;
+        for (var node = source.Auxiliary420.First; node is not null; node = node.Next)
+        {
+            if (!node.Value.IsDriverTurn422)
+                continue;
+            source.Auxiliary420.Remove(node);
+            destination.Auxiliary420.AddLast(node);
+
+            return true;
+        }
+
+        return false;
+    }
+
+    internal Task DispatchDriverPort422(
+        ProcessRuntime runtime,
+        DriverDispatcherLease owner,
+        Func<Task> callback,
+        bool portTask = false
+    )
     {
         var job = new DriverPortDispatchJob(runtime, callback);
-        var work = new RuntimeSchedulerAuxiliary(job.Execute);
+        // Control requests use the same physical dispatch permit, but only
+        // serialized work on a registered port contributes a run queue entry.
+        var work = new RuntimeSchedulerAuxiliary(job.Execute) { IsDriverTurn422 = true, IsPortTask = portTask };
         lock (gate)
         {
             try

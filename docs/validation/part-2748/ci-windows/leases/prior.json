@@ -1,0 +1,93 @@
+{
+  "assemblies": {
+    "Erlang.Beam.Format.dll": "3bdf54a3c3bf0153222527371aeeefc53c7879abf7d881d77ba381428ad0524e",
+    "Erlang.Otp.Kernel.dll": "c3be2a2adc0f8f03afc543dbf0e83e1d821bf512dc24bcde1ae5a26822effe18",
+    "Erlang.Otp.Stdlib.dll": "5a4324b73da71f7e11706643f698dd0b81ed29e56085c77d486fc9cb3ac7bcc2",
+    "Erlang.Runtime.dll": "5d5fa831a09fe2825c498f5dba57686b929ff5f1d63722ff596620fd482d9da7",
+    "Erlang.Serialization.dll": "37b1066c382bcd086e1c1310238ef8915b2e286987f460d49f0fc7aee3de5545",
+    "Erlang.Terms.dll": "c91aab63069ece69e1cc038ad3babb06bcd79fd8fc5aa302c5efc108c4e8ea78"
+  },
+  "driver": "a49f2579c694e18caa4e378052ad45aeecad2a38518753ad056927787c4f41a0",
+  "observations": [
+    {
+      "n": 8,
+      "external": false,
+      "rounds": 32,
+      "visits": 32,
+      "operations": 32,
+      "handles": 1,
+      "bytes": 18168,
+      "microseconds": 994
+    },
+    {
+      "n": 8,
+      "external": true,
+      "rounds": 32,
+      "visits": 416,
+      "operations": 32,
+      "handles": 3,
+      "bytes": 104960,
+      "microseconds": 1328
+    },
+    {
+      "n": 64,
+      "external": false,
+      "rounds": 32,
+      "visits": 32,
+      "operations": 32,
+      "handles": 1,
+      "bytes": 15600,
+      "microseconds": 54
+    },
+    {
+      "n": 64,
+      "external": true,
+      "rounds": 32,
+      "visits": 2208,
+      "operations": 32,
+      "handles": 3,
+      "bytes": 392192,
+      "microseconds": 2794
+    },
+    {
+      "n": 256,
+      "external": false,
+      "rounds": 32,
+      "visits": 32,
+      "operations": 32,
+      "handles": 1,
+      "bytes": 15600,
+      "microseconds": 77
+    },
+    {
+      "n": 256,
+      "external": true,
+      "rounds": 32,
+      "visits": 8352,
+      "operations": 32,
+      "handles": 3,
+      "bytes": 1598976,
+      "microseconds": 38824
+    },
+    {
+      "n": 1024,
+      "external": false,
+      "rounds": 32,
+      "visits": 32,
+      "operations": 32,
+      "handles": 1,
+      "bytes": 15600,
+      "microseconds": 47
+    },
+    {
+      "n": 1024,
+      "external": true,
+      "rounds": 32,
+      "visits": 32928,
+      "operations": 32,
+      "handles": 3,
+      "bytes": 6829568,
+      "microseconds": 17603
+    }
+  ]
+}

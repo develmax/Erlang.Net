@@ -11,6 +11,7 @@ internal sealed partial class RuntimeEtsStoredPayload : IDisposable
     private RuntimeEtsStoredPayload(RuntimeEtsStoredNode[] nodes)
     {
         this.nodes = nodes;
+        nodeCount = nodes.Length;
         long bytes = checked((long)nodes.Length * Unsafe.SizeOf<RuntimeEtsStoredNode>());
         foreach (var node in nodes)
             bytes = checked(bytes + (node.Bytes?.LongLength ?? 0)
@@ -136,8 +137,8 @@ internal sealed partial class RuntimeEtsStoredPayload : IDisposable
     internal Term MaterializeSelected594(CancellationToken cancellation, AtomicsHostCopyTransaction transaction)
     {
         RuntimeEtsCompressed? compressed = Volatile.Read(ref compressed438);
-        RuntimeEtsStoredNode[] owned = compressed is null
-            ? Volatile.Read(ref nodes) ?? throw new ObjectDisposedException(nameof(RuntimeEtsStoredPayload))
+        ReadOnlySpan<RuntimeEtsStoredNode> owned = compressed is null
+            ? OwnedNodes()
             : EtsCompressedReader.Decode(compressed, cancellation);
 
         return MaterializeNodesSelected594(
@@ -157,7 +158,7 @@ internal sealed partial class RuntimeEtsStoredPayload : IDisposable
         ));
 
     internal static Term MaterializeNodesSelected594(
-        RuntimeEtsStoredNode[] owned,
+        ReadOnlySpan<RuntimeEtsStoredNode> owned,
         int root,
         CancellationToken cancellation,
         AtomicsHostCopyTransaction transaction
@@ -220,8 +221,9 @@ internal sealed partial class RuntimeEtsStoredPayload : IDisposable
         }
         RuntimeEtsStoredNode[]? retired = Interlocked.Exchange(ref nodes, null);
         if (retired is null) return;
-        var failures = new List<Exception>(retired.Length);
-        foreach (RuntimeEtsStoredNode node in retired)
+        var failures = new List<Exception>(nodeCount);
+        var owned = retired.AsSpan(nodeOffset, nodeCount);
+        foreach (RuntimeEtsStoredNode node in owned)
         {
             try
             {
@@ -240,6 +242,8 @@ internal sealed partial class RuntimeEtsStoredPayload : IDisposable
                 failures.Add(error);
             }
         }
+        if (nodeCount != retired.Length)
+            owned.Clear();
         if (failures.Count != 0) throw new AggregateException(failures);
     }
 }

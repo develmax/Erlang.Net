@@ -1,0 +1,72 @@
+{
+  "sdk": "10.0.400",
+  "otp": "29.2.1",
+  "processors": 2,
+  "cases": {
+    "literal": {
+      "runtime": "3c25b1fc58b26b257d747fa16eab025949dc4945e08d9b29c957fa51e83432e3",
+      "routes": {
+        "Managed": {
+          "hash": "e299cbc05d7e357d12b6ff92af129e8d4d33955e4644cf916ce607ae835d6294",
+          "calls": 680,
+          "shortLength": 7,
+          "longLength": 94
+        },
+        "Beam": {
+          "hash": "bb50c0a003953090f5b990eb731f8b06a41f5d3aab5b878e78bb36b06a71bd12",
+          "calls": 680,
+          "shortLength": 7,
+          "longLength": 94
+        }
+      }
+    },
+    "leaf": {
+      "runtime": "2e187eb4e031ccc228c26cba677b24410934e4e9cd91a628e11f3d40e9f32092",
+      "routes": {
+        "Managed": {
+          "hash": "b26b6df8a714fac99587b7443358604a4991fd4d9a08f9c74f8dc0766c1af2a0",
+          "calls": 680,
+          "shortLength": 7,
+          "longLength": 94
+        },
+        "Beam": {
+          "hash": "cf36462ac7201197fbabd5dc67629a61be338fe7b958c2f203b9596efc76b991",
+          "calls": 680,
+          "shortLength": 7,
+          "longLength": 94
+        }
+      }
+    }
+  },
+  "traceCount": 4,
+  "sampleCount": 161749,
+  "allocationTicks": 58173,
+  "files": {
+    "compare.py": "93bac390ba7c8cdbb4d62200bd8070f26c1d08b5c3992d11e02b0768585c11d5",
+    "cost.py": "0fc34e0c65a147b192527af268b1203649566ecb6041e7257c296ec852d01756",
+    "describe.py": "c9a9e6671452394b2b666c9d7d37306e87ac3cea4db960e3fe1bc814ba097271",
+    "FINDINGS.md": "f08361fce777fdfd3ef82524a6f82eade5ab9dd6ea05bd761a0626766bbc1627",
+    "groups.py": "2de58ae8b6105ed9c7ce327c3f5ce908a25a47368555ffd9b69da1e07b90f90f",
+    "leaf-Beam.json": "cf36462ac7201197fbabd5dc67629a61be338fe7b958c2f203b9596efc76b991",
+    "leaf-inputs.json": "cd4d25787d3db57bf7330db130828d238a34ebe9e33b87fba6ec5aaa8831195a",
+    "leaf-Managed.json": "b26b6df8a714fac99587b7443358604a4991fd4d9a08f9c74f8dc0766c1af2a0",
+    "leaf-summary.json": "65b0b0dc3a2c7be3855321e7b8e10f4c7ffad85e4fbbc47be435d0bf0cbaecce",
+    "literal-Beam.json": "bb50c0a003953090f5b990eb731f8b06a41f5d3aab5b878e78bb36b06a71bd12",
+    "literal-inputs.json": "bae04737805330ed72311706a2bc6e2dbf6128d50d071b2830be02fe42779baf",
+    "literal-Managed.json": "e299cbc05d7e357d12b6ff92af129e8d4d33955e4644cf916ce607ae835d6294",
+    "literal-summary.json": "1c91f3a260c55139069e982d66c1bbf67ac1b066f7e41efc0dfe88adeb0a1bdb",
+    "PathCost.cs": "1b5fc809a64d0cf4bd0a95de95b0b46c2593cba53dfcec9f413f3e89af0f006f",
+    "PathCost.csproj": "b1e51878b060ba00e44212dade1363d6b6417dedc7fb4bb817aa6d6ae1aeaef4",
+    "read.py": "66fa87c171debe17465b24fc8cd73532a6341d996cc9d649d3a8e77234c617ac",
+    "README.md": "236f1935508f7da3e9427f4a12b2467468f257920cb78106397fc59d4b0f2fd0",
+    "ReadStacks.cs": "60c48d103e6cc0d42a3b8e3d7190b500a65628549de394fde010667b0f6cee24",
+    "ReadStacks.csproj": "ea0e69f9f3932728d2021fc3e568f14da77081f0be4902b75f0e722023db8834",
+    "trace-inputs.json": "e7cf87423a7efd4871ce9b4f3626d105ed273c46049cadc25bf8b0fc37702c71",
+    "trace-summary.json": "10ba0d0fcdb768293511f830f1f8ad31b3eaddc302c310328d0fcce9238f0275"
+  },
+  "scope": [
+    "diagnostic only",
+    "no OTP callback result inferred",
+    "no code changes in either runtime"
+  ]
+}

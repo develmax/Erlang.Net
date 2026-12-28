@@ -231,17 +231,24 @@ internal static class MessageQueuePolicyChecks
                 }
                 catch (ErlangException error)
                 {
-                    refused = error.Reason.Equals(Term.A(ErlangErrorReasons.BadArgument));
+                    refused = error.ExceptionClass == ErlangExceptionClasses.Error
+                        && error.Reason.Equals(Term.A(ErlangErrorReasons.BadArgument));
                     var frame = (TupleTerm)Cons.Items(error.StackTraceTerm).First();
                     Require(frame.Items[2].Equals(Term.List(callback, options)));
                     Require(frame.Items[0].Equals(Term.A(ErlangModuleNames.Module)) && frame.Items[1].Equals(Term.A(MessageQueuePolicyNames.Spawn)));
-                    Require(frame.Items[3].Equals(Term.List(Term.Tuple(
+                    // OTP 29.2.1 raises through the two-argument erlang.erl wrapper.
+                    Term info = Term.Tuple(
                         Term.A(MessageQueuePolicyNames.ErrorInfo),
                         new MapTerm([
-                        new KeyValuePair<Term, Term>(Term.A(ProcessSpawnOptionNames.ErrorModule), Term.A(ProcessSpawnOptionNames.ErrorFormatter)),
-                        new KeyValuePair<Term, Term>(Term.A(ProcessSpawnOptionNames.Cause), Term.A(ProcessSpawnOptionNames.BadOption))
-                    ])
-                    ))));
+                            new(Term.A(ProcessSpawnOptionNames.ErrorModule), Term.A(ProcessSpawnOptionNames.ErrorFormatter)),
+                            new(Term.A(ProcessSpawnOptionNames.Cause), Term.A(ProcessSpawnOptionNames.BadOption))
+                        ])
+                    );
+                    Require(frame.Items[3].Equals(Term.List(
+                        Term.Tuple(Term.A(SpawnPolicyNames.File), Term.String(SpawnPolicyNames.Source)),
+                        Term.Tuple(Term.A(SpawnPolicyNames.Line), Term.I(13508)),
+                        info
+                    )));
                 }
                 Require(refused && ran == 0);
             }

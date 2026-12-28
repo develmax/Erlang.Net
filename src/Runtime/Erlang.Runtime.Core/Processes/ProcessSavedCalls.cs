@@ -6,6 +6,17 @@ internal sealed class ProcessSavedCalls
     private volatile Term[]? entries;
     private int next;
     private int count;
+    private bool specificData;
+
+    internal (bool SpecificData, int Capacity) Storage
+    {
+        get
+        {
+            lock (gate)
+                return (specificData, entries?.Length ?? 0);
+        }
+    }
+
     private static readonly Atom Send = Term.A(ProcessSavedCallNames.Send);
     private static readonly Atom Receive = Term.A(ProcessSavedCallNames.Receive);
     private static readonly Atom Timeout = Term.A(ProcessSavedCallNames.Timeout);
@@ -19,6 +30,7 @@ internal sealed class ProcessSavedCalls
         {
             int previous = entries?.Length ?? 0;
             entries = capacity == 0 ? null : new Term[capacity];
+            specificData |= entries is not null;
             next = 0;
             count = 0;
 

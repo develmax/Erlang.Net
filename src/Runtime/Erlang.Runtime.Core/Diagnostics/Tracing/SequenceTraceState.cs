@@ -85,6 +85,13 @@ internal sealed class SequenceTraceState(ProcessContext context)
 
     internal ProcessTermBorrow? BorrowPhysical() => storage?.Borrow();
 
+    internal void Reset()
+    {
+        Clear();
+        Clock = 0;
+        LastCount = 0;
+    }
+
     private void Clear()
     {
         SequenceTraceStorage? old = storage;

@@ -43,6 +43,8 @@ internal sealed class ProcessBinaryRegistry
             return RegisterLease161(new ProcessBinaryLease(this, owner, []), 1);
         // Heap/dispatch/native-proof reads happen BEFORE the registry gate.
         // A hit copies one handle reference, never an existing lease or array.
+        if (OnlyInlinePayload(owner, graph))
+            return RegisterLease161(new ProcessBinaryLease(this, owner, [BitString.InlinePayload]), 1);
         bool canSummarize466 = CanSummarizeSingleBacking466(owner, graph);
         if (canSummarize466 && SnapshotActiveSummary468(owner, graph) is { } summarized)
             return RegisterLease161(new ProcessBinaryLease(this, owner, [summarized]), 1, graph);
@@ -68,6 +70,22 @@ internal sealed class ProcessBinaryRegistry
             if (seen?.Add(value) == false)
                 continue;
             visits++;
+            if (owner is ProcessTermHeap local && Monitor.IsEntered(local.Gate) && local.TryInlineRemainder(value, out var rest))
+            {
+                AddBacking490(ref firstBacking490, ref backings, BitString.InlinePayload);
+                if (pending is null)
+                {
+                    seen = new HashSet<Term>(ReferenceEqualityComparer.Instance) { graph };
+                    pending = new Stack<Term>();
+                }
+                pending.Push(rest);
+                continue;
+            }
+            if (OnlyInlinePayload(owner, value))
+            {
+                AddBacking490(ref firstBacking490, ref backings, BitString.InlinePayload);
+                continue;
+            }
             // A portable wrapper or fresh root can contain an already-rooted
             // immutable tail. Qualify under H before registry metadata lookup.
             if (CanSummarizeSingleBacking466(owner, value)
@@ -226,6 +244,20 @@ internal sealed class ProcessBinaryRegistry
             return null;
         }
     }
+
+    // A proved graph still owns a distinct lease on the real inline
+    // sentinel. Other children in a mixed parent retain their own handles.
+    private static bool OnlyInlinePayload(object owner, Term value)
+        => value is Cons or TupleTerm && owner is ProcessTermHeap heap && Monitor.IsEntered(heap.Gate)
+            && ProcessTermHeap.Storage(value) is ProcessTermSequence
+            {
+                ContainsInlineBits: true,
+                HasNoIncomingNames: true,
+                HasImmutableNativePublishedClosure441: true,
+                HasImmutableNoBackingClosure192: true
+            } block
+            && ReferenceEquals(block.Owner, heap) && heap.IsOwnedLocal(value)
+            && heap.CanUseImmutableClosure293(value, block);
 
     private static bool CanSummarizeSingleBacking466(object owner, Term graph)
     {

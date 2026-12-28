@@ -23,6 +23,8 @@ internal sealed partial class ProcessTermHeap
         ResourceBitsRead read = source.CaptureResourceBits577();
         NativeOffheapHeader? binRef = null;
         bool created = false;
+        if (prepared.ReturnHeader is { } originalHeader && CanShareBinaryReturn(originalHeader, prepared.Owner))
+            binRef = originalHeader;
         if (preserveOrigin && source.ResourceSliceOrigin577 is { } origin
             && construction.Contains(origin) && Storage(origin) is ProcessTermSequence originStorage
             && ReferenceEquals(originStorage.Owner, this) && TryGetResourceBitsDescriptor577(origin, out var original)
@@ -50,7 +52,7 @@ internal sealed partial class ProcessTermHeap
             nuint end = checked(start + (nuint)read.BitLength);
             if (end > checked((nuint)storage.DataLength524 * BitStringLayout.BitsPerByte))
                 throw new InvalidOperationException(OrdinaryBinaryNames.Invalid);
-            nuint originWord = (nuint)ReadNativeOffheapAddress576(binRef.Block, NativeOffheapKind.BinaryReference)
+            nuint originWord = (nuint)RequireNativeOffheapHeader576(binRef.Block, NativeOffheapKind.BinaryReference).Address
                 | ResourceBinaryNames.BoxedTag;
             nuint flags = prepared.Owner.IsWritable ? (prepared.CurrentWriter ? NativeWritableBinaryLayout.CurrentWriter : NativeWritableBinaryLayout.Volatile) : 0;
             block = AllocateEncoded526([], [ResourceBinaryNames.Header], [(nuint)data | flags, start, end, originWord]);
@@ -85,7 +87,10 @@ internal sealed partial class ProcessTermHeap
     private NativeOffheapHeader AllocateOrdinaryBinaryReference(Term source, OrdinaryBinaryBacking owner,
         ProcessTermConstruction construction)
     {
-        if (!Monitor.IsEntered(Gate) || closing || !frames.Contains(construction.Frame517)
+        // A recipient can close after staging admission. The send path
+        // rechecks the target under the runtime lock on disposal.
+        ObjectDisposedException.ThrowIf(closing && Monitor.IsEntered(Gate), this);
+        if (!Monitor.IsEntered(Gate) || !frames.Contains(construction.Frame517)
             || construction.Frame517.IsDisposed || !construction.Contains(source) || !ReferenceEquals(owner.Runtime, runtime))
             throw new InvalidOperationException(OrdinaryBinaryNames.Prepared);
         RequireReferencePlatform562();
@@ -102,7 +107,14 @@ internal sealed partial class ProcessTermHeap
         {
             nint binary = owner.BinaryPointer;
             block = AllocateEncoded526([], [NativeOffheapNames.BinaryHeader], [(nuint)binary, (nuint)previous]);
-            nint address = CaptureRawAddress571(block, 0, NativeOffheapNames.Words).Address571;
+            // Only the private, read-only process chain is eligible for
+            // relocation. Explicit raw address captures always pin a block.
+            nint address = ReadCheckedAddress(
+                block,
+                0,
+                NativeOffheapNames.Words,
+                publish: writableChain || LiteralDomain800 is not null || BeamStack is null
+            );
             node = new NativeOffheapHeader(
                 this,
                 block,

@@ -1,0 +1,1045 @@
+{
+  "Partial": true,
+  "SelectedCount": 170,
+  "TotalCount": 10746,
+  "Blocks": [],
+  "ExactCases": [
+    "mfa/erlang:get/1",
+    "mfa/erlang:get_cookie/0",
+    "mfa/erlang:get_cookie/1",
+    "mfa/erlang:get_keys/0",
+    "mfa/erlang:get_keys/1",
+    "mfa/erlang:get_module_info/1",
+    "mfa/erlang:get_module_info/2",
+    "mfa/erlang:group_leader/0",
+    "mfa/erlang:group_leader/2",
+    "mfa/erlang:hd/1",
+    "mfa/erlang:hibernate/0",
+    "mfa/erlang:hibernate/3",
+    "mfa/erlang:insert_element/3",
+    "mfa/erlang:integer_to_binary/1",
+    "mfa/erlang:integer_to_binary/2",
+    "mfa/erlang:integer_to_list/1",
+    "mfa/erlang:integer_to_list/2",
+    "mfa/erlang:iolist_size/1",
+    "mfa/erlang:iolist_to_binary/1",
+    "mfa/erlang:iolist_to_iovec/1",
+    "mfa/erlang:is_alive/0",
+    "mfa/erlang:is_atom/1",
+    "mfa/erlang:is_binary/1",
+    "mfa/erlang:is_bitstring/1",
+    "mfa/erlang:is_boolean/1",
+    "mfa/erlang:is_builtin/3",
+    "mfa/erlang:is_float/1",
+    "mfa/erlang:is_function/1",
+    "mfa/erlang:is_function/2",
+    "mfa/erlang:is_integer/1",
+    "mfa/erlang:is_integer/3",
+    "mfa/erlang:is_list/1",
+    "mfa/erlang:is_map/1",
+    "mfa/erlang:is_map_key/2",
+    "mfa/erlang:is_number/1",
+    "mfa/erlang:is_pid/1",
+    "mfa/erlang:is_port/1",
+    "mfa/erlang:is_process_alive/1",
+    "mfa/erlang:is_record/1",
+    "mfa/erlang:is_record/2",
+    "mfa/erlang:is_record/3",
+    "mfa/erlang:is_reference/1",
+    "mfa/erlang:is_tuple/1",
+    "mfa/erlang:length/1",
+    "mfa/erlang:link/1",
+    "mfa/erlang:link/2",
+    "mfa/erlang:list_to_atom/1",
+    "mfa/erlang:list_to_binary/1",
+    "mfa/erlang:list_to_bitstring/1",
+    "mfa/erlang:list_to_existing_atom/1",
+    "mfa/erlang:list_to_float/1",
+    "mfa/erlang:list_to_integer/1",
+    "mfa/erlang:list_to_integer/2",
+    "mfa/erlang:list_to_pid/1",
+    "mfa/erlang:list_to_port/1",
+    "mfa/erlang:list_to_ref/1",
+    "mfa/erlang:list_to_tuple/1",
+    "mfa/erlang:load_nif/2",
+    "mfa/erlang:loaded/0",
+    "mfa/erlang:localtime/0",
+    "mfa/erlang:localtime_to_universaltime/1",
+    "mfa/erlang:localtime_to_universaltime/2",
+    "mfa/erlang:make_fun/3",
+    "mfa/erlang:make_ref/0",
+    "mfa/erlang:make_tuple/2",
+    "mfa/erlang:make_tuple/3",
+    "mfa/erlang:map_get/2",
+    "mfa/erlang:map_size/1",
+    "mfa/erlang:match_spec_test/3",
+    "mfa/erlang:max/2",
+    "mfa/erlang:md5/1",
+    "mfa/erlang:md5_final/1",
+    "mfa/erlang:md5_init/0",
+    "mfa/erlang:md5_update/2",
+    "mfa/erlang:memory/0",
+    "mfa/erlang:memory/1",
+    "mfa/erlang:min/2",
+    "mfa/erlang:module_loaded/1",
+    "mfa/erlang:monitor/2",
+    "mfa/erlang:monitor/3",
+    "mfa/erlang:monitor_node/2",
+    "mfa/erlang:monitor_node/3",
+    "mfa/erlang:monotonic_time/0",
+    "mfa/erlang:monotonic_time/1",
+    "mfa/erlang:nif_error/1",
+    "mfa/erlang:nif_error/2",
+    "mfa/erlang:node/0",
+    "mfa/erlang:node/1",
+    "mfa/erlang:nodes/0",
+    "mfa/erlang:nodes/1",
+    "mfa/erlang:nodes/2",
+    "mfa/erlang:not/1",
+    "mfa/erlang:now/0",
+    "mfa/erlang:open_port/2",
+    "mfa/erlang:or/2",
+    "mfa/erlang:phash/2",
+    "mfa/erlang:phash2/1",
+    "mfa/erlang:phash2/2",
+    "mfa/erlang:pid_to_list/1",
+    "mfa/erlang:port_call/2",
+    "mfa/erlang:port_call/3",
+    "mfa/erlang:port_close/1",
+    "mfa/erlang:port_command/2",
+    "mfa/erlang:port_command/3",
+    "mfa/erlang:port_connect/2",
+    "mfa/erlang:port_control/3",
+    "mfa/erlang:port_get_data/1",
+    "mfa/erlang:port_info/1",
+    "mfa/erlang:port_info/2",
+    "mfa/erlang:port_set_data/2",
+    "mfa/erlang:port_to_list/1",
+    "mfa/erlang:ports/0",
+    "mfa/erlang:posixtime_to_universaltime/1",
+    "mfa/erlang:pre_loaded/0",
+    "mfa/erlang:process_display/2",
+    "mfa/erlang:process_flag/2",
+    "mfa/erlang:process_flag/3",
+    "mfa/erlang:process_info/1",
+    "mfa/erlang:process_info/2",
+    "mfa/erlang:processes/0",
+    "mfa/erlang:processes_iterator/0",
+    "mfa/erlang:processes_next/1",
+    "mfa/erlang:purge_module/1",
+    "mfa/erlang:put/2",
+    "mfa/erlang:raise/3",
+    "mfa/erlang:read_timer/1",
+    "mfa/erlang:read_timer/2",
+    "mfa/erlang:ref_to_list/1",
+    "mfa/erlang:register/2",
+    "mfa/erlang:registered/0",
+    "mfa/erlang:rem/2",
+    "mfa/erlang:resume_process/1",
+    "mfa/erlang:round/1",
+    "mfa/erlang:self/0",
+    "mfa/erlang:send/2",
+    "mfa/erlang:send/3",
+    "mfa/erlang:send_after/3",
+    "mfa/erlang:send_after/4",
+    "mfa/erlang:send_nosuspend/2",
+    "mfa/erlang:send_nosuspend/3",
+    "mfa/erlang:seq_trace/2",
+    "mfa/erlang:seq_trace_info/1",
+    "mfa/erlang:seq_trace_print/1",
+    "mfa/erlang:seq_trace_print/2",
+    "mfa/erlang:set_cookie/1",
+    "mfa/erlang:set_cookie/2",
+    "mfa/erlang:set_cpu_topology/1",
+    "mfa/erlang:setelement/3",
+    "mfa/erlang:setnode/2",
+    "mfa/erlang:setnode/3",
+    "mfa/erlang:size/1",
+    "mfa/erlang:spawn/1",
+    "mfa/erlang:spawn/2",
+    "mfa/erlang:spawn/3",
+    "mfa/erlang:spawn/4",
+    "mfa/erlang:spawn_link/1",
+    "mfa/erlang:spawn_link/2",
+    "mfa/erlang:spawn_link/3",
+    "mfa/erlang:spawn_link/4",
+    "mfa/erlang:spawn_monitor/1",
+    "mfa/erlang:spawn_monitor/2",
+    "mfa/erlang:spawn_monitor/3",
+    "mfa/erlang:spawn_monitor/4",
+    "mfa/erlang:spawn_opt/2",
+    "mfa/erlang:spawn_opt/3",
+    "mfa/erlang:spawn_opt/4",
+    "mfa/erlang:spawn_opt/5",
+    "mfa/erlang:spawn_request/1",
+    "mfa/erlang:spawn_request/2",
+    "mfa/erlang:spawn_request/3"
+  ],
+  "Passed": 157,
+  "Failed": 13,
+  "Tests": [
+    {
+      "Name": "mfa/erlang:get/1",
+      "Status": "Passed",
+      "Milliseconds": 443
+    },
+    {
+      "Name": "mfa/erlang:get_cookie/0",
+      "Status": "Passed",
+      "Milliseconds": 2216
+    },
+    {
+      "Name": "mfa/erlang:get_cookie/1",
+      "Status": "Passed",
+      "Milliseconds": 167
+    },
+    {
+      "Name": "mfa/erlang:get_keys/0",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "mfa/erlang:get_keys/1",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "mfa/erlang:get_module_info/1",
+      "Status": "Passed",
+      "Milliseconds": 165
+    },
+    {
+      "Name": "mfa/erlang:get_module_info/2",
+      "Status": "Passed",
+      "Milliseconds": 99
+    },
+    {
+      "Name": "mfa/erlang:group_leader/0",
+      "Status": "Passed",
+      "Milliseconds": 160
+    },
+    {
+      "Name": "mfa/erlang:group_leader/2",
+      "Status": "Passed",
+      "Milliseconds": 195
+    },
+    {
+      "Name": "mfa/erlang:hd/1",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "mfa/erlang:hibernate/0",
+      "Status": "Passed",
+      "Milliseconds": 193
+    },
+    {
+      "Name": "mfa/erlang:hibernate/3",
+      "Status": "Passed",
+      "Milliseconds": 236
+    },
+    {
+      "Name": "mfa/erlang:insert_element/3",
+      "Status": "Passed",
+      "Milliseconds": 111
+    },
+    {
+      "Name": "mfa/erlang:integer_to_binary/1",
+      "Status": "Passed",
+      "Milliseconds": 143
+    },
+    {
+      "Name": "mfa/erlang:integer_to_binary/2",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "mfa/erlang:integer_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "mfa/erlang:integer_to_list/2",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "mfa/erlang:iolist_size/1",
+      "Status": "Passed",
+      "Milliseconds": 108
+    },
+    {
+      "Name": "mfa/erlang:iolist_to_binary/1",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "mfa/erlang:iolist_to_iovec/1",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "mfa/erlang:is_alive/0",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "mfa/erlang:is_atom/1",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "mfa/erlang:is_binary/1",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "mfa/erlang:is_bitstring/1",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "mfa/erlang:is_boolean/1",
+      "Status": "Passed",
+      "Milliseconds": 152
+    },
+    {
+      "Name": "mfa/erlang:is_builtin/3",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "mfa/erlang:is_float/1",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "mfa/erlang:is_function/1",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "mfa/erlang:is_function/2",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "mfa/erlang:is_integer/1",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "mfa/erlang:is_integer/3",
+      "Status": "Passed",
+      "Milliseconds": 119
+    },
+    {
+      "Name": "mfa/erlang:is_list/1",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "mfa/erlang:is_map/1",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "mfa/erlang:is_map_key/2",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "mfa/erlang:is_number/1",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "mfa/erlang:is_pid/1",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "mfa/erlang:is_port/1",
+      "Status": "Passed",
+      "Milliseconds": 158
+    },
+    {
+      "Name": "mfa/erlang:is_process_alive/1",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "mfa/erlang:is_record/1",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "mfa/erlang:is_record/2",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "mfa/erlang:is_record/3",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "mfa/erlang:is_reference/1",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "mfa/erlang:is_tuple/1",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "mfa/erlang:length/1",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "mfa/erlang:link/1",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "mfa/erlang:link/2",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "mfa/erlang:list_to_atom/1",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "mfa/erlang:list_to_binary/1",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "mfa/erlang:list_to_bitstring/1",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "mfa/erlang:list_to_existing_atom/1",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "mfa/erlang:list_to_float/1",
+      "Status": "Passed",
+      "Milliseconds": 130
+    },
+    {
+      "Name": "mfa/erlang:list_to_integer/1",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "mfa/erlang:list_to_integer/2",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "mfa/erlang:list_to_pid/1",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "mfa/erlang:list_to_port/1",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "mfa/erlang:list_to_ref/1",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "mfa/erlang:list_to_tuple/1",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "mfa/erlang:load_nif/2",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "mfa/erlang:loaded/0",
+      "Status": "Passed",
+      "Milliseconds": 147
+    },
+    {
+      "Name": "mfa/erlang:localtime/0",
+      "Status": "Passed",
+      "Milliseconds": 108
+    },
+    {
+      "Name": "mfa/erlang:localtime_to_universaltime/1",
+      "Status": "Passed",
+      "Milliseconds": 94
+    },
+    {
+      "Name": "mfa/erlang:localtime_to_universaltime/2",
+      "Status": "Passed",
+      "Milliseconds": 99
+    },
+    {
+      "Name": "mfa/erlang:make_fun/3",
+      "Status": "Passed",
+      "Milliseconds": 99
+    },
+    {
+      "Name": "mfa/erlang:make_ref/0",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "mfa/erlang:make_tuple/2",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "mfa/erlang:make_tuple/3",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "mfa/erlang:map_get/2",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "mfa/erlang:map_size/1",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "mfa/erlang:match_spec_test/3",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "mfa/erlang:max/2",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "mfa/erlang:md5/1",
+      "Status": "Passed",
+      "Milliseconds": 124
+    },
+    {
+      "Name": "mfa/erlang:md5_final/1",
+      "Status": "Passed",
+      "Milliseconds": 189
+    },
+    {
+      "Name": "mfa/erlang:md5_init/0",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "mfa/erlang:md5_update/2",
+      "Status": "Passed",
+      "Milliseconds": 102
+    },
+    {
+      "Name": "mfa/erlang:memory/0",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "mfa/erlang:memory/1",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "mfa/erlang:min/2",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "mfa/erlang:module_loaded/1",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "mfa/erlang:monitor/2",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "mfa/erlang:monitor/3",
+      "Status": "Passed",
+      "Milliseconds": 188
+    },
+    {
+      "Name": "mfa/erlang:monitor_node/2",
+      "Status": "Passed",
+      "Milliseconds": 137
+    },
+    {
+      "Name": "mfa/erlang:monitor_node/3",
+      "Status": "Passed",
+      "Milliseconds": 144
+    },
+    {
+      "Name": "mfa/erlang:monotonic_time/0",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "mfa/erlang:monotonic_time/1",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "mfa/erlang:nif_error/1",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "mfa/erlang:nif_error/2",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "mfa/erlang:node/0",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "mfa/erlang:node/1",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "mfa/erlang:nodes/0",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "mfa/erlang:nodes/1",
+      "Status": "Passed",
+      "Milliseconds": 94
+    },
+    {
+      "Name": "mfa/erlang:nodes/2",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "mfa/erlang:not/1",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "mfa/erlang:now/0",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "mfa/erlang:open_port/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 217
+    },
+    {
+      "Name": "mfa/erlang:or/2",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "mfa/erlang:phash/2",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "mfa/erlang:phash2/1",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "mfa/erlang:phash2/2",
+      "Status": "Passed",
+      "Milliseconds": 112
+    },
+    {
+      "Name": "mfa/erlang:pid_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "mfa/erlang:port_call/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 199
+    },
+    {
+      "Name": "mfa/erlang:port_call/3",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 179
+    },
+    {
+      "Name": "mfa/erlang:port_close/1",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 188
+    },
+    {
+      "Name": "mfa/erlang:port_command/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 201
+    },
+    {
+      "Name": "mfa/erlang:port_command/3",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 256
+    },
+    {
+      "Name": "mfa/erlang:port_connect/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 238
+    },
+    {
+      "Name": "mfa/erlang:port_control/3",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 218
+    },
+    {
+      "Name": "mfa/erlang:port_get_data/1",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 227
+    },
+    {
+      "Name": "mfa/erlang:port_info/1",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 262
+    },
+    {
+      "Name": "mfa/erlang:port_info/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 194
+    },
+    {
+      "Name": "mfa/erlang:port_set_data/2",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 146
+    },
+    {
+      "Name": "mfa/erlang:port_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "mfa/erlang:ports/0",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: {error,error,einval}\r\n   at Erlang.Tests.FunctionalMfaContracts.Run(String name) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\FunctionalMfaContracts.cs:line 74\r\n   at Program.\u003C\u003Ec__DisplayClass0_58.\u003C\u003C\u003CMain\u003E$\u003Eb__642\u003Ed.MoveNext() in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 7761\r\n--- End of stack trace from previous location ---\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Distr\\Work\\Codex\\Erlang.Net\\contracts\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18411",
+      "Milliseconds": 181
+    },
+    {
+      "Name": "mfa/erlang:posixtime_to_universaltime/1",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "mfa/erlang:pre_loaded/0",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "mfa/erlang:process_display/2",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "mfa/erlang:process_flag/2",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "mfa/erlang:process_flag/3",
+      "Status": "Passed",
+      "Milliseconds": 126
+    },
+    {
+      "Name": "mfa/erlang:process_info/1",
+      "Status": "Passed",
+      "Milliseconds": 189
+    },
+    {
+      "Name": "mfa/erlang:process_info/2",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "mfa/erlang:processes/0",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "mfa/erlang:processes_iterator/0",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "mfa/erlang:processes_next/1",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "mfa/erlang:purge_module/1",
+      "Status": "Passed",
+      "Milliseconds": 161
+    },
+    {
+      "Name": "mfa/erlang:put/2",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "mfa/erlang:raise/3",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "mfa/erlang:read_timer/1",
+      "Status": "Passed",
+      "Milliseconds": 148
+    },
+    {
+      "Name": "mfa/erlang:read_timer/2",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "mfa/erlang:ref_to_list/1",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "mfa/erlang:register/2",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "mfa/erlang:registered/0",
+      "Status": "Passed",
+      "Milliseconds": 134
+    },
+    {
+      "Name": "mfa/erlang:rem/2",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "mfa/erlang:resume_process/1",
+      "Status": "Passed",
+      "Milliseconds": 126
+    },
+    {
+      "Name": "mfa/erlang:round/1",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "mfa/erlang:self/0",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "mfa/erlang:send/2",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "mfa/erlang:send/3",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "mfa/erlang:send_after/3",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "mfa/erlang:send_after/4",
+      "Status": "Passed",
+      "Milliseconds": 137
+    },
+    {
+      "Name": "mfa/erlang:send_nosuspend/2",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "mfa/erlang:send_nosuspend/3",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "mfa/erlang:seq_trace/2",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "mfa/erlang:seq_trace_info/1",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "mfa/erlang:seq_trace_print/1",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "mfa/erlang:seq_trace_print/2",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "mfa/erlang:set_cookie/1",
+      "Status": "Passed",
+      "Milliseconds": 130
+    },
+    {
+      "Name": "mfa/erlang:set_cookie/2",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "mfa/erlang:set_cpu_topology/1",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "mfa/erlang:setelement/3",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "mfa/erlang:setnode/2",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "mfa/erlang:setnode/3",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "mfa/erlang:size/1",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "mfa/erlang:spawn/1",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "mfa/erlang:spawn/2",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "mfa/erlang:spawn/3",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "mfa/erlang:spawn/4",
+      "Status": "Passed",
+      "Milliseconds": 103
+    },
+    {
+      "Name": "mfa/erlang:spawn_link/1",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "mfa/erlang:spawn_link/2",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "mfa/erlang:spawn_link/3",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "mfa/erlang:spawn_link/4",
+      "Status": "Passed",
+      "Milliseconds": 139
+    },
+    {
+      "Name": "mfa/erlang:spawn_monitor/1",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "mfa/erlang:spawn_monitor/2",
+      "Status": "Passed",
+      "Milliseconds": 152
+    },
+    {
+      "Name": "mfa/erlang:spawn_monitor/3",
+      "Status": "Passed",
+      "Milliseconds": 140
+    },
+    {
+      "Name": "mfa/erlang:spawn_monitor/4",
+      "Status": "Passed",
+      "Milliseconds": 131
+    },
+    {
+      "Name": "mfa/erlang:spawn_opt/2",
+      "Status": "Passed",
+      "Milliseconds": 200
+    },
+    {
+      "Name": "mfa/erlang:spawn_opt/3",
+      "Status": "Passed",
+      "Milliseconds": 139
+    },
+    {
+      "Name": "mfa/erlang:spawn_opt/4",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "mfa/erlang:spawn_opt/5",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "mfa/erlang:spawn_request/1",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "mfa/erlang:spawn_request/2",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "mfa/erlang:spawn_request/3",
+      "Status": "Passed",
+      "Milliseconds": 168
+    }
+  ]
+}

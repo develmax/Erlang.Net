@@ -1,0 +1,530 @@
+{
+  "captureSha256": "0DD20EEF5FAC436C2C30FE1B1733E2082D1687922C1889C1D538759D141A44F7",
+  "before": {
+    "module": "cerl",
+    "backend": "Managed",
+    "exports": 267,
+    "imports": 35,
+    "beamSha256": "14D405D2F92FB52A45197271011B5DAC68FBD970F6320E1AE896F86B22694897",
+    "total": 12562,
+    "passed": 12512,
+    "results": 12562,
+    "exceptions": 6251,
+    "traces": 6201,
+    "owners": [
+      {
+        "Module": "cerl",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "e62f6f9f-3823-454a-86ff-b659fcde89a4"
+          }
+        ]
+      },
+      {
+        "Module": "erlang",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "e62f6f9f-3823-454a-86ff-b659fcde89a4"
+          },
+          {
+            "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "952ceaf3-2814-4461-b1e1-d6c556d93349"
+          }
+        ]
+      },
+      {
+        "Module": "lists",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "e62f6f9f-3823-454a-86ff-b659fcde89a4"
+          }
+        ]
+      }
+    ],
+    "ManagedOnly": true,
+    "BacktraceDepth": 32,
+    "InputSha256": null,
+    "ManagedAssemblies": [
+      {
+        "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "ModuleVersionId": "e62f6f9f-3823-454a-86ff-b659fcde89a4"
+      }
+    ],
+    "allocatedProcessBytes": 193735432,
+    "peakWorkingSetBytes": 107106304,
+    "failures": [
+      {
+        "index": 10666,
+        "name": "meta",
+        "input": "[{c_cons,[ann],{c_var,[],'X'},{c_alias,[],{c_var,[],'X'},{c_clause,[],[{c_tuple,[],[{c_var,[bad|tail],v}]}],{c_literal,[],alpha},{c_literal,[],alpha}}}}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 10671,
+        "name": "meta",
+        "input": "[{c_cons,[ann],{c_var,[],'X'},{c_alias,[],{c_var,[],'X'},{c_clause,[],[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}],{c_literal,[],alpha},{c_literal,[],alpha}}}}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 10686,
+        "name": "meta",
+        "input": "[{c_cons,[ann],{c_var,[],'X'},{c_alias,[],{c_var,[],'X'},{c_call,[ann],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{invalid,annotation,x}]}]}}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 10846,
+        "name": "meta",
+        "input": "[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_fun,[],[{c_var,[],'X'}],{c_clause,[],[{c_tuple,[],[{invalid,annotation,x}]}],{c_literal,[],alpha},{c_literal,[],alpha}}}]}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 10866,
+        "name": "meta",
+        "input": "[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_fun,[],[{c_var,[],'X'}],{c_call,[ann],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_var,[bad|tail],v}]}]}}]}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]}]}",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 10911,
+        "name": "meta",
+        "input": "[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_values,[],[{c_var,[],'X'},{c_literal,[],19},{c_tuple,[],[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}]}]}]}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 10961,
+        "name": "meta",
+        "input": "[{c_alias,[],{c_var,[],'X'},{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_cons,[],{c_var,[],'X'},{c_var,[]}}]}]}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{c_var,[]}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,split_list,2,[{file,[99,101,114,108,46,101,114,108]},{line,4226}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4222}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{c_var,[]}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,split_list,2,[{file,[99,101,114,108,46,101,114,108]},{line,4226}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4222}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 10966,
+        "name": "meta",
+        "input": "[{c_alias,[],{c_var,[],'X'},{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_tuple,[],[{invalid,annotation,x}]}]}]}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11026,
+        "name": "meta",
+        "input": "[{c_alias,[],{c_var,[],'X'},{c_cons,[],{c_clause,[],[{c_tuple,[],[{c_var,[bad|tail],v}]}],{c_literal,[],alpha},{c_literal,[],alpha}},{c_var,[],'X'}}}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]}]}",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11031,
+        "name": "meta",
+        "input": "[{c_alias,[],{c_var,[],'X'},{c_cons,[],{c_clause,[],[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}],{c_literal,[],alpha},{c_literal,[],alpha}},{c_var,[],'X'}}}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11046,
+        "name": "meta",
+        "input": "[{c_alias,[],{c_var,[],'X'},{c_cons,[],{c_call,[ann],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{invalid,annotation,x}]}]},{c_var,[],'X'}}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11206,
+        "name": "meta",
+        "input": "[{c_letrec,[ann],[{{c_var,[],'X'},{c_alias,[],{c_var,[],'X'},{c_clause,[],[{c_tuple,[],[{invalid,annotation,x}]}],{c_literal,[],alpha},{c_literal,[],alpha}}}}],{c_literal,[],alpha}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11226,
+        "name": "meta",
+        "input": "[{c_letrec,[ann],[{{c_var,[],'X'},{c_alias,[],{c_var,[],'X'},{c_call,[ann],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_var,[bad|tail],v}]}]}}}],{c_literal,[],alpha}}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11271,
+        "name": "meta",
+        "input": "[{c_binary,[],[{c_literal,[],19},{c_letrec,[],[{{c_var,[],'X'},{c_tuple,[],[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}]}}],{c_literal,[],alpha}}]}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11386,
+        "name": "meta",
+        "input": "[{c_bitstr,[],{c_fun,[],[{c_var,[],'X'}],{c_clause,[],[{c_tuple,[],[{c_var,[bad|tail],v}]}],{c_literal,[],alpha},{c_literal,[],alpha}}},{c_literal,[],19},{c_literal,[],19},{c_literal,[],alpha},{c_literal,[],alpha}}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4131}]}]}",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4131}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11391,
+        "name": "meta",
+        "input": "[{c_bitstr,[],{c_fun,[],[{c_var,[],'X'}],{c_clause,[],[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}],{c_literal,[],alpha},{c_literal,[],alpha}}},{c_literal,[],19},{c_literal,[],19},{c_literal,[],alpha},{c_literal,[],alpha}}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4131}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4131}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11406,
+        "name": "meta",
+        "input": "[{c_bitstr,[],{c_fun,[],[{c_var,[],'X'}],{c_call,[ann],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{invalid,annotation,x}]}]}},{c_literal,[],19},{c_literal,[],19},{c_literal,[],alpha},{c_literal,[],alpha}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4131}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4131}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11501,
+        "name": "meta",
+        "input": "[{c_fun,[],[{c_var,[],'X'}],{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_cons,[],{c_var,[],'X'},{c_tuple,[],bad}}]}]}}]",
+        "expected": "{exception,error,function_clause,[{cerl,'-inlined-meta_list/1-',[bad],[{file,[99,101,114,108,46,101,114,108]},{line,4216}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,'-inlined-meta_list/1-',[bad],[{file,[99,101,114,108,46,101,114,108]},{line,4216}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11506,
+        "name": "meta",
+        "input": "[{c_fun,[],[{c_var,[],'X'}],{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_tuple,[],[{c_var,[bad|tail],v}]}]}]}}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]}]}",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11511,
+        "name": "meta",
+        "input": "[{c_fun,[],[{c_var,[],'X'}],{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}]}]}}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11566,
+        "name": "meta",
+        "input": "[{c_fun,[],[{c_var,[],'X'}],{c_cons,[],{c_clause,[],[{c_tuple,[],[{invalid,annotation,x}]}],{c_literal,[],alpha},{c_literal,[],alpha}},{c_var,[],'X'}}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11586,
+        "name": "meta",
+        "input": "[{c_fun,[],[{c_var,[],'X'}],{c_cons,[],{c_call,[ann],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_var,[bad|tail],v}]}]},{c_var,[],'X'}}}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]}]}",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11631,
+        "name": "meta",
+        "input": "[{c_fun,[],[{c_var,[],'X'}],{c_cons,[],{c_var,[],'X'},{c_tuple,[],[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}]}}}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11746,
+        "name": "meta",
+        "input": "[{c_values,[ann],[{c_var,[],'X'},{c_literal,[],19},{c_alias,[],{c_var,[],'X'},{c_clause,[],[{c_tuple,[],[{c_var,[bad|tail],v}]}],{c_literal,[],alpha},{c_literal,[],alpha}}}]}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11751,
+        "name": "meta",
+        "input": "[{c_values,[ann],[{c_var,[],'X'},{c_literal,[],19},{c_alias,[],{c_var,[],'X'},{c_clause,[],[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}],{c_literal,[],alpha},{c_literal,[],alpha}}}]}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11781,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_cons,[ann],{c_var,[],'X'},{c_alias,[],{c_var,[],'X'},{c_clause,[],[{c_tuple,[],[{c_var,[bad|tail],v}]}],{c_literal,[],alpha},{c_literal,[],alpha}}}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11782,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_cons,[ann],{c_var,[],'X'},{c_alias,[],{c_var,[],'X'},{c_clause,[],[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}],{c_literal,[],alpha},{c_literal,[],alpha}}}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11785,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_cons,[ann],{c_var,[],'X'},{c_alias,[],{c_var,[],'X'},{c_call,[ann],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{invalid,annotation,x}]}]}}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11817,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_fun,[],[{c_var,[],'X'}],{c_clause,[],[{c_tuple,[],[{invalid,annotation,x}]}],{c_literal,[],alpha},{c_literal,[],alpha}}}]}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11821,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_fun,[],[{c_var,[],'X'}],{c_call,[ann],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_var,[bad|tail],v}]}]}}]}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,1",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11830,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_values,[],[{c_var,[],'X'},{c_literal,[],19},{c_tuple,[],[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}]}]}]}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46",
+        "traceOk": false
+      },
+      {
+        "index": 11840,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_alias,[],{c_var,[],'X'},{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_cons,[],{c_var,[],'X'},{c_var,[]}}]}]}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{c_var,[]}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,split_list,2,[{file,[99,101,114,108,46,101,114,108]},{line,4226}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4222}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{c_var,[]}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,split_list,2,[{file,[99,101,114,108,46,101,114,108]},{line,4226}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4222}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11841,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_alias,[],{c_var,[],'X'},{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_tuple,[],[{invalid,annotation,x}]}]}]}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11853,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_alias,[],{c_var,[],'X'},{c_cons,[],{c_clause,[],[{c_tuple,[],[{c_var,[bad|tail],v}]}],{c_literal,[],alpha},{c_literal,[],alpha}},{c_var,[],'X'}}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11854,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_alias,[],{c_var,[],'X'},{c_cons,[],{c_clause,[],[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}],{c_literal,[],alpha},{c_literal,[],alpha}},{c_var,[],'X'}}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11857,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_alias,[],{c_var,[],'X'},{c_cons,[],{c_call,[ann],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{invalid,annotation,x}]}]},{c_var,[],'X'}}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11889,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_letrec,[ann],[{{c_var,[],'X'},{c_alias,[],{c_var,[],'X'},{c_clause,[],[{c_tuple,[],[{invalid,annotation,x}]}],{c_literal,[],alpha},{c_literal,[],alpha}}}}],{c_literal,[],alpha}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11893,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_letrec,[ann],[{{c_var,[],'X'},{c_alias,[],{c_var,[],'X'},{c_call,[ann],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_var,[bad|tail],v}]}]}}}],{c_literal,[],alpha}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11902,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_binary,[],[{c_literal,[],19},{c_letrec,[],[{{c_var,[],'X'},{c_tuple,[],[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}]}}],{c_literal,[],alpha}}]}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114",
+        "traceOk": false
+      },
+      {
+        "index": 11925,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_bitstr,[],{c_fun,[],[{c_var,[],'X'}],{c_clause,[],[{c_tuple,[],[{c_var,[bad|tail],v}]}],{c_literal,[],alpha},{c_literal,[],alpha}}},{c_literal,[],19},{c_literal,[],19},{c_literal,[],alpha},{c_literal,[],alpha}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4131}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4131}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11926,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_bitstr,[],{c_fun,[],[{c_var,[],'X'}],{c_clause,[],[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}],{c_literal,[],alpha},{c_literal,[],alpha}}},{c_literal,[],19},{c_literal,[],19},{c_literal,[],alpha},{c_literal,[],alpha}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4131}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4131}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11929,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_bitstr,[],{c_fun,[],[{c_var,[],'X'}],{c_call,[ann],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{invalid,annotation,x}]}]}},{c_literal,[],19},{c_literal,[],19},{c_literal,[],alpha},{c_literal,[],alpha}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4131}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4131}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11948,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_fun,[],[{c_var,[],'X'}],{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_cons,[],{c_var,[],'X'},{c_tuple,[],bad}}]}]}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,'-inlined-meta_list/1-',[bad],[{file,[99,101,114,108,46,101,114,108]},{line,4216}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,'-inlined-meta_list/1-',[bad],[{file,[99,101,114,108,46,101,114,108]},{line,4216}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11949,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_fun,[],[{c_var,[],'X'}],{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_tuple,[],[{c_var,[bad|tail],v}]}]}]}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11950,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_fun,[],[{c_var,[],'X'}],{c_call,[],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}]}]}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11961,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_fun,[],[{c_var,[],'X'}],{c_cons,[],{c_clause,[],[{c_tuple,[],[{invalid,annotation,x}]}],{c_literal,[],alpha},{c_literal,[],alpha}},{c_var,[],'X'}}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,type,[{invalid,annotation,x}],[{file,[99,101,114,108,46,101,114,108]},{line,262}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4082}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11965,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_fun,[],[{c_var,[],'X'}],{c_cons,[],{c_call,[ann],{c_literal,[],alpha},{c_literal,[],alpha},[{c_binary,[],[{c_literal,[],19},{c_var,[bad|tail],v}]}]},{c_var,[],'X'}}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11974,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_fun,[],[{c_var,[],'X'}],{c_cons,[],{c_var,[],'X'},{c_tuple,[],[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}]}}}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4142}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4184}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11997,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_values,[ann],[{c_var,[],'X'},{c_literal,[],19},{c_alias,[],{c_var,[],'X'},{c_clause,[],[{c_tuple,[],[{c_var,[bad|tail],v}]}],{c_literal,[],alpha},{c_literal,[],alpha}}}]}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "actual": "{exception,error,badarg,[{lists,member,[meta_var,[bad|tail]],[{error_info,#{module=>erl_stdlib_errors}}]},{cerl,meta,1,[{file,[99,101,114,108,46,101,114,108]},{line,4084}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]}]}",
+        "traceOk": false
+      },
+      {
+        "index": 11998,
+        "name": "meta",
+        "input": "[{c_letrec,[tag],[{{c_var,[],'X'},{c_literal,[],19}},{{c_literal,[],alpha},{c_values,[ann],[{c_var,[],'X'},{c_literal,[],19},{c_alias,[],{c_var,[],'X'},{c_clause,[],[{c_tuple,[],[{c_literal,[],19},{c_literal,[],alpha},{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}]}],{c_literal,[],alpha},{c_literal,[],alpha}}}]}}],{c_var,[],'X'}}]",
+        "expected": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,1",
+        "actual": "{exception,error,function_clause,[{cerl,meta_1,[record,{c_record,[],{c_literal,[],ok},{c_literal,[],alpha},[{c_record_pair,[],{c_literal,[],alpha},{c_var,[],'X'}}]}],[{file,[99,101,114,108,46,101,114,108]},{line,4105}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4180}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_list,1,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,114,108]},{line,4217}]},{cerl,meta_0,2,[{file,[99,101,114,108,46,101,114,108]},{line,4102}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4201}]},{cerl,'-meta_1/2-lc$^0/1-0-',1,[{file,[99,101,114,108,46,101,114,108]},{line,4202}]},{cerl,meta_1,2,[{file,[99,101,114,108,46,101,1",
+        "traceOk": false
+      }
+    ]
+  },
+  "after": {
+    "module": "cerl",
+    "backend": "Managed",
+    "exports": 267,
+    "imports": 35,
+    "beamSha256": "14D405D2F92FB52A45197271011B5DAC68FBD970F6320E1AE896F86B22694897",
+    "total": 12562,
+    "passed": 12562,
+    "results": 12562,
+    "exceptions": 6251,
+    "traces": 6251,
+    "owners": [
+      {
+        "Module": "cerl",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "60247ba6-3e70-4185-85d1-8d6d21297309"
+          }
+        ]
+      },
+      {
+        "Module": "erlang",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "60247ba6-3e70-4185-85d1-8d6d21297309"
+          },
+          {
+            "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "952ceaf3-2814-4461-b1e1-d6c556d93349"
+          }
+        ]
+      },
+      {
+        "Module": "lists",
+        "backend": "Managed",
+        "InputSha256": null,
+        "ManagedAssemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "60247ba6-3e70-4185-85d1-8d6d21297309"
+          }
+        ]
+      }
+    ],
+    "ManagedOnly": true,
+    "BacktraceDepth": 32,
+    "InputSha256": null,
+    "ManagedAssemblies": [
+      {
+        "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "ModuleVersionId": "60247ba6-3e70-4185-85d1-8d6d21297309"
+      }
+    ],
+    "allocatedProcessBytes": 191365616,
+    "peakWorkingSetBytes": 107872256,
+    "failures": []
+  }
+}

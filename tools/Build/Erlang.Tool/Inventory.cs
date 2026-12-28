@@ -61,8 +61,12 @@ internal static class Inventory
                 {
                     using var sr = new StreamReader(entry.DataStream);
                     string text = await sr.ReadToEndAsync();
-                    foreach (Match m in Regex.Matches(text, @"(?m)^\s*(?:bif|ubif|hbif)\s+([a-z_]+):([a-z_0-9]+)/([0-9]+)"))
-                        bifs.Add(new(m.Groups[1].Value + ":" + m.Groups[2].Value, int.Parse(m.Groups[3].Value)));
+                    // bif.tab also declares quoted operators, including '/' and '=/='.
+                    foreach (Match m in Regex.Matches(text, @"(?m)^\s*(?:bif|ubif|hbif)\s+([a-z][\w@]*):('(?:\\.|[^'])*'|[a-z][\w@]*)/([0-9]+)\b"))
+                    {
+                        string bifName = m.Groups[1].Value + ":" + Atom(m.Groups[2].Value);
+                        bifs.Add(new(bifName, int.Parse(m.Groups[3].Value)));
+                    }
                     continue;
                 }
                 if (!path.EndsWith(".erl", StringComparison.Ordinal) || !path.Contains("/src/", StringComparison.Ordinal) || path.Contains("/test/", StringComparison.Ordinal) || path.Contains("/examples/", StringComparison.Ordinal))

@@ -1,0 +1,186 @@
+{
+  "instrumented": {
+    "before": [
+      {
+        "wall": 14877.58,
+        "cpu": 22015.62,
+        "bytes": 2247913840,
+        "operations": {
+          "open": 659873656,
+          "position": 558857400
+        },
+        "processors": 16,
+        "startup": {
+          "phase": "startup",
+          "wall": 1445.507,
+          "cpu": 1578.125,
+          "bytes": 36024656
+        }
+      },
+      {
+        "wall": 6605.71,
+        "cpu": 12968.75,
+        "bytes": 2225430008,
+        "operations": {
+          "open": 652353648,
+          "position": 554433992
+        },
+        "processors": 16,
+        "startup": {
+          "phase": "startup",
+          "wall": 347.5239,
+          "cpu": 437.5,
+          "bytes": 35664592
+        }
+      },
+      {
+        "wall": 6474.5,
+        "cpu": 12375.0,
+        "bytes": 2226176376,
+        "operations": {
+          "open": 652804504,
+          "position": 555659416
+        },
+        "processors": 16,
+        "startup": {
+          "phase": "startup",
+          "wall": 409.948,
+          "cpu": 562.5,
+          "bytes": 35809504
+        }
+      }
+    ],
+    "after": [
+      {
+        "wall": 12757.03,
+        "cpu": 18296.88,
+        "bytes": 1946413720,
+        "operations": {
+          "open": 551572064,
+          "position": 495314832
+        },
+        "processors": 16,
+        "startup": {
+          "phase": "startup",
+          "wall": 1240.9421,
+          "cpu": 1312.5,
+          "bytes": 36029664
+        }
+      },
+      {
+        "wall": 5210.64,
+        "cpu": 11609.38,
+        "bytes": 1923181936,
+        "operations": {
+          "open": 545618296,
+          "position": 490464992
+        },
+        "processors": 16,
+        "startup": {
+          "phase": "startup",
+          "wall": 277.4482,
+          "cpu": 359.375,
+          "bytes": 35533280
+        }
+      },
+      {
+        "wall": 5273.11,
+        "cpu": 10328.12,
+        "bytes": 1921376584,
+        "operations": {
+          "open": 544293344,
+          "position": 490583320
+        },
+        "processors": 16,
+        "startup": {
+          "phase": "startup",
+          "wall": 404.0174,
+          "cpu": 703.125,
+          "bytes": 35735904
+        }
+      }
+    ]
+  },
+  "warmMedians": {
+    "wall": {
+      "before": 6540.105,
+      "after": 5241.875,
+      "changePercent": -19.85
+    },
+    "cpu": {
+      "before": 12671.875,
+      "after": 10968.75,
+      "changePercent": -13.44
+    },
+    "bytes": {
+      "before": 2225803192.0,
+      "after": 1922279260.0,
+      "changePercent": -13.64
+    },
+    "openBytes": {
+      "before": 652579076.0,
+      "after": 544955820.0,
+      "changePercent": -16.49
+    },
+    "positionBytes": {
+      "before": 555046704.0,
+      "after": 490524156.0,
+      "changePercent": -11.62
+    }
+  },
+  "directBefore": [
+    {
+      "round": 0,
+      "status": "Passed",
+      "bodyMs": 14583,
+      "processMs": 16062,
+      "code": 0,
+      "report": "6c0748c2a0d14ca6a35ed6b65cb1c399dca9d2983e748245d346a6a64d221da1"
+    },
+    {
+      "round": 1,
+      "status": "Passed",
+      "bodyMs": 14306,
+      "processMs": 15782,
+      "code": 0,
+      "report": "eea292c0b20e6efb365ec33f145bf07b0d0b99d9f8da1632d2c58025eedec3bc"
+    },
+    {
+      "round": 2,
+      "status": "Passed",
+      "bodyMs": 13769,
+      "processMs": 15125,
+      "code": 0,
+      "report": "846a9885dae3d2e772047391bb2c1a589b1f93ff79ce0732e013e3d1e1833562"
+    }
+  ],
+  "directAfter": [
+    {
+      "round": 0,
+      "status": "Passed",
+      "bodyMs": 11786,
+      "processMs": 12953,
+      "code": 0,
+      "report": "a48ef32c1086d2bbea4a476c0b8d9ad075570de0bf2d2fc743e59dfd6e6a7477"
+    },
+    {
+      "round": 1,
+      "status": "Passed",
+      "bodyMs": 11262,
+      "processMs": 12265,
+      "code": 0,
+      "report": "261b5e42d5ef3f7727ffe84a2f05fb9f47ca6f6183b6e0014326d80e944eb8b3"
+    },
+    {
+      "round": 2,
+      "status": "Passed",
+      "bodyMs": 12444,
+      "processMs": 13657,
+      "code": 0,
+      "report": "bcd91566178d375182b57afa90e4c330fd9eb964ceb91c7e4a07f7e981bfc568"
+    }
+  ],
+  "trace": "1cef226f489b1c83431e3dc8875d2437668c23d5b5653add3a274b2e499a1246",
+  "allocations": 16545,
+  "samples": 60254
+}

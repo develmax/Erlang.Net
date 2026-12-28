@@ -5,14 +5,30 @@ internal sealed partial class RuntimeActorDispatcher
     private readonly LinkedList<RuntimeNormalBarrierRequest> normalRequests696 = new();
     private RuntimeNormalBarrierRequest? normalBarrier696;
 
-    internal async ValueTask<RuntimeNormalBarrierRequest> AcquireNormalBarrier696(ProcessContext requester)
+    internal ValueTask<RuntimeNormalBarrierRequest> AcquireNormalBarrier696(ProcessContext requester)
+        => AcquireNormalBarrierCore(requester, retainReductionTurn: false);
+
+    internal ValueTask<RuntimeNormalBarrierRequest> AcquireExactReductionBarrier(ProcessContext requester)
+        => AcquireNormalBarrierCore(requester, retainReductionTurn: true);
+
+    // Only the currently admitted exact reader retains its guest work
+    // across a physical wait for other workers. Competing requesters
+    // must still publish at their own intervening schedule-outs.
+    private bool RetainsReductionTurn(RuntimeProcessTaskScheduler scheduler)
+        => normalBarrier696 is { RetainReductionTurn: true } current
+            && ReferenceEquals(current.Scheduler696, scheduler);
+
+    private async ValueTask<RuntimeNormalBarrierRequest> AcquireNormalBarrierCore(
+        ProcessContext requester,
+        bool retainReductionTurn
+    )
     {
         if (!requester.Runtime.OwnsActorDispatcher428(this)
             || requester.ActorTaskScheduler is not { } scheduler
             || !RuntimeActorExecutionTurn.IsOwnedBy(requester)
             || DirtyNativeThread.Owner is not null)
             throw new InvalidOperationException(RuntimeNormalBarrierNames.Requester);
-        var request = new RuntimeNormalBarrierRequest(this, scheduler);
+        var request = new RuntimeNormalBarrierRequest(this, scheduler) { RetainReductionTurn = retainReductionTurn };
         using var registration = requester.Cancellation.UnsafeRegister(
             static state => ((RuntimeNormalBarrierRequest)state!).Cancel696(), request);
         lock (gate)
