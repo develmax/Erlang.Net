@@ -93,7 +93,7 @@ public sealed partial class ProcessRuntime
 
     internal bool CollectOnHeapPressure { get; init; }
 
-    internal void FinishBifAllocation(ProcessContext context, (long Limit, long Epoch) before, bool light)
+    internal void FinishBifAllocation(ProcessContext context, (long Limit, long Epoch, long LastBlock) before, bool light)
     {
         if (before.Limit == 0 || !RuntimeActorExecutionTurn.IsOwnedBy(context)
             || context.Mailbox.DeferredGateHeld || System.Threading.Monitor.IsEntered(gate))
@@ -105,7 +105,15 @@ public sealed partial class ProcessRuntime
         if (light) context.PushBeamContinuation();
         try
         {
-            CollectAtProcessSafePoint(context, false);
+            CollectWithFragmentRoots(
+                context,
+                false,
+                0,
+                true,
+                false,
+                false,
+                light ? before.LastBlock : long.MaxValue
+            );
         }
         finally
         {
@@ -159,8 +167,7 @@ public sealed partial class ProcessRuntime
         {
             if (context.VmStorageBackingEnabled && RuntimeActorExecutionTurn.IsOwnedBy(context) &&
                 !context.Mailbox.DeferredGateHeld && !System.Threading.Monitor.IsEntered(gate) &&
-                context.NeedsBeamCollection(checkWords + (context.TermHeap506.Hibernated
-                    ? (ulong)context.StackWords(0) + ProcessMemoryLayout.ReservedHeapWords : 0)))
+                context.NeedsBeamCollection(checkWords + (ulong)context.StackWords(0) + ProcessMemoryLayout.ReservedHeapWords))
             {
                 CollectInstructionHeap(context, requestedWords, implicitContinuation);
 
@@ -229,6 +236,25 @@ public sealed partial class ProcessRuntime
         bool hibernate = false,
         bool keepFrames = false
     )
+        => CollectWithFragmentRoots(
+            target,
+            major,
+            requestedWords,
+            chargeBeam,
+            hibernate,
+            keepFrames,
+            long.MaxValue
+        );
+
+    private void CollectWithFragmentRoots(
+        ProcessContext target,
+        bool major,
+        ulong requestedWords,
+        bool chargeBeam,
+        bool hibernate,
+        bool keepFrames,
+        long liveFragmentsAfter
+    )
     {
         if (!RuntimeActorExecutionTurn.IsOwnedBy(target) || System.Threading.Monitor.IsEntered(gate)
             || target.Mailbox.DeferredGateHeld)
@@ -282,7 +308,8 @@ public sealed partial class ProcessRuntime
                     plan.NextOld,
                     requestedWords,
                     hibernate,
-                    keepFrames
+                    keepFrames,
+                    liveFragmentsAfter
                 );
                 if (chargeBeam && target.InBeamExecution)
                     target.BumpBeamReductions(result.CollectionReductions);

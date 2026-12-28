@@ -75,7 +75,12 @@ internal sealed partial class BeamRegisterState
         CheckLive(count);
         // Portable terms also own observable magic-reference resources. Dead X
         // slots must not keep a serialized match program alive across a GC.
-        ClearXExcept(Enumerable.Range(0, count).ToArray());
+        ArgumentOutOfRangeException.ThrowIfNegative(count);
+        for (int index = count; index < values.Length; index++)
+        {
+            values[index] = default;
+            ownedRoots?.Clear(index);
+        }
     }
 
     internal Term CompleteGuestReturn(Term value) => ownedRoots?.CompleteGuestReturn(value) ?? value;

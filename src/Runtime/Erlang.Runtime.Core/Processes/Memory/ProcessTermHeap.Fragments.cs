@@ -33,7 +33,16 @@ internal sealed partial class ProcessTermHeap
         {
             ObjectDisposedException.ThrowIf(closing, this);
             if (YoungFreeWords >= words + continuations + ProcessMemoryLayout.ReservedHeapWords)
-                return null;
+            {
+                // A retained young arena can have enough total space but
+                // no segment capable of storing an indivisible HAlloc.
+                foreach (var slab in slabs)
+                {
+                    if (!slab.BifFragment && !slab.SourceLocations && !ReferenceEquals(slab, promotionSpace)
+                        && slab.HasFreeRun((int)words))
+                        return null;
+                }
+            }
             slabs.EnsureCapacity(checked(slabs.Count + 1));
             var fragment = new ProcessTermSlab((int)words, SlabStorage, AllocatorGatherNames.FragmentType) { FragmentOwner = this };
             slabs.Add(fragment);

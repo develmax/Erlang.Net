@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Part 2748 - Guest tuple allocation and heap pressure
+
+Keep allocation and the final heap plan tied to physical storage. Use the caller's live stack for the admission boundary. Preserve one guest reference for each shared box and check distinct storage independently. Reserve both spaces for copying. When the physical budget rules out that copy, retain eligible young segments, relocate live fragment cells within the available budget, or adopt an entire live fragment under the owning heap gate. Separate explicit warning policy from the limit on temporary copies. Validate every occupied range before in-place compaction and repair binary chain links even if native resizing declines. [Decision evidence and remaining limits](validation/part-2748/tuple-heap/README.md).
+
 ## Part 2676 - Domain names and BEAM reader compatibility
 
 Use domain terms for new symbols, filenames, test namespaces and helper scripts. Keep externally consumed observation keys, version numbers and historical evidence stable.

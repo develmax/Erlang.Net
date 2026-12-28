@@ -15,7 +15,8 @@ public sealed partial class ProcessContext
         ulong nextOld,
         ulong requestedWords,
         bool hibernate = false,
-        bool keepFrames = false
+        bool keepFrames = false,
+        long liveFragmentsAfter = long.MaxValue
     )
     {
         if (!VmStorageBackingEnabled || !RuntimeActorExecutionTurn.IsOwnedBy(this))
@@ -37,7 +38,11 @@ public sealed partial class ProcessContext
             nextOld,
             arenaLimit,
             (requestedWords, Volatile.Read(ref beamContinuations), hibernate),
-            keepFrames
+            keepFrames,
+            liveFragmentsAfter,
+            !hibernate && !resuming && arenaLimit != ulong.MaxValue && ExplicitHeapWarning
+                && MaximumHeap.Kill is false && outside < ProcessTermNames.LastFibonacciSlabWords
+                ? ProcessTermNames.LastFibonacciSlabWords - outside : 0
         );
         if (resuming)
             TermHeap506.RestoreResumedMinimum(

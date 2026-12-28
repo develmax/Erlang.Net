@@ -120,7 +120,7 @@ internal static partial class BeamExecutionEngine
         {
             if (target.Kind != BeamOperandParameters.Failure && target.Value == currentFunction.InfoLabel
                 && currentCode.SourceLocations.Count != 0)
-                functionFrame!.SetLocation(instructionLocations[currentCode.Labels[currentFunction.EntryLabel]]);
+                functionFrame!.SetInstructionLocation(instructionLocations[currentCode.Labels[currentFunction.EntryLabel]]);
 
             return BranchTarget(
                 currentCode,
@@ -195,7 +195,7 @@ internal static partial class BeamExecutionEngine
                             int location = (int)code.Instructions[entryLine].Operands[0].Value;
                             if (location >= code.SourceLocations.Count)
                                 throw new InvalidDataException(BeamLineNames.Invalid);
-                            functionFrame.SetLocation(code.SourceLocations[location]);
+                            functionFrame.SetInstructionLocation(code.SourceLocations[location]);
                         }
                         if (context.Runtime.ProcessTracing.HasLocalBeamEntries &&
                             context.Runtime.ProcessTracing.EnteredLocalBeam(
@@ -255,7 +255,7 @@ internal static partial class BeamExecutionEngine
                         throw new InvalidDataException(BeamRegisterNames.Unsupported);
                     }
                     if (code.SourceLocations.Count != 0)
-                        functionFrame!.SetLocation(instructionLocations[pc]);
+                        functionFrame!.SetInstructionLocation(instructionLocations[pc]);
                     BeamInstruction instruction = code.Instructions[pc++];
                     var operands = instruction.Operands;
                     if (BeamCollectionOpcodeNames.ClobbersFloats(instruction.Definition.Name))
@@ -956,7 +956,9 @@ internal static partial class BeamExecutionEngine
                         case BeamLinkNames.ExternalCall:
                         case BeamOnLoadNames.ExternalLast:
                             BeamExternalImport import = BeamExternalImports.Resolve(code, (int)operands[1].Value);
-                            registers.CheckLive(import.Arity);
+                            // Only the argument registers and saved Y slots remain
+                            // live across the call, including a GC in its prologue.
+                            registers.ApplyLiveHint(import.Arity);
                             if (IsLightBuiltin(import)) await context.BeamLightCall();
                             Term[] importedArguments = Enumerable.Range(0, import.Arity).Select(registers.Read).ToArray();
                             if (instruction.Definition.Name == BeamLinkNames.ExternalCall
@@ -1000,10 +1002,14 @@ internal static partial class BeamExecutionEngine
                                 if (!callFrames.TryPeek(out externalLastFrame) || externalLastFrame.FunctionEntryLabel != function.EntryLabel
                                     || externalLastFrame.ContinuationDepth != continuations.Count || externalLastFrame.Slots != operands[2].Value)
                                     throw new InvalidDataException(BeamOnLoadDiagnostics.Frame);
-                                if (!sourceLoadNif && !inPlaceHibernate)
+                                // x86/ops.tab lowers call_ext_last to a light BIF
+                                // followed by deallocate and return. Its Y slots
+                                // stay live during allocation and exception capture.
+                                if (!sourceLoadNif && !inPlaceHibernate && !UsesLightBifFrame(import))
                                 {
                                     callFrames.Pop();
                                     registers.Deallocate(externalLastFrame.Slots);
+                                    externalLastFrame = null;
                                 }
                             }
                             if (instruction.Definition.Name == BeamOnLoadNames.ExternalLast &&
@@ -1036,23 +1042,23 @@ internal static partial class BeamExecutionEngine
                             {
                                 // The light BIF fragment checks space before dispatching a failure.
                                 using var failureRoots = registers.ProtectRoots(failure.Reason, failure.StackTraceTerm);
-                                context.Runtime.FinishBifAllocation(context, allocation, IsLightBuiltin(import));
+                                context.Runtime.FinishBifAllocation(context, allocation, UsesLightBifFrame(import));
                                 throw;
                             }
                             if (instruction.Definition.Name == BeamLinkNames.ExternalCall || inPlaceHibernate)
                                 functionFrame!.ClearContinuation();
-                            if ((sourceLoadNif || inPlaceHibernate) && externalLastFrame is not null)
-                            {
-                                callFrames.Pop();
-                                registers.Deallocate(externalLastFrame.Slots);
-                            }
                             registers.WriteReturned(imported);
                             imported = Nil.Value;
                             importedArguments = Array.Empty<Term>();
                             if (allocation.Limit != 0)
                             {
                                 registers.ClearXExcept(0);
-                                context.Runtime.FinishBifAllocation(context, allocation, IsLightBuiltin(import));
+                                context.Runtime.FinishBifAllocation(context, allocation, UsesLightBifFrame(import));
+                            }
+                            if (externalLastFrame is not null)
+                            {
+                                callFrames.Pop();
+                                registers.Deallocate(externalLastFrame.Slots);
                             }
                             if (instruction.Definition.Name == BeamOnLoadNames.ExternalLast)
                             {
@@ -1290,7 +1296,7 @@ internal static partial class BeamExecutionEngine
                                 {
                                     // A fused receive scans first. Only wait_timeout checks the
                                     // operand, possibly after another line in the matcher.
-                                    functionFrame!.SetLocation(instructionLocations[plan.WaitInstructionIndex]);
+                                    functionFrame!.SetInstructionLocation(instructionLocations[plan.WaitInstructionIndex]);
                                     throw;
                                 }
                                 if (selected is null)
@@ -1384,14 +1390,28 @@ internal static partial class BeamExecutionEngine
                         case BeamLinkNames.ExternalTailCall:
                             registers.CheckLive((int)operands[0].Value);
                             BeamExternalImport tailImport = BeamExternalImports.Resolve(code, (int)operands[1].Value);
-                            if (IsLightBuiltin(tailImport)) await context.BeamLightCall();
-                            else if (BeamExternalImports.IsNativePrimitive(tailImport))
+                            bool lightTail = UsesLightBifFrame(tailImport);
+                            bool chargeTail = IsLightBuiltin(tailImport);
+                            if (lightTail || !chargeTail && BeamExternalImports.IsNativePrimitive(tailImport))
                             {
-                                // OTP x86/ops.tab inserts allocate 0 for a
-                                // call_ext_only to a heavy built-in.
                                 registers.ApplyLiveHint(tailImport.Arity);
                                 context.Runtime.CheckBeamHeap(context, 0);
                             }
+                            if (lightTail)
+                            {
+                                // allocate 0 precedes the scheduling checkpoint.
+                                // Keep the backtrace and register stacks in sync
+                                // through both ordinary returns and handler unwinds.
+                                continuations.TryPeek(out BeamCallContinuation? tailContinuation);
+                                callFrames.Push(new(
+                                    function.EntryLabel,
+                                    continuations.Count,
+                                    tailContinuation,
+                                    0
+                                ));
+                                registers.Allocate(0);
+                            }
+                            if (chargeTail) await context.BeamLightCall();
                             Term[] tailArguments = Enumerable.Range(0, tailImport.Arity).Select(registers.Read).ToArray();
                             if (BeamRaiseEmptyTraceProof.ProveTail(code, function, pc - 1))
                             {
@@ -1415,16 +1435,35 @@ internal static partial class BeamExecutionEngine
                                 }
                             }
                             Term externalResult;
-                            // call_ext_only has no allocate instruction to
-                            // account for the return address of this call.
-                            using (BeamExternalImports.IsInPlaceHibernate(tailImport) ? context.EnterManagedFrame(0) : null)
-                            using (BeamModuleApplyTailScope.IsModuleApply(tailImport)
-                                ? new BeamModuleApplyTailScope(context, TransferModuleApply) : null)
-                            using (BeamExternalImports.IsNativePrimitive(tailImport) ? context.EnterBeamNativeCallSite419(code, pc - 1) : null)
-                                externalResult = await BeamExternalImports.Invoke(context, tailImport, tailArguments);
-                            registers.Write(0, externalResult);
+                            var tailAllocation = registers.HasOwnedRoots && lightTail
+                                ? context.TermHeap506.BeginBifAllocation() : default;
+                            try
+                            {
+                                using (BeamExternalImports.IsInPlaceHibernate(tailImport) ? context.EnterManagedFrame(0) : null)
+                                using (BeamModuleApplyTailScope.IsModuleApply(tailImport)
+                                    ? new BeamModuleApplyTailScope(context, TransferModuleApply) : null)
+                                using (BeamExternalImports.IsNativePrimitive(tailImport) ? context.EnterBeamNativeCallSite419(code, pc - 1) : null)
+                                    externalResult = await BeamExternalImports.Invoke(context, tailImport, tailArguments);
+                            }
+                            catch (ErlangException failure) when (tailAllocation.Limit != 0)
+                            {
+                                using var failureRoots = registers.ProtectRoots(failure.Reason, failure.StackTraceTerm);
+                                context.Runtime.FinishBifAllocation(context, tailAllocation, light: true);
+                                throw;
+                            }
+                            registers.WriteReturned(externalResult);
                             externalResult = Nil.Value;
                             tailArguments = Array.Empty<Term>();
+                            if (tailAllocation.Limit != 0)
+                            {
+                                registers.ClearXExcept(0);
+                                context.Runtime.FinishBifAllocation(context, tailAllocation, light: true);
+                            }
+                            if (lightTail)
+                            {
+                                callFrames.Pop();
+                                registers.Deallocate(0);
+                            }
                             if (BeamExternalImports.IsNativePrimitive(tailImport)) await context.ReduceAsync();
                             if (!ReturnToCaller())
                                 return registers.CompleteGuestReturn(registers.Read(0));

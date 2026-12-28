@@ -35,7 +35,8 @@ internal sealed partial class ProcessTermHeap
         List<Move> moves,
         (ulong Words, int Continuations, bool Hibernate)? request = null,
         MagicReferenceSweep? offHeap = null,
-        bool keepFrames = false
+        bool keepFrames = false,
+        ulong warningCommitLimit = 0
     )
     {
         if (closing || (marked.Count == 0 && !request.HasValue && (!major || slabs.Count < 2))) return null;
@@ -117,9 +118,10 @@ internal sealed partial class ProcessTermHeap
                             mergeIndex
                         );
             }
-            if (plan.Materialize(arenaLimit))
+            if (plan.Materialize(arenaLimit) ||
+                request is { Hibernate: false } && plan.TryExtendYoung(arenaLimit, request.Value.Words, warningCommitLimit))
             {
-                if (movable) plan.PrepareBinaryMove(offHeap!, marked, major);
+                if (movable && plan.CopiesCells) plan.PrepareBinaryMove(offHeap!, marked, major);
 
                 return plan;
             }
@@ -303,6 +305,12 @@ internal sealed partial class ProcessTermHeap
 
         internal void Commit()
         {
+            if (retainYoung)
+            {
+                CommitExtension();
+
+                return;
+            }
             if (moves.Count == 0 && retired is null && packedIndex < 0) return;
             heap.allocationCandidates519.Clear();
             if (promotion is not null && ReferenceEquals(promotion, heap.promotionSpace) && promotionUsed > promotionStart)
@@ -363,6 +371,7 @@ internal sealed partial class ProcessTermHeap
         public void Dispose()
         {
             if (committed) return;
+            extension?.Dispose();
             if (!ReferenceEquals(promotion, heap.promotionSpace))
                 promotion?.Dispose();
             foreach (var destination in destinations.Values)

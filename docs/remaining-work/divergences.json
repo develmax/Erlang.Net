@@ -18,7 +18,13 @@
       "fixStatus": "Open",
       "verification": "Part 2747. Memory 86, dictionary 304, snapshots 180. The original combined magic lookup differed, along with three stack observations and a spawn cost row. All ordinal controls matched. Nominal matches alone cannot prove physical equivalence. The two explicit frame controls each matched all 192 queue rows. A callback without provided liveness metadata still differs on 48 rows in the managed engines.",
       "acceptance": "Review all 41 process_info selectors, 17 default items, order, duplicates, self, other, dead and remote processes, errors and stack metadata. Verify lifecycle effects and the OTP invariants for physical counts.",
-      "ledgerStatus": "Known differences"
+      "ledgerStatus": "Known differences",
+      "tupleFollowUp": {
+        "probe": "validation/part-2748/tuple-heap/matrix.py",
+        "regression": "runtime/heap/tuple-last-and-only-continuations",
+        "evidence": "All 6,682 ordinary and 10,296 limited guest observations agree with OTP. The two dictionary and tuple backing checks retain independent physical measurements.",
+        "remaining": "For a forced segmented young heap with only 73 and 13 adjacent free words, the next 80-word request needs a separate fragment. The synthetic total is 456 versus 376 in the contiguous control. The next planned peaks are 832 and 752. A real guest observation and broader process contracts still need investigation."
+      }
     },
     {
       "module": "erlang",
@@ -82,7 +88,13 @@
       "fixStatus": "Open",
       "verification": "Part 2747. The shared 1,040-call matrix passed, including 214 stacks, 156 asynchronous errors and two monitored exits. Four 20-case capacity profiles retained zero leaked aliases.",
       "acceptance": "Cover every valid and invalid option for this arity, initial resource state, duplicate precedence, defaults, errors and stacks. Verify monitors, links, late replies, requester death and remote effects with ordinary and owned resources.",
-      "ledgerStatus": "Known differences"
+      "ledgerStatus": "Known differences",
+      "tupleFollowUp": {
+        "probe": "validation/part-2748/tuple-heap/observations.zip",
+        "regression": "runtime/heap/tuple-maximum-heap-stack-and-deferred-growth",
+        "evidence": "Under min_heap_size 233 the 10,296 distinct limit rows correct 449 missed kills, 192 extra kills, 66 late kills and 3,701 capacity differences. The 660 permanent rows include 18 deaths after readiness.",
+        "remaining": "Other heap policies, pinned and multi-fragment placements and additional scheduling interleavings remain open. An internal minor collection probe still found an empty 376-word promotion block on cancellation when the 835-word plan exceeded a 500-word limit."
+      }
     },
     {
       "module": "erlang",
@@ -989,6 +1001,36 @@
       "fixStatus": "Open",
       "verification": "The large OTP result and the smaller clipped control are recorded in validation/part-2748/ci-windows/large.json. Both .NET tests check bounded refusal and recovery only.",
       "acceptance": "Require the actual payload size, sampled contents and position from both .NET backends, then compare full data, ownership, pressure and subsequent file operations."
+    },
+    {
+      "module": "erlang",
+      "function": "make_tuple",
+      "arity": 2,
+      "otp": "Reserve arity plus one words for a nonempty tuple in one HAlloc. Reuse the input term for all repeated entries. Return the canonical zero tuple for arity zero.",
+      "erlangNet": "The guest path previously copied a boxed fill value, lost shared identity and allocated oversized tuples on the ordinary young heap.",
+      "causeOrUnverifiedBoundary": "The managed value path reconstructed children before the actor owned the result. Total free space also failed to distinguish contiguous storage from separate young segments.",
+      "requiredChange": "Retain guest terms, reserve a contiguous allocation or a separate physical BIF fragment and include the live fragment in the correct collection.",
+      "regression": "runtime/heap/tuple-placement-snapshot-and-shared-children",
+      "probe": "validation/part-2748/tuple-heap/matrix.py",
+      "source": "erts/emulator/beam/bif.c",
+      "fixStatus": "Fixed for the observed guest tuple allocation and sharing profiles",
+      "verification": "Part 2748. The 6,682 ordinary observations across both arities agree for heap, total heap and stack. The 10,296 distinct limited observations also agree, including 3,450 early and 41 later kills. The full regression checks actual backing capacity independently of the guest counters.",
+      "acceptance": "Preserve identity, contents, allocator balance and the observed capacity classes across repeated collections. Broader fragmentation, address pins and limits are still covered by the process contracts."
+    },
+    {
+      "module": "erlang",
+      "function": "make_tuple",
+      "arity": 3,
+      "otp": "Allocate before walking the initializer list for a valid size. Replace duplicate indexes in order while retaining shared boxes. Preserve the allocation pressure of malformed entries.",
+      "erlangNet": "Constructing a fresh value for the result lost fill and replacement aliases through direct and apply paths. A failing initializer could omit the transient reservation.",
+      "causeOrUnverifiedBoundary": "The registration used detached tuple construction and released the caller stack too early on selected light BIF paths.",
+      "requiredChange": "Use the guest tuple allocator, retain canonical terms for both fill and overrides, preserve live stack words through the BIF and release temporary allocations on the ordinary sweep.",
+      "regression": "runtime/heap/tuple-repeated-boxes-through-static-dynamic-and-apply",
+      "probe": "validation/part-2748/tuple-heap/matrix.py",
+      "source": "erts/emulator/beam/bif.c",
+      "fixStatus": "Fixed for the observed guest tuple allocation and sharing profiles",
+      "verification": "Part 2748. Identity, equality, subterm sharing and post-GC reads passed for seven sizes through three call routes. All four apply stack controls and the failing initializer rows agree with OTP. The ordinary and limited matrices are shared with make_tuple/2.",
+      "acceptance": "Keep the observed overrides, badarg cases, heap classes and post-GC identities. Arbitrary recursion depth, resource failure and the entire apply family require separate gates."
     }
   ],
   "observations": [

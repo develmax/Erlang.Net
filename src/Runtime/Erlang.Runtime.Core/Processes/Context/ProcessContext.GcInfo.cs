@@ -122,7 +122,6 @@ public sealed partial class ProcessContext
         }
         if (!limited) return (major, 0, major ? 0 : nextOld, 0, 0, 0, 0);
 
-        ulong stack = (ulong)OwnedWords504.Snapshot.ReservedWords;
         ulong capacity = SourceCapacity(termHeap506);
         ulong minimum = HeapPolicy.MinimumHeapWords;
         ulong source = capacity - Math.Min(Math.Max(oldHeapBudget, old), capacity);
@@ -133,7 +132,9 @@ public sealed partial class ProcessContext
         ulong attempt = attemptMinor ? young + nextOld + minorDestination : 0;
         if (major)
         {
-            ulong destination = Math.Max(minimum, ProcessRuntime.HeapClasses.Next(young + old + stack));
+            ulong destination = VmStorageBackingEnabled && termHeap506 is { } heap
+                ? heap.FullSweepDestination(young + old, Volatile.Read(ref beamContinuations))
+                : Math.Max(minimum, ProcessRuntime.HeapClasses.Next(young + old + (ulong)OwnedWords504.Snapshot.ReservedWords));
 
             return (true, source + fragments + oldHeapBudget + destination, 0, attempt, source + destination, oldHeapBudget, source + minorDestination);
         }

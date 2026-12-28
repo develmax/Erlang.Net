@@ -10,14 +10,14 @@ internal sealed partial class ProcessTermHeap
     // A BIF may allocate its result across new slabs while register and
     // argument roots are live. Check the previous young arena limit only
     // after publication and only if the BIF did not itself collect.
-    internal (long Limit, long Epoch) BeginBifAllocation()
+    internal (long Limit, long Epoch, long LastBlock) BeginBifAllocation()
     {
         lock (Gate)
             return (Math.Max((long)MinimumHeapWords, capacityWords - fragmentCapacity - (promotionSpace?.Cells.Length ?? 0)),
-                completedCollections508);
+                completedCollections508, identity);
     }
 
-    internal bool OverflowedBifAllocation((long Limit, long Epoch) before, long continuations)
+    internal bool OverflowedBifAllocation((long Limit, long Epoch, long LastBlock) before, long continuations)
     {
         lock (Gate)
         {
@@ -115,7 +115,9 @@ internal sealed partial class ProcessTermHeap
         ulong nextOld,
         ulong arenaLimit,
         (ulong Words, int Continuations, bool Hibernate)? request,
-        bool keepFrames
+        bool keepFrames,
+        long liveFragmentsAfter = long.MaxValue,
+        ulong warningCommitLimit = 0
     )
     {
         if (LiteralDomain800 is not null) throw new InvalidOperationException(ModuleLiteralNames.Immutable);
@@ -128,7 +130,12 @@ internal sealed partial class ProcessTermHeap
             using var scratch = CollectionScratch.Rent(blocks.Count);
             var seen = scratch.Seen;
             var marked = scratch.Marked;
-            TraceRoots(major, seen, marked);
+            TraceRoots(
+                major,
+                seen,
+                marked,
+                liveFragmentsAfter
+            );
             MarkResourceBinaryNodes577(seen, major, marked);
             ProcessNativeCollection? nativeCollection = PrepareNativeCollection524(seen, major, marked);
             // erl_gc.c only resizes virtual heaps when there is an off-heap
@@ -147,9 +154,12 @@ internal sealed partial class ProcessTermHeap
                 : major ? (ushort)0 : checked((ushort)(minorCollections508 + 1));
             // The guest budget still decides warnings and kills. If the native
             // copy would exceed the available words, sweep in place instead.
-            // A packed all-live slab may still need a larger destination
-            // to satisfy the instruction that requested this collection.
-            using var evacuation = CanCopy(major, dead.Length) || request is { Words: > 0 } or { Hibernate: true }
+            // A full sweep of a process heap must consolidate BIF fragments
+            // and consume or set F_HEAP_GROW, even with no dead cells and no
+            // requested words. Borrowed cells and the peak budget still apply.
+            bool planProcessHeap = request.HasValue && BeamStack is not null;
+            using var evacuation = planProcessHeap || CanCopy(major, dead.Length)
+                || request is { Words: > 0 } or { Hibernate: true }
                 ? PrepareBudgetedEvacuation(
                     major,
                     marked,
@@ -158,7 +168,8 @@ internal sealed partial class ProcessTermHeap
                     scratch.Moves,
                     request,
                     magicCollection,
-                    keepFrames
+                    keepFrames,
+                    warningCommitLimit
                 ) : null;
             // All traversal/validation and checked scalar calculations complete
             // before cells are released or collection state advances.

@@ -22,6 +22,8 @@ internal static class BeamLocationNames
     internal const string LinkedFunctionType = "Erlang.BeamLinkedFunction";
     internal const string FunctionScopeType = "Erlang.BeamFunctionScope";
     internal const string SetLocationMethod = "SetLocation";
+    internal const string InstructionMethod = "SetInstructionLocation";
+    internal const int LocationIndex = 3;
     internal const string ReadMethod = "Read";
     internal const string ExecutionChainMethod = "CaptureExecutionChain";
     internal const string SourceLocationProperty = "SourceLocation";

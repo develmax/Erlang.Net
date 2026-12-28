@@ -5,8 +5,40 @@ internal sealed partial class ProcessTermSlab(int words, NativeAllocationArena? 
     internal ProcessTermSlab(int words) : this(words, null, AllocatorGatherNames.HeapType) { }
 
     internal bool SourceLocations { get; init; }
-    internal ProcessTermHeap? FragmentOwner { get; init; }
+    private ProcessTermHeap? fragmentOwner;
+    internal ProcessTermHeap? FragmentOwner
+    {
+        get => fragmentOwner;
+        init => fragmentOwner = value;
+    }
     internal bool BifFragment => FragmentOwner is not null;
+
+    internal void AbsorbFragment(ProcessTermHeap owner)
+    {
+        Cells.AbsorbFragment(owner, this);
+        fragmentOwner = null;
+    }
+
+    // The active plan excludes borrows and published addresses. Check every
+    // physical reservation again after dead cells have been released.
+    internal bool TryTrimYoung(ProcessTermHeap owner, int size, ProcessTermSequence[] ordered)
+    {
+        int live = used.Length - freeWords519;
+        if (!owner.IsTrimmingYoung(this) || size <= 0 || size >= used.Length ||
+            live > size || SourceLocations || BifFragment || Cells.Disposed526 ||
+            !MatchesMovableBlocks(ordered, live, true))
+            return false;
+
+        return CompactAndShrink(
+            ordered,
+            live,
+            size,
+            null,
+            false,
+            owner
+        );
+    }
+
     private bool[] used = new bool[words];
     private readonly Dictionary<int, int> candidates519 = new();
     private int firstFree519;
@@ -34,6 +66,23 @@ internal sealed partial class ProcessTermSlab(int words, NativeAllocationArena? 
     internal NativeTermCellBuffer Cells { get; } = new(words, storage, type);
 
     internal long ReservationCellVisits519 { get; private set; }
+
+    internal bool HasFreeRun(int words)
+    {
+        if (words > freeWords519)
+            return false;
+        if (Packed)
+            return true;
+        int run = 0;
+        for (int i = firstFree519; i < used.Length; i++)
+        {
+            run = used[i] ? 0 : run + 1;
+            if (run == words)
+                return true;
+        }
+
+        return false;
+    }
 
     internal int Reserve(int length)
     {

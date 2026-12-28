@@ -1,0 +1,98 @@
+{
+  "reference": {
+    "sha256": "83422140d1717d70bd26d8f6850253cec59551d17b261fa8cb9e3ee774b2b117",
+    "drivers": {
+      "Managed": {
+        "calls": 12572,
+        "passed": 12572,
+        "traces": 6258,
+        "strict": true,
+        "receipt": "98171461ca681d198cdc5c8004e1a2e816406c709f90ff2393c83985e004bffe"
+      },
+      "Beam": {
+        "calls": 12572,
+        "passed": 12572,
+        "traces": 6258,
+        "strict": false,
+        "receipt": "5113b74f7b9546873fb29ad3436259a0c6b2f06cf04904e871971c59362d5784"
+      },
+      "Isolated": {
+        "calls": 12572,
+        "passed": 12572,
+        "traces": 6258,
+        "strict": true,
+        "receipt": "9954dc0345152b6e226c4041ffdd8e5176eaaa8f09ae29160bfe4c8e3f555c96"
+      }
+    }
+  },
+  "first": {
+    "sha256": "42a9f0157467181231666dd6fed18a32918da5a41673a6663f8bba0a5c79e203",
+    "drivers": {
+      "Managed": {
+        "calls": 12572,
+        "passed": 12572,
+        "traces": 6258,
+        "strict": true,
+        "receipt": "359bfa11703aa3b7c5c9fe55b1b01537212df9b4a2a8a95e9a936256892ee1d4"
+      },
+      "Beam": {
+        "calls": 12572,
+        "passed": 12572,
+        "traces": 6258,
+        "strict": false,
+        "receipt": "6d21556091d9ce17271094f464c15c042f33a74ecf0a06991ebcebfdbdf4cf50"
+      },
+      "Isolated": {
+        "calls": 12572,
+        "passed": 12572,
+        "traces": 6258,
+        "strict": true,
+        "receipt": "2fbafb61e8a85519fdb58f111e5ff6752be4f2310c025af09a3cb2419f439685"
+      }
+    },
+    "comparison": {
+      "numberOfBytes": 3193036,
+      "differingBytes": 96,
+      "localFunStarts": [
+        1949456,
+        1949761,
+        1949925
+      ]
+    }
+  },
+  "second": {
+    "sha256": "5e2ac17a195b48fbdc867d52b6e3294e2743046c995b267d97a3b54ce166241a",
+    "drivers": {
+      "Managed": {
+        "calls": 12572,
+        "passed": 12572,
+        "traces": 6258,
+        "strict": true,
+        "receipt": "0f29b0a03f9a7976a0c9be9b77836af97f954dc34b6c4628c3755c7b32486c40"
+      },
+      "Beam": {
+        "calls": 12572,
+        "passed": 12572,
+        "traces": 6258,
+        "strict": false,
+        "receipt": "7dcd096e71e2099f479c3a9186645a211778eb01e510ce2eee4d00e9a708c986"
+      },
+      "Isolated": {
+        "calls": 12572,
+        "passed": 12572,
+        "traces": 6258,
+        "strict": true,
+        "receipt": "18ae70cf57afe5d2f3b2baaf3ecae9bf218c7df66e705533b53e27af70e42d3a"
+      }
+    },
+    "comparison": {
+      "numberOfBytes": 3193036,
+      "differingBytes": 90,
+      "localFunStarts": [
+        1949456,
+        1949761,
+        1949925
+      ]
+    }
+  }
+}

@@ -15,4 +15,17 @@ internal static partial class BeamExecutionEngine
             { Module: ErtsInternalContract.Module, Function: ErtsInternalFunctions.GarbageCollect or ErtsInternalFunctions.CheckProcessCode, Arity: 1 } => false,
             _ => true
         };
+
+    // These imports have dedicated lowering before the generic BIF rules in
+    // OTP x86/ops.tab. Keep their reduction accounting separate from GC frames.
+    private static bool UsesLightBifFrame(BeamExternalImport call)
+        => IsLightBuiltin(call) && call switch
+        {
+            { Module: ErlangModuleNames.Module, Function: ErlangBasicBifNames.Apply, Arity: 2 or 3 } => false,
+            { Module: ErlangModuleNames.Module, Function: SourceLoadNifNames.Function, Arity: 2 } => false,
+            { Module: ErlangModuleNames.Module, Function: BeamLoaderNames.CallOnLoad, Arity: 1 } => false,
+            { Module: ErlangModuleNames.Module, Function: ErlangProcessQueryNames.Yield or ProcessHibernateNames.Function, Arity: 0 } => false,
+            { Module: OsNativeNames.Module, Function: OsNativeNames.PerfCounter, Arity: 0 } => false,
+            _ => true
+        };
 }

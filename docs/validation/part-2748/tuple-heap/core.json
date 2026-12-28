@@ -1,0 +1,249 @@
+{
+  "sourceTree": "d3bc9bc5575b5baa9ec38bbd923a20230a6b522a",
+  "stripped": {
+    "Erlang.Beam.Format.dll": "36a76ae324dacef68c5849726818045810bcde7f6f1c8177dc244d4365116f85",
+    "Erlang.Otp.Kernel.dll": "00b90ac4d7540cc0d0ca804da67378aadd08e0c1314f12e689b3c7ed6993d401",
+    "Erlang.Otp.Stdlib.dll": "a8d129d95e74281c01f73252853b3d21a7002d08551d133e6c8dd7b7861f0656",
+    "Erlang.Runtime.dll": "00a71ab6c3af4e73fadc75194a76bda4160905dbac5e876b652314630c509e1a",
+    "Erlang.Serialization.dll": "1c4f0452ccafb5c62d2f76882ffd0c703f35ae73ae34bb752e69e8367f14d788",
+    "Erlang.Terms.dll": "ec97bf52f4d2c9d72cf8da495f3e2c340f1c7af2c7e9505517c1bc9af0e6215f"
+  },
+  "targets": "319dfccaf373a50a5ff0888a3cd45c71bfff05d2cf9f2c9957be72e85318654c",
+  "programs": {
+    "cerl": {
+      "script": "31fc1cc06eacc85763ad9bd2318a1257203a2ddc8e1531ed1efeb4884ccb5402",
+      "report": "c2514f37efb7d0f2f29e22652270a4146adc5ab2576e4d815b89d6da2716d981",
+      "assemblies": {
+        "ordinary": {
+          "Erlang.Beam.Format.dll": "a774566bf367abe0eeb34a824ff319436b7045b0b5da4d21e4b32a839cd9bcaa",
+          "Erlang.CerlCompatibility.dll": "4e5437e379aad673a95dcddb4d8279e4fe3a25e36444120d8f8bf9779a3a3c3b",
+          "Erlang.Otp.Behaviours.dll": "87494b1a4068ca0030326b9c13d92876eaecdd19023626cb95967f6d73b6ea0f",
+          "Erlang.Otp.Kernel.dll": "e331955d3e4a8c53da144e64393f65d73bfc5f796d43453f98c3bfd149b6ff95",
+          "Erlang.Otp.Stdlib.dll": "e679cc675e63d1b26409428f9cedff6aad30550d89702adc51899f1350091f20",
+          "Erlang.Runtime.Beam.dll": "cf20549b89c10b6e7ce5af0cfaaa15293227f54ca581a7bb0a73f49066c2d48f",
+          "Erlang.Runtime.dll": "5da2de8e968336ac19496190a98bb4029e4ddda5af5304efab3b551e8a2f7228",
+          "Erlang.Serialization.dll": "f0c379e5043977d602fb69645fb72e2db801036d079dbf3118fb47a0e2345013",
+          "Erlang.Terms.dll": "b8f9aed31db9c4a546143eee469ffeb0b88a1dbb9e87ac6436c718223719fd8f"
+        },
+        "stripped": {
+          "Erlang.Beam.Format.dll": "36a76ae324dacef68c5849726818045810bcde7f6f1c8177dc244d4365116f85",
+          "Erlang.CerlCompatibility.dll": "22f4b44dee39f783d9fb1fc8dff5261c699138f9fd881d8eba9342f3b1367547",
+          "Erlang.Otp.Behaviours.dll": "d39187224aa7ae5d8d076022de3246306c25a493594ff3fbbcaed4079500f964",
+          "Erlang.Otp.Kernel.dll": "00b90ac4d7540cc0d0ca804da67378aadd08e0c1314f12e689b3c7ed6993d401",
+          "Erlang.Otp.Stdlib.dll": "a8d129d95e74281c01f73252853b3d21a7002d08551d133e6c8dd7b7861f0656",
+          "Erlang.Runtime.dll": "00a71ab6c3af4e73fadc75194a76bda4160905dbac5e876b652314630c509e1a",
+          "Erlang.Serialization.dll": "1c4f0452ccafb5c62d2f76882ffd0c703f35ae73ae34bb752e69e8367f14d788",
+          "Erlang.Terms.dll": "ec97bf52f4d2c9d72cf8da495f3e2c340f1c7af2c7e9505517c1bc9af0e6215f"
+        }
+      },
+      "modules": {
+        "cerl": {
+          "exports": 267,
+          "inputs": {
+            "cerl-suite.etf": "d600f7772fcd540a699c35b338fcc923908ed47b421bfd5f1cbf3281f31749ff",
+            "cerl.etf": "42a9f0157467181231666dd6fed18a32918da5a41673a6663f8bba0a5c79e203"
+          },
+          "helpers": 115,
+          "profiles": {
+            "managed": {
+              "total": 12572,
+              "passed": 12572,
+              "exceptions": 6258,
+              "traces": 6258,
+              "backend": "Managed",
+              "ManagedOnly": true
+            },
+            "original": {
+              "total": 12572,
+              "passed": 12572,
+              "exceptions": 6258,
+              "traces": 6258,
+              "backend": "Beam",
+              "ManagedOnly": false
+            },
+            "isolated": {
+              "total": 12572,
+              "passed": 12572,
+              "exceptions": 6258,
+              "traces": 6258,
+              "backend": "Managed",
+              "ManagedOnly": true
+            }
+          }
+        }
+      }
+    },
+    "core-utilities": {
+      "script": "278a1e0894fe16a4bbc8aa454f2d3640581d88019d9e53f95c1dd1bcb75c57ff",
+      "report": "17cf8119a9aab64011d740b1a7c21ac1bf0140d1f4e69b12444eb7a49dd87f39",
+      "assemblies": {
+        "ordinary": {
+          "Erlang.Beam.Format.dll": "a774566bf367abe0eeb34a824ff319436b7045b0b5da4d21e4b32a839cd9bcaa",
+          "Erlang.CoreUtilitiesCompatibility.dll": "f95bb6500b6f18e38a407753d01bac0142308b4a56c7b79812e03c6bd4a18ee5",
+          "Erlang.Otp.Behaviours.dll": "87494b1a4068ca0030326b9c13d92876eaecdd19023626cb95967f6d73b6ea0f",
+          "Erlang.Otp.Kernel.dll": "e331955d3e4a8c53da144e64393f65d73bfc5f796d43453f98c3bfd149b6ff95",
+          "Erlang.Otp.Stdlib.dll": "e679cc675e63d1b26409428f9cedff6aad30550d89702adc51899f1350091f20",
+          "Erlang.Runtime.Beam.dll": "cf20549b89c10b6e7ce5af0cfaaa15293227f54ca581a7bb0a73f49066c2d48f",
+          "Erlang.Runtime.dll": "5da2de8e968336ac19496190a98bb4029e4ddda5af5304efab3b551e8a2f7228",
+          "Erlang.Serialization.dll": "f0c379e5043977d602fb69645fb72e2db801036d079dbf3118fb47a0e2345013",
+          "Erlang.Terms.dll": "b8f9aed31db9c4a546143eee469ffeb0b88a1dbb9e87ac6436c718223719fd8f"
+        },
+        "stripped": {
+          "Erlang.Beam.Format.dll": "36a76ae324dacef68c5849726818045810bcde7f6f1c8177dc244d4365116f85",
+          "Erlang.CoreUtilitiesCompatibility.dll": "b345edbd3bc990c4f6c4ccf6f7665a6ab799cd9e55ea417e46a064e80a86eeb1",
+          "Erlang.Otp.Behaviours.dll": "ed6c055a7d018a182d99c76a302036b5620ef4a1db986c4d87692c2da5a4698a",
+          "Erlang.Otp.Kernel.dll": "00b90ac4d7540cc0d0ca804da67378aadd08e0c1314f12e689b3c7ed6993d401",
+          "Erlang.Otp.Stdlib.dll": "a8d129d95e74281c01f73252853b3d21a7002d08551d133e6c8dd7b7861f0656",
+          "Erlang.Runtime.dll": "00a71ab6c3af4e73fadc75194a76bda4160905dbac5e876b652314630c509e1a",
+          "Erlang.Serialization.dll": "1c4f0452ccafb5c62d2f76882ffd0c703f35ae73ae34bb752e69e8367f14d788",
+          "Erlang.Terms.dll": "ec97bf52f4d2c9d72cf8da495f3e2c340f1c7af2c7e9505517c1bc9af0e6215f"
+        }
+      },
+      "modules": {
+        "cerl_clauses": {
+          "exports": 7,
+          "inputs": {
+            "cerl_clauses.etf": "515b5c47da7dc22fbffc0ec71db66f9309b75494b70c7d982931ac793b226160"
+          },
+          "helpers": 14,
+          "profiles": {
+            "managed": {
+              "total": 3402,
+              "passed": 3402,
+              "exceptions": 765,
+              "traces": 765,
+              "backend": "Managed",
+              "ManagedOnly": true
+            },
+            "original": {
+              "total": 3402,
+              "passed": 3402,
+              "exceptions": 765,
+              "traces": 765,
+              "backend": "Beam",
+              "ManagedOnly": false
+            },
+            "isolated": {
+              "total": 3402,
+              "passed": 3402,
+              "exceptions": 765,
+              "traces": 765,
+              "backend": "Managed",
+              "ManagedOnly": true
+            }
+          }
+        },
+        "cerl_trees": {
+          "exports": 12,
+          "inputs": {
+            "cerl_trees.etf": "2d7732d0dadc317d470800406e525bb05d280f9e29abf03ee17e4bfd4ce47a58"
+          },
+          "helpers": 4,
+          "profiles": {
+            "managed": {
+              "total": 3817,
+              "passed": 3817,
+              "exceptions": 1866,
+              "traces": 1866,
+              "backend": "Managed",
+              "ManagedOnly": true
+            },
+            "original": {
+              "total": 3817,
+              "passed": 3817,
+              "exceptions": 1866,
+              "traces": 1866,
+              "backend": "Beam",
+              "ManagedOnly": false
+            },
+            "isolated": {
+              "total": 3817,
+              "passed": 3817,
+              "exceptions": 1866,
+              "traces": 1866,
+              "backend": "Managed",
+              "ManagedOnly": true
+            }
+          }
+        }
+      }
+    },
+    "sofs": {
+      "script": "a884fa61a17d360b31c7db7c7c2c7a7ac80227dee13e6396c000ed385de92e51",
+      "report": "f45904cd97a978751138681ef23a72a0fd0db2bf116a2c27fadfd5806a8dd928",
+      "assemblies": {
+        "ordinary": {
+          "Erlang.Beam.Format.dll": "a774566bf367abe0eeb34a824ff319436b7045b0b5da4d21e4b32a839cd9bcaa",
+          "Erlang.Otp.Behaviours.dll": "87494b1a4068ca0030326b9c13d92876eaecdd19023626cb95967f6d73b6ea0f",
+          "Erlang.Otp.Kernel.dll": "e331955d3e4a8c53da144e64393f65d73bfc5f796d43453f98c3bfd149b6ff95",
+          "Erlang.Otp.Stdlib.dll": "e679cc675e63d1b26409428f9cedff6aad30550d89702adc51899f1350091f20",
+          "Erlang.Runtime.Beam.dll": "cf20549b89c10b6e7ce5af0cfaaa15293227f54ca581a7bb0a73f49066c2d48f",
+          "Erlang.Runtime.dll": "5da2de8e968336ac19496190a98bb4029e4ddda5af5304efab3b551e8a2f7228",
+          "Erlang.Serialization.dll": "f0c379e5043977d602fb69645fb72e2db801036d079dbf3118fb47a0e2345013",
+          "Erlang.SofsCompatibility.dll": "b50cf27a076c4b93433f6088eb3b3aa4c863c44b0229aac575f7a718985ad1e5",
+          "Erlang.Terms.dll": "b8f9aed31db9c4a546143eee469ffeb0b88a1dbb9e87ac6436c718223719fd8f"
+        },
+        "stripped": {
+          "Erlang.Beam.Format.dll": "36a76ae324dacef68c5849726818045810bcde7f6f1c8177dc244d4365116f85",
+          "Erlang.Otp.Behaviours.dll": "39572a44ea21dcc7373f597a6e51029a4401150d8a492a04266347d0154b7afc",
+          "Erlang.Otp.Kernel.dll": "00b90ac4d7540cc0d0ca804da67378aadd08e0c1314f12e689b3c7ed6993d401",
+          "Erlang.Otp.Stdlib.dll": "a8d129d95e74281c01f73252853b3d21a7002d08551d133e6c8dd7b7861f0656",
+          "Erlang.Runtime.dll": "00a71ab6c3af4e73fadc75194a76bda4160905dbac5e876b652314630c509e1a",
+          "Erlang.Serialization.dll": "1c4f0452ccafb5c62d2f76882ffd0c703f35ae73ae34bb752e69e8367f14d788",
+          "Erlang.SofsCompatibility.dll": "267d0c8015d8b5599856b6b88b2badd09c56aa5885672768fe9ee8d476b9f03d",
+          "Erlang.Terms.dll": "ec97bf52f4d2c9d72cf8da495f3e2c340f1c7af2c7e9505517c1bc9af0e6215f"
+        }
+      },
+      "modules": {
+        "sofs": {
+          "exports": 83,
+          "inputs": {
+            "sofs-suite.etf": "35d1a52776787d3dc7b9a8c75c7f4626f2a0f70a2b51e00f45ebae25eb2eac92",
+            "sofs.etf": "6b96b3c56c796ea6467ff7249a3631fed0e9af81d1cc0e7abaf49d691784d794"
+          },
+          "helpers": 59,
+          "profiles": {
+            "managed": {
+              "total": 4385,
+              "passed": 4385,
+              "exceptions": 1853,
+              "traces": 1853,
+              "backend": "Managed",
+              "ManagedOnly": true
+            },
+            "original": {
+              "total": 4385,
+              "passed": 4385,
+              "exceptions": 1853,
+              "traces": 1853,
+              "backend": "Beam",
+              "ManagedOnly": false
+            },
+            "isolated": {
+              "total": 4385,
+              "passed": 4385,
+              "exceptions": 1853,
+              "traces": 1853,
+              "backend": "Managed",
+              "ManagedOnly": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "managed": {
+      "calls": 24176,
+      "traces": 10742
+    },
+    "original": {
+      "calls": 24176,
+      "traces": 10742
+    },
+    "isolated": {
+      "calls": 24176,
+      "traces": 10742
+    }
+  }
+}

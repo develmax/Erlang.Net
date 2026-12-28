@@ -29,7 +29,7 @@ internal static class RuntimeExceptionCapture
                 Term.A(frame.Function),
                 first && arguments is not null ? Cons.From(arguments)
                     : frame.HostHandlerArguments is { } handlerArguments ? Cons.From(handlerArguments) : Term.I(frame.Arity),
-                (first && selectedHandler) || frame.HostHandlerArguments is not null ? Nil.Value : frame.SourceLocation ?? Nil.Value
+                (first && selectedHandler) || frame.HostHandlerArguments is not null ? Nil.Value : context.CaptureFrameLocation(frame)
             ));
             first = false;
             frame = frame.Parent;
@@ -89,7 +89,7 @@ internal static class RuntimeExceptionCapture
                 Term.A(frame.Module),
                 Term.A(frame.Function),
                 frame.HostHandlerArguments is { } handlerArguments ? Cons.From(handlerArguments) : Term.I(frame.Arity),
-                frame.HostHandlerArguments is not null ? Nil.Value : frame.SourceLocation ?? Nil.Value
+                frame.HostHandlerArguments is not null ? Nil.Value : context.CaptureFrameLocation(frame)
             ));
             frame = frame.Parent;
         }

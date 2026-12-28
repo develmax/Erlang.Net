@@ -74,7 +74,7 @@ internal static class ErlangBasicRegistrations
         foreach (var (operation, arity) in new[] { (ErlangBasicBifNames.SetElement, 3), (ErlangBasicBifNames.AppendElement, 2), (ErlangBasicBifNames.InsertElement, 3), (ErlangBasicBifNames.DeleteElement, 2) })
             Add(operation, arity, (_, arguments) => ErlangTupleBifs.Change(operation, arguments));
         foreach (int arity in new[] { 2, 3 })
-            Add(ErlangBasicBifNames.MakeTuple, arity, (_, arguments) => ErlangTupleBifs.Create(arguments));
+            Value354(ErlangBasicBifNames.MakeTuple, arity, ErlangTupleBifs.Create);
         Value354(
             ErlangBasicBifNames.TupleToList,
             1,
@@ -139,7 +139,9 @@ internal static class ErlangBasicRegistrations
             1,
             (context, arguments) => ValueTask.FromResult(OwnedDictionaryKeys.Matching(context, arguments[0]))
         );
-        registry.Register(
+        // The canonical apply/3 only unpacks the list and re-enters normal
+        // dispatch. The selected target still enforces its own host boundary.
+        registry.RegisterReviewedManagedLibrary789(
             ErlangModuleNames.Module,
             ErlangBasicBifNames.Apply,
             ErlangApplyLayout.ModuleApplyArity,

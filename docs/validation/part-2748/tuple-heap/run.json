@@ -1,0 +1,304 @@
+{
+  "reference": "OTP-29.2.1",
+  "erts": "17.1.4",
+  "sdk": "10.0.400",
+  "base": "a71e36aa397275b11ecf20310e341e68de235a11",
+  "baseSource": "a2f30386a372845ca69f6fe356af952137ce9650",
+  "candidateSource": "d3bc9bc5575b5baa9ec38bbd923a20230a6b522a",
+  "referenceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "stack": {
+    "published": {
+      "report": {
+        "Reference": "85F8DFF8A7C011A3EED1C8EAF15C4A8657CA93D9CD500CE5F824FC9AC51E5C5D",
+        "Image": "6A5AE54A4A20ACD0C679368138204DC38A04EAB210AB72BBDAA1656A91E52DFF",
+        "Observed": "85F8DFF8A7C011A3EED1C8EAF15C4A8657CA93D9CD500CE5F824FC9AC51E5C5D",
+        "ByteExact": true,
+        "Total": 4,
+        "Failed": 0,
+        "Differences": [],
+        "Assemblies": {
+          "ApplyTail": "579A5A3E98BC65F22F729BDF98946DA3DBE5761A5CC99B514C469D5BE9B17ECF",
+          "Erlang.Beam.Format": "19C440A83851585FB202C6812F9ABC6DED8BA5D9FE46C02BD530FA6C8020823B",
+          "Erlang.Otp.Stdlib": "2FB115346D213AEC3747B2BABD2E589F3191820F939D6C7E115B4F076875F929",
+          "Erlang.Runtime": "D6970F9EE02DA9E41FB9A4F897F020981C4E2BBE00B18B09597F3A4403225160",
+          "Erlang.Runtime.Beam": "963CE09216ABF3A902A5811D492CB7A78A4C00E75DEE5B64B0699CBB3085C094",
+          "Erlang.Serialization": "DD5274B33AA616377554856256F6CA1D3956C58C94E5FEBA6A2E47F122ABFB59",
+          "Erlang.Terms": "1B623F3CD3CEE5A1E1CE57EC292225B7D04F663384E2A226CBA2DD81BE36862B"
+        }
+      },
+      "positions": [
+        [
+          "park",
+          2
+        ],
+        [
+          "tail",
+          2
+        ],
+        [
+          "tail_frame",
+          2
+        ],
+        [
+          "non_tail",
+          3
+        ]
+      ]
+    },
+    "intermediate": {
+      "report": {
+        "Reference": "85F8DFF8A7C011A3EED1C8EAF15C4A8657CA93D9CD500CE5F824FC9AC51E5C5D",
+        "Image": "6A5AE54A4A20ACD0C679368138204DC38A04EAB210AB72BBDAA1656A91E52DFF",
+        "Observed": "8B18C7DABCE1CEB57F324C44DD61396AD57F544E5925E0A134AC3A25280BA92E",
+        "ByteExact": false,
+        "Total": 4,
+        "Failed": 2,
+        "Differences": [
+          "tail",
+          "tail_frame"
+        ],
+        "Assemblies": {
+          "ApplyTail": "579A5A3E98BC65F22F729BDF98946DA3DBE5761A5CC99B514C469D5BE9B17ECF",
+          "Erlang.Beam.Format": "381D56C1BE4EEA93C1D4C7FFD8BB5D81134271622907D11B2207DD2BA6DC5314",
+          "Erlang.Otp.Stdlib": "2FB115346D213AEC3747B2BABD2E589F3191820F939D6C7E115B4F076875F929",
+          "Erlang.Runtime": "6F7A412C2FDC3CD97F87C35BE84C5943E3AAB520CACCA62ACB73FF01087F6114",
+          "Erlang.Runtime.Beam": "FA9F97E9339C11E92E30453A496FE574DCA0884B8F0DD33ABE0041932A865AA9",
+          "Erlang.Serialization": "B6E7F65E2395EE846EBDBC9FC678675F5CB592F54C3C61FE579B7D444A9D9BA9",
+          "Erlang.Terms": "F4CB4B662DE0F2D2523FC40148AE01BEB89B1009CC8BDA0806F5D534FA4CBB34"
+        }
+      },
+      "positions": [
+        [
+          "park",
+          2
+        ],
+        [
+          "tail",
+          3
+        ],
+        [
+          "tail_frame",
+          6
+        ],
+        [
+          "non_tail",
+          3
+        ]
+      ]
+    },
+    "candidate": {
+      "report": {
+        "Reference": "85F8DFF8A7C011A3EED1C8EAF15C4A8657CA93D9CD500CE5F824FC9AC51E5C5D",
+        "Image": "6A5AE54A4A20ACD0C679368138204DC38A04EAB210AB72BBDAA1656A91E52DFF",
+        "Observed": "85F8DFF8A7C011A3EED1C8EAF15C4A8657CA93D9CD500CE5F824FC9AC51E5C5D",
+        "ByteExact": true,
+        "Total": 4,
+        "Failed": 0,
+        "Differences": [],
+        "Assemblies": {
+          "ApplyTail": "579A5A3E98BC65F22F729BDF98946DA3DBE5761A5CC99B514C469D5BE9B17ECF",
+          "Erlang.Beam.Format": "A774566BF367ABE0EEB34A824FF319436B7045B0B5DA4D21E4B32A839CD9BCAA",
+          "Erlang.Otp.Stdlib": "E679CC675E63D1B26409428F9CEDFF6AAD30550D89702ADC51899F1350091F20",
+          "Erlang.Runtime": "5DA2DE8E968336AC19496190A98BB4029E4DDDA5AF5304EFAB3B551E8A2F7228",
+          "Erlang.Runtime.Beam": "CF20549B89C10B6E7CE5AF0CFAAA15293227F54CA581A7BB0A73F49066C2D48F",
+          "Erlang.Serialization": "F0C379E5043977D602FB69645FB72E2DB801036D079DBF3118FB47A0E2345013",
+          "Erlang.Terms": "B8F9AED31DB9C4A546143EEE469FFEB0B88A1DBB9E87AC6436C718223719FD8F"
+        }
+      },
+      "positions": [
+        [
+          "park",
+          2
+        ],
+        [
+          "tail",
+          2
+        ],
+        [
+          "tail_frame",
+          2
+        ],
+        [
+          "non_tail",
+          3
+        ]
+      ]
+    }
+  },
+  "aliases": {
+    "published": [
+      {
+        "route": "direct",
+        "size": 4,
+        "observed": "badmatch false",
+        "stoppedAfterFirstFailure": true
+      },
+      {
+        "route": "dynamic",
+        "size": 4,
+        "observed": "badmatch false",
+        "stoppedAfterFirstFailure": true
+      },
+      {
+        "route": "list",
+        "size": 4,
+        "observed": "badmatch false",
+        "stoppedAfterFirstFailure": true
+      }
+    ],
+    "candidate": [
+      {
+        "route": "direct",
+        "size": 4,
+        "observed": "ok"
+      },
+      {
+        "route": "direct",
+        "size": 16,
+        "observed": "ok"
+      },
+      {
+        "route": "direct",
+        "size": 64,
+        "observed": "ok"
+      },
+      {
+        "route": "direct",
+        "size": 127,
+        "observed": "ok"
+      },
+      {
+        "route": "direct",
+        "size": 233,
+        "observed": "ok"
+      },
+      {
+        "route": "direct",
+        "size": 256,
+        "observed": "ok"
+      },
+      {
+        "route": "direct",
+        "size": 512,
+        "observed": "ok"
+      },
+      {
+        "route": "dynamic",
+        "size": 4,
+        "observed": "ok"
+      },
+      {
+        "route": "dynamic",
+        "size": 16,
+        "observed": "ok"
+      },
+      {
+        "route": "dynamic",
+        "size": 64,
+        "observed": "ok"
+      },
+      {
+        "route": "dynamic",
+        "size": 127,
+        "observed": "ok"
+      },
+      {
+        "route": "dynamic",
+        "size": 233,
+        "observed": "ok"
+      },
+      {
+        "route": "dynamic",
+        "size": 256,
+        "observed": "ok"
+      },
+      {
+        "route": "dynamic",
+        "size": 512,
+        "observed": "ok"
+      },
+      {
+        "route": "list",
+        "size": 4,
+        "observed": "ok"
+      },
+      {
+        "route": "list",
+        "size": 16,
+        "observed": "ok"
+      },
+      {
+        "route": "list",
+        "size": 64,
+        "observed": "ok"
+      },
+      {
+        "route": "list",
+        "size": 127,
+        "observed": "ok"
+      },
+      {
+        "route": "list",
+        "size": 233,
+        "observed": "ok"
+      },
+      {
+        "route": "list",
+        "size": 256,
+        "observed": "ok"
+      },
+      {
+        "route": "list",
+        "size": 512,
+        "observed": "ok"
+      }
+    ]
+  },
+  "fixtureDigests": {
+    "apply_tail_stack.beam": "6a5ae54a4a20acd0c679368138204dc38a04eab210ab72bbdaa1656a91e52dff",
+    "apply_tail_stack.erl": "1227f222026c20afca120030bb0fb02550753c80185d0aaa10555626629bb5de",
+    "apply_tail_stack.etf": "85f8dff8a7c011a3eed1c8eaf15c4a8657ca93d9cd500ce5f824fc9ac51e5c5d",
+    "tuple_alias.beam": "e474e603878164693ca004b1a4df4884381476927ebc2baa6ee76772cfec8776",
+    "tuple_alias.erl": "497304b8515dfc4f81d195b112411e0c73909023a932624bdc1c4b6c07fd135a",
+    "tuple_heap.beam": "48d1a8b1ee2f0f66779a0c6cdde43224fcd65d89701d7042cc9564a89c188183",
+    "tuple_heap.erl": "a24d44f744d6d9a0a17ff639b37adf3fc7e9768936eef2bcec6f1ee10ae80cfa",
+    "tuple_heap.etf": "7c9a7884e8a6922aeb418a3e1acf351791c9d3317d7837cd8241fd8716e31a65",
+    "tuple_limits.etf": "05524c4ac3a4f774bf7adec9c9fd0c0c5d2441a7bf7fbbeb80c2abdc62b49fef"
+  },
+  "controllers": {
+    "published": {
+      "ordinary": "8680d7b5c683d82a5457ec7ad8f30729fdc2ba8d109aec7774b82bd0b80baa51",
+      "limits": "0979e8ee0ea2cdaca49e837498ade33d95cd235d48801ba142b62d18904e091a",
+      "identity": "d0c776c778b5565b10dccb3df875c032760703e0f3a32f122c0c4766483a4d10"
+    },
+    "candidate": {
+      "ordinary": "294dd0e2f7a0cc425eeafc741fddc1ae43cac8ed6bf3f1faa07197e85ae4b51b",
+      "limits": "ef07e765242c79e6db7c2a5ba4ed4b0840a7c38cea5d19db8e80bdf0b5e900c4",
+      "identity": "ed4fc722da2b157d75e96de7d7df491a881685217a6bd566e0e9a9591ff185aa",
+      "storage": "672d61af410c50821a2602367880111bcd7fa9aa5575ce4fcda3b1ca955aec7c",
+      "trim": "5f4c4e732ff3eced4647b12ea32e7b167c70c1251034029ba358f969321292c3"
+    }
+  },
+  "nativeGc": {
+    "case": "sourceLocation146",
+    "passed": true,
+    "assemblies": {
+      "Erlang.Beam.Format.dll": "12a23de61ece48167fa2a1be7faee593f7717685432a1760ebb5aa178c89286e",
+      "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+      "Erlang.Compiler.dll": "41eb9de5b00ef141b333f9020234c99a58a963606b1735853711134685220d6d",
+      "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+      "Erlang.NifNativeBackend.dll": "e7c3d71eccf1f8f793ed91142821c323363deb9b3cc844d4f6046c0feac15167",
+      "Erlang.Otp.Behaviours.dll": "66110bbe987773ed68b681c253a84821e38f0c026ff393b0aa7be6a97b96821a",
+      "Erlang.Otp.Erts.Beam.dll": "fc70c0db500fbd346b0a042f3333519a3bf4dcadef5e76929f6e7eb93611a8a6",
+      "Erlang.Otp.Kernel.dll": "f46d55002f082472b9d03f78a5a18154d2f5d5a88e73c2eef5d37105c14f3eb2",
+      "Erlang.Otp.Stdlib.dll": "573030ef075bb7a5655b65b387b758c3bdcae3b8f02850f76c7436e1e2c1de9a",
+      "Erlang.Runtime.Beam.dll": "1bf7fcc07e480839024e516ef94de7eb945711f6934c0aa8bb518f135727c897",
+      "Erlang.Runtime.Bundle.dll": "05fd38aa84436395605acdb37907611315c9829403c474a12d789256306f2232",
+      "Erlang.Runtime.Clr.dll": "f1ffdb0cb16d7f3b235ba351ef55a9c53b775b10bf5b57364f24477d64d8fb70",
+      "Erlang.Runtime.dll": "3fe2235683c6dfcc1fca38a63a4c65bd8fba961052df187f0c24d462b4c52e94",
+      "Erlang.Serialization.dll": "bdd90411a3112a53be12d019c813991d488ebb911d9e82646d36e195de061892",
+      "Erlang.Terms.dll": "a599b853be8408e7541ec50a68075cec19fe5ba6bb7a4b51151f568ad470ba9b",
+      "Erlang.Tests.dll": "718900db6d551d18b1942b688fd766f6e9913875e0c76ddefd038524306509b4"
+    }
+  }
+}

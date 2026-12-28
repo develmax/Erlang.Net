@@ -1,5 +1,7 @@
 # Integration and reproduction
 
+The commands here reproduce the original 11,131-case checkpoint. See the [Windows follow-up](ci-windows/README.md#reproduction) and [tuple and collection follow-up](tuple-heap/README.md#reproduction) for the later 11,135 and 11,141-case trees, including fresh verification of the direct modules and inventory.
+
 Use a clean worktree at the Part 2748 commit, 64-bit PowerShell 7.4 or later, Python 3.12, SDK 10.0.400 with runtime 10.0.11 and Windows x64 OTP 29.2.1. Set `$dotnet` to the absolute SDK host path, `$otp` to the OTP installation root and `$otpSource` to a Git checkout with the release tag. Use a new output path under the repository's ignored artifacts directory. Run each block from the repository root. Stop on each nonzero status and retain the output. The explicitly documented open cases are independent commands.
 
 ## Production inputs

@@ -77,8 +77,15 @@ internal sealed partial class ProcessTermFrame
         {
             using var literalAdmission = owner.EnterLiteralAdmission801(literalRoots);
             ValidateSlot(slot);
-            foreach (Term child in copied)
-                owner.ValidateGuestGraph507(child);
+            // make_tuple can repeat a large boxed child millions of times.
+            // Under the heap lock a run of the same reference needs one walk.
+            // Equal terms with distinct storage still need independent checks.
+            for (int i = 0; i < copied.Length; i++)
+            {
+                if (i == 0 || !ReferenceEquals(copied[i], copied[i - 1]))
+                    owner.ValidateGuestGraph507(copied[i]);
+            }
+
             Term value = dictionaryPair ? owner.CreatePrivateDictionaryPair(copied) : owner.CreateTupleOn(copied, fragment);
             PublishRoot512(slot, value);
 

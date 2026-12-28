@@ -310,4 +310,4 @@ Parts already covered by the main volumes retain their integrated records. The f
 - [0222.md](docs/changelog/0222.md) — parts 2684–2694 and 2700–2721 on the managed OTP branch
 - [0222-main.md](docs/changelog/0222-main.md) — parallel main history through 2702, including 2695–2699 and separate embedding records for 2700–2702
 - [0223.md](docs/changelog/0223.md) — parts 2722–2746
-- [0224.md](docs/changelog/0224.md) — parts 2747 onward
+- [0224.md](docs/changelog/0224.md) — parts 2747 onward including [guest tuple and collection checks](docs/validation/part-2748/tuple-heap/README.md)

@@ -1,5 +1,7 @@
 # Part 2748 — OTP providers, process state and memory
 
+The [Windows follow-up](ci-windows/README.md) and [guest tuple and GC follow-up](tuple-heap/README.md) cover the final PR 175 changes and the subsequent work on top of main. Their catalogs contain 11,135 and 11,141 cases respectively. Use each source verifier only at its corresponding revision.
+
 The [Release catalog](full.json) covers 11,131 cases and the [coverage record](coverage.json) identifies its assemblies. The independent comparisons below include open failures that do not belong to that catalog. Use the [integration instructions](INTEGRATION.md) to reproduce the work.
 
 ## C# coverage
