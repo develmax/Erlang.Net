@@ -69,13 +69,39 @@ internal sealed class BeamFunctionScope : IDisposable
         continuation = null;
     }
 
-    internal void SetLocation(Term value)
+    // The instruction stream can point straight at a proven, immutable
+    // decoder entry. Sample it as code metadata until a trace is captured.
+    internal void SetInstructionLocation(Term value)
     {
         if (ReferenceEquals(currentLocation, value))
             return;
+        if (ownedRoots is null || BeamLineRecipe.Find(value) is null)
+        {
+            SetLocation(value);
+
+            return;
+        }
+        ResetLocation();
+        location = context.EnterSourceLocation(value);
+        currentLocation = value;
+        deferredLocation = true;
+    }
+
+    private bool deferredLocation;
+
+    private void ResetLocation()
+    {
         location?.Dispose();
         location = null;
         currentLocation = null;
+        deferredLocation = false;
+    }
+
+    internal void SetLocation(Term value)
+    {
+        if (!deferredLocation && ReferenceEquals(currentLocation, value))
+            return;
+        ResetLocation();
         if (ownedRoots is null)
         {
             location = context.EnterSourceLocation(value);

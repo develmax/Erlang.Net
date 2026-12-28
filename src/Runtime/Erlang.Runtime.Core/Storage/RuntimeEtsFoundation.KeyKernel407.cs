@@ -136,7 +136,11 @@ internal sealed partial class RuntimeEtsFoundation
         return value.Items[(int)position - 1];
     }
 
-    private static List<TupleTerm> CoreValidate407(Term objects, long position, CancellationToken cancellation)
+    private static async ValueTask<(List<TupleTerm> Values, int Visited)> CoreValidate407(
+        ProcessContext context,
+        Term objects,
+        long position
+    )
     {
         var result = new List<TupleTerm>();
         if (objects is TupleTerm tuple)
@@ -144,21 +148,31 @@ internal sealed partial class RuntimeEtsFoundation
             _ = CoreKey407(tuple, position);
             result.Add(tuple);
 
-            return result;
+            return (result, 0);
         }
+
+        int pending = 0;
+        int limit = EtsInsertWork.Available(context);
+        bool batch = objects is Cons { Tail: not Nil };
         Term rest = objects;
         while (rest is Cons cell)
         {
-            cancellation.ThrowIfCancellationRequested();
-            if (cell.Head is not TupleTerm row) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.BadObject);
-            _ = CoreKey407(row, position);
+            context.Cancellation.ThrowIfCancellationRequested();
+            if (batch && ++pending >= limit)
+            {
+                await EtsScanWork.Pause(context, ProcessSchedulingLimits.CooperativeSlice);
+                pending = 0;
+                limit = EtsInsertWork.Available(context);
+            }
+            if (cell.Head is not TupleTerm row || position <= 0 || position > row.Items.Count)
+                throw EtsInsertWork.Invalid(context, pending);
             result.Add(row);
             rest = cell.Tail;
         }
-        if (rest is not Nil) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.BadObject);
-        cancellation.ThrowIfCancellationRequested();
+        if (rest is not Nil) throw EtsInsertWork.Invalid(context, pending);
+        context.Cancellation.ThrowIfCancellationRequested();
 
-        return result;
+        return (result, pending);
     }
 
     internal ValueTask<Term> CoreInsert407(ProcessContext context, Term identifier, Term objects)
@@ -191,7 +205,7 @@ internal sealed partial class RuntimeEtsFoundation
             admitted = CoreResolve407(context, identifier, true);
             metadata = coreOptions407.GetValue(admitted, _ => throw new InvalidOperationException());
         }
-        var values = CoreValidate407(objects, metadata.KeyPosition, context.Cancellation);
+        var (values, visited) = await CoreValidate407(context, objects, metadata.KeyPosition);
         if (values.Count == 0)
         {
             lock (gate)
@@ -202,6 +216,13 @@ internal sealed partial class RuntimeEtsFoundation
                 return Term.A(ErlangBooleanAtoms.True);
             }
         }
+        var work = new EtsInsertWork(
+            context,
+            values.Count,
+            metadata.Kind,
+            visited
+        );
+        bool rejected = false;
         var staged = new List<RuntimeEtsStoredObject>(values.Count);
         var retained = new HashSet<RuntimeEtsStoredObject>(ReferenceEqualityComparer.Instance);
         var removed = new List<RuntimeEtsStoredObject>();
@@ -210,14 +231,19 @@ internal sealed partial class RuntimeEtsFoundation
         RuntimeEtsRetirement? preparedRetirement = null;
         try
         {
-            foreach (var value in values) staged.Add(RuntimeEtsStoredObject.CaptureCompressed438(
-                accounting,
-                runtime,
-                value,
-                context.Cancellation,
-                compressed: metadata.Compressed,
-                keyPosition: metadata.KeyPosition
-            ));
+            foreach (var value in values)
+            {
+                if (work.PauseBeforeCopy())
+                    await EtsScanWork.Pause(context, ProcessSchedulingLimits.CooperativeSlice);
+                staged.Add(RuntimeEtsStoredObject.CaptureCompressed438(
+                    accounting,
+                    runtime,
+                    value,
+                    context.Cancellation,
+                    compressed: metadata.Compressed,
+                    keyPosition: metadata.KeyPosition
+                ));
+            }
             RuntimeEtsStoredObject.PackStagedRows(
                 staged,
                 Volatile.Read(ref singleBlockThreshold),
@@ -238,9 +264,15 @@ internal sealed partial class RuntimeEtsFoundation
                     metadata.Kind,
                     metadata.KeyPosition,
                     onlyNew,
-                    context.Cancellation
+                    context.Cancellation,
+                    ref work
                 );
-                if (plan is null) return Term.A(ErlangBooleanAtoms.False);
+                if (plan is null)
+                {
+                    rejected = true;
+
+                    return Term.A(ErlangBooleanAtoms.False);
+                }
                 var next = new Dictionary<long, RuntimeEtsObjectSlot>();
                 var order = new LinkedList<RuntimeEtsObjectSlot>();
                 long last = table.LastObjectId;
@@ -268,7 +300,9 @@ internal sealed partial class RuntimeEtsFoundation
                 committed = true;
                 retirement = CoreBeginRetirement407(preparedRetirement);
             }
-            await retirement.ConfigureAwait(false);
+            // Resume on the actor after physical retirement to charge its own turn.
+            await retirement;
+            await work.Finish(context);
 
             return Term.A(ErlangBooleanAtoms.True);
         }
@@ -282,6 +316,7 @@ internal sealed partial class RuntimeEtsFoundation
                     RetirementEnded(preparedRetirement, Array.Empty<Exception>());
                 }
                 foreach (var value in staged) value.Release();
+                if (rejected) await work.Finish(context);
             }
         }
     }

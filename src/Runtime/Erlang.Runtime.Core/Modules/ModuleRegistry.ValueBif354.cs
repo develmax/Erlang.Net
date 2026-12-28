@@ -9,7 +9,7 @@ public sealed partial class ModuleRegistry
         Func<ProcessContext, IReadOnlyList<Term>, Term> evaluate
     )
     {
-        var binding = new CanonicalValueBif(evaluate);
+        var binding = new CanonicalValueBif(evaluate, function);
         ErlangFunction body = binding.Body;
         Register(
             ErlangModuleNames.Module,

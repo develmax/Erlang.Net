@@ -1,0 +1,45 @@
+%% All three owners are replayed in order per process. The serialized
+%% observations contain no live PID, fun, port or monitor references.
+utility_summary(Run,Manifest) ->
+    #{<<"Format">> := 10, <<"CompilerModuleCount">> := 10, <<"CompilerFunctionCount">> := 224,
+      <<"CompilerHelperCount">> := 359, <<"CompilerModules">> := All} = json:decode(Manifest),
+    Bytes = file(Run,"utilities.etf"),
+    <<"32DD2632B684EB4F06F1CAC3A8B9AAC29B999B3DCD3A9B7288E0A052F5A018B9">> = Digest = hash(Bytes),
+    Captures = binary_to_term(Bytes),
+    false = xml_live_term(Captures),
+    [{{asn1ct_name,_,_,_,_,[]},[erlang,lists],Allocation},
+     {{rec_env,_,_,_,_,[]},[erlang,lists,maps,rand],Environment},
+     {{versions,_,_,_,_,[]},[erlang,lists,string,unicode],Versions}] = Captures,
+    276 = length(Allocation),
+    456 = length(Environment),
+    4326 = length(Versions),
+    Cases = lists:sort([{M,F,length(Args),element(1,Result)}
+                        || {{M,_,_,_,_,[]},_,Tests} <- Captures, {_,_,F,Args,Result} <- Tests]),
+    31 = length(groups(Cases)),
+    5058 = length(Cases),
+    1827 = length([exception || {_,_,_,exception} <- Cases]),
+    Spec = #{prefix => "Utilities-",modules => 3,entries => 31,total => 5058,errors => 1827,
+             refused => 10,kinds => #{<<"direct">> => 5040,<<"utility_keys">> => 6,<<"utility_bind">> => 12},
+             helpers => [<<"erlang">>,<<"lists">>,<<"maps">>,<<"math">>,
+                         <<"rand">>,<<"string">>,<<"unicode">>,<<"unicode_util">>]},
+    Modes = [callback_mode(Run,Mode,Cases,Captures,Spec) || Mode <- ["Managed","Beam","Isolated"]],
+    Details = [begin
+        [Row] = [R || #{<<"Input">> := #{<<"Module">> := Key}} = R <- All,
+                       Key =:= atom_to_binary(M)],
+        compiler_module(Row,Captures,Cases)
+    end || {{M,_,_,_,_,[]},_,_} <- Captures],
+    [#{privateBodies := 12,releaseCallbacks := 1},#{privateBodies := 18,releaseCallbacks := 4},
+     #{privateBodies := 14,releaseCallbacks := 0}] = Details,
+    #{<<"captureSha256">> := Digest, <<"errors">> := 1827, <<"total">> := 5058,
+      <<"cases">> := [#{<<"name">> := <<"compare">>, <<"calls">> := 162},
+                     #{<<"name">> := <<"branch_base">>, <<"calls">> := 13},
+                     #{<<"name">> := <<"branch">>, <<"calls">> := 20}],
+      <<"suiteCalls">> := 195, <<"warnings">> := 0, <<"tableVersions">> := 2299,
+      <<"suiteSourceSha256">> := <<"BE79FE77163421293104AB83F045F0F1988A4D117BC1999CD726634A34C295F2">>,
+      <<"suiteImageSha256">> := <<"21F38FE265A72950893DB9DBC7B2B2FEE6E66CFCA99B21E388968DD9810D30C9">>,
+      <<"tableSha256">> := <<"B0B0646089B2AA34479DFE359BE31E1C5C116D48ECAAC62E5B414EC518B620C5">>} =
+        Observations = json:decode(file(Run,"utilities.json")),
+    175 = Negative = binary_to_integer(string:trim(file(Run,"compiler-rejections.txt"))),
+    #{moduleCount => 3,mfaCount => 31,total => 5058,errors => 1827,privateBodies => 44,
+      negativeGeneratorCases => Negative,directCaptureSha256 => Digest,
+      otpInputs => Observations,modes => Modes,modules => Details}.

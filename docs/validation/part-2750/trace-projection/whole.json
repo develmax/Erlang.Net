@@ -1,0 +1,746 @@
+{
+  "mode": "Connected",
+  "ManagedOnly": false,
+  "moduleCount": 28,
+  "individuallySelected": 0,
+  "consumers": [
+    {
+      "Module": "beam_call_types",
+      "ImageSha256": "B66852E44F4A53F6635A51635D435F960D971BB345BB8ED75CD0CDAD30FDAD20",
+      "Passed": 6
+    },
+    {
+      "Module": "beam_ssa",
+      "ImageSha256": "5BB9688A3F3DB1B2047200E6F60E963170F3A637EEFA252F0D37AEA8C7D32652",
+      "Passed": 6
+    },
+    {
+      "Module": "beam_debug_info_SUITE",
+      "ImageSha256": "3E0A14B0D964B8DD1A62A08E16304206551A31B4C0EBF43BE5BCE08447D467AE",
+      "Passed": 6
+    }
+  ],
+  "entries": [
+    {
+      "module": "beam_opcodes",
+      "function": "format_number",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_opcodes",
+      "function": "opcode",
+      "arity": 2,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "beam_opcodes",
+      "function": "opname",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "ct_suite",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "erl_bifs",
+      "function": "is_exit_bif",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "erl_bifs",
+      "function": "is_pure",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "erl_bifs",
+      "function": "is_safe",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "httpd_custom_api",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "inets_service",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "logger_handler",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "megaco_edist_compress",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "megaco_encoder",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "megaco_transport",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "megaco_user",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "mnesia_backend_type",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "odbc_sup",
+      "function": "init",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "runtime_tools_sup",
+      "function": "init",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "snmpa_authentication_service",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpa_discovery_handler_default",
+      "function": "stage1_finish",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "snmpa_error_report",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpa_get_mechanism",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpa_mib_data",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpa_mib_storage",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpa_net_if_filter",
+      "function": "accept_recv",
+      "arity": 2,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpa_net_if_filter",
+      "function": "accept_recv_pdu",
+      "arity": 3,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpa_net_if_filter",
+      "function": "accept_send",
+      "arity": 2,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpa_net_if_filter",
+      "function": "accept_send_pdu",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "snmpa_network_interface",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpa_notification_filter",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpa_set_mechanism",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpm_net_if_filter",
+      "function": "accept_recv",
+      "arity": 2,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpm_net_if_filter",
+      "function": "accept_recv_pdu",
+      "arity": 3,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpm_net_if_filter",
+      "function": "accept_send",
+      "arity": 2,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpm_net_if_filter",
+      "function": "accept_send_pdu",
+      "arity": 3,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpm_network_interface",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpm_user",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "snmpm_user_old",
+      "function": "behaviour_info",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_text",
+      "function": "#cdata#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_text",
+      "function": "#comment#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_text",
+      "function": "#element#",
+      "arity": 5,
+      "total": 1,
+      "passed": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_text",
+      "function": "#root#",
+      "arity": 4,
+      "total": 2,
+      "passed": 2,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "xmerl_text",
+      "function": "#text#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_text",
+      "function": "#xml-inheritance#",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "exceptions": 0,
+      "traces": 0
+    }
+  ],
+  "total": 73,
+  "passed": 73,
+  "results": 73,
+  "exceptions": 30,
+  "traces": 30,
+  "owners": [
+    {
+      "Module": "beam_opcodes",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "ct_suite",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "erl_bifs",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "erlang",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "1b5e8fde-e8c7-457d-a106-b90c212fb9ba"
+        }
+      ]
+    },
+    {
+      "Module": "httpd_custom_api",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "inets_service",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "logger_handler",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "megaco_edist_compress",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "megaco_encoder",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "megaco_transport",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "megaco_user",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "mnesia_backend_type",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "odbc_sup",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "runtime_tools_sup",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "snmpa_authentication_service",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "snmpa_discovery_handler_default",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "snmpa_error_report",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "snmpa_get_mechanism",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "snmpa_mib_data",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "snmpa_mib_storage",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "snmpa_net_if_filter",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "snmpa_network_interface",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "snmpa_notification_filter",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "snmpa_set_mechanism",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "snmpm_net_if_filter",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "snmpm_network_interface",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "snmpm_user",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "snmpm_user_old",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    },
+    {
+      "Module": "xmerl_text",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "dadcddd6-203e-474e-9c91-970865ab862e"
+        }
+      ]
+    }
+  ],
+  "workerBatches": 1,
+  "allocatedProcessBytes": 16842360,
+  "peakWorkingSetBytes": 102051840,
+  "failures": []
+}

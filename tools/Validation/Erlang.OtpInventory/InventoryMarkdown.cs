@@ -104,15 +104,25 @@ internal static class InventoryMarkdown
             output.AppendLine($"| {row.Name} | {row.ApiCount} | {row.DefaultRuntime.Length} | {row.ReadinessRegistry.Length} | {row.SelectedManaged.Length} | {row.HostComponent.Length} | {row.CatalogAdditions.Length} | {row.DirectRegistrations} | {row.VerifiedMfa.Length} | {row.DivergentMfa.Length} |");
 
         output.AppendLine();
-        output.AppendLine($"Managed startup accepted {inputs.Registrations.Assemblies.Count} of {inputs.Registrations.Requires.Count} recognized choices together. " +
-            $"The runtime assembly contains {report.EmbeddedImages.Length} BEAM resources. Source-owner checks cover registrations. Embedded helper use and callback dispatch still require managed-only execution tests.");
+        output.AppendLine($"Across separate startup profiles the public API selected {inputs.Registrations.Assemblies.Count} distinct modules out of {inputs.Registrations.Requires.Count} recognized module names. " +
+            "Each profile selects one provider per module. The totals combine their distinct exports. A single VM may expose fewer functions.");
+        output.AppendLine();
+        output.AppendLine("| Profile | Local file server | Selected modules | Managed-only modules | Excluded choices |");
+        output.AppendLine("| --- | --- | ---: | ---: | ---: |");
+        foreach (var profile in inputs.Registrations.Profiles)
+            output.AppendLine($"| `{profile.Name}` | {profile.LocalFileServer} | {profile.Modules.Length} | {profile.Strict.Modules.Length} | {profile.MissingDependencies.Count} |");
+
         output.AppendLine();
         output.AppendLine(inputs.Registrations.Strict.Available
-            ? $"Strict Managed-only startup selected {inputs.Registrations.Strict.Modules.Length} modules with no recorded violation through startup. No export invocation is implied."
+            ? $"Strict Managed-only startup selected {inputs.Registrations.Strict.Modules.Length} distinct modules. Each profile matched its ordinary launch in exports, dependencies, assemblies and native delegates. Invocation requires separate tests."
             : "The inspected runtime lacks the strict Managed-only policy API. No fallback-free invocation is certified.");
+        output.AppendLine($"The runtime assembly contains {report.EmbeddedImages.Length} BEAM resources. The registry scan checks source ownership. Embedded helper use and callback dispatch need execution tests.");
         output.AppendLine();
-        foreach (var row in rows.Where(row => row.StartupBlockers is { Length: > 0 }))
-            output.AppendLine($"- `{row.Name}` needs selections for {string.Join(", ", row.StartupBlockers!.Select(name => $"`{name}`"))}.");
+        foreach (var profile in inputs.Registrations.Profiles)
+        {
+            foreach (var (name, dependencies) in profile.MissingDependencies)
+                output.AppendLine($"- In `{profile.Name}` the `{name}` choice needs {string.Join(", ", dependencies.Select(item => $"`{item}`"))}.");
+        }
 
         output.AppendLine();
         output.AppendLine("## Original backend admission");

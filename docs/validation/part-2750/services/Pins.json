@@ -1,0 +1,54 @@
+{
+  "otp": "29.2.1",
+  "commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "platform": {
+    "bin/escript.exe": "076590541b3930133e32068d8d1700ababb52b3ffaeaa206a4c4d388a79afddf",
+    "bin/erl.exe": "3297e71a7f56a434c8aaf0ebe0d9ff0999628c853b5dcedfe5e283bfb0279798",
+    "bin/erlc.exe": "9fbe9f7fe94654665ae3b20dc3108d7a0e91e40ee0cfb6b35459b89929232d4d",
+    "lib/kernel-11.0.6/ebin/kernel.app": "aeb9a163d60b465537d40f0d7da5527c4a9b460a28c9ba19a8eac8c4a1d9fd43"
+  },
+  "scripts": {
+    "tools/Validation/Erlang.DiskLogCompatibility/capture_reader.escript": "343cf40fcd569ecdfdd32b8d18689f76124524a56dac4122eb8efd3455a9e0e1",
+    "tools/Validation/Erlang.DiskLogCompatibility/capture_service.escript": "5850d638faa378a8eab255436876953e9e402dc8edc011b3486ecb13f49851f2",
+    "tools/Validation/Erlang.ApplicationEnvironmentCompatibility/capture_safe.escript": "1211ffc4aa6f0be189a38998c69911bdc260ee7b794222b757568f1750ab5c18",
+    "tools/Validation/Erlang.InitArgumentsCompatibility/capture.escript": "efdcbb2eaf462d0de160d2c6222933957a17e52a52a4aecfb14dc335d051eec0"
+  },
+  "sources": {
+    "lib/kernel/src/kernel.erl": "3b4e0499f6ad9a05bb035ed39086e199e5d5c66b7a7ee919999a0d96addbba67",
+    "lib/kernel/src/application.erl": "357533be5efb8641486e7f087501a04599db862d4fc47c17153ceb6a8045c6ea",
+    "lib/kernel/src/application_controller.erl": "1e35868c4c2898305eaf9de240f14ceed0b225ac55feb937573b27adbf3b18d6",
+    "lib/kernel/src/disk_log.erl": "779c24159da21f02c016fb70fffc71bc3de20b9504c6ed48bcb155580031711a",
+    "lib/kernel/src/disk_log_1.erl": "68a5aa8db507ca2d6ccff9d36ba9e45e7e6cbb47719b2648de18000ddc37f7be",
+    "lib/kernel/src/disk_log_server.erl": "9163268d1550b93039e27293ba251d4bbd4c2a058997a91998a87ef3f05fb73c",
+    "lib/kernel/src/disk_log_sup.erl": "5c335b506741e77cc4ff4d26f6a3d98fccfdda2813b7c6e8d7bf10a87a160cc6",
+    "lib/kernel/src/wrap_log_reader.erl": "e43081361eae436d132b119e17c838c595c7bb1d76cf070bad1c780e03e30d2e",
+    "lib/kernel/src/application_master.hrl": "1184e590b1f7dfba2146cdb3eaf348a18a6fc643e56e41e5fe7208a84db8061b",
+    "lib/kernel/include/logger.hrl": "eff06f416e5a43dced46e57eec8d1b2d224180cb3b7042722af43321bd7e4fe1",
+    "lib/kernel/src/disk_log.hrl": "139882f6b0b914a07c6ca8e9698d5413b676eafc94e321ef408ce4b02e19ccd5",
+    "lib/stdlib/src/io_lib.erl": "405712c271cf40e410d5bbbc1e72a4dc1377fe657dc108e6a8854dc2f30e903f",
+    "lib/stdlib/src/gen_server.erl": "45e1cea8e87a49c8f6cec49ec50e082dde6690c3696f9e67de376947fc8f34a3",
+    "lib/stdlib/src/supervisor.erl": "04fdda99f90614123811c2da0fa38b9cc192937ab583d790e0ccb6ab1bc6d9bb",
+    "lib/stdlib/src/ets.erl": "c630cebfa444a279fc69999f5c60538068112114e55d9f6aa6a85262d526c3df",
+    "erts/preloaded/src/init.erl": "935964685d79d925a8b170c342b256b8ff57e0bf1d48a4343d83bd8cb7f763f8",
+    "lib/kernel/include/file.hrl": "4c7ed0e4cc09c454f65c0bf0528e6e56d94ab309e232a4e25db9a486df950299"
+  },
+  "images": {
+    "application": "470e5eb8713718f9484b0afcbb9da080bb49e375df3779e1180a7e7001299aa8",
+    "application_controller": "44b2e26a48a32257fabdd50d1b5799ad1749ee6ef35715975c3ce6fca2ab6456",
+    "kernel": "d6c0412dc498b2ff78139e7acce00385b02a1a11884195054d0e8d5637e4590c",
+    "disk_log": "6df458999c9b73bf6d087e909003f3694b444adb3886989c5dc4fed225b84c5e",
+    "disk_log_server": "f1faf1bb3b5b2820783d0d3ba06a9b0b1bd7281b9534774133a12efd3ca502e4",
+    "disk_log_1": "c754bd0d226b40a290090f32f3d5958904140f3724f82d5554ffc02c909b0833",
+    "disk_log_sup": "69cd4738bba16b2588090409a8cbbba51df131a177822e47c3320c2aa16e50cc",
+    "wrap_log_reader": "7a20f01a463912ee968df974fce7b21838cc9669995cb5922c830856f97a646f",
+    "init": "9dfa5f06201db888a474228153e43fb34b5442dc3538b5c50369372a193b8df8"
+  },
+  "packets": {
+    "disk_reader_contract.etf": "86eba629b11c1f5a46c390330cb48552630b26032a32bce04d8f112523f668a5",
+    "disk_service_contract.etf": "e3c114ad90d0cfb9686e83d75c433515c04373d262d864fc45b25ab7e8b03c2a",
+    "kernel_safe_environment.etf": "821a219099e5c4bffcfc72b59bcd690d0e67060a231d7bbdb323a7aecefab750",
+    "kernel_safe_controller.etf": "501cd4b141b98f476fc6e6b9c334a5c9cb37790380c6ac03fd0137fd98749ebe",
+    "kernel_safe_owners.etf": "9157736f97cf117da70fdbd73435c7926826d6dc7ab57d690e01c9ea0e7389e0",
+    "init_embedded_arguments.etf": "a18da462887171d47f47de817f0cf6c2b64a8a483284e03e133ceaaba0206ac8"
+  }
+}

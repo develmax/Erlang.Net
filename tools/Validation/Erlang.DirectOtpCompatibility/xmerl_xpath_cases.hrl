@@ -1,0 +1,25 @@
+%% Standalone tokenization of an expression, independent of a document.
+xpath_cases(M) ->
+    Numbers = ["0","00","1","12","00129","1.",".5","0.125","42.8","9..7","5.3.4",
+               "-1","+1","1e3","0E-2","0/a","0 .","1.2+3","0.0 ",".",". a",
+               "12a","123t","-","a",[],[$1|bad],42,bad,<<1>>],
+    Paths = ["/","//","a","a:b","a:*","*",":x","x:","_","a:b:c","* | a",
+             "/a/b","/a/*","//a","../a","..","../.","a/./b",".","a//b","@n","@*",
+             "a[@b='x']","a/b[1][position()<=last()]","a[b = 0]","a[b!=1]",
+             "$a","$p:n","$n + 1","$","$:","$x/y","//p:*[@id]","1 * 2",
+             "'text'","\"value\"","'unterminated","sum(1,2)","processing-instruction('q')",
+             "self::node()","child::a","attribute::id","text()","comment()",
+             "p:test()","unknown::bad","a b","a <> b","a or b and c","x mod 2",
+             "(x div 2)","n > 3","n >= 3","n < 4","n <= 4","\t\n /x\r\n",
+             "child::x/descendant::node()/text()","   ","#a","@","?","[0]","a]","a=",
+             [16#C0, $3], [16#400, $:, 16#4E00], [16#3099], [16#200C],
+             [0], [300,0], [0|bad], [a], [<<>>], [$. | bad],{},#{}],
+    Axes = ["ancestor","ancestor-or-self","attribute","child","descendant",
+            "descendant-or-self","following","following-sibling","namespace","parent",
+            "preceding","preceding-sibling","self"],
+    Expressions = Paths ++ Numbers ++ [Axis ++ "::node()" || Axis <- Axes] ++
+                  [L ++ " " ++ Op ++ " " ++ R || L <- ["x","2","*"],
+                   Op <- ["*","+","-","=","!=","<",">=","|","and","or","mod","div"],
+                   R <- ["1","y","@n"]],
+    Pairs = [{scan_number,[N]} || N <- Numbers] ++ [{tokens,[E]} || E <- Expressions],
+    xml_direct_cases(M,Pairs).

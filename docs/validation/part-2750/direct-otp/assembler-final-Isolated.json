@@ -1,0 +1,699 @@
+{
+  "mode": "Isolated",
+  "graphAtomOrder": null,
+  "typeAtomOrder": null,
+  "ManagedOnly": true,
+  "moduleCount": 2,
+  "individuallySelected": 2,
+  "refused": 12,
+  "kinds": {
+    "direct": 852
+  },
+  "total": 852,
+  "passed": 852,
+  "results": 852,
+  "exceptions": 313,
+  "traces": 313,
+  "entries": [
+    {
+      "module": "beam_dict",
+      "function": "new",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_dict",
+      "function": "highest_opcode",
+      "arity": 1,
+      "total": 23,
+      "passed": 23,
+      "results": 23,
+      "exceptions": 8,
+      "traces": 8
+    },
+    {
+      "module": "beam_dict",
+      "function": "atom_table",
+      "arity": 1,
+      "total": 24,
+      "passed": 24,
+      "results": 24,
+      "exceptions": 9,
+      "traces": 9
+    },
+    {
+      "module": "beam_dict",
+      "function": "local_table",
+      "arity": 1,
+      "total": 23,
+      "passed": 23,
+      "results": 23,
+      "exceptions": 8,
+      "traces": 8
+    },
+    {
+      "module": "beam_dict",
+      "function": "export_table",
+      "arity": 1,
+      "total": 23,
+      "passed": 23,
+      "results": 23,
+      "exceptions": 8,
+      "traces": 8
+    },
+    {
+      "module": "beam_dict",
+      "function": "import_table",
+      "arity": 1,
+      "total": 24,
+      "passed": 24,
+      "results": 24,
+      "exceptions": 9,
+      "traces": 9
+    },
+    {
+      "module": "beam_dict",
+      "function": "string_table",
+      "arity": 1,
+      "total": 23,
+      "passed": 23,
+      "results": 23,
+      "exceptions": 8,
+      "traces": 8
+    },
+    {
+      "module": "beam_dict",
+      "function": "lambda_table",
+      "arity": 1,
+      "total": 27,
+      "passed": 27,
+      "results": 27,
+      "exceptions": 10,
+      "traces": 10
+    },
+    {
+      "module": "beam_dict",
+      "function": "literal_table",
+      "arity": 1,
+      "total": 26,
+      "passed": 26,
+      "results": 26,
+      "exceptions": 11,
+      "traces": 11
+    },
+    {
+      "module": "beam_dict",
+      "function": "line_table",
+      "arity": 1,
+      "total": 25,
+      "passed": 25,
+      "results": 25,
+      "exceptions": 10,
+      "traces": 10
+    },
+    {
+      "module": "beam_dict",
+      "function": "type_table",
+      "arity": 1,
+      "total": 24,
+      "passed": 24,
+      "results": 24,
+      "exceptions": 9,
+      "traces": 9
+    },
+    {
+      "module": "beam_dict",
+      "function": "debug_table",
+      "arity": 1,
+      "total": 23,
+      "passed": 23,
+      "results": 23,
+      "exceptions": 8,
+      "traces": 8
+    },
+    {
+      "module": "beam_dict",
+      "function": "opcode",
+      "arity": 2,
+      "total": 29,
+      "passed": 29,
+      "results": 29,
+      "exceptions": 8,
+      "traces": 8
+    },
+    {
+      "module": "beam_dict",
+      "function": "atom",
+      "arity": 2,
+      "total": 39,
+      "passed": 39,
+      "results": 39,
+      "exceptions": 18,
+      "traces": 18
+    },
+    {
+      "module": "beam_dict",
+      "function": "local",
+      "arity": 4,
+      "total": 32,
+      "passed": 32,
+      "results": 32,
+      "exceptions": 17,
+      "traces": 17
+    },
+    {
+      "module": "beam_dict",
+      "function": "export",
+      "arity": 4,
+      "total": 32,
+      "passed": 32,
+      "results": 32,
+      "exceptions": 17,
+      "traces": 17
+    },
+    {
+      "module": "beam_dict",
+      "function": "import",
+      "arity": 4,
+      "total": 35,
+      "passed": 35,
+      "results": 35,
+      "exceptions": 17,
+      "traces": 17
+    },
+    {
+      "module": "beam_dict",
+      "function": "lambda",
+      "arity": 3,
+      "total": 26,
+      "passed": 26,
+      "results": 26,
+      "exceptions": 8,
+      "traces": 8
+    },
+    {
+      "module": "beam_dict",
+      "function": "string",
+      "arity": 2,
+      "total": 45,
+      "passed": 45,
+      "results": 45,
+      "exceptions": 21,
+      "traces": 21
+    },
+    {
+      "module": "beam_dict",
+      "function": "literal",
+      "arity": 2,
+      "total": 80,
+      "passed": 80,
+      "results": 80,
+      "exceptions": 8,
+      "traces": 8
+    },
+    {
+      "module": "beam_dict",
+      "function": "type",
+      "arity": 2,
+      "total": 45,
+      "passed": 45,
+      "results": 45,
+      "exceptions": 18,
+      "traces": 18
+    },
+    {
+      "module": "beam_dict",
+      "function": "line",
+      "arity": 3,
+      "total": 129,
+      "passed": 129,
+      "results": 129,
+      "exceptions": 57,
+      "traces": 57
+    },
+    {
+      "module": "beam_dict",
+      "function": "fname",
+      "arity": 2,
+      "total": 27,
+      "passed": 27,
+      "results": 27,
+      "exceptions": 9,
+      "traces": 9
+    },
+    {
+      "module": "beam_dict",
+      "function": "debug_info",
+      "arity": 3,
+      "total": 39,
+      "passed": 39,
+      "results": 39,
+      "exceptions": 17,
+      "traces": 17
+    },
+    {
+      "module": "beam_types",
+      "function": "convert_ext",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "decode_ext",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "encode_ext",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "get_bs_matchable_unit",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "get_singleton_value",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "get_tuple_element",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "is_boolean_type",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "is_bs_matchable_type",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "is_numerical_type",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "is_singleton_type",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "join",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "join",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "limit_depth",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "make_atom",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "make_boolean",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "make_cons",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "make_float",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "make_integer",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "make_integer",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "make_type_from_value",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "meet",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "meet",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "normalize",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "set_record_field",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "set_tuple_element",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "subtract",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "update_tuple",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_types",
+      "function": "verified_type",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    }
+  ],
+  "owners": [
+    {
+      "Module": "beam_dict",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "5ff840a0-6bcf-4c31-a15f-6957b259ce40"
+        }
+      ]
+    },
+    {
+      "Module": "beam_types",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "5ff840a0-6bcf-4c31-a15f-6957b259ce40"
+        }
+      ]
+    },
+    {
+      "Module": "binary",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "5ff840a0-6bcf-4c31-a15f-6957b259ce40"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "f4f4bb7f-7d2e-4106-bc48-5d553b266c99"
+        }
+      ]
+    },
+    {
+      "Module": "digraph",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "5ff840a0-6bcf-4c31-a15f-6957b259ce40"
+        }
+      ]
+    },
+    {
+      "Module": "erlang",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "5ff840a0-6bcf-4c31-a15f-6957b259ce40"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "f4f4bb7f-7d2e-4106-bc48-5d553b266c99"
+        }
+      ]
+    },
+    {
+      "Module": "erts_internal",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "f4f4bb7f-7d2e-4106-bc48-5d553b266c99"
+        }
+      ]
+    },
+    {
+      "Module": "ets",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "5ff840a0-6bcf-4c31-a15f-6957b259ce40"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "f4f4bb7f-7d2e-4106-bc48-5d553b266c99"
+        }
+      ]
+    },
+    {
+      "Module": "gb_trees",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "5ff840a0-6bcf-4c31-a15f-6957b259ce40"
+        }
+      ]
+    },
+    {
+      "Module": "lists",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "5ff840a0-6bcf-4c31-a15f-6957b259ce40"
+        }
+      ]
+    },
+    {
+      "Module": "maps",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "5ff840a0-6bcf-4c31-a15f-6957b259ce40"
+        }
+      ]
+    },
+    {
+      "Module": "ordsets",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "5ff840a0-6bcf-4c31-a15f-6957b259ce40"
+        }
+      ]
+    },
+    {
+      "Module": "queue",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "5ff840a0-6bcf-4c31-a15f-6957b259ce40"
+        }
+      ]
+    },
+    {
+      "Module": "sofs",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "5ff840a0-6bcf-4c31-a15f-6957b259ce40"
+        }
+      ]
+    }
+  ],
+  "allocatedProcessBytes": 73406888,
+  "peakWorkingSetBytes": 118816768,
+  "failures": []
+}

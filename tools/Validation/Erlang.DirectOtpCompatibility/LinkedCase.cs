@@ -19,7 +19,7 @@ internal sealed record LinkedCase(
         Term? fixture = null;
         string name;
         if (kind.Name is ServerCheckNames.Rollback or ServerCheckNames.Cache or ServerCheckNames.Dtls or ServerCheckNames.Environment
-            or ManagerCheckNames.Dictionary or ManagerCheckNames.Services or ManagerCheckNames.Counters
+            or ManagerCheckNames.Dictionary or ManagerCheckNames.Services or ManagerCheckNames.Counters or XmlExportCheckNames.Rules or XmlExportCheckNames.EntityCase
             && owner is TupleTerm { Items: [Atom source, var supplied] } && source.Name == module)
         {
             name = source.Name;
@@ -32,7 +32,8 @@ internal sealed record LinkedCase(
             if (replies.Length == 0)
                 throw new InvalidDataException(Invalid);
         }
-        else if (kind.Name is Direct or CompilerCheckNames.GraphFold or Duplicate or Lifecycle or Request or ControlCheckNames.Report or LibraryCheckNames.Listener or ManagerCheckNames.MissingCounter
+        else if (kind.Name is Direct or UtilityCheckNames.Bind or UtilityCheckNames.Keys or CompilerCheckNames.GraphFold or SsaCheckNames.Callback or MarkupCheckNames.Transform or MarkupCheckNames.StreamCase
+            or Duplicate or Lifecycle or Request or ControlCheckNames.Report or LibraryCheckNames.Listener or ManagerCheckNames.MissingCounter
             or ServerCheckNames.Debugger or ServerCheckNames.Watcher or ServerCheckNames.TcpInit or ServerCheckNames.Unique or ServerCheckNames.Worker
             or ServiceCheckNames.Alarms or ServiceCheckNames.Config or ServiceCheckNames.Ordered or ServiceCheckNames.Transport && owner is Atom target)
         {

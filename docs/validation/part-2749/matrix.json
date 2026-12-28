@@ -1,0 +1,85 @@
+{
+  "samples": {
+    "otp": {
+      "normal": 337,
+      "killed": 18,
+      "killedAfterReady": 65,
+      "waiting": 402,
+      "oldSpace": 94,
+      "fragments": 168
+    },
+    "original": {
+      "normal": 354,
+      "killed": 57,
+      "killedAfterReady": 9,
+      "waiting": 354,
+      "oldSpace": 102,
+      "fragments": 0,
+      "differences": 280,
+      "stateDifferences": {
+        "capacity": 188,
+        "earlyExit": 57,
+        "extraKill": 9,
+        "missedKill": 26
+      },
+      "storageDifferences": 280,
+      "readoutOnly": 0
+    },
+    "tuples": {
+      "normal": 309,
+      "killed": 46,
+      "killedAfterReady": 65,
+      "waiting": 374,
+      "oldSpace": 66,
+      "fragments": 168,
+      "differences": 28,
+      "stateDifferences": {
+        "extraKill": 28
+      },
+      "storageDifferences": 28,
+      "readoutOnly": 0
+    },
+    "integrated": {
+      "normal": 337,
+      "killed": 18,
+      "killedAfterReady": 65,
+      "waiting": 402,
+      "oldSpace": 94,
+      "fragments": 168,
+      "differences": 0,
+      "stateDifferences": {},
+      "storageDifferences": 0,
+      "readoutOnly": 0
+    }
+  },
+  "allocator": {
+    "normal": 6,
+    "rejected": 15,
+    "capacityAndRegisters": [
+      {
+        "before": 379,
+        "after": 236,
+        "cases": 1
+      },
+      {
+        "before": 609,
+        "after": 233,
+        "cases": 1
+      },
+      {
+        "before": 612,
+        "after": 236,
+        "cases": 13
+      }
+    ]
+  },
+  "digests": {
+    "otp.etf": "571f27e9bcd5ee34379bb58fe28c04f182a75bc2ff89d49a53a00d6b45af9446",
+    "original.etf": "fb0630199cfcf4a93809aa2fca5f710869bacad33207c0491885e3dad7beed1b",
+    "original.json": "90962d02b7202014e771ba6f04a614d362b2541f967d3ea67e23e5774d2db0d4",
+    "tuples.etf": "67ea78a32d82c7eb81301f6e16e5fe450dd5ed23c0256506dc767041cc3e5073",
+    "tuples.json": "56c350f74300dccda42cb97ace0e489823a06418d787333f5bf42703adb64a1f",
+    "integrated.etf": "571f27e9bcd5ee34379bb58fe28c04f182a75bc2ff89d49a53a00d6b45af9446",
+    "integrated.json": "219eec528fd5625183c17b1552ed6d31fcc5ba1664887c11bda34a5154ccf2f7"
+  }
+}

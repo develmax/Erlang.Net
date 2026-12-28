@@ -1,0 +1,1257 @@
+{
+  "receivedBytes": 896215,
+  "receivedSha256": "492B04F189485007F069E4266370A2BED3876BC0C874F346DB1034407F8A0AF5",
+  "observations": {
+    "mode": "Beam",
+    "graphAtomOrder": null,
+    "typeAtomOrder": null,
+    "ManagedOnly": false,
+    "moduleCount": 2,
+    "individuallySelected": 0,
+    "refused": 0,
+    "kinds": {
+      "direct": 3283,
+      "graph_fold": 14
+    },
+    "total": 3297,
+    "passed": 3252,
+    "results": 3252,
+    "exceptions": 631,
+    "traces": 631,
+    "entries": [
+      {
+        "module": "graph",
+        "function": "new",
+        "arity": 0,
+        "total": 1,
+        "passed": 1,
+        "results": 1,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "new",
+        "arity": 1,
+        "total": 11,
+        "passed": 11,
+        "results": 11,
+        "exceptions": 6,
+        "traces": 6
+      },
+      {
+        "module": "graph",
+        "function": "info",
+        "arity": 1,
+        "total": 8,
+        "passed": 8,
+        "results": 8,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "vertices",
+        "arity": 1,
+        "total": 8,
+        "passed": 3,
+        "results": 3,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "vertices_with_labels",
+        "arity": 1,
+        "total": 8,
+        "passed": 3,
+        "results": 3,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "no_vertices",
+        "arity": 1,
+        "total": 8,
+        "passed": 8,
+        "results": 8,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "no_edges",
+        "arity": 1,
+        "total": 8,
+        "passed": 8,
+        "results": 8,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "edges",
+        "arity": 1,
+        "total": 8,
+        "passed": 4,
+        "results": 4,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "add_vertex",
+        "arity": 1,
+        "total": 8,
+        "passed": 8,
+        "results": 8,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "components",
+        "arity": 1,
+        "total": 7,
+        "passed": 2,
+        "results": 2,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "strong_components",
+        "arity": 1,
+        "total": 7,
+        "passed": 2,
+        "results": 2,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "cyclic_strong_components",
+        "arity": 1,
+        "total": 7,
+        "passed": 5,
+        "results": 5,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "condensation",
+        "arity": 1,
+        "total": 7,
+        "passed": 5,
+        "results": 5,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "is_acyclic",
+        "arity": 1,
+        "total": 7,
+        "passed": 7,
+        "results": 7,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "is_arborescence",
+        "arity": 1,
+        "total": 7,
+        "passed": 7,
+        "results": 7,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "arborescence_root",
+        "arity": 1,
+        "total": 7,
+        "passed": 7,
+        "results": 7,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "is_tree",
+        "arity": 1,
+        "total": 7,
+        "passed": 7,
+        "results": 7,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "loop_vertices",
+        "arity": 1,
+        "total": 7,
+        "passed": 7,
+        "results": 7,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "roots",
+        "arity": 1,
+        "total": 7,
+        "passed": 4,
+        "results": 4,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "source_vertices",
+        "arity": 1,
+        "total": 7,
+        "passed": 6,
+        "results": 6,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "sink_vertices",
+        "arity": 1,
+        "total": 7,
+        "passed": 6,
+        "results": 6,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "topsort",
+        "arity": 1,
+        "total": 7,
+        "passed": 4,
+        "results": 4,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "preorder",
+        "arity": 1,
+        "total": 7,
+        "passed": 4,
+        "results": 4,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "postorder",
+        "arity": 1,
+        "total": 7,
+        "passed": 4,
+        "results": 4,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "reverse_postorder",
+        "arity": 1,
+        "total": 7,
+        "passed": 4,
+        "results": 4,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "vertex",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 23,
+        "traces": 23
+      },
+      {
+        "module": "graph",
+        "function": "has_vertex",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "in_degree",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "in_edges",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "in_neighbours",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "out_degree",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "out_edges",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "out_neighbours",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "edges",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "get_cycle",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "get_short_cycle",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "add_vertex",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "del_vertex",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "vertex",
+        "arity": 3,
+        "total": 35,
+        "passed": 35,
+        "results": 35,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "add_vertex",
+        "arity": 3,
+        "total": 35,
+        "passed": 35,
+        "results": 35,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "preorder",
+        "arity": 2,
+        "total": 35,
+        "passed": 35,
+        "results": 35,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "postorder",
+        "arity": 2,
+        "total": 35,
+        "passed": 35,
+        "results": 35,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "reverse_postorder",
+        "arity": 2,
+        "total": 35,
+        "passed": 35,
+        "results": 35,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "reachable",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "reachable_via_neighbours",
+        "arity": 2,
+        "total": 35,
+        "passed": 35,
+        "results": 35,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "reaching",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "reaching_via_neighbours",
+        "arity": 2,
+        "total": 35,
+        "passed": 35,
+        "results": 35,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "subgraph",
+        "arity": 2,
+        "total": 35,
+        "passed": 35,
+        "results": 35,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "del_vertices",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "edges",
+        "arity": 3,
+        "total": 49,
+        "passed": 49,
+        "results": 49,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "has_path",
+        "arity": 3,
+        "total": 49,
+        "passed": 49,
+        "results": 49,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "has_edge",
+        "arity": 3,
+        "total": 49,
+        "passed": 49,
+        "results": 49,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "get_path",
+        "arity": 3,
+        "total": 49,
+        "passed": 49,
+        "results": 49,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "get_short_path",
+        "arity": 3,
+        "total": 49,
+        "passed": 49,
+        "results": 49,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "del_edges",
+        "arity": 3,
+        "total": 49,
+        "passed": 49,
+        "results": 49,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "del_path",
+        "arity": 3,
+        "total": 49,
+        "passed": 49,
+        "results": 49,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "graph",
+        "function": "add_edge",
+        "arity": 3,
+        "total": 49,
+        "passed": 49,
+        "results": 49,
+        "exceptions": 28,
+        "traces": 28
+      },
+      {
+        "module": "graph",
+        "function": "add_edge",
+        "arity": 4,
+        "total": 49,
+        "passed": 49,
+        "results": 49,
+        "exceptions": 28,
+        "traces": 28
+      },
+      {
+        "module": "graph",
+        "function": "del_edge",
+        "arity": 2,
+        "total": 29,
+        "passed": 29,
+        "results": 29,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "has_edge",
+        "arity": 2,
+        "total": 29,
+        "passed": 29,
+        "results": 29,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "del_edges",
+        "arity": 2,
+        "total": 15,
+        "passed": 15,
+        "results": 15,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "graph",
+        "function": "subgraph",
+        "arity": 3,
+        "total": 90,
+        "passed": 90,
+        "results": 90,
+        "exceptions": 50,
+        "traces": 50
+      },
+      {
+        "module": "graph",
+        "function": "fold_vertices",
+        "arity": 3,
+        "total": 15,
+        "passed": 15,
+        "results": 15,
+        "exceptions": 1,
+        "traces": 1
+      },
+      {
+        "module": "prettypr",
+        "function": "empty",
+        "arity": 0,
+        "total": 1,
+        "passed": 1,
+        "results": 1,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "prettypr",
+        "function": "text",
+        "arity": 1,
+        "total": 17,
+        "passed": 17,
+        "results": 17,
+        "exceptions": 8,
+        "traces": 8
+      },
+      {
+        "module": "prettypr",
+        "function": "null_text",
+        "arity": 1,
+        "total": 17,
+        "passed": 17,
+        "results": 17,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "prettypr",
+        "function": "text_par",
+        "arity": 1,
+        "total": 17,
+        "passed": 17,
+        "results": 17,
+        "exceptions": 8,
+        "traces": 8
+      },
+      {
+        "module": "prettypr",
+        "function": "text_par",
+        "arity": 2,
+        "total": 102,
+        "passed": 102,
+        "results": 102,
+        "exceptions": 66,
+        "traces": 66
+      },
+      {
+        "module": "prettypr",
+        "function": "above",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "prettypr",
+        "function": "beside",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "prettypr",
+        "function": "follow",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "prettypr",
+        "function": "follow",
+        "arity": 3,
+        "total": 6,
+        "passed": 6,
+        "results": 6,
+        "exceptions": 2,
+        "traces": 2
+      },
+      {
+        "module": "prettypr",
+        "function": "nest",
+        "arity": 2,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "prettypr",
+        "function": "break",
+        "arity": 1,
+        "total": 6,
+        "passed": 6,
+        "results": 6,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "prettypr",
+        "function": "floating",
+        "arity": 1,
+        "total": 6,
+        "passed": 6,
+        "results": 6,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "prettypr",
+        "function": "floating",
+        "arity": 3,
+        "total": 36,
+        "passed": 36,
+        "results": 36,
+        "exceptions": 20,
+        "traces": 20
+      },
+      {
+        "module": "prettypr",
+        "function": "sep",
+        "arity": 1,
+        "total": 6,
+        "passed": 6,
+        "results": 6,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "prettypr",
+        "function": "par",
+        "arity": 1,
+        "total": 6,
+        "passed": 6,
+        "results": 6,
+        "exceptions": 0,
+        "traces": 0
+      },
+      {
+        "module": "prettypr",
+        "function": "par",
+        "arity": 2,
+        "total": 6,
+        "passed": 6,
+        "results": 6,
+        "exceptions": 2,
+        "traces": 2
+      },
+      {
+        "module": "prettypr",
+        "function": "format",
+        "arity": 1,
+        "total": 53,
+        "passed": 53,
+        "results": 53,
+        "exceptions": 15,
+        "traces": 15
+      },
+      {
+        "module": "prettypr",
+        "function": "format",
+        "arity": 2,
+        "total": 159,
+        "passed": 159,
+        "results": 159,
+        "exceptions": 45,
+        "traces": 45
+      },
+      {
+        "module": "prettypr",
+        "function": "best",
+        "arity": 3,
+        "total": 530,
+        "passed": 530,
+        "results": 530,
+        "exceptions": 137,
+        "traces": 137
+      },
+      {
+        "module": "prettypr",
+        "function": "format",
+        "arity": 3,
+        "total": 530,
+        "passed": 530,
+        "results": 530,
+        "exceptions": 167,
+        "traces": 167
+      }
+    ],
+    "owners": [
+      {
+        "Module": "erlang",
+        "backend": "Managed",
+        "InputSha256": null,
+        "assemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "70543c59-b010-44f4-a3e5-421311abd263"
+          },
+          {
+            "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "77aea930-3cd7-4e7a-91d1-fa20b7f74838"
+          }
+        ]
+      },
+      {
+        "Module": "graph",
+        "backend": "Beam",
+        "InputSha256": "A0159FC29CF9B6EC21981CF72AACFE96E4644E6612A0EA855C317623BA514AEB",
+        "assemblies": []
+      },
+      {
+        "Module": "lists",
+        "backend": "Managed",
+        "InputSha256": null,
+        "assemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "70543c59-b010-44f4-a3e5-421311abd263"
+          }
+        ]
+      },
+      {
+        "Module": "maps",
+        "backend": "Managed",
+        "InputSha256": null,
+        "assemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "70543c59-b010-44f4-a3e5-421311abd263"
+          }
+        ]
+      },
+      {
+        "Module": "ordsets",
+        "backend": "Managed",
+        "InputSha256": null,
+        "assemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "70543c59-b010-44f4-a3e5-421311abd263"
+          }
+        ]
+      },
+      {
+        "Module": "prettypr",
+        "backend": "Beam",
+        "InputSha256": "133EEA1ABE6D1097B464125A1AFBB910B31EB1F52D297EDA3CE510B585FEAEF9",
+        "assemblies": []
+      },
+      {
+        "Module": "queue",
+        "backend": "Managed",
+        "InputSha256": null,
+        "assemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "70543c59-b010-44f4-a3e5-421311abd263"
+          }
+        ]
+      },
+      {
+        "Module": "sets",
+        "backend": "Managed",
+        "InputSha256": null,
+        "assemblies": [
+          {
+            "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "ModuleVersionId": "70543c59-b010-44f4-a3e5-421311abd263"
+          }
+        ]
+      }
+    ],
+    "allocatedProcessBytes": 4429980688,
+    "peakWorkingSetBytes": 188342272,
+    "failures": [
+      {
+        "Module": "graph",
+        "Function": "vertices",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{},#{},true,0}]",
+        "expected": "{value,[c,b,a,d,e]}",
+        "actual": "{value,[a,b,c,d,e]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "vertices_with_labels",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{},#{},true,0}]",
+        "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+        "actual": "{value,[{a,{vertex,a}},{b,{vertex,b}},{c,{vertex,c}},{d,{vertex,d}},{e,{vertex,e}}]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "components",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{},#{},true,0}]",
+        "expected": "{value,[[e],[d],[a],[b],[c]]}",
+        "actual": "{value,[[e],[d],[c],[b],[a]]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "strong_components",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{},#{},true,0}]",
+        "expected": "{value,[[c],[b],[a],[d],[e]]}",
+        "actual": "{value,[[a],[b],[c],[d],[e]]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "roots",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{},#{},true,0}]",
+        "expected": "{value,[c,b,a,d,e]}",
+        "actual": "{value,[a,b,c,d,e]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "source_vertices",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{},#{},true,0}]",
+        "expected": "{value,[e,d,a,b,c]}",
+        "actual": "{value,[e,d,c,b,a]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "sink_vertices",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{},#{},true,0}]",
+        "expected": "{value,[e,d,a,b,c]}",
+        "actual": "{value,[e,d,c,b,a]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "topsort",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{},#{},true,0}]",
+        "expected": "{value,[e,d,a,b,c]}",
+        "actual": "{value,[e,d,c,b,a]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "preorder",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{},#{},true,0}]",
+        "expected": "{value,[c,b,a,d,e]}",
+        "actual": "{value,[a,b,c,d,e]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "postorder",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{},#{},true,0}]",
+        "expected": "{value,[c,b,a,d,e]}",
+        "actual": "{value,[a,b,c,d,e]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "reverse_postorder",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{},#{},true,0}]",
+        "expected": "{value,[e,d,a,b,c]}",
+        "actual": "{value,[e,d,c,b,a]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "vertices",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,left}],e=\u003E[{b,e,right}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,left},{b,e,right}]},false,0}]",
+        "expected": "{value,[c,b,a,d,e]}",
+        "actual": "{value,[a,b,c,d,e]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "vertices_with_labels",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,left}],e=\u003E[{b,e,right}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,left},{b,e,right}]},false,0}]",
+        "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+        "actual": "{value,[{a,{vertex,a}},{b,{vertex,b}},{c,{vertex,c}},{d,{vertex,d}},{e,{vertex,e}}]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "edges",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,left}],e=\u003E[{b,e,right}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,left},{b,e,right}]},false,0}]",
+        "expected": "{value,[{a,b,left},{a,c,right},{b,d,left},{b,e,right}]}",
+        "actual": "{value,[{b,d,left},{b,e,right},{a,b,left},{a,c,right}]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "components",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,left}],e=\u003E[{b,e,right}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,left},{b,e,right}]},false,0}]",
+        "expected": "{value,[[e,d,b,a,c]]}",
+        "actual": "{value,[[c,e,d,b,a]]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "strong_components",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,left}],e=\u003E[{b,e,right}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,left},{b,e,right}]},false,0}]",
+        "expected": "{value,[[c],[d],[e],[b],[a]]}",
+        "actual": "{value,[[d],[e],[b],[c],[a]]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "vertices",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}]},false,0}]",
+        "expected": "{value,[c,b,a,d,e]}",
+        "actual": "{value,[a,b,c,d,e]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "vertices_with_labels",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}]},false,0}]",
+        "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+        "actual": "{value,[{a,{vertex,a}},{b,{vertex,b}},{c,{vertex,c}},{d,{vertex,d}},{e,{vertex,e}}]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "edges",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}]},false,0}]",
+        "expected": "{value,[{a,b,left},{a,c,right},{b,d,merge},{c,d,merge}]}",
+        "actual": "{value,[{c,d,merge},{b,d,merge},{a,b,left},{a,c,right}]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "components",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}]},false,0}]",
+        "expected": "{value,[[e],[d,b,a,c]]}",
+        "actual": "{value,[[e],[c,d,b,a]]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "strong_components",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}]},false,0}]",
+        "expected": "{value,[[d],[c],[b],[a],[e]]}",
+        "actual": "{value,[[d],[b],[c],[a],[e]]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "vertices",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{d,a,back}],b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}],e=\u003E[{e,e,loop}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}],d=\u003E[{d,a,back}],e=\u003E[{e,e,loop}]},true,0}]",
+        "expected": "{value,[c,b,a,d,e]}",
+        "actual": "{value,[a,b,c,d,e]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "vertices_with_labels",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{d,a,back}],b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}],e=\u003E[{e,e,loop}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}],d=\u003E[{d,a,back}],e=\u003E[{e,e,loop}]},true,0}]",
+        "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+        "actual": "{value,[{a,{vertex,a}},{b,{vertex,b}},{c,{vertex,c}},{d,{vertex,d}},{e,{vertex,e}}]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "edges",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{d,a,back}],b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}],e=\u003E[{e,e,loop}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}],d=\u003E[{d,a,back}],e=\u003E[{e,e,loop}]},true,0}]",
+        "expected": "{value,[{e,e,loop},{d,a,back},{a,b,left},{a,c,right},{b,d,merge},{c,d,merge}]}",
+        "actual": "{value,[{e,e,loop},{d,a,back},{c,d,merge},{b,d,merge},{a,b,left},{a,c,right}]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "components",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{d,a,back}],b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}],e=\u003E[{e,e,loop}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}],d=\u003E[{d,a,back}],e=\u003E[{e,e,loop}]},true,0}]",
+        "expected": "{value,[[e],[b,d,a,c]]}",
+        "actual": "{value,[[e],[c,b,d,a]]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "strong_components",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{d,a,back}],b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}],e=\u003E[{e,e,loop}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}],d=\u003E[{d,a,back}],e=\u003E[{e,e,loop}]},true,0}]",
+        "expected": "{value,[[b,d,a,c],[e]]}",
+        "actual": "{value,[[c,b,d,a],[e]]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "cyclic_strong_components",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{d,a,back}],b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}],e=\u003E[{e,e,loop}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}],d=\u003E[{d,a,back}],e=\u003E[{e,e,loop}]},true,0}]",
+        "expected": "{value,[[e],[b,d,a,c]]}",
+        "actual": "{value,[[e],[c,b,d,a]]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "condensation",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{d,a,back}],b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}],e=\u003E[{e,e,loop}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}],d=\u003E[{d,a,back}],e=\u003E[{e,e,loop}]},true,0}]",
+        "expected": "{value,{graph,#{[b,d,a,c]=\u003E[],[e]=\u003E[]},#{},#{},true,0}}",
+        "actual": "{value,{graph,#{[c,b,d,a]=\u003E[],[e]=\u003E[]},#{},#{},true,0}}"
+      },
+      {
+        "Module": "graph",
+        "Function": "roots",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{d,a,back}],b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}],e=\u003E[{e,e,loop}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}],d=\u003E[{d,a,back}],e=\u003E[{e,e,loop}]},true,0}]",
+        "expected": "{value,[e,b]}",
+        "actual": "{value,[e,c]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "topsort",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{d,a,back}],b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}],e=\u003E[{e,e,loop}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}],d=\u003E[{d,a,back}],e=\u003E[{e,e,loop}]},true,0}]",
+        "expected": "{value,[b,d,a,c,e]}",
+        "actual": "{value,[c,d,a,b,e]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "preorder",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{d,a,back}],b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}],e=\u003E[{e,e,loop}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}],d=\u003E[{d,a,back}],e=\u003E[{e,e,loop}]},true,0}]",
+        "expected": "{value,[e,b,d,a,c]}",
+        "actual": "{value,[e,c,d,a,b]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "postorder",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{d,a,back}],b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}],e=\u003E[{e,e,loop}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}],d=\u003E[{d,a,back}],e=\u003E[{e,e,loop}]},true,0}]",
+        "expected": "{value,[e,c,a,d,b]}",
+        "actual": "{value,[e,b,a,d,c]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "reverse_postorder",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{d,a,back}],b=\u003E[{a,b,left}],c=\u003E[{a,c,right}],d=\u003E[{b,d,merge},{c,d,merge}],e=\u003E[{e,e,loop}]},#{a=\u003E[{a,b,left},{a,c,right}],b=\u003E[{b,d,merge}],c=\u003E[{c,d,merge}],d=\u003E[{d,a,back}],e=\u003E[{e,e,loop}]},true,0}]",
+        "expected": "{value,[b,d,a,c,e]}",
+        "actual": "{value,[c,d,a,b,e]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "vertices",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{b,a,back}],b=\u003E[{a,b,x},{a,b,y}],d=\u003E[{c,d,forward}]},#{a=\u003E[{a,b,x},{a,b,y}],b=\u003E[{b,a,back}],c=\u003E[{c,d,forward}]},true,0}]",
+        "expected": "{value,[c,b,a,d,e]}",
+        "actual": "{value,[a,b,c,d,e]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "vertices_with_labels",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{b,a,back}],b=\u003E[{a,b,x},{a,b,y}],d=\u003E[{c,d,forward}]},#{a=\u003E[{a,b,x},{a,b,y}],b=\u003E[{b,a,back}],c=\u003E[{c,d,forward}]},true,0}]",
+        "expected": "{value,[{c,{vertex,c}},{b,{vertex,b}},{a,{vertex,a}},{d,{vertex,d}},{e,{vertex,e}}]}",
+        "actual": "{value,[{a,{vertex,a}},{b,{vertex,b}},{c,{vertex,c}},{d,{vertex,d}},{e,{vertex,e}}]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "edges",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{b,a,back}],b=\u003E[{a,b,x},{a,b,y}],d=\u003E[{c,d,forward}]},#{a=\u003E[{a,b,x},{a,b,y}],b=\u003E[{b,a,back}],c=\u003E[{c,d,forward}]},true,0}]",
+        "expected": "{value,[{a,b,x},{a,b,y},{b,a,back},{c,d,forward}]}",
+        "actual": "{value,[{c,d,forward},{b,a,back},{a,b,x},{a,b,y}]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "components",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{b,a,back}],b=\u003E[{a,b,x},{a,b,y}],d=\u003E[{c,d,forward}]},#{a=\u003E[{a,b,x},{a,b,y}],b=\u003E[{b,a,back}],c=\u003E[{c,d,forward}]},true,0}]",
+        "expected": "{value,[[e],[a,b],[d,c]]}",
+        "actual": "{value,[[e],[d,c],[b,a]]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "strong_components",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{b,a,back}],b=\u003E[{a,b,x},{a,b,y}],d=\u003E[{c,d,forward}]},#{a=\u003E[{a,b,x},{a,b,y}],b=\u003E[{b,a,back}],c=\u003E[{c,d,forward}]},true,0}]",
+        "expected": "{value,[[d],[c],[a,b],[e]]}",
+        "actual": "{value,[[b,a],[d],[c],[e]]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "cyclic_strong_components",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{b,a,back}],b=\u003E[{a,b,x},{a,b,y}],d=\u003E[{c,d,forward}]},#{a=\u003E[{a,b,x},{a,b,y}],b=\u003E[{b,a,back}],c=\u003E[{c,d,forward}]},true,0}]",
+        "expected": "{value,[[a,b]]}",
+        "actual": "{value,[[b,a]]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "condensation",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{b,a,back}],b=\u003E[{a,b,x},{a,b,y}],d=\u003E[{c,d,forward}]},#{a=\u003E[{a,b,x},{a,b,y}],b=\u003E[{b,a,back}],c=\u003E[{c,d,forward}]},true,0}]",
+        "expected": "{value,{graph,#{[a,b]=\u003E[],[c]=\u003E[],[d]=\u003E[],[e]=\u003E[]},#{[d]=\u003E[{[c],[d],[]}]},#{[c]=\u003E[{[c],[d],[]}]},true,0}}",
+        "actual": "{value,{graph,#{[b,a]=\u003E[],[c]=\u003E[],[d]=\u003E[],[e]=\u003E[]},#{[d]=\u003E[{[c],[d],[]}]},#{[c]=\u003E[{[c],[d],[]}]},true,0}}"
+      },
+      {
+        "Module": "graph",
+        "Function": "roots",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{b,a,back}],b=\u003E[{a,b,x},{a,b,y}],d=\u003E[{c,d,forward}]},#{a=\u003E[{a,b,x},{a,b,y}],b=\u003E[{b,a,back}],c=\u003E[{c,d,forward}]},true,0}]",
+        "expected": "{value,[c,e,a]}",
+        "actual": "{value,[c,e,b]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "topsort",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{b,a,back}],b=\u003E[{a,b,x},{a,b,y}],d=\u003E[{c,d,forward}]},#{a=\u003E[{a,b,x},{a,b,y}],b=\u003E[{b,a,back}],c=\u003E[{c,d,forward}]},true,0}]",
+        "expected": "{value,[a,b,e,c,d]}",
+        "actual": "{value,[b,a,e,c,d]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "preorder",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{b,a,back}],b=\u003E[{a,b,x},{a,b,y}],d=\u003E[{c,d,forward}]},#{a=\u003E[{a,b,x},{a,b,y}],b=\u003E[{b,a,back}],c=\u003E[{c,d,forward}]},true,0}]",
+        "expected": "{value,[c,d,e,a,b]}",
+        "actual": "{value,[c,d,e,b,a]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "postorder",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{b,a,back}],b=\u003E[{a,b,x},{a,b,y}],d=\u003E[{c,d,forward}]},#{a=\u003E[{a,b,x},{a,b,y}],b=\u003E[{b,a,back}],c=\u003E[{c,d,forward}]},true,0}]",
+        "expected": "{value,[d,c,e,b,a]}",
+        "actual": "{value,[d,c,e,a,b]}"
+      },
+      {
+        "Module": "graph",
+        "Function": "reverse_postorder",
+        "args": "[{graph,#{a=\u003E{vertex,a},b=\u003E{vertex,b},c=\u003E{vertex,c},d=\u003E{vertex,d},e=\u003E{vertex,e}},#{a=\u003E[{b,a,back}],b=\u003E[{a,b,x},{a,b,y}],d=\u003E[{c,d,forward}]},#{a=\u003E[{a,b,x},{a,b,y}],b=\u003E[{b,a,back}],c=\u003E[{c,d,forward}]},true,0}]",
+        "expected": "{value,[a,b,e,c,d]}",
+        "actual": "{value,[b,a,e,c,d]}"
+      }
+    ]
+  }
+}

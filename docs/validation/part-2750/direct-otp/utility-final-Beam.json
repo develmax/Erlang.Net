@@ -1,0 +1,454 @@
+{
+  "mode": "Beam",
+  "graphAtomOrder": null,
+  "typeAtomOrder": null,
+  "ManagedOnly": false,
+  "moduleCount": 3,
+  "individuallySelected": 0,
+  "refused": 0,
+  "kinds": {
+    "direct": 5040,
+    "utility_keys": 6,
+    "utility_bind": 12
+  },
+  "total": 5058,
+  "passed": 5058,
+  "results": 5058,
+  "exceptions": 1827,
+  "traces": 1827,
+  "entries": [
+    {
+      "module": "asn1ct_name",
+      "function": "start",
+      "arity": 0,
+      "total": 2,
+      "passed": 2,
+      "results": 2,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "asn1ct_name",
+      "function": "curr",
+      "arity": 1,
+      "total": 57,
+      "passed": 57,
+      "results": 57,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "asn1ct_name",
+      "function": "prev",
+      "arity": 1,
+      "total": 55,
+      "passed": 55,
+      "results": 55,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "asn1ct_name",
+      "function": "next",
+      "arity": 1,
+      "total": 54,
+      "passed": 54,
+      "results": 54,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "asn1ct_name",
+      "function": "all",
+      "arity": 1,
+      "total": 55,
+      "passed": 55,
+      "results": 55,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "asn1ct_name",
+      "function": "new",
+      "arity": 1,
+      "total": 52,
+      "passed": 52,
+      "results": 52,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "asn1ct_name",
+      "function": "clear",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "rec_env",
+      "function": "empty",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "rec_env",
+      "function": "bind_recursive",
+      "arity": 4,
+      "total": 13,
+      "passed": 13,
+      "results": 13,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "rec_env",
+      "function": "is_empty",
+      "arity": 1,
+      "total": 12,
+      "passed": 12,
+      "results": 12,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "rec_env",
+      "function": "size",
+      "arity": 1,
+      "total": 12,
+      "passed": 12,
+      "results": 12,
+      "exceptions": 7,
+      "traces": 7
+    },
+    {
+      "module": "rec_env",
+      "function": "keys",
+      "arity": 1,
+      "total": 12,
+      "passed": 12,
+      "results": 12,
+      "exceptions": 7,
+      "traces": 7
+    },
+    {
+      "module": "rec_env",
+      "function": "to_list",
+      "arity": 1,
+      "total": 12,
+      "passed": 12,
+      "results": 12,
+      "exceptions": 7,
+      "traces": 7
+    },
+    {
+      "module": "rec_env",
+      "function": "is_defined",
+      "arity": 2,
+      "total": 48,
+      "passed": 48,
+      "results": 48,
+      "exceptions": 28,
+      "traces": 28
+    },
+    {
+      "module": "rec_env",
+      "function": "lookup",
+      "arity": 2,
+      "total": 48,
+      "passed": 48,
+      "results": 48,
+      "exceptions": 29,
+      "traces": 29
+    },
+    {
+      "module": "rec_env",
+      "function": "get",
+      "arity": 2,
+      "total": 48,
+      "passed": 48,
+      "results": 48,
+      "exceptions": 37,
+      "traces": 37
+    },
+    {
+      "module": "rec_env",
+      "function": "delete",
+      "arity": 2,
+      "total": 48,
+      "passed": 48,
+      "results": 48,
+      "exceptions": 40,
+      "traces": 40
+    },
+    {
+      "module": "rec_env",
+      "function": "bind",
+      "arity": 3,
+      "total": 135,
+      "passed": 135,
+      "results": 135,
+      "exceptions": 54,
+      "traces": 54
+    },
+    {
+      "module": "rec_env",
+      "function": "bind_list",
+      "arity": 3,
+      "total": 45,
+      "passed": 45,
+      "results": 45,
+      "exceptions": 28,
+      "traces": 28
+    },
+    {
+      "module": "rec_env",
+      "function": "new_key",
+      "arity": 1,
+      "total": 3,
+      "passed": 3,
+      "results": 3,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "rec_env",
+      "function": "new_keys",
+      "arity": 2,
+      "total": 8,
+      "passed": 8,
+      "results": 8,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "rec_env",
+      "function": "new_keys",
+      "arity": 3,
+      "total": 8,
+      "passed": 8,
+      "results": 8,
+      "exceptions": 3,
+      "traces": 3
+    },
+    {
+      "module": "rec_env",
+      "function": "new_key",
+      "arity": 2,
+      "total": 3,
+      "passed": 3,
+      "results": 3,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "versions",
+      "function": "string_to_list",
+      "arity": 1,
+      "total": 2423,
+      "passed": 2423,
+      "results": 2423,
+      "exceptions": 50,
+      "traces": 50
+    },
+    {
+      "module": "versions",
+      "function": "compare",
+      "arity": 2,
+      "total": 1078,
+      "passed": 1078,
+      "results": 1078,
+      "exceptions": 943,
+      "traces": 943
+    },
+    {
+      "module": "versions",
+      "function": "list_compare",
+      "arity": 2,
+      "total": 538,
+      "passed": 538,
+      "results": 538,
+      "exceptions": 448,
+      "traces": 448
+    },
+    {
+      "module": "versions",
+      "function": "branch_base",
+      "arity": 1,
+      "total": 82,
+      "passed": 82,
+      "results": 82,
+      "exceptions": 66,
+      "traces": 66
+    },
+    {
+      "module": "versions",
+      "function": "branch",
+      "arity": 1,
+      "total": 91,
+      "passed": 91,
+      "results": 91,
+      "exceptions": 50,
+      "traces": 50
+    },
+    {
+      "module": "versions",
+      "function": "check",
+      "arity": 1,
+      "total": 70,
+      "passed": 70,
+      "results": 70,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "versions",
+      "function": "list_check",
+      "arity": 1,
+      "total": 22,
+      "passed": 22,
+      "results": 22,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "versions",
+      "function": "list_to_string",
+      "arity": 1,
+      "total": 22,
+      "passed": 22,
+      "results": 22,
+      "exceptions": 16,
+      "traces": 16
+    }
+  ],
+  "owners": [
+    {
+      "Module": "asn1ct_name",
+      "backend": "Beam",
+      "InputSha256": "E362FFE2245C77F5E26F652CC68E335396935043509FDC4F871F98F3F0C3071D",
+      "assemblies": []
+    },
+    {
+      "Module": "erlang",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "3a0a4717-9bf6-44fa-bcf0-7ecec07ee9f5"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "46b0a8fa-718b-4230-bbf5-f102c3a4a24d"
+        }
+      ]
+    },
+    {
+      "Module": "lists",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "3a0a4717-9bf6-44fa-bcf0-7ecec07ee9f5"
+        }
+      ]
+    },
+    {
+      "Module": "maps",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "3a0a4717-9bf6-44fa-bcf0-7ecec07ee9f5"
+        }
+      ]
+    },
+    {
+      "Module": "math",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "46b0a8fa-718b-4230-bbf5-f102c3a4a24d"
+        }
+      ]
+    },
+    {
+      "Module": "rand",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "3a0a4717-9bf6-44fa-bcf0-7ecec07ee9f5"
+        }
+      ]
+    },
+    {
+      "Module": "rec_env",
+      "backend": "Beam",
+      "InputSha256": "37D06F15B4FB6052E78EE38BD4E0C7A22F68723F10A55ADDF9ECFA88238A70C0",
+      "assemblies": []
+    },
+    {
+      "Module": "string",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "3a0a4717-9bf6-44fa-bcf0-7ecec07ee9f5"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "46b0a8fa-718b-4230-bbf5-f102c3a4a24d"
+        }
+      ]
+    },
+    {
+      "Module": "unicode",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "3a0a4717-9bf6-44fa-bcf0-7ecec07ee9f5"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "46b0a8fa-718b-4230-bbf5-f102c3a4a24d"
+        }
+      ]
+    },
+    {
+      "Module": "unicode_util",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "3a0a4717-9bf6-44fa-bcf0-7ecec07ee9f5"
+        }
+      ]
+    },
+    {
+      "Module": "versions",
+      "backend": "Beam",
+      "InputSha256": "BB5E3F4761B875996E9CF55888305C9F7A2674CF8EC1F6D854C81C9412079D6C",
+      "assemblies": []
+    }
+  ],
+  "allocatedProcessBytes": 7549591432,
+  "peakWorkingSetBytes": 236253184,
+  "failures": []
+}

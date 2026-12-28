@@ -1,0 +1,36 @@
+OTP-29.2.1   6c3c93a67d57d665c2fe204fcf587cb22eaf328f
+lib/compiler/test/beam_debug_info_SUITE.erl
+Source SHA-256   8BB9B44EBBAE11E7F74090A3EE9C7A27412AC5E07EF63EA9A98C5F73F56F69D4
+Full SHA-256     3E0A14B0D964B8DD1A62A08E16304206551A31B4C0EBF43BE5BCE08447D467AE
+Focused SHA-256  4149B0AF061BFBCF48424677AD0C44A21D87F7538B82C3FBFF97FDA8D2802286
+
+First connected run using the complete export_all image.
+The stack is reproduced with the checkout prefix removed. Line numbers refer to that attempt.
+
+Unhandled exception. System.IO.InvalidDataException: The BEAM frame or Y-register ownership is unsupported
+   at Erlang.BeamFrameValidation.<>c__DisplayClass5_1.<ValidateExceptionalEntry>g__Read|10(BeamOperand operand, Boolean transport, <>c__DisplayClass5_0&) in src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamFrameValidation.cs:line 642
+   at Erlang.BeamFrameValidation.ValidateExceptionalEntry(BeamLinkedCode code, BeamLinkedFunction function, IReadOnlyDictionary`2 receives, BigInteger entryContexts, Action`1 scheduleContext) in src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamFrameValidation.cs:line 1325
+   at Erlang.BeamFrameValidation.Validate(BeamLinkedCode code, BeamLinkedFunction function, IReadOnlyDictionary`2 receives, Boolean contextEntry, Action`1 scheduleContext)
+   at Erlang.BeamRegisterValidation.ValidateCore(BeamLinkedCode code, BeamLinkedFunction entry, HashSet`1 visited) in src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterValidation.cs:line 475
+   at Erlang.BeamRegisterValidation.Validate(BeamLinkedCode code, BeamLinkedFunction entry) in src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamRegisterValidation.cs:line 9
+   at Erlang.BeamPublicationMetadata.Read(BeamLinkedCode code, EtfDecodeOptions decoding) in src/Runtime/Erlang.Runtime.Core/Execution/Beam/BeamPublicationMetadata.cs:line 10
+   at Erlang.ModuleRegistry.PrepareBeamCore(ReadOnlyMemory`1 bytes, BeamDependencySelection dependencies) in src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.PreparedBeam.cs:line 50
+   at Erlang.ModuleRegistry.PrepareBeam(ReadOnlyMemory`1 bytes, BeamDependencySelection dependencies) in src/Runtime/Erlang.Runtime.Core/Modules/ModuleRegistry.PreparedBeam.cs:line 14
+   at DirectConsumer.Execute(ProcessRuntime runtime, Term helpers) in tools/Validation/Erlang.DirectOtpCompatibility/DirectConsumer.cs:line 15
+   at Program.<Main>$(String[] args) in tools/Validation/Erlang.DirectOtpCompatibility/Program.cs:line 103
+   at Program.<Main>$(String[] args) in tools/Validation/Erlang.DirectOtpCompatibility/Program.cs:line 168
+   at Program.<Main>(String[] args)
+
+Individual PrepareBeam replay. Each image declares exactly its own imported modules.
+
+Passed beam_call_types
+Passed beam_ssa
+Failed beam_debug_info_SUITE The BEAM frame or Y-register ownership is unsupported
+ExceptionalState ExceptionalState { Pc = 316, Slots = 10, TermY = 1023, RawY = 0, TermX = 3, RawX = 4, MarkerY = 0, MarkerX = 0, ContextY = 0, ContextX = 0, ClassY = 0, ClassX = 1, Handler = , Pending = -1 }
+BeamOperand BeamOperand { Kind = x, Value = 2, TypeIndex =  }
+BeamLinkedFunction BeamLinkedFunction { Module = beam_debug_info_SUITE, Name = do_smoke, Arity = 4, InfoLabel = 24, EntryLabel = 25, FirstInstructionIndex = 133, EndInstructionIndex = 378 }
+
+Run run.ps1 to regenerate the complete and focused images, full-suite admission.json
+and the connected report. The admission probe uses PrepareBeamWithRegistryImports
+and never publishes or executes the complete module on .NET. The original error above
+came from PrepareBeam with the explicit import set.

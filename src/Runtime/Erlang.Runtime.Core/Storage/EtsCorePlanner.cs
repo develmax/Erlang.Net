@@ -15,23 +15,36 @@ internal static class EtsCorePlanner
         EtsCoreTableKind kind,
         long keyPosition,
         bool onlyNew,
-        CancellationToken cancellation
+        CancellationToken cancellation,
+        ref EtsInsertWork work
     )
     {
         if (!Enum.IsDefined(kind)) throw new ArgumentOutOfRangeException(nameof(kind));
         foreach (var row in current) _ = Key(row, keyPosition);
         foreach (var row in incoming) _ = Key(row, keyPosition);
         if (onlyNew)
+        {
             foreach (var row in incoming)
+            {
+                work.CheckMember();
                 foreach (var old in current)
                 {
                     cancellation.ThrowIfCancellationRequested();
-                    if (SameKey(Key(row, keyPosition), Key(old, keyPosition), kind)) return null;
+                    if (SameKey(Key(row, keyPosition), Key(old, keyPosition), kind))
+                    {
+                        work.Reject();
+
+                        return null;
+                    }
                 }
+            }
+        }
+
         var next = Enumerable.Range(0, current.Count).Select(index => new EtsCoreRow(false, index)).ToList();
         for (int index = 0; index < incoming.Count; index++)
         {
             cancellation.ThrowIfCancellationRequested();
+            int rejectedCandidates = 0;
             TupleTerm row = incoming[index];
             Term key = Key(row, keyPosition);
             bool duplicate = false;
@@ -50,8 +63,19 @@ internal static class EtsCorePlanner
                     break;
                 }
                 if (kind == EtsCoreTableKind.OrderedSet) next.RemoveAt(oldIndex);
-                else if (kind == EtsCoreTableKind.Bag && row.Equals(old)) duplicate = true;
+                else if (kind == EtsCoreTableKind.Bag)
+                {
+                    // Hash bags compare newest first and stop on the first
+                    // equal object. Only unsuccessful same-key tests cost work.
+                    if (row.Equals(old))
+                    {
+                        duplicate = true;
+                        break;
+                    }
+                    rejectedCandidates++;
+                }
             }
+            work.Put(rejectedCandidates);
             if (!duplicate) next.Add(new(true, index));
         }
         cancellation.ThrowIfCancellationRequested();

@@ -43,8 +43,8 @@ internal sealed partial class DirectOtpTraversalFunction
 
     private string Fresh() => "item" + Number(temporary++);
 
-    private string FrameOperation => graph.Folded(name, arity) ? "caller" : iteration?.Operation ?? operation;
-    private string FrameArity => graph.Folded(name, arity) ? "callerArity" : Number(iteration?.Arity ?? arity);
+    private string FrameOperation => iteration?.Operation ?? (graph.Folded(name, arity) ? "caller" : operation);
+    private string FrameArity => iteration is null && graph.Folded(name, arity) ? "callerArity" : Number(iteration?.Arity ?? arity);
 
     private string Frame(int at) => code.Render(FrameValue(at));
 
@@ -68,6 +68,8 @@ internal sealed partial class DirectOtpTraversalFunction
         {
             [N.Call, _, object[] callee, var args] when callee is [N.Literal, _, string local] => Same(local, P.Each(args).Count()),
             [N.Case, _, _, var branches] => P.Each(branches).Any(SelfTail),
+            [DirectOtpUtilityNames.Receive, _, var branches] when graph.Module == DirectOtpUtilityNames.NameServer
+                => P.Each(branches).Any(SelfTail),
             [DirectOtpServiceNames.If, _, var branches] when graph.Library => P.Each(branches).Any(SelfTail),
             [T.Operator, _, R.OrElse or DirectOtpControlNames.AndAlso, _, var right] when graph.Library => SelfTail(right),
             [N.Clause, _, _, _, var body] => SelfTail(P.Each(body).Last()),
@@ -172,7 +174,9 @@ internal sealed partial class DirectOtpTraversalFunction
                 Fresh,
                 true,
                 true,
-                graph.Library
+                graph.Library,
+                graph.Compiler ? code : null,
+                graph.Compiler && !graph.Data
             );
             for (int i = 0; i < heads.Length; i++)
                 matcher.Pattern(heads[i], values[i]);
@@ -254,12 +258,19 @@ internal sealed partial class DirectOtpTraversalFunction
             {
                 case [N.Match, _, object[] target, var value] when target is [N.Variable, _, string variable]
                     && variable != N.Ignored && !variables.ContainsKey(variable):
-                    var local = Store(Value(value));
+                    var local = Store(ReturnValue(
+                        value,
+                        variable,
+                        result,
+                        body[(index + 1)..]
+                    ));
                     variables.Add(variable, local);
                     break;
                 case [T.Operator, _, R.Send, _, _] when graph.Server:
                     Send(expression);
                     break;
+                case [N.Literal, _, DirectOtpSharingNames.Skip] when graph.Compiler && !graph.Data:
+                case [N.Variable, _, string current] when graph.Compiler && !graph.Data && variables.ContainsKey(current):
                 case [N.Literal, _, N.Success] when graph.Service:
                     break;
                 case [T.Comprehension, _, _, _] when graph.Service:
@@ -272,10 +283,17 @@ internal sealed partial class DirectOtpTraversalFunction
                     && (target is [N.Tuple, _, _] || graph.Service && target is [N.List, _, _, _] or [N.Literal, _, _]):
                     Bind(target, value, SourceLine(position));
                     break;
+                case [N.Match, _, object[] target, object[] source] when graph.Data
+                    && target is [DirectOtpSegmentNames.Binary, _, _] && source is [DirectOtpSegmentNames.Binary, _, _]:
+                    BindNibbles(target, source);
+                    break;
                 case [N.Match, var position, object[] target, var value] when graph.Compiler:
                     Bind(target, value, SourceLine(position));
                     break;
                 case [T.Operator, _, R.OrElse or DirectOtpControlNames.AndAlso, _, _] when graph.Compiler:
+                    code.Line("_ = " + code.Render(Value(expression)) + ";");
+                    break;
+                case [DirectOtpServiceNames.If, _, _] when graph.Module == DirectOtpXmlNames.Validate:
                     code.Line("_ = " + code.Render(Value(expression)) + ";");
                     break;
                 case [N.Case, _, _, _] when graph.Control:
@@ -295,9 +313,47 @@ internal sealed partial class DirectOtpTraversalFunction
             Bind(literal, expressionValue, SourceLine(at));
             final = literal;
         }
+        if (graph.Module == DirectOtpUtilityNames.NameServer && result is null && final is object[] receive
+            && receive is [DirectOtpUtilityNames.Receive, _, _])
+        {
+            ReceiveMessage(receive);
+
+            return;
+        }
+        if (graph.Module == DirectOtpUtilityNames.Versions && result is not null && final is object[] fail
+            && Remote(
+                fail,
+                N.Erlang,
+                N.Error,
+                out var reasons2
+            ) && reasons2.Length == 2)
+        {
+            BadArgument(fail);
+
+            return;
+        }
+        if (result is not null && graph.Module == DirectOtpXmlNames.Validate
+            && final is object[] terminal && Remote(
+                terminal,
+                N.Erlang,
+                T.Exit,
+                out var reasons
+            ) && reasons.Length == 1)
+        {
+            Invoke(terminal, true, false);
+
+            return;
+        }
         if (result is not null)
         {
             code.Line(result + " = " + code.Render(Value(final)) + ";");
+
+            return;
+        }
+        if (graph.Data && graph.Module == DirectOtpXmlNames.Validate && final is object[] validation
+            && validation is [DirectOtpControlNames.Try, _, _, _, _, _])
+        {
+            XmlValidationTry(validation);
 
             return;
         }
@@ -338,6 +394,8 @@ internal sealed partial class DirectOtpTraversalFunction
 
             return;
         }
+        if (graph.Data && final is object[] tail && DataTail(tail))
+            return;
         if (final is object[] branch && branch is [N.Case, _, _, _])
         {
             Case(branch, true);

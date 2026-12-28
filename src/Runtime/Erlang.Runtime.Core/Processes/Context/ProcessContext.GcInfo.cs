@@ -122,18 +122,25 @@ public sealed partial class ProcessContext
         }
         if (!limited) return (major, 0, major ? 0 : nextOld, 0, 0, 0, 0);
 
-        ulong stack = (ulong)OwnedWords504.Snapshot.ReservedWords;
         ulong capacity = SourceCapacity(termHeap506);
         ulong minimum = HeapPolicy.MinimumHeapWords;
         ulong source = capacity - Math.Min(Math.Max(oldHeapBudget, old), capacity);
         // A failed minor attempt is checked before the full sweep. Preserve
         // both peaks for the logger even when kill is disabled.
+        // erl_gc.c counts the gap from HTOP to HEAP_END, including the
+        // stack. Reserve max(size_before, need + S_RESERVED) after it.
+        // A small test_heap request must not bump an entire size class.
+        ulong before = source + fragments;
+        ulong gap = before - Math.Min(before, young);
+        ulong required = Math.Max(young, requestedWords + ProcessMemoryLayout.ReservedHeapWords);
         ulong minorDestination = attemptMinor
-            ? Math.Max(minimum, ProcessRuntime.HeapClasses.Next(source + fragments + requestedWords)) : 0;
+            ? Math.Max(minimum, ProcessRuntime.HeapClasses.Next(gap + required)) : 0;
         ulong attempt = attemptMinor ? young + nextOld + minorDestination : 0;
         if (major)
         {
-            ulong destination = Math.Max(minimum, ProcessRuntime.HeapClasses.Next(young + old + stack));
+            ulong destination = VmStorageBackingEnabled && termHeap506 is { } heap
+                ? heap.FullSweepDestination(young + old, Volatile.Read(ref beamContinuations))
+                : Math.Max(minimum, ProcessRuntime.HeapClasses.Next(young + old + (ulong)OwnedWords504.Snapshot.ReservedWords));
 
             return (true, source + fragments + oldHeapBudget + destination, 0, attempt, source + destination, oldHeapBudget, source + minorDestination);
         }

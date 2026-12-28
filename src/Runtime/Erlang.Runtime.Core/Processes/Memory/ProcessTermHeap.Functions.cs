@@ -168,15 +168,28 @@ internal sealed partial class ProcessTermHeap
     internal async ValueTask<Term> InvokeFunctionBody(ProcessTermSequence block, ITermExecutionContext context, IReadOnlyList<Term> arguments)
     {
         if (context is not ProcessContext process || !ReferenceEquals(process.Runtime, runtime)
-            || !ReferenceEquals(process.TermHeap506, this) || process.CurrentOwned506 is not { IsDisposed: false } invocation)
+            || process.CurrentOwned506 is not { IsDisposed: false } invocation)
             throw new InvalidOperationException(HeapFunctionLayout.Invalid);
         ProcessTermBorrow borrow;
         FunctionTerm function;
-        lock (Gate)
+        if (ReferenceEquals(process.TermHeap506, this))
         {
-            function = RequireFunctionEntry(block, out _).Resolve();
-            borrow = Borrow(invocation.Frame, function);
+            lock (Gate)
+            {
+                function = RequireFunctionEntry(block, out _).Resolve();
+                borrow = Borrow(invocation.Frame, function);
+            }
         }
+        else if (LiteralDomain800 is { IsSealed800: true } domain)
+            borrow = BorrowBeamLiteral(
+                process,
+                invocation.Frame,
+                block,
+                domain,
+                out function
+            );
+        else
+            throw new InvalidOperationException(HeapFunctionLayout.Invalid);
         using (borrow)
         {
             invocation.TrackSpawnDispatch(borrow);

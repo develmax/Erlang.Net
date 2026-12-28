@@ -34,7 +34,8 @@ internal static class BeamOpcodeEdgeBytes
         int arity = 1,
         string importFunction = BeamOpcodeEdgeNames.Length,
         int importArity = 1,
-        bool preserveLineChunk = false
+        bool preserveLineChunk = false,
+        string importModule = BeamOpcodeEdgeNames.Erlang
     )
     {
         var assembly = typeof(BeamOpcodeEdgeBytes).Assembly;
@@ -51,7 +52,7 @@ internal static class BeamOpcodeEdgeBytes
             }
         }
         string[] atoms = [BeamOpcodeEdgeNames.Module, BeamOpcodeEdgeNames.Run, BeamOpcodeEdgeNames.Middle,
-            BeamOpcodeEdgeNames.Leaf, BeamOpcodeEdgeNames.Erlang, importFunction,
+            BeamOpcodeEdgeNames.Leaf, importModule, importFunction,
             BeamOpcodeEdgeNames.Marker, BeamOpcodeEdgeNames.Other];
         using var atomBytes = new MemoryStream();
         Write32(atomBytes, atoms.Length);

@@ -42,6 +42,7 @@ internal sealed class DirectOtpEmitter
     internal List<Module> ManagerModules { get; } = [];
     internal List<Module> LibraryModules { get; } = [];
     internal List<Module> CompilerModules { get; } = [];
+    internal List<Module> DataModules { get; } = [];
 
     private List<Module> Group(DirectOtpProfile profile) => profile switch
     {
@@ -54,6 +55,7 @@ internal sealed class DirectOtpEmitter
         DirectOtpProfile.Manager => ManagerModules,
         DirectOtpProfile.Library => LibraryModules,
         DirectOtpProfile.Compiler => CompilerModules,
+        DirectOtpProfile.Data => DataModules,
         _ => throw new InvalidDataException(DirectOtpDiagnostics.Pin)
     };
 

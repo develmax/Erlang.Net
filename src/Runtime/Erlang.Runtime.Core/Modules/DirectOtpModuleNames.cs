@@ -116,8 +116,28 @@ internal static class DirectOtpModuleNames
     internal const string Name_sys_core_fold_lists = "sys_core_fold_lists";
     internal const string Name_xmerl_sax_old_dom = "xmerl_sax_old_dom";
     internal const string Name_xmerl_sax_simple_dom = "xmerl_sax_simple_dom";
+    internal const string Name_asn1ct_name = "asn1ct_name";
+    internal const string Name_beam_call_types = "beam_call_types";
+    internal const string Name_beam_dict = "beam_dict";
+    internal const string Name_beam_ssa = "beam_ssa";
+    internal const string Name_beam_ssa_ss = "beam_ssa_ss";
+    internal const string Name_beam_types = "beam_types";
     internal const string Name_graph = "graph";
     internal const string Name_prettypr = "prettypr";
+    internal const string Name_rec_env = "rec_env";
+    internal const string Name_versions = "versions";
+    internal const string Name_io_lib_fread = "io_lib_fread";
+    internal const string Name_xmerl = "xmerl";
+    internal const string Name_xmerl_html = "xmerl_html";
+    internal const string Name_xmerl_lib = "xmerl_lib";
+    internal const string Name_xmerl_otpsgml = "xmerl_otpsgml";
+    internal const string Name_xmerl_sgml = "xmerl_sgml";
+    internal const string Name_xmerl_ucs = "xmerl_ucs";
+    internal const string Name_xmerl_uri = "xmerl_uri";
+    internal const string Name_xmerl_validate = "xmerl_validate";
+    internal const string Name_xmerl_xml = "xmerl_xml";
+    internal const string Name_xmerl_xml_indent = "xmerl_xml_indent";
+    internal const string Name_xmerl_xpath_scan = "xmerl_xpath_scan";
     internal static readonly string[] Standalone =
     [
         Name_beam_opcodes,
@@ -255,16 +275,42 @@ internal static class DirectOtpModuleNames
     ];
     internal static readonly string[] Compiler =
     [
+        Name_asn1ct_name,
+        Name_beam_call_types,
+        Name_beam_dict,
+        Name_beam_ssa,
+        Name_beam_ssa_ss,
+        Name_beam_types,
         Name_graph,
         Name_prettypr,
+        Name_rec_env,
+        Name_versions,
     ];
-    internal static readonly string[] All = [.. Standalone, .. Linked, .. Traversal, .. Control, .. Service, .. Server, .. Manager, .. Library, .. Compiler];
+    internal static readonly string[] Data =
+    [
+        Name_io_lib_fread,
+        Name_xmerl,
+        Name_xmerl_html,
+        Name_xmerl_lib,
+        Name_xmerl_otpsgml,
+        Name_xmerl_sgml,
+        Name_xmerl_ucs,
+        Name_xmerl_uri,
+        Name_xmerl_validate,
+        Name_xmerl_xml,
+        Name_xmerl_xml_indent,
+        Name_xmerl_xpath_scan,
+    ];
+    internal static readonly string[] All = [.. Standalone, .. Linked, .. Traversal, .. Control, .. Service, .. Server, .. Manager, .. Library, .. Compiler, .. Data];
 
     private const string Library_application = "application";
+    private const string Library_binary = "binary";
     private const string Library_calendar = "calendar";
     private const string Library_cerl = "cerl";
     private const string Library_erl_anno = "erl_anno";
+    private const string Library_erl_internal = "erl_internal";
     private const string Library_error_logger = "error_logger";
+    private const string Library_erts_internal = "erts_internal";
     private const string Library_gb_trees = "gb_trees";
     private const string Library_gen_event = "gen_event";
     private const string Library_gen_server = "gen_server";
@@ -275,131 +321,241 @@ internal static class DirectOtpModuleNames
     private const string Library_persistent_term = "persistent_term";
     private const string Library_proplists = "proplists";
     private const string Library_queue = "queue";
+    private const string Library_rand = "rand";
     private const string Library_rpc = "rpc";
     private const string Library_sets = "sets";
+    private const string Library_sofs = "sofs";
+    private const string Library_string = "string";
     private const string Library_timer = "timer";
+    private const string Library_unicode = "unicode";
     private const string Operation__u002a = "*";
     private const string Operation__u002b = "\u002B";
     private const string Operation__u002b_u002b = "\u002B\u002B";
     private const string Operation__u002d = "-";
     private const string Operation__u002d_u002d = "--";
     private const string Operation__u002f = "/";
+    private const string Operation__u003c = "\u003C";
+    private const string Operation__u003d_u003c = "=\u003C";
+    private const string Operation__u003e_u003d = "\u003E=";
     private const string Operation_abs = "abs";
     private const string Operation_abstract = "abstract";
+    private const string Operation_add_edge = "add_edge";
     private const string Operation_add_element = "add_element";
     private const string Operation_add_handler = "add_handler";
+    private const string Operation_add_var = "add_var";
+    private const string Operation_add_vertex = "add_vertex";
+    private const string Operation_all = "all";
     private const string Operation_ann_c_primop = "ann_c_primop";
     private const string Operation_ann_make_list = "ann_make_list";
     private const string Operation_any = "any";
     private const string Operation_append = "append";
+    private const string Operation_apply = "apply";
+    private const string Operation_arith_op = "arith_op";
+    private const string Operation_atom_to_binary = "atom_to_binary";
     private const string Operation_atom_to_list = "atom_to_list";
     private const string Operation_band = "band";
     private const string Operation_binary_to_list = "binary_to_list";
+    private const string Operation_bit_size = "bit_size";
     private const string Operation_block_call = "block_call";
     private const string Operation_bnot = "bnot";
     private const string Operation_bor = "bor";
+    private const string Operation_bounds = "bounds";
     private const string Operation_bsl = "bsl";
     private const string Operation_bsr = "bsr";
     private const string Operation_bxor = "bxor";
+    private const string Operation_byte_size = "byte_size";
     private const string Operation_call = "call";
+    private const string Operation_ceil = "ceil";
+    private const string Operation_characters_to_binary = "characters_to_binary";
+    private const string Operation_cmp_term = "cmp_term";
+    private const string Operation_comp_op = "comp_op";
     private const string Operation_compare_levels = "compare_levels";
+    private const string Operation_concat = "concat";
+    private const string Operation_del_element = "del_element";
+    private const string Operation_del_vertex = "del_vertex";
     private const string Operation_delete = "delete";
     private const string Operation_delete_child = "delete_child";
     private const string Operation_delete_handler = "delete_handler";
     private const string Operation_div = "div";
+    private const string Operation_dropwhile = "dropwhile";
+    private const string Operation_duplicate = "duplicate";
     private const string Operation_element = "element";
     private const string Operation_empty = "empty";
+    private const string Operation_empty_tag = "empty_tag";
+    private const string Operation_encode_ext = "encode_ext";
+    private const string Operation_end_tag = "end_tag";
     private const string Operation_erase = "erase";
     private const string Operation_error = "error";
+    private const string Operation_error_msg = "error_msg";
+    private const string Operation_expand_attributes = "expand_attributes";
+    private const string Operation_expand_content = "expand_content";
+    private const string Operation_expand_element = "expand_element";
+    private const string Operation_export_cdata = "export_cdata";
+    private const string Operation_export_comment = "export_comment";
+    private const string Operation_export_seed = "export_seed";
+    private const string Operation_export_text = "export_text";
     private const string Operation_filter = "filter";
     private const string Operation_find = "find";
+    private const string Operation_find_attribute = "find_attribute";
+    private const string Operation_flatmap = "flatmap";
     private const string Operation_flatten = "flatten";
+    private const string Operation_float = "float";
+    private const string Operation_floor = "floor";
     private const string Operation_fold = "fold";
+    private const string Operation_fold_vertices = "fold_vertices";
     private const string Operation_foldl = "foldl";
     private const string Operation_foreach = "foreach";
     private const string Operation_from_list = "from_list";
+    private const string Operation_from_ucs4be = "from_ucs4be";
+    private const string Operation_from_ucs4le = "from_ucs4le";
+    private const string Operation_from_utf16be = "from_utf16be";
+    private const string Operation_from_utf16le = "from_utf16le";
+    private const string Operation_from_utf8 = "from_utf8";
+    private const string Operation_fun_info = "fun_info";
+    private const string Operation_function_exported = "function_exported";
     private const string Operation_get = "get";
     private const string Operation_get_ann = "get_ann";
     private const string Operation_get_env = "get_env";
     private const string Operation_get_handler_config = "get_handler_config";
+    private const string Operation_get_tuple_element = "get_tuple_element";
     private const string Operation_get_value = "get_value";
     private const string Operation_handle_call = "handle_call";
     private const string Operation_handle_cast = "handle_cast";
     private const string Operation_handle_event = "handle_event";
     private const string Operation_handle_info = "handle_info";
+    private const string Operation_has_vertex = "has_vertex";
     private const string Operation_hd = "hd";
     private const string Operation_hours = "hours";
     private const string Operation_in = "in";
+    private const string Operation_in_edges = "in_edges";
+    private const string Operation_in_neighbours = "in_neighbours";
     private const string Operation_info = "info";
     private const string Operation_info_msg = "info_msg";
     private const string Operation_info_report = "info_report";
     private const string Operation_init = "init";
     private const string Operation_insert = "insert";
+    private const string Operation_integer_to_binary = "integer_to_binary";
     private const string Operation_integer_to_list = "integer_to_list";
+    private const string Operation_intersection = "intersection";
+    private const string Operation_is_boolean = "is_boolean";
+    private const string Operation_is_boolean_type = "is_boolean_type";
     private const string Operation_is_element = "is_element";
+    private const string Operation_is_empty = "is_empty";
+    private const string Operation_is_empty_data = "is_empty_data";
+    private const string Operation_is_exit_bif = "is_exit_bif";
+    private const string Operation_is_integer = "is_integer";
+    private const string Operation_is_letter = "is_letter";
     private const string Operation_is_map_key = "is_map_key";
+    private const string Operation_is_namechar = "is_namechar";
     private const string Operation_is_process_alive = "is_process_alive";
+    private const string Operation_is_pure = "is_pure";
+    private const string Operation_is_safe = "is_safe";
+    private const string Operation_is_singleton_type = "is_singleton_type";
+    private const string Operation_join = "join";
     private const string Operation_keydelete = "keydelete";
     private const string Operation_keyfind = "keyfind";
     private const string Operation_keys = "keys";
     private const string Operation_keysearch = "keysearch";
+    private const string Operation_keysort = "keysort";
     private const string Operation_keystore = "keystore";
     private const string Operation_keytake = "keytake";
     private const string Operation_length = "length";
     private const string Operation_list_to_atom = "list_to_atom";
+    private const string Operation_list_to_binary = "list_to_binary";
+    private const string Operation_list_to_float = "list_to_float";
+    private const string Operation_list_to_integer = "list_to_integer";
+    private const string Operation_list_to_tuple = "list_to_tuple";
     private const string Operation_lookup = "lookup";
+    private const string Operation_make_atom = "make_atom";
+    private const string Operation_make_boolean = "make_boolean";
     private const string Operation_manager_opts = "manager_opts";
     private const string Operation_map = "map";
     private const string Operation_map_get = "map_get";
     private const string Operation_map_size = "map_size";
+    private const string Operation_mapfoldl = "mapfoldl";
+    private const string Operation_markup = "markup";
     private const string Operation_match = "match";
     private const string Operation_match_object = "match_object";
     private const string Operation_max = "max";
+    private const string Operation_mc_iterator = "mc_iterator";
+    private const string Operation_mc_refill = "mc_refill";
+    private const string Operation_meet = "meet";
     private const string Operation_member = "member";
+    private const string Operation_merge = "merge";
     private const string Operation_min = "min";
     private const string Operation_minutes = "minutes";
     private const string Operation_monitor = "monitor";
     private const string Operation_new = "new";
+    private const string Operation_new_type_test = "new_type_test";
+    private const string Operation_no_vertices = "no_vertices";
     private const string Operation_node = "node";
+    private const string Operation_normalize = "normalize";
     private const string Operation_not = "not";
     private const string Operation_notify = "notify";
     private const string Operation_now_to_universal_time = "now_to_universal_time";
     private const string Operation_out = "out";
+    private const string Operation_out_edges = "out_edges";
+    private const string Operation_out_neighbours = "out_neighbours";
     private const string Operation_prefix = "prefix";
     private const string Operation_process_flag = "process_flag";
     private const string Operation_put = "put";
+    private const string Operation_rel2fam = "rel2fam";
+    private const string Operation_relation = "relation";
+    private const string Operation_relative_product1 = "relative_product1";
+    private const string Operation_relop = "relop";
     private const string Operation_rem = "rem";
     private const string Operation_remove = "remove";
     private const string Operation_remove_handler = "remove_handler";
     private const string Operation_restart_child = "restart_child";
     private const string Operation_reverse = "reverse";
     private const string Operation_seconds = "seconds";
+    private const string Operation_seed = "seed";
     private const string Operation_select = "select";
     private const string Operation_self = "self";
     private const string Operation_send = "send";
+    private const string Operation_set_tuple_element = "set_tuple_element";
     private const string Operation_setelement = "setelement";
     private const string Operation_size = "size";
     private const string Operation_sort = "sort";
+    private const string Operation_spawn_link = "spawn_link";
+    private const string Operation_split = "split";
     private const string Operation_sqrt = "sqrt";
     private const string Operation_start_child = "start_child";
     private const string Operation_start_link = "start_link";
+    private const string Operation_start_tag = "start_tag";
+    private const string Operation_sublist = "sublist";
+    private const string Operation_subtract = "subtract";
     private const string Operation_suffix = "suffix";
     private const string Operation_supervisor_timeout = "supervisor_timeout";
     private const string Operation_tab2list = "tab2list";
+    private const string Operation_take = "take";
+    private const string Operation_term_to_binary = "term_to_binary";
     private const string Operation_terminate = "terminate";
     private const string Operation_terminate_child = "terminate_child";
     private const string Operation_timestamp = "timestamp";
     private const string Operation_tl = "tl";
+    private const string Operation_to_external = "to_external";
+    private const string Operation_to_integer = "to_integer";
     private const string Operation_to_list = "to_list";
+    private const string Operation_tokens = "tokens";
     private const string Operation_trace_me = "trace_me";
     private const string Operation_trunc = "trunc";
+    private const string Operation_tuple_size = "tuple_size";
+    private const string Operation_tuple_to_list = "tuple_to_list";
+    private const string Operation_uniform = "uniform";
     private const string Operation_union = "union";
     private const string Operation_unique_integer = "unique_integer";
     private const string Operation_update_counter = "update_counter";
+    private const string Operation_update_tuple = "update_tuple";
+    private const string Operation_usort = "usort";
     private const string Operation_verify_strict_int = "verify_strict_int";
     private const string Operation_verify_strict_uint = "verify_strict_uint";
     private const string Operation_verify_uint = "verify_uint";
+    private const string Operation_vertex = "vertex";
+    private const string Operation_vertices = "vertices";
+    private const string Operation_vertices_with_labels = "vertices_with_labels";
     private const string Operation_warning = "warning";
+    private const string Operation_warning_msg = "warning_msg";
     private const string Operation_whereis = "whereis";
     private const string Operation_which_child = "which_child";
     private const string Operation_which_children = "which_children";
@@ -423,6 +579,24 @@ internal static class DirectOtpModuleNames
         ],
         Name_asn1ct_eval_ext =>
         [
+        ],
+        Name_asn1ct_name =>
+        [
+            (ErlangModuleNames.Module, Operation__u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002d, 2),
+            (ErlangModuleNames.Module, Operation_atom_to_list, 1),
+            (ErlangModuleNames.Module, Operation_get, 1),
+            (ErlangModuleNames.Module, Operation_list_to_atom, 1),
+            (ErlangModuleNames.Module, Operation_list_to_integer, 1),
+            (ErlangModuleNames.Module, Operation_monitor, 2),
+            (ErlangModuleNames.Module, Operation_put, 2),
+            (ErlangModuleNames.Module, Operation_self, 0),
+            (ErlangModuleNames.Module, Operation_send, 2),
+            (ErlangModuleNames.Module, Operation_spawn_link, 1),
+            (ListModuleNames.Module, Operation_concat, 1),
+            (ListModuleNames.Module, Operation_keydelete, 3),
+            (ListModuleNames.Module, Operation_keyfind, 3),
+            (ListModuleNames.Module, Operation_reverse, 1),
         ],
         Name_asn1ct_table =>
         [
@@ -457,10 +631,186 @@ internal static class DirectOtpModuleNames
             (ListModuleNames.Module, Operation_max, 1),
             (ListModuleNames.Module, Operation_min, 1),
         ],
+        Name_beam_call_types =>
+        [
+            (Name_beam_bounds, Operation_bounds, 2),
+            (Name_beam_bounds, Operation_bounds, 3),
+            (Name_beam_bounds, Operation_relop, 3),
+            (Name_beam_types, Operation_get_tuple_element, 2),
+            (Name_beam_types, Operation_is_boolean_type, 1),
+            (Name_beam_types, Operation_is_singleton_type, 1),
+            (Name_beam_types, Operation_join, 2),
+            (Name_beam_types, Operation_make_atom, 1),
+            (Name_beam_types, Operation_make_boolean, 0),
+            (Name_beam_types, Operation_meet, 2),
+            (Name_beam_types, Operation_normalize, 1),
+            (Name_beam_types, Operation_set_tuple_element, 3),
+            (Name_beam_types, Operation_subtract, 2),
+            (Name_beam_types, Operation_update_tuple, 2),
+            (Name_erl_bifs, Operation_is_exit_bif, 3),
+            (Name_erl_bifs, Operation_is_safe, 3),
+            (Library_erl_internal, Operation_arith_op, 2),
+            (Library_erl_internal, Operation_comp_op, 2),
+            (Library_erl_internal, Operation_new_type_test, 2),
+            (ErlangModuleNames.Module, Operation__u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002d, 2),
+            (ErlangModuleNames.Module, Operation_is_boolean, 1),
+            (ErlangModuleNames.Module, Operation_length, 1),
+            (ErlangModuleNames.Module, Operation_setelement, 3),
+            (ListModuleNames.Module, Operation_any, 2),
+            (ListModuleNames.Module, Operation_duplicate, 2),
+            (ListModuleNames.Module, Operation_foldl, 3),
+            (ListModuleNames.Module, Operation_max, 1),
+            (ListModuleNames.Module, Operation_min, 1),
+        ],
+        Name_beam_dict =>
+        [
+            (Name_beam_types, Operation_encode_ext, 1),
+            (Library_binary, Operation_match, 2),
+            (ErlangModuleNames.Module, Operation__u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002d, 2),
+            (ErlangModuleNames.Module, Operation_atom_to_binary, 2),
+            (ErlangModuleNames.Module, Operation_byte_size, 1),
+            (ErlangModuleNames.Module, Operation_is_map_key, 2),
+            (ErlangModuleNames.Module, Operation_length, 1),
+            (ErlangModuleNames.Module, Operation_map_size, 1),
+            (ErlangModuleNames.Module, Operation_setelement, 3),
+            (ErlangModuleNames.Module, Operation_term_to_binary, 2),
+            (Library_gb_trees, Operation_empty, 0),
+            (Library_gb_trees, Operation_insert, 3),
+            (Library_gb_trees, Operation_lookup, 2),
+            (Library_gb_trees, Operation_to_list, 1),
+            (ListModuleNames.Module, Operation_keysort, 2),
+            (ListModuleNames.Module, Operation_sort, 1),
+            (Library_maps, Operation_fold, 3),
+            (Library_maps, Operation_to_list, 1),
+            (Library_sofs, Operation_relation, 1),
+            (Library_sofs, Operation_relative_product1, 2),
+            (Library_sofs, Operation_to_external, 1),
+            (Library_sofs, Operation_union, 2),
+        ],
         Name_beam_flatten =>
         [
             (ListModuleNames.Module, Operation_reverse, 1),
             (ListModuleNames.Module, Operation_reverse, 2),
+        ],
+        Name_beam_ssa =>
+        [
+            (Name_erl_bifs, Operation_is_pure, 3),
+            (ErlangModuleNames.Module, Operation__u002b_u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002b, 2),
+            (ErlangModuleNames.Module, Operation_apply, 3),
+            (ErlangModuleNames.Module, Operation_length, 1),
+            (ErlangModuleNames.Module, Operation_map_get, 2),
+            (ErlangModuleNames.Module, Operation_not, 1),
+            (ErlangModuleNames.Module, Operation_setelement, 3),
+            (Library_erts_internal, Operation_mc_iterator, 1),
+            (Library_erts_internal, Operation_mc_refill, 1),
+            (ListModuleNames.Module, Operation_foldl, 3),
+            (ListModuleNames.Module, Operation_mapfoldl, 3),
+            (ListModuleNames.Module, Operation_reverse, 1),
+            (ListModuleNames.Module, Operation_reverse, 2),
+            (ListModuleNames.Module, Operation_sort, 1),
+            (Library_maps, Operation_from_list, 1),
+            (Library_maps, Operation_get, 3),
+            (Library_maps, Operation_put, 3),
+            (Library_maps, Operation_remove, 2),
+            (Library_ordsets, Operation_from_list, 1),
+            (Library_ordsets, Operation_subtract, 2),
+            (Library_ordsets, Operation_union, 2),
+            (Library_sets, Operation_add_element, 2),
+            (Library_sets, Operation_del_element, 2),
+            (Library_sets, Operation_from_list, 1),
+            (Library_sets, Operation_is_element, 2),
+            (Library_sets, Operation_new, 0),
+            (Library_sets, Operation_union, 2),
+            (Library_sofs, Operation_rel2fam, 1),
+            (Library_sofs, Operation_relation, 1),
+            (Library_sofs, Operation_to_external, 1),
+        ],
+        Name_beam_ssa_ss =>
+        [
+            (Name_beam_ssa_ss, Operation_add_var, 3),
+            (ErlangModuleNames.Module, Operation__u002b_u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002d, 2),
+            (ErlangModuleNames.Module, Operation_map_size, 1),
+            (ErlangModuleNames.Module, Operation_tuple_to_list, 1),
+            (Name_graph, Operation_add_edge, 4),
+            (Name_graph, Operation_add_vertex, 3),
+            (Name_graph, Operation_del_vertex, 2),
+            (Name_graph, Operation_fold_vertices, 3),
+            (Name_graph, Operation_has_vertex, 2),
+            (Name_graph, Operation_in_edges, 2),
+            (Name_graph, Operation_in_neighbours, 2),
+            (Name_graph, Operation_new, 0),
+            (Name_graph, Operation_no_vertices, 1),
+            (Name_graph, Operation_out_edges, 2),
+            (Name_graph, Operation_out_neighbours, 2),
+            (Name_graph, Operation_vertex, 2),
+            (Name_graph, Operation_vertex, 3),
+            (Name_graph, Operation_vertices, 1),
+            (Name_graph, Operation_vertices_with_labels, 1),
+            (ListModuleNames.Module, Operation_all, 2),
+            (ListModuleNames.Module, Operation_foldl, 3),
+            (ListModuleNames.Module, Operation_keyfind, 3),
+            (Library_maps, Operation_fold, 3),
+            (Library_maps, Operation_get, 3),
+            (Library_maps, Operation_merge, 2),
+            (Library_maps, Operation_remove, 2),
+            (Library_maps, Operation_to_list, 1),
+            (Library_ordsets, Operation_is_element, 2),
+            (Library_ordsets, Operation_is_empty, 1),
+            (Library_sets, Operation_add_element, 2),
+            (Library_sets, Operation_is_element, 2),
+            (Library_sets, Operation_is_empty, 1),
+            (Library_sets, Operation_new, 0),
+            (Library_sets, Operation_to_list, 1),
+        ],
+        Name_beam_types =>
+        [
+            (ErlangModuleNames.Module, Operation__u002a, 2),
+            (ErlangModuleNames.Module, Operation__u002b_u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002d, 2),
+            (ErlangModuleNames.Module, Operation__u003c, 2),
+            (ErlangModuleNames.Module, Operation__u003d_u003c, 2),
+            (ErlangModuleNames.Module, Operation__u003e_u003d, 2),
+            (ErlangModuleNames.Module, Operation_band, 2),
+            (ErlangModuleNames.Module, Operation_bit_size, 1),
+            (ErlangModuleNames.Module, Operation_bnot, 1),
+            (ErlangModuleNames.Module, Operation_bor, 2),
+            (ErlangModuleNames.Module, Operation_bsl, 2),
+            (ErlangModuleNames.Module, Operation_bsr, 2),
+            (ErlangModuleNames.Module, Operation_ceil, 1),
+            (ErlangModuleNames.Module, Operation_div, 2),
+            (ErlangModuleNames.Module, Operation_float, 1),
+            (ErlangModuleNames.Module, Operation_floor, 1),
+            (ErlangModuleNames.Module, Operation_fun_info, 2),
+            (ErlangModuleNames.Module, Operation_is_boolean, 1),
+            (ErlangModuleNames.Module, Operation_list_to_tuple, 1),
+            (ErlangModuleNames.Module, Operation_max, 2),
+            (ErlangModuleNames.Module, Operation_min, 2),
+            (ErlangModuleNames.Module, Operation_rem, 2),
+            (ErlangModuleNames.Module, Operation_setelement, 3),
+            (ErlangModuleNames.Module, Operation_tl, 1),
+            (ErlangModuleNames.Module, Operation_tuple_size, 1),
+            (ErlangModuleNames.Module, Operation_tuple_to_list, 1),
+            (Library_erts_internal, Operation_cmp_term, 2),
+            (Library_erts_internal, Operation_mc_iterator, 1),
+            (Library_erts_internal, Operation_mc_refill, 1),
+            (ListModuleNames.Module, Operation_foldl, 3),
+            (ListModuleNames.Module, Operation_mapfoldl, 3),
+            (ListModuleNames.Module, Operation_reverse, 1),
+            (ListModuleNames.Module, Operation_usort, 1),
+            (Library_maps, Operation_fold, 3),
+            (Library_maps, Operation_keys, 1),
+            (Library_maps, Operation_remove, 2),
+            (Library_maps, Operation_to_list, 1),
+            (Library_ordsets, Operation_intersection, 2),
+            (Library_ordsets, Operation_size, 1),
+            (Library_ordsets, Operation_subtract, 2),
+            (Library_ordsets, Operation_union, 2),
         ],
         Name_beam_utils =>
         [
@@ -673,6 +1023,22 @@ internal static class DirectOtpModuleNames
             (Name_inets_sup, Operation_init, 1),
             (SupervisorLibraryNames.Module, Operation_start_link, 3),
         ],
+        Name_io_lib_fread =>
+        [
+            (ErlangModuleNames.Module, Operation__u002a, 2),
+            (ErlangModuleNames.Module, Operation__u002b_u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002d, 1),
+            (ErlangModuleNames.Module, Operation__u002d, 2),
+            (ErlangModuleNames.Module, Operation_abs, 1),
+            (ErlangModuleNames.Module, Operation_is_integer, 3),
+            (ErlangModuleNames.Module, Operation_length, 1),
+            (ErlangModuleNames.Module, Operation_list_to_atom, 1),
+            (ErlangModuleNames.Module, Operation_list_to_float, 1),
+            (ErlangModuleNames.Module, Operation_list_to_integer, 1),
+            (ErlangModuleNames.Module, Operation_list_to_integer, 2),
+            (ListModuleNames.Module, Operation_reverse, 1),
+        ],
         Name_logger_config =>
         [
             (ErlangModuleNames.Module, Operation__u002b, 2),
@@ -833,6 +1199,27 @@ internal static class DirectOtpModuleNames
             (ErlangModuleNames.Module, Operation_put, 2),
             (ErlangModuleNames.Module, Operation_rem, 2),
             (ErlangModuleNames.Module, Operation_trunc, 1),
+        ],
+        Name_rec_env =>
+        [
+            (ErlangModuleNames.Module, Operation__u002a, 2),
+            (ErlangModuleNames.Module, Operation__u002b_u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002d, 2),
+            (ErlangModuleNames.Module, Operation_is_map_key, 2),
+            (ErlangModuleNames.Module, Operation_map_size, 1),
+            (ErlangModuleNames.Module, Operation_max, 2),
+            (ErlangModuleNames.Module, Operation_trunc, 1),
+            (ListModuleNames.Module, Operation_sort, 1),
+            (Library_maps, Operation_find, 2),
+            (Library_maps, Operation_keys, 1),
+            (Library_maps, Operation_merge, 2),
+            (Library_maps, Operation_put, 3),
+            (Library_maps, Operation_take, 2),
+            (Library_maps, Operation_to_list, 1),
+            (Library_rand, Operation_export_seed, 0),
+            (Library_rand, Operation_seed, 2),
+            (Library_rand, Operation_uniform, 1),
         ],
         Name_reltool_fgraph =>
         [
@@ -1039,12 +1426,78 @@ internal static class DirectOtpModuleNames
             (SupervisorLibraryNames.Module, Operation_start_link, 3),
             (Name_tls_sup, Operation_init, 1),
         ],
+        Name_versions =>
+        [
+            (ErlangModuleNames.Module, Operation__u002b, 2),
+            (ErlangModuleNames.Module, Operation_integer_to_binary, 1),
+            (ErlangModuleNames.Module, Operation_tl, 1),
+            (ListModuleNames.Module, Operation_reverse, 1),
+            (Library_string, Operation_is_empty, 1),
+            (Library_string, Operation_split, 3),
+            (Library_string, Operation_to_integer, 1),
+            (Library_unicode, Operation_characters_to_binary, 1),
+        ],
         Name_wxDataObject =>
         [
+        ],
+        Name_xmerl =>
+        [
+            (ErlangModuleNames.Module, Operation__u002b, 2),
+            (ErlangModuleNames.Module, Operation_apply, 3),
+            (ErlangModuleNames.Module, Operation_function_exported, 3),
+            (ErlangModuleNames.Module, Operation_hd, 1),
+            (ErlangModuleNames.Module, Operation_length, 1),
+            (ListModuleNames.Module, Operation_member, 2),
+            (ListModuleNames.Module, Operation_reverse, 1),
+            (Name_xmerl_lib, Operation_expand_attributes, 3),
+            (Name_xmerl_lib, Operation_expand_content, 1),
+            (Name_xmerl_lib, Operation_expand_content, 3),
+            (Name_xmerl_lib, Operation_expand_element, 1),
         ],
         Name_xmerl_b64Bin_scan =>
         [
             (ListModuleNames.Module, Operation_reverse, 1),
+        ],
+        Name_xmerl_html =>
+        [
+            (Name_xmerl_lib, Operation_end_tag, 1),
+            (Name_xmerl_lib, Operation_export_comment, 1),
+            (Name_xmerl_lib, Operation_export_text, 1),
+            (Name_xmerl_lib, Operation_find_attribute, 2),
+            (Name_xmerl_lib, Operation_is_empty_data, 1),
+            (Name_xmerl_lib, Operation_start_tag, 2),
+        ],
+        Name_xmerl_lib =>
+        [
+            (ErlangModuleNames.Module, Operation__u002b_u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002d, 2),
+            (ErlangModuleNames.Module, Operation_atom_to_list, 1),
+            (ErlangModuleNames.Module, Operation_binary_to_list, 1),
+            (ErlangModuleNames.Module, Operation_element, 2),
+            (ErlangModuleNames.Module, Operation_integer_to_list, 1),
+            (ErlangModuleNames.Module, Operation_list_to_atom, 1),
+            (ErlangModuleNames.Module, Operation_setelement, 3),
+            (ListModuleNames.Module, Operation_flatten, 1),
+            (ListModuleNames.Module, Operation_foldl, 3),
+            (ListModuleNames.Module, Operation_keysearch, 3),
+            (ListModuleNames.Module, Operation_map, 2),
+            (ListModuleNames.Module, Operation_mapfoldl, 3),
+            (ListModuleNames.Module, Operation_reverse, 1),
+            (Name_xmerl_ucs, Operation_from_ucs4be, 1),
+            (Name_xmerl_ucs, Operation_from_ucs4le, 1),
+            (Name_xmerl_ucs, Operation_from_utf16be, 1),
+            (Name_xmerl_ucs, Operation_from_utf16le, 1),
+            (Name_xmerl_ucs, Operation_from_utf8, 1),
+        ],
+        Name_xmerl_otpsgml =>
+        [
+            (ErlangModuleNames.Module, Operation_setelement, 3),
+            (Library_error_logger, Operation_warning_msg, 2),
+            (Name_xmerl_lib, Operation_export_text, 1),
+            (Name_xmerl_lib, Operation_is_empty_data, 1),
+            (Name_xmerl_lib, Operation_markup, 3),
+            (Name_xmerl_lib, Operation_start_tag, 2),
         ],
         Name_xmerl_sax_old_dom =>
         [
@@ -1067,6 +1520,87 @@ internal static class DirectOtpModuleNames
             (ListModuleNames.Module, Operation_keydelete, 3),
             (ListModuleNames.Module, Operation_keysearch, 3),
             (ListModuleNames.Module, Operation_reverse, 1),
+        ],
+        Name_xmerl_sgml =>
+        [
+            (Name_xmerl_lib, Operation_export_text, 1),
+            (Name_xmerl_lib, Operation_find_attribute, 2),
+            (Name_xmerl_lib, Operation_markup, 3),
+        ],
+        Name_xmerl_ucs =>
+        [
+            (ErlangModuleNames.Module, Operation__u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002d, 2),
+            (ErlangModuleNames.Module, Operation_band, 2),
+            (ErlangModuleNames.Module, Operation_binary_to_list, 1),
+            (ErlangModuleNames.Module, Operation_bor, 2),
+            (ErlangModuleNames.Module, Operation_bsl, 2),
+            (ErlangModuleNames.Module, Operation_bsr, 2),
+            (ErlangModuleNames.Module, Operation_list_to_binary, 1),
+            (Library_error_logger, Operation_error_msg, 2),
+            (ListModuleNames.Module, Operation_all, 2),
+            (ListModuleNames.Module, Operation_flatmap, 2),
+            (ListModuleNames.Module, Operation_reverse, 1),
+            (ListModuleNames.Module, Operation_reverse, 2),
+        ],
+        Name_xmerl_uri =>
+        [
+            (ErlangModuleNames.Module, Operation__u002a, 2),
+            (ErlangModuleNames.Module, Operation__u002b_u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002d, 2),
+            (ErlangModuleNames.Module, Operation_bor, 2),
+            (ErlangModuleNames.Module, Operation_list_to_atom, 1),
+            (ErlangModuleNames.Module, Operation_list_to_integer, 1),
+            (ListModuleNames.Module, Operation_append, 1),
+            (ListModuleNames.Module, Operation_reverse, 1),
+            (Library_string, Operation_tokens, 2),
+        ],
+        Name_xmerl_validate =>
+        [
+            (ErlangModuleNames.Module, Operation__u002b_u002b, 2),
+            (ErlangModuleNames.Module, Operation_list_to_atom, 1),
+            (ErlangModuleNames.Module, Operation_setelement, 3),
+            (RuntimeEtsFacetNames.Module, Operation_lookup, 2),
+            (ListModuleNames.Module, Operation_dropwhile, 2),
+            (ListModuleNames.Module, Operation_flatten, 1),
+            (ListModuleNames.Module, Operation_foldl, 3),
+            (ListModuleNames.Module, Operation_foreach, 2),
+            (ListModuleNames.Module, Operation_keysearch, 3),
+            (ListModuleNames.Module, Operation_member, 2),
+            (ListModuleNames.Module, Operation_reverse, 1),
+            (Name_xmerl_lib, Operation_is_namechar, 1),
+        ],
+        Name_xmerl_xml =>
+        [
+            (Name_xmerl_lib, Operation_empty_tag, 2),
+            (Name_xmerl_lib, Operation_export_cdata, 1),
+            (Name_xmerl_lib, Operation_export_comment, 1),
+            (Name_xmerl_lib, Operation_export_text, 1),
+            (Name_xmerl_lib, Operation_markup, 3),
+        ],
+        Name_xmerl_xml_indent =>
+        [
+            (ErlangModuleNames.Module, Operation__u002a, 2),
+            (ErlangModuleNames.Module, Operation__u002b_u002b, 2),
+            (ErlangModuleNames.Module, Operation__u002b, 2),
+            (ErlangModuleNames.Module, Operation_length, 1),
+            (ListModuleNames.Module, Operation_duplicate, 2),
+            (Name_xmerl_lib, Operation_empty_tag, 2),
+            (Name_xmerl_lib, Operation_export_comment, 1),
+            (Name_xmerl_lib, Operation_export_text, 1),
+            (Name_xmerl_lib, Operation_markup, 3),
+        ],
+        Name_xmerl_xpath_scan =>
+        [
+            (ErlangModuleNames.Module, Operation__u002b_u002b, 2),
+            (ErlangModuleNames.Module, Operation_list_to_atom, 1),
+            (ErlangModuleNames.Module, Operation_list_to_float, 1),
+            (ErlangModuleNames.Module, Operation_list_to_integer, 1),
+            (ListModuleNames.Module, Operation_reverse, 1),
+            (ListModuleNames.Module, Operation_sublist, 3),
+            (Name_xmerl_lib, Operation_is_letter, 1),
+            (Name_xmerl_lib, Operation_is_namechar, 1),
         ],
         _ => []
     };

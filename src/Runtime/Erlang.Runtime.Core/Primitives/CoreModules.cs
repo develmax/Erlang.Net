@@ -1,5 +1,3 @@
-using System.Numerics;
-
 namespace Erlang;
 
 public static class CoreModules
@@ -483,39 +481,12 @@ public static class CoreModules
     {
         if (a is Integer x && b is Integer y)
         {
-            if (op == ErlangOperators.Divide && y.Value == 0 || op is ErlangOperators.IntegerDivide or ErlangOperators.Remainder && y.Value == 0)
+            if (op != ErlangOperators.Divide)
+                return new IntegerOperands(x, y).Evaluate(op);
+            if (y.Value == 0 || !x.TryToDouble(out double numerator) || !y.TryToDouble(out double denominator))
                 throw new ErlangException(ErlangErrorReasons.BadArithmetic);
-            if (op == ErlangOperators.Divide)
-            {
-                if (!x.TryToDouble(out double numerator) || !y.TryToDouble(out double denominator))
-                    throw new ErlangException(ErlangErrorReasons.BadArithmetic);
 
-                return new FloatTerm(numerator / denominator);
-            }
-
-            if (op == ErlangOperators.Plus && x.Value.IsZero
-                || op == ErlangOperators.Multiply && x.Value.IsOne)
-                return b;
-
-            if ((op is ErlangOperators.Plus or ErlangOperators.Minus) && y.Value.IsZero
-                || op == ErlangOperators.Multiply && y.Value.IsOne
-                || op == ErlangOperators.Remainder && BigInteger.Abs(x.Value) < BigInteger.Abs(y.Value))
-                return a;
-
-            return op switch
-            {
-                ErlangOperators.Plus => new Integer(x.Value + y.Value),
-                ErlangOperators.Minus => new Integer(x.Value - y.Value),
-                ErlangOperators.Multiply => new Integer(x.Value * y.Value),
-                ErlangOperators.IntegerDivide => new Integer(x.Value / y.Value),
-                ErlangOperators.Remainder => new Integer(x.Value % y.Value),
-                ErlangOperators.BitwiseAnd => new Integer(x.Value & y.Value),
-                ErlangOperators.BitwiseOr => new Integer(x.Value | y.Value),
-                ErlangOperators.BitwiseXor => new Integer(x.Value ^ y.Value),
-                ErlangOperators.ShiftLeft => Shift(x.Value, y.Value),
-                ErlangOperators.ShiftRight => Shift(x.Value, -y.Value),
-                _ => throw new ErlangException(ErlangErrorReasons.BadArithmetic)
-            };
+            return new FloatTerm(numerator / denominator);
         }
         double left = a switch
         {
@@ -538,23 +509,5 @@ public static class CoreModules
             ErlangOperators.Divide => left / right,
             _ => throw new ErlangException(ErlangErrorReasons.BadArithmetic)
         });
-    }
-
-    private static Term Shift(BigInteger value, BigInteger count)
-    {
-        if (value.IsZero || count.IsZero)
-            return new Integer(value);
-        if (count.Sign < 0)
-        {
-            var magnitude = -count;
-            if (magnitude >= value.GetBitLength())
-                return Term.I(value.Sign < 0 ? -1 : 0);
-
-            return new Integer(value >> (int)magnitude);
-        }
-        if (count > IntegerShiftLimits.MaximumResultBits || count + value.GetBitLength() > IntegerShiftLimits.MaximumResultBits)
-            throw new ErlangException(ErlangErrorReasons.SystemLimit);
-
-        return new Integer(value << (int)count);
     }
 }

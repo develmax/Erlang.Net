@@ -158,6 +158,7 @@ def first_reason(row):
     categories = {
         "Unexpected or unused direct OTP header": "include resolution",
         "Unexpected direct OTP source input": "source path",
+        "Missing direct OTP source notices or license identifier": "source notices or license",
         "Direct OTP inputs must match": "source or callback pins",
         "OTP import mismatch": "unaccounted imports",
         "Unexpected OTP module or declaration": "module declaration",
@@ -328,7 +329,8 @@ def plan(inventory, folder):
         path = row["vendorSource"]
         if path and "/Otp/" in path[len(PREFIX):]:
             bases[row["application"]].add(otp_root(path))
-    controls = {item["Input"]["Module"]: item for item in manifest.get("CompilerModules", [])}
+    controls = {item["Input"]["Module"]: item for group in ("CompilerModules", "DataModules")
+                for item in manifest.get(group, [])}
     baseline_names = {name for name, row in source.items() if row["implementation"].startswith("Partially")}
     selected_names = set(summary["strictModules"])
     generated = [item["Input"] for key, profile in manifest.items() if key.endswith("Modules") for item in profile]
@@ -453,7 +455,7 @@ def report(inventory, folder):
                 "A fresh emitter runs per module. Emitted source has passed this step only. "
                 "The controls must reproduce their release source hashes. "
                 "Conditional includes, optimized callback names and compiler-generated aliases can require reviewed input pins.",
-                "", "The controls cover " + (", ".join(sorted(graph["controls"])) or "no previously generated compiler modules") + ".", ""]
+                "", "The controls cover " + (", ".join(sorted(graph["controls"])) or "no previous compiler or data modules") + ".", ""]
     content += table(["Stage", "First tag or category", "Modules", "Public MFAs", "Candidates"],
         [[stage, key, len(names), volume(names), ", ".join(sorted(names))]
          for (stage, key), names in sorted(first.items(), key=lambda item: (-volume(item[1]), item[0]))])

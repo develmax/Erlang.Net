@@ -39,7 +39,7 @@ internal static partial class PrimFileMetadata
                 time,
                 modified
             );
-            var encoded = await new PrimFileEncodingWork(context).Run(PrimFileEncodingNames.ToNative, args[0]);
+            var encoded = await new PrimFileEncodingWork(context).FilePath(args[0]);
             string path;
             if (OperatingSystem.IsWindows())
             {
@@ -79,9 +79,19 @@ internal static partial class PrimFileMetadata
             if (restore) File.SetAttributes(path, attributes & ~FileAttributes.ReadOnly);
             try
             {
-                if (OperatingSystem.IsWindows()) File.SetCreationTimeUtc(path, created);
-                File.SetLastAccessTimeUtc(path, accessed);
-                File.SetLastWriteTimeUtc(path, modified);
+                // Directory timestamps on Windows require a handle opened for a directory.
+                if (attributes.HasFlag(FileAttributes.Directory))
+                {
+                    if (OperatingSystem.IsWindows()) Directory.SetCreationTimeUtc(path, created);
+                    Directory.SetLastAccessTimeUtc(path, accessed);
+                    Directory.SetLastWriteTimeUtc(path, modified);
+                }
+                else
+                {
+                    if (OperatingSystem.IsWindows()) File.SetCreationTimeUtc(path, created);
+                    File.SetLastAccessTimeUtc(path, accessed);
+                    File.SetLastWriteTimeUtc(path, modified);
+                }
             }
             finally
             {

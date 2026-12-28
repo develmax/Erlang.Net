@@ -1,0 +1,69 @@
+{
+  "Host": "10.0.11",
+  "Assemblies": {
+    "Erlang.Beam.Format.dll": "0f8d52ee1e491b0ac8061eaf4d89961d35df697356b7f5b5535f26f66ee3437f",
+    "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+    "Erlang.Compiler.dll": "41d550c907a83196267f7dabf5ae464287de5b14bbb3a761fe8a862e7851f564",
+    "Erlang.Differential.dll": "234a9a8b581ef557326bd4efbc69426528ee4ecba6abf3418255ba1dfc3ef9f5",
+    "Erlang.HaltProbe.dll": "a34355029c851e067fa69beeb06215709be1bb9f70d7d435b6abfa6bacee5093",
+    "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+    "Erlang.NifNativeBackend.dll": "2d15717d13fdb013515f854073e07d55399f6dce88a2c0f5bae29aa33a6e47d8",
+    "Erlang.Otp.Behaviours.dll": "a2448519bf5c324c66c3320283ae8754ad4db369a0dd919f3813c743b11d6220",
+    "Erlang.Otp.Kernel.dll": "210a901505108966c617ee888011c7b44c118e9e06dfc8d495e578da907186b0",
+    "Erlang.Otp.Stdlib.dll": "19027b2db68f813b6da1edc2464a09b16400f8ee3c809a33c2cadbe79b78e583",
+    "Erlang.PortProbe.dll": "0c80a2cc88d677fe4d1be8f5b9ee20503b4418e0d3b10547f234fbba217e435e",
+    "Erlang.Runtime.Beam.dll": "b27ee7ffd7b9f882db8a05207695cd4ff01109f793d47a3534741e86868d1b1b",
+    "Erlang.Runtime.Bundle.dll": "230591f34c0b640d7f96eaf884ef73b12cb1bc8561eca8481a2a56dac78647ff",
+    "Erlang.Runtime.Clr.dll": "d9c70bf9aed21a6aec3b225c420cc346909737e4814d6756ab1aaab20add227b",
+    "Erlang.Runtime.dll": "351c1888b0f06afba3cc114a546c93e3509c23ae7536b91aad976070ad94d339",
+    "Erlang.Serialization.dll": "0924b92150b7b8c31e8054603dc608198df0c5172fb70b9c24af971af538aa75",
+    "Erlang.Style.dll": "5e3931644def57ff2ab00db417e41b90c704250b6cb65b1b08833395f9905854",
+    "Erlang.Terms.dll": "9d5118e770037164881f77589b41a621e09946895fd73d3f59b7d8356ec025c4",
+    "Erlang.Tests.dll": "759a4fb4cc0ec0bc7fe009f8dcf9e724e40d02ed8d46aaa03d58bc4376a2dfef",
+    "Erlang.Tool.dll": "8028629525b1bf2b295e1c10b36f305eec456c4bd1452eb5798069e776d23411",
+    "Humanizer.dll": "0e9520cb7869a955182bd7e8ef648a1319a050a44d435ce6dff33a5eadb5f092",
+    "Microsoft.CodeAnalysis.CSharp.dll": "5315c70f62181fce90d342f0114152b518f0631eb1bbc628217aa395ba7c61ba",
+    "Microsoft.CodeAnalysis.CSharp.Workspaces.dll": "3a2ca6e36cbd85456dbf40b2f90abaee8c2bf12bf0fe906ec70bfdd8a1d62097",
+    "Microsoft.CodeAnalysis.dll": "157f9c4251433c85eece20ed7427f294c52df13a7cfa25e5c4af8b581a4d353d",
+    "Microsoft.CodeAnalysis.Workspaces.dll": "115b242e4673d8f341eb4027b3e5b850cf92d1101d4bfc7bdf136ab2fa8afd1d",
+    "System.Composition.AttributedModel.dll": "ffea10b3a34e3dc40d724129e84a94ea0fccb1e31acca5ff90daf34ea719fa8c",
+    "System.Composition.Hosting.dll": "20e4b7462fd13dc5899c47da0a1f334b54e631e9a267b015770061dddd183e9b",
+    "System.Composition.Runtime.dll": "45d7618eea953f99e5cbc92d7f7f6534b56e1db2024ad4b87adde5d09a804dac",
+    "System.Composition.TypedParts.dll": "6fc1d48c62c3362a03350693d3f7f28c72f1af2a9a06e6e0808cefdd50684ce0"
+  },
+  "Catalog": "82961959cb8bfcbc1f1d013a66887c96ea8439be073eae90e708a740e45422c3",
+  "Lanes": {
+    "platform": {
+      "Blocks": [
+        "compiler",
+        "native",
+        "otp",
+        "ports-distribution",
+        "processes"
+      ],
+      "Passed": 8119,
+      "Failed": 0,
+      "Report": "408cecd37afd6dc649ca114ca0951f0a497c29fb092c693b7b8f49f2c65c24c9"
+    },
+    "terms": {
+      "Blocks": [
+        "terms"
+      ],
+      "Passed": 1726,
+      "Failed": 0,
+      "Report": "3cc696fd618d37877d2b3bd7043244eaf2717c4beca016175def249936208865"
+    },
+    "tooling": {
+      "Blocks": [
+        "tooling"
+      ],
+      "Passed": 1298,
+      "Failed": 0,
+      "Report": "3f33cbe0a8fbf0b20c5600922edd836054c86629da0a99fd1d7f2d4b69d6bdce"
+    }
+  },
+  "Total": 11143,
+  "Failed": [],
+  "Report": "788dfcfc6ba5e8ccdf78111122c4584f4248095c82ae3595c885444feb3e12ff",
+  "RawReport": "2edc16506c7ae8576909037c4ab714259774e84e2720b5168c6b0e148f26902e"
+}

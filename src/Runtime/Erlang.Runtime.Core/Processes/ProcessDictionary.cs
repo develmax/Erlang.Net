@@ -366,7 +366,11 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-    private KeyValuePair<Term, Term>[] Snapshot()
+    // Erlang dictionary BIFs traverse the same buckets for host calls and
+    // guest calls. Keep the IDictionary view in its original host order.
+    internal KeyValuePair<Term, Term>[] SnapshotForBif() => Snapshot(erlangOrder: true);
+
+    private KeyValuePair<Term, Term>[] Snapshot(bool erlangOrder = false)
     {
         ProcessTermBorrow? borrow;
         lock (gate)
@@ -376,7 +380,8 @@ public sealed partial class ProcessDictionary : IDictionary<Term, Term>, IReadOn
                 return data.ToArray();
             // Only capture/register roots here. No external discovery, recipe
             // factory or detached-copy callback runs under the dictionary gate.
-            borrow = context.TermHeap506.Borrow(frame, Term.Tuple(data.SelectMany(pair => new[] { pair.Key, pair.Value }).ToArray()));
+            var pairs = erlangOrder ? DictionaryOrder() : data;
+            borrow = context.TermHeap506.Borrow(frame, Term.Tuple(pairs.SelectMany(pair => new[] { pair.Key, pair.Value }).ToArray()));
         }
         using PreparedTermTransfer prepared = context.TermHeap506.PrepareBorrowAtomics586(borrow, true);
         var copied = (TupleTerm)prepared.Portable;

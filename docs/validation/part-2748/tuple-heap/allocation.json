@@ -1,0 +1,110 @@
+{
+  "assemblies": {
+    "perCell": {
+      "Erlang.Beam.Format.dll": "a774566bf367abe0eeb34a824ff319436b7045b0b5da4d21e4b32a839cd9bcaa",
+      "Erlang.Otp.Kernel.dll": "e331955d3e4a8c53da144e64393f65d73bfc5f796d43453f98c3bfd149b6ff95",
+      "Erlang.Otp.Stdlib.dll": "e679cc675e63d1b26409428f9cedff6aad30550d89702adc51899f1350091f20",
+      "Erlang.Runtime.Beam.dll": "cf20549b89c10b6e7ce5af0cfaaa15293227f54ca581a7bb0a73f49066c2d48f",
+      "Erlang.Runtime.dll": "8e705958259d767e3cbdb611971e4148f08747a542a68ba66c34f7d67d4ea759",
+      "Erlang.Serialization.dll": "f0c379e5043977d602fb69645fb72e2db801036d079dbf3118fb47a0e2345013",
+      "Erlang.Terms.dll": "b8f9aed31db9c4a546143eee469ffeb0b88a1dbb9e87ac6436c718223719fd8f",
+      "Probe.dll": "cf95e02093d1ad2f1caee3f84cc8b55d8e773402c34f6e2f21fd5c87c8ad41aa"
+    },
+    "candidate": {
+      "Erlang.Beam.Format.dll": "a774566bf367abe0eeb34a824ff319436b7045b0b5da4d21e4b32a839cd9bcaa",
+      "Erlang.Otp.Kernel.dll": "e331955d3e4a8c53da144e64393f65d73bfc5f796d43453f98c3bfd149b6ff95",
+      "Erlang.Otp.Stdlib.dll": "e679cc675e63d1b26409428f9cedff6aad30550d89702adc51899f1350091f20",
+      "Erlang.Runtime.Beam.dll": "cf20549b89c10b6e7ce5af0cfaaa15293227f54ca581a7bb0a73f49066c2d48f",
+      "Erlang.Runtime.dll": "5da2de8e968336ac19496190a98bb4029e4ddda5af5304efab3b551e8a2f7228",
+      "Erlang.Serialization.dll": "f0c379e5043977d602fb69645fb72e2db801036d079dbf3118fb47a0e2345013",
+      "Erlang.Terms.dll": "b8f9aed31db9c4a546143eee469ffeb0b88a1dbb9e87ac6436c718223719fd8f",
+      "Probe.dll": "cf95e02093d1ad2f1caee3f84cc8b55d8e773402c34f6e2f21fd5c87c8ad41aa"
+    }
+  },
+  "baselineFile": "src/Runtime/Erlang.Runtime.Core/Processes/Memory/ProcessTermFrame.Guest507.cs",
+  "baselineFileAt": "a71e36aa397275b11ecf20310e341e68de235a11",
+  "bytes": [
+    {
+      "release": "perCell",
+      "trial": 0,
+      "allocated": {
+        "4": 1846200,
+        "16": 2110976,
+        "128": 5232816,
+        "256": 10015784,
+        "512": 23493320,
+        "1024": 66272392,
+        "2048": 214570312
+      }
+    },
+    {
+      "release": "candidate",
+      "trial": 0,
+      "allocated": {
+        "4": 1843720,
+        "16": 2083336,
+        "128": 4386888,
+        "256": 7002632,
+        "512": 12208528,
+        "1024": 22702632,
+        "2048": 43488048
+      }
+    },
+    {
+      "release": "candidate",
+      "trial": 1,
+      "allocated": {
+        "4": 1896808,
+        "16": 2083024,
+        "128": 4390656,
+        "256": 7002376,
+        "512": 12208824,
+        "1024": 22698960,
+        "2048": 43488816
+      }
+    },
+    {
+      "release": "perCell",
+      "trial": 1,
+      "allocated": {
+        "4": 1846848,
+        "16": 2111576,
+        "128": 5233288,
+        "256": 10019032,
+        "512": 23488656,
+        "1024": 66261608,
+        "2048": 214566656
+      }
+    },
+    {
+      "release": "perCell",
+      "trial": 2,
+      "allocated": {
+        "4": 1846512,
+        "16": 2111824,
+        "128": 5232992,
+        "256": 10015088,
+        "512": 23492720,
+        "1024": 66262344,
+        "2048": 214566760
+      }
+    },
+    {
+      "release": "candidate",
+      "trial": 2,
+      "allocated": {
+        "4": 1844056,
+        "16": 2086192,
+        "128": 4387304,
+        "256": 7005512,
+        "512": 12213808,
+        "1024": 22697000,
+        "2048": 43488208
+      }
+    }
+  ],
+  "medianAt2048": {
+    "perCell": 214566760,
+    "candidate": 43488208
+  }
+}

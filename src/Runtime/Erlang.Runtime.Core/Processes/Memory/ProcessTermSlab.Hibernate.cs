@@ -11,13 +11,18 @@ internal sealed partial class ProcessTermSlab
                 Cells.RootedTerms526 != live || Cells.RawHeaders526 != 0 || Cells.RawNumericWords556 != 0))
             return false;
 
+        return MatchesMovableBlocks(ordered, live, permit is not null);
+    }
+
+    private bool MatchesMovableBlocks(ProcessTermSequence[] ordered, int live, bool allowHeaders)
+    {
         int end = 0, count = 0;
         foreach (var block in ordered)
         {
             int source = block.AllocationOffset526;
             int span = block.AllocationWords526;
             if (block.AddressPublished || !ReferenceEquals(block.Slab, this) ||
-                (permit is null && (block.HeaderWords526 != 0 || block.RawPayloadWords556 != 0)) ||
+                (!allowHeaders && (block.HeaderWords526 != 0 || block.RawPayloadWords556 != 0)) ||
                 span <= 0 || source < end || source > used.Length - span ||
                 used.AsSpan(source, span).Contains(false))
                 return false;
@@ -25,7 +30,7 @@ internal sealed partial class ProcessTermSlab
             count += span;
         }
 
-        return count == live && (permit is null
+        return count == live && (!allowHeaders
             ? Cells.MatchesRootedReservations(used)
             : Cells.MatchesReadonlyReservations(used, ordered, live));
     }
@@ -44,6 +49,25 @@ internal sealed partial class ProcessTermSlab
         if ((permit is not null && promote) || size >= used.Length || size <= live || !MatchesHibernateBlocks(ordered, live, permit))
             return false;
 
+        return CompactAndShrink(
+            ordered,
+            live,
+            size,
+            permit,
+            promote,
+            null
+        );
+    }
+
+    private bool CompactAndShrink(
+        ProcessTermSequence[] ordered,
+        int live,
+        int size,
+        ProcessTermHeap.BinaryHibernation? permit,
+        bool promote,
+        ProcessTermHeap? youngOwner
+    )
+    {
         bool[] resized;
         try
         {
@@ -71,7 +95,9 @@ internal sealed partial class ProcessTermSlab
         // compacted handles and reservation map remain consistent.
         candidates519.Clear();
         firstFree519 = live;
-        if (!(permit is null ? Cells.TryShrinkRooted(live, size, promote) : Cells.TryShrinkReadonly(permit, live, size)))
+        bool shrunk = youngOwner is not null ? Cells.TryTrimYoung(youngOwner, this, size)
+            : permit is null ? Cells.TryShrinkRooted(live, size, promote) : Cells.TryShrinkReadonly(permit, live, size);
+        if (!shrunk)
         {
             Array.Clear(used);
             Array.Fill(

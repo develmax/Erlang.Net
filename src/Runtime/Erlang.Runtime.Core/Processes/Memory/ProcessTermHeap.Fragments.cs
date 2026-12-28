@@ -27,13 +27,28 @@ internal sealed partial class ProcessTermHeap
     // HAlloc makes a single placement decision for all cells in a request.
     // A later request can still fit in the remaining young space.
     internal ProcessTermSlab? ReserveBifWords(long words, long continuations)
+        => ReserveBifStorage(words, continuations, fragmentOnly: false);
+
+    // erl_arith.c uses HeapFragOnlyAlloc even when young space is available.
+    // The numeric result has already been normalized, so this is the size
+    // after OTP's maybe_shrink, including its real boxed header.
+    private ProcessTermSlab? ReserveBifStorage(long words, long continuations, bool fragmentOnly)
     {
         if (words == 0 || words > ProcessTermNames.LastFibonacciSlabWords) return null;
         lock (Gate)
         {
             ObjectDisposedException.ThrowIf(closing, this);
-            if (YoungFreeWords >= words + continuations + ProcessMemoryLayout.ReservedHeapWords)
-                return null;
+            if (!fragmentOnly && YoungFreeWords >= words + continuations + ProcessMemoryLayout.ReservedHeapWords)
+            {
+                // A retained young arena can have enough total space but
+                // no segment capable of storing an indivisible HAlloc.
+                foreach (var slab in slabs)
+                {
+                    if (!slab.BifFragment && !slab.SourceLocations && !ReferenceEquals(slab, promotionSpace)
+                        && slab.HasFreeRun((int)words))
+                        return null;
+                }
+            }
             slabs.EnsureCapacity(checked(slabs.Count + 1));
             var fragment = new ProcessTermSlab((int)words, SlabStorage, AllocatorGatherNames.FragmentType) { FragmentOwner = this };
             slabs.Add(fragment);

@@ -163,12 +163,9 @@ internal sealed class EtsPrimaryIndex
         }
 
         int rows = builders.Sum(group => group.Rows.Count);
-        int count = previous?.BucketCount ?? EtsIndexNames.InitialBuckets;
-        if (!fixedTable)
-        {
-            while (count < rows) count = checked(count + 1);
-            while (count > EtsIndexNames.InitialBuckets && rows < count / 2) count--;
-        }
+        int count = orderedSet
+            ? EtsIndexNames.InitialBuckets
+            : EtsHashSegments.AfterChange(previous, rows, fixedTable);
         int mask = EtsIndexNames.InitialBuckets - 1;
         while (mask < count - 1) mask = checked((mask << 1) | 1);
         var buckets = Enumerable.Range(0, count).Select(_ => new List<EtsKeyGroup>()).ToArray();

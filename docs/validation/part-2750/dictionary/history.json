@@ -1,0 +1,1726 @@
+{
+  "matrix": "df9f06e28854c433ce5a34bf4af54b9dddc3c1afb4ea3fbc87c71f9fa9db9e9a",
+  "processCapture": "0fdbc820b43f0f632c98507d137c9aa9d8b355a399c563d9366f535d8fdacca9",
+  "stages": {
+    "before": {
+      "mixed": {
+        "assemblies": {
+          "Erlang.Beam.Format.dll": "02459085121f80cb0177538b1e9f3179620aed86e303e6f65d71cdf7951e1d44",
+          "Erlang.Otp.Kernel.dll": "0f5717dc977fb6bd392a273d634d8af94c2a6d886f48e63f98545c0db5c99448",
+          "Erlang.Otp.Stdlib.dll": "0d14ddce064ce9f7e86d59b3b038f45941091196e65f656bddc96b09dc171834",
+          "Erlang.Runtime.dll": "64c8ae72d70aa2b6ab4a9122ed0c27c261611566ef15e9ba35df5b5d0375a9e9",
+          "Erlang.Serialization.dll": "8af99523413fbf47bf93495a78cb46922f8b3fddbd5b1957fb994fb2e3e22524",
+          "Erlang.Terms.dll": "1ad8ed60c7aaebb51b0bd430722adb98a6eb5cd7e1a3031730e4f39807e88fd1"
+        },
+        "calls": 1635,
+        "mismatches": {
+          "get/0": 204,
+          "get_keys/0": 204,
+          "get_keys/1": 195,
+          "erase/0": 7
+        },
+        "cases": {
+          "host": {
+            "pass": false,
+            "groups": {
+              "get/0": 204,
+              "get_keys/0": 204,
+              "get_keys/1": 195,
+              "erase/0": 7
+            },
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1635,
+                "mismatches": 610,
+                "identical": false,
+                "expectedSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236",
+                "actualSha256": "373DA1B2B569C65A68B315284F4F895D21F81C9068D6AF5AB10658B6A89AC0CD"
+              },
+              {
+                "name": "self",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              },
+              {
+                "name": "observer",
+                "count": 0,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+                "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+              }
+            ]
+          },
+          "observer": {
+            "pass": false,
+            "groups": {
+              "get/0": 204,
+              "get_keys/0": 204,
+              "get_keys/1": 195,
+              "erase/0": 7
+            },
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1635,
+                "mismatches": 610,
+                "identical": false,
+                "expectedSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236",
+                "actualSha256": "373DA1B2B569C65A68B315284F4F895D21F81C9068D6AF5AB10658B6A89AC0CD"
+              },
+              {
+                "name": "self",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              },
+              {
+                "name": "observer",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              }
+            ]
+          }
+        }
+      },
+      "stripped": {
+        "assemblies": {
+          "Erlang.Beam.Format.dll": "02459085121f80cb0177538b1e9f3179620aed86e303e6f65d71cdf7951e1d44",
+          "Erlang.Otp.Kernel.dll": "0f5717dc977fb6bd392a273d634d8af94c2a6d886f48e63f98545c0db5c99448",
+          "Erlang.Otp.Stdlib.dll": "0d14ddce064ce9f7e86d59b3b038f45941091196e65f656bddc96b09dc171834",
+          "Erlang.Runtime.dll": "a558d53cdccccada6e4f0f1b16a82e4babcfd08a8b746a92689a5dcb89d5244a",
+          "Erlang.Serialization.dll": "8af99523413fbf47bf93495a78cb46922f8b3fddbd5b1957fb994fb2e3e22524",
+          "Erlang.Terms.dll": "1ad8ed60c7aaebb51b0bd430722adb98a6eb5cd7e1a3031730e4f39807e88fd1"
+        },
+        "calls": 1635,
+        "mismatches": {
+          "get/0": 204,
+          "get_keys/0": 204,
+          "get_keys/1": 195,
+          "erase/0": 7
+        },
+        "cases": {
+          "host": {
+            "pass": false,
+            "groups": {
+              "get/0": 204,
+              "get_keys/0": 204,
+              "get_keys/1": 195,
+              "erase/0": 7
+            },
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1635,
+                "mismatches": 610,
+                "identical": false,
+                "expectedSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236",
+                "actualSha256": "373DA1B2B569C65A68B315284F4F895D21F81C9068D6AF5AB10658B6A89AC0CD"
+              },
+              {
+                "name": "self",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              },
+              {
+                "name": "observer",
+                "count": 0,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+                "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+              }
+            ]
+          },
+          "observer": {
+            "pass": false,
+            "groups": {
+              "get/0": 204,
+              "get_keys/0": 204,
+              "get_keys/1": 195,
+              "erase/0": 7
+            },
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1635,
+                "mismatches": 610,
+                "identical": false,
+                "expectedSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236",
+                "actualSha256": "373DA1B2B569C65A68B315284F4F895D21F81C9068D6AF5AB10658B6A89AC0CD"
+              },
+              {
+                "name": "self",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              },
+              {
+                "name": "observer",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "host": {
+      "mixed": {
+        "assemblies": {
+          "Erlang.Beam.Format.dll": "02459085121f80cb0177538b1e9f3179620aed86e303e6f65d71cdf7951e1d44",
+          "Erlang.Otp.Kernel.dll": "0f5717dc977fb6bd392a273d634d8af94c2a6d886f48e63f98545c0db5c99448",
+          "Erlang.Otp.Stdlib.dll": "0d14ddce064ce9f7e86d59b3b038f45941091196e65f656bddc96b09dc171834",
+          "Erlang.Runtime.dll": "1b79f6c1f1ad8d56e4fdb3af46e3e37390a834988de1199ac1deec4c91ebd31e",
+          "Erlang.Serialization.dll": "8af99523413fbf47bf93495a78cb46922f8b3fddbd5b1957fb994fb2e3e22524",
+          "Erlang.Terms.dll": "1ad8ed60c7aaebb51b0bd430722adb98a6eb5cd7e1a3031730e4f39807e88fd1"
+        },
+        "calls": 1635,
+        "mismatches": {},
+        "cases": {
+          "host": {
+            "pass": true,
+            "groups": {},
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1635,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236",
+                "actualSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236"
+              },
+              {
+                "name": "self",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              },
+              {
+                "name": "observer",
+                "count": 0,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+                "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+              }
+            ]
+          },
+          "observer": {
+            "pass": true,
+            "groups": {},
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1635,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236",
+                "actualSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236"
+              },
+              {
+                "name": "self",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              },
+              {
+                "name": "observer",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              }
+            ]
+          },
+          "collisions": {
+            "pass": false,
+            "groups": {
+              "get/0": 120,
+              "get_keys/0": 60,
+              "get_keys/1": 60,
+              "erase/0": 60,
+              "self": 120
+            },
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 4753,
+                "mismatches": 300,
+                "identical": false,
+                "expectedSha256": "741A7AAFA9BD7D447B36D9E08B223F61582818F4D750812F10FEA9E9DED879E9",
+                "actualSha256": "20912F7E702FC5380418A5E2E34A157D210A5639BE72E0D8E65EB780EDCBEC82"
+              },
+              {
+                "name": "self",
+                "count": 1188,
+                "mismatches": 120,
+                "identical": false,
+                "expectedSha256": "FB1634C590E06A3F77F6DBEB8E1B08EEB68C2673E4C34822FA8D6186CF72B882",
+                "actualSha256": "DA1AB62F3E55176DB56FB2F17757448EA026C65E62CE1C15D4829CA56D7D04DB"
+              },
+              {
+                "name": "observer",
+                "count": 0,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+                "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+              }
+            ]
+          },
+          "identifiers": {
+            "pass": false,
+            "groups": {
+              "get/0": 68,
+              "get_keys/0": 34,
+              "get_keys/1": 34,
+              "erase/0": 34,
+              "self": 68
+            },
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1729,
+                "mismatches": 170,
+                "identical": false,
+                "expectedSha256": "4D4ADA257CC5797305A0E4915FDBCFE67488176A621CE25E9B6E6A4135179D56",
+                "actualSha256": "D6F4C1A5A0C95F5F00E3AF69E4671AF4EB04FE328F8E01C42B5A52831D1FBF6E"
+              },
+              {
+                "name": "self",
+                "count": 432,
+                "mismatches": 68,
+                "identical": false,
+                "expectedSha256": "B9A8A9D6CA1DF627D957B02CEAEFDE46D7645D44B7E3CF3D9D25079B4DDEF56A",
+                "actualSha256": "71E8788144CAB6E3C651682BF3E5CA02C27B4E8DF82FB58609A1A4EE5C79CBB3"
+              },
+              {
+                "name": "observer",
+                "count": 0,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+                "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+              }
+            ]
+          }
+        }
+      },
+      "stripped": {
+        "assemblies": {
+          "Erlang.Beam.Format.dll": "02459085121f80cb0177538b1e9f3179620aed86e303e6f65d71cdf7951e1d44",
+          "Erlang.Otp.Kernel.dll": "0f5717dc977fb6bd392a273d634d8af94c2a6d886f48e63f98545c0db5c99448",
+          "Erlang.Otp.Stdlib.dll": "0d14ddce064ce9f7e86d59b3b038f45941091196e65f656bddc96b09dc171834",
+          "Erlang.Runtime.dll": "c2c4d37e623de4597492ec88a7c1daeb37122e94d1bb1d525704bb1dac19bd36",
+          "Erlang.Serialization.dll": "8af99523413fbf47bf93495a78cb46922f8b3fddbd5b1957fb994fb2e3e22524",
+          "Erlang.Terms.dll": "1ad8ed60c7aaebb51b0bd430722adb98a6eb5cd7e1a3031730e4f39807e88fd1"
+        },
+        "calls": 1635,
+        "mismatches": {},
+        "cases": {
+          "host": {
+            "pass": true,
+            "groups": {},
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1635,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236",
+                "actualSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236"
+              },
+              {
+                "name": "self",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              },
+              {
+                "name": "observer",
+                "count": 0,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+                "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+              }
+            ]
+          },
+          "observer": {
+            "pass": true,
+            "groups": {},
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1635,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236",
+                "actualSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236"
+              },
+              {
+                "name": "self",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              },
+              {
+                "name": "observer",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              }
+            ]
+          },
+          "collisions": {
+            "pass": false,
+            "groups": {
+              "get/0": 120,
+              "get_keys/0": 60,
+              "get_keys/1": 60,
+              "erase/0": 60,
+              "self": 120
+            },
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 4753,
+                "mismatches": 300,
+                "identical": false,
+                "expectedSha256": "741A7AAFA9BD7D447B36D9E08B223F61582818F4D750812F10FEA9E9DED879E9",
+                "actualSha256": "20912F7E702FC5380418A5E2E34A157D210A5639BE72E0D8E65EB780EDCBEC82"
+              },
+              {
+                "name": "self",
+                "count": 1188,
+                "mismatches": 120,
+                "identical": false,
+                "expectedSha256": "FB1634C590E06A3F77F6DBEB8E1B08EEB68C2673E4C34822FA8D6186CF72B882",
+                "actualSha256": "DA1AB62F3E55176DB56FB2F17757448EA026C65E62CE1C15D4829CA56D7D04DB"
+              },
+              {
+                "name": "observer",
+                "count": 0,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+                "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+              }
+            ]
+          },
+          "identifiers": {
+            "pass": false,
+            "groups": {
+              "get/0": 68,
+              "get_keys/0": 34,
+              "get_keys/1": 34,
+              "erase/0": 34,
+              "self": 68
+            },
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1729,
+                "mismatches": 170,
+                "identical": false,
+                "expectedSha256": "4D4ADA257CC5797305A0E4915FDBCFE67488176A621CE25E9B6E6A4135179D56",
+                "actualSha256": "D6F4C1A5A0C95F5F00E3AF69E4671AF4EB04FE328F8E01C42B5A52831D1FBF6E"
+              },
+              {
+                "name": "self",
+                "count": 432,
+                "mismatches": 68,
+                "identical": false,
+                "expectedSha256": "B9A8A9D6CA1DF627D957B02CEAEFDE46D7645D44B7E3CF3D9D25079B4DDEF56A",
+                "actualSha256": "71E8788144CAB6E3C651682BF3E5CA02C27B4E8DF82FB58609A1A4EE5C79CBB3"
+              },
+              {
+                "name": "observer",
+                "count": 0,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+                "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "after": {
+      "mixed": {
+        "assemblies": {
+          "Erlang.Beam.Format.dll": "02459085121f80cb0177538b1e9f3179620aed86e303e6f65d71cdf7951e1d44",
+          "Erlang.Otp.Kernel.dll": "0f5717dc977fb6bd392a273d634d8af94c2a6d886f48e63f98545c0db5c99448",
+          "Erlang.Otp.Stdlib.dll": "0d14ddce064ce9f7e86d59b3b038f45941091196e65f656bddc96b09dc171834",
+          "Erlang.Runtime.dll": "4aad8fb42dbbe5bec2deb47b241c80bccc3d93a8df4b7e1bbbcf044915bebb19",
+          "Erlang.Serialization.dll": "8af99523413fbf47bf93495a78cb46922f8b3fddbd5b1957fb994fb2e3e22524",
+          "Erlang.Terms.dll": "1ad8ed60c7aaebb51b0bd430722adb98a6eb5cd7e1a3031730e4f39807e88fd1"
+        },
+        "calls": 1635,
+        "mismatches": {},
+        "cases": {
+          "host": {
+            "pass": true,
+            "groups": {},
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1635,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236",
+                "actualSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236"
+              },
+              {
+                "name": "self",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              },
+              {
+                "name": "observer",
+                "count": 0,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+                "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+              }
+            ]
+          },
+          "observer": {
+            "pass": true,
+            "groups": {},
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1635,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236",
+                "actualSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236"
+              },
+              {
+                "name": "self",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              },
+              {
+                "name": "observer",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              }
+            ]
+          },
+          "collisions": {
+            "pass": true,
+            "groups": {},
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 4753,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "741A7AAFA9BD7D447B36D9E08B223F61582818F4D750812F10FEA9E9DED879E9",
+                "actualSha256": "741A7AAFA9BD7D447B36D9E08B223F61582818F4D750812F10FEA9E9DED879E9"
+              },
+              {
+                "name": "self",
+                "count": 1188,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "FB1634C590E06A3F77F6DBEB8E1B08EEB68C2673E4C34822FA8D6186CF72B882",
+                "actualSha256": "FB1634C590E06A3F77F6DBEB8E1B08EEB68C2673E4C34822FA8D6186CF72B882"
+              },
+              {
+                "name": "observer",
+                "count": 0,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+                "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+              }
+            ]
+          },
+          "identifiers": {
+            "pass": true,
+            "groups": {},
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1729,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4D4ADA257CC5797305A0E4915FDBCFE67488176A621CE25E9B6E6A4135179D56",
+                "actualSha256": "4D4ADA257CC5797305A0E4915FDBCFE67488176A621CE25E9B6E6A4135179D56"
+              },
+              {
+                "name": "self",
+                "count": 432,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "B9A8A9D6CA1DF627D957B02CEAEFDE46D7645D44B7E3CF3D9D25079B4DDEF56A",
+                "actualSha256": "B9A8A9D6CA1DF627D957B02CEAEFDE46D7645D44B7E3CF3D9D25079B4DDEF56A"
+              },
+              {
+                "name": "observer",
+                "count": 0,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+                "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+              }
+            ]
+          }
+        }
+      },
+      "stripped": {
+        "assemblies": {
+          "Erlang.Beam.Format.dll": "02459085121f80cb0177538b1e9f3179620aed86e303e6f65d71cdf7951e1d44",
+          "Erlang.Otp.Kernel.dll": "0f5717dc977fb6bd392a273d634d8af94c2a6d886f48e63f98545c0db5c99448",
+          "Erlang.Otp.Stdlib.dll": "0d14ddce064ce9f7e86d59b3b038f45941091196e65f656bddc96b09dc171834",
+          "Erlang.Runtime.dll": "e0b24422aaf687463e711dc216d11474cf2be6eb97122b836c90774a3ef1c467",
+          "Erlang.Serialization.dll": "8af99523413fbf47bf93495a78cb46922f8b3fddbd5b1957fb994fb2e3e22524",
+          "Erlang.Terms.dll": "1ad8ed60c7aaebb51b0bd430722adb98a6eb5cd7e1a3031730e4f39807e88fd1"
+        },
+        "calls": 1635,
+        "mismatches": {},
+        "cases": {
+          "host": {
+            "pass": true,
+            "groups": {},
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1635,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236",
+                "actualSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236"
+              },
+              {
+                "name": "self",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              },
+              {
+                "name": "observer",
+                "count": 0,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+                "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+              }
+            ]
+          },
+          "observer": {
+            "pass": true,
+            "groups": {},
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1635,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236",
+                "actualSha256": "66B46B0E32D606CBFBCD5CD2B541236902AAA477E64D52ECA682D97D15FD9236"
+              },
+              {
+                "name": "self",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              },
+              {
+                "name": "observer",
+                "count": 314,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A",
+                "actualSha256": "8E03292EFD46913DB73FA075D705774823BB1A1CAE4A6989C1E90246EB14968A"
+              }
+            ]
+          },
+          "collisions": {
+            "pass": true,
+            "groups": {},
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 4753,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "741A7AAFA9BD7D447B36D9E08B223F61582818F4D750812F10FEA9E9DED879E9",
+                "actualSha256": "741A7AAFA9BD7D447B36D9E08B223F61582818F4D750812F10FEA9E9DED879E9"
+              },
+              {
+                "name": "self",
+                "count": 1188,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "FB1634C590E06A3F77F6DBEB8E1B08EEB68C2673E4C34822FA8D6186CF72B882",
+                "actualSha256": "FB1634C590E06A3F77F6DBEB8E1B08EEB68C2673E4C34822FA8D6186CF72B882"
+              },
+              {
+                "name": "observer",
+                "count": 0,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+                "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+              }
+            ]
+          },
+          "identifiers": {
+            "pass": true,
+            "groups": {},
+            "summaries": [
+              {
+                "name": "expected",
+                "count": 1729,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4D4ADA257CC5797305A0E4915FDBCFE67488176A621CE25E9B6E6A4135179D56",
+                "actualSha256": "4D4ADA257CC5797305A0E4915FDBCFE67488176A621CE25E9B6E6A4135179D56"
+              },
+              {
+                "name": "self",
+                "count": 432,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "B9A8A9D6CA1DF627D957B02CEAEFDE46D7645D44B7E3CF3D9D25079B4DDEF56A",
+                "actualSha256": "B9A8A9D6CA1DF627D957B02CEAEFDE46D7645D44B7E3CF3D9D25079B4DDEF56A"
+              },
+              {
+                "name": "observer",
+                "count": 0,
+                "mismatches": 0,
+                "identical": true,
+                "expectedSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14",
+                "actualSha256": "4309BCBA566DDE47811C47FA17EDA8251761909A39934D3AE48CB5FB2F90CB14"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "postCapture": {
+    "before": {
+      "source": {
+        "managed-n1": {
+          "rows": 138,
+          "exact": 41,
+          "categories": {
+            "exact": 41,
+            "{heap_words,2}": 39,
+            "{heap_words,3}": 1,
+            "{heap_words,4}": 43,
+            "{heap_words,6}": 8,
+            "{heap_words,7}": 2,
+            "{heap_words,8}": 2,
+            "{heap_words,5}": 2
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "64c8ae72d70aa2b6ab4a9122ed0c27c261611566ef15e9ba35df5b5d0375a9e9",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568"
+        },
+        "managed-n2": {
+          "rows": 138,
+          "exact": 41,
+          "categories": {
+            "exact": 41,
+            "{heap_words,2}": 39,
+            "{heap_words,3}": 1,
+            "{heap_words,4}": 43,
+            "{heap_words,6}": 8,
+            "{heap_words,7}": 2,
+            "{heap_words,8}": 2,
+            "{heap_words,5}": 2
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "64c8ae72d70aa2b6ab4a9122ed0c27c261611566ef15e9ba35df5b5d0375a9e9",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568"
+        },
+        "beam-n1": {
+          "rows": 138,
+          "exact": 41,
+          "categories": {
+            "exact": 41,
+            "{heap_words,2}": 5,
+            "{heap_words,3}": 9,
+            "{heap_words,4}": 3,
+            "{heap_words,1}": 42,
+            "{heap_words,5}": 2,
+            "{heap_words,-1}": 36
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "64c8ae72d70aa2b6ab4a9122ed0c27c261611566ef15e9ba35df5b5d0375a9e9",
+          "controllerPassed": false,
+          "actualEtf": "258687452eeab8b0b5b23cec0be6418c40314a88c25a35b2ec0aba80f2ff950a",
+          "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568"
+        },
+        "beam-n2": {
+          "rows": 138,
+          "exact": 41,
+          "categories": {
+            "exact": 41,
+            "{heap_words,2}": 5,
+            "{heap_words,3}": 9,
+            "{heap_words,4}": 3,
+            "{heap_words,1}": 42,
+            "{heap_words,5}": 2,
+            "{heap_words,-1}": 36
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "64c8ae72d70aa2b6ab4a9122ed0c27c261611566ef15e9ba35df5b5d0375a9e9",
+          "controllerPassed": false,
+          "actualEtf": "258687452eeab8b0b5b23cec0be6418c40314a88c25a35b2ec0aba80f2ff950a",
+          "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568"
+        },
+        "strict-n1": {
+          "rows": 138,
+          "exact": 41,
+          "categories": {
+            "exact": 41,
+            "{heap_words,2}": 39,
+            "{heap_words,3}": 1,
+            "{heap_words,4}": 43,
+            "{heap_words,6}": 8,
+            "{heap_words,7}": 2,
+            "{heap_words,8}": 2,
+            "{heap_words,5}": 2
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "a558d53cdccccada6e4f0f1b16a82e4babcfd08a8b746a92689a5dcb89d5244a",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568"
+        },
+        "strict-n2": {
+          "rows": 138,
+          "exact": 41,
+          "categories": {
+            "exact": 41,
+            "{heap_words,2}": 39,
+            "{heap_words,3}": 1,
+            "{heap_words,4}": 43,
+            "{heap_words,6}": 8,
+            "{heap_words,7}": 2,
+            "{heap_words,8}": 2,
+            "{heap_words,5}": 2
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "a558d53cdccccada6e4f0f1b16a82e4babcfd08a8b746a92689a5dcb89d5244a",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568"
+        }
+      },
+      "metadata": {
+        "managed-n1": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,4}": 46,
+            "{heap_words,2}": 46
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "64c8ae72d70aa2b6ab4a9122ed0c27c261611566ef15e9ba35df5b5d0375a9e9",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075"
+        },
+        "managed-n2": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,4}": 46,
+            "{heap_words,2}": 46
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "64c8ae72d70aa2b6ab4a9122ed0c27c261611566ef15e9ba35df5b5d0375a9e9",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075"
+        },
+        "beam-n1": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,1}": 46,
+            "{heap_words,-1}": 46
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "64c8ae72d70aa2b6ab4a9122ed0c27c261611566ef15e9ba35df5b5d0375a9e9",
+          "controllerPassed": false,
+          "actualEtf": "258687452eeab8b0b5b23cec0be6418c40314a88c25a35b2ec0aba80f2ff950a",
+          "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075"
+        },
+        "beam-n2": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,1}": 46,
+            "{heap_words,-1}": 46
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "64c8ae72d70aa2b6ab4a9122ed0c27c261611566ef15e9ba35df5b5d0375a9e9",
+          "controllerPassed": false,
+          "actualEtf": "258687452eeab8b0b5b23cec0be6418c40314a88c25a35b2ec0aba80f2ff950a",
+          "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075"
+        },
+        "strict-n1": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,4}": 46,
+            "{heap_words,2}": 46
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "a558d53cdccccada6e4f0f1b16a82e4babcfd08a8b746a92689a5dcb89d5244a",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075"
+        },
+        "strict-n2": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,4}": 46,
+            "{heap_words,2}": 46
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "a558d53cdccccada6e4f0f1b16a82e4babcfd08a8b746a92689a5dcb89d5244a",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075"
+        }
+      },
+      "dynamic": {
+        "managed-n1": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,-4}": 92
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "64c8ae72d70aa2b6ab4a9122ed0c27c261611566ef15e9ba35df5b5d0375a9e9",
+          "controllerPassed": false,
+          "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+          "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba"
+        },
+        "managed-n2": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,-4}": 92
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "64c8ae72d70aa2b6ab4a9122ed0c27c261611566ef15e9ba35df5b5d0375a9e9",
+          "controllerPassed": false,
+          "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+          "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba"
+        },
+        "beam-n1": {
+          "rows": 138,
+          "exact": 138,
+          "categories": {
+            "exact": 138
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "64c8ae72d70aa2b6ab4a9122ed0c27c261611566ef15e9ba35df5b5d0375a9e9",
+          "controllerPassed": false,
+          "actualEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+          "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba"
+        },
+        "beam-n2": {
+          "rows": 138,
+          "exact": 138,
+          "categories": {
+            "exact": 138
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "64c8ae72d70aa2b6ab4a9122ed0c27c261611566ef15e9ba35df5b5d0375a9e9",
+          "controllerPassed": false,
+          "actualEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+          "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba"
+        },
+        "strict-n1": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,-4}": 92
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "a558d53cdccccada6e4f0f1b16a82e4babcfd08a8b746a92689a5dcb89d5244a",
+          "controllerPassed": false,
+          "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+          "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba"
+        },
+        "strict-n2": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,-4}": 92
+          },
+          "observerPassed": false,
+          "workerHomes": {},
+          "runtimeSha256": "a558d53cdccccada6e4f0f1b16a82e4babcfd08a8b746a92689a5dcb89d5244a",
+          "controllerPassed": false,
+          "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+          "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba"
+        }
+      }
+    },
+    "after": {
+      "source": {
+        "managed-n1": {
+          "rows": 138,
+          "exact": 41,
+          "categories": {
+            "exact": 41,
+            "{heap_words,2}": 39,
+            "{heap_words,3}": 1,
+            "{heap_words,4}": 43,
+            "{heap_words,6}": 8,
+            "{heap_words,7}": 2,
+            "{heap_words,8}": 2,
+            "{heap_words,5}": 2
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1421,
+              "slot": 5,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1420,
+              "slot": 4,
+              "verified": true
+            },
+            "kept": {
+              "index": 1425,
+              "slot": 1,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "4aad8fb42dbbe5bec2deb47b241c80bccc3d93a8df4b7e1bbbcf044915bebb19",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568"
+        },
+        "managed-n2": {
+          "rows": 138,
+          "exact": 41,
+          "categories": {
+            "exact": 41,
+            "{heap_words,2}": 39,
+            "{heap_words,3}": 1,
+            "{heap_words,4}": 43,
+            "{heap_words,6}": 8,
+            "{heap_words,7}": 2,
+            "{heap_words,8}": 2,
+            "{heap_words,5}": 2
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1421,
+              "slot": 5,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1420,
+              "slot": 4,
+              "verified": true
+            },
+            "kept": {
+              "index": 1425,
+              "slot": 1,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "4aad8fb42dbbe5bec2deb47b241c80bccc3d93a8df4b7e1bbbcf044915bebb19",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568"
+        },
+        "beam-n1": {
+          "rows": 138,
+          "exact": 41,
+          "categories": {
+            "exact": 41,
+            "{heap_words,2}": 5,
+            "{heap_words,3}": 9,
+            "{heap_words,4}": 3,
+            "{heap_words,1}": 42,
+            "{heap_words,5}": 2,
+            "{heap_words,-1}": 36
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1391,
+              "slot": 7,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1390,
+              "slot": 6,
+              "verified": true
+            },
+            "kept": {
+              "index": 1386,
+              "slot": 2,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "4aad8fb42dbbe5bec2deb47b241c80bccc3d93a8df4b7e1bbbcf044915bebb19",
+          "controllerPassed": false,
+          "actualEtf": "258687452eeab8b0b5b23cec0be6418c40314a88c25a35b2ec0aba80f2ff950a",
+          "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568"
+        },
+        "beam-n2": {
+          "rows": 138,
+          "exact": 41,
+          "categories": {
+            "exact": 41,
+            "{heap_words,2}": 5,
+            "{heap_words,3}": 9,
+            "{heap_words,4}": 3,
+            "{heap_words,1}": 42,
+            "{heap_words,5}": 2,
+            "{heap_words,-1}": 36
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1391,
+              "slot": 7,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1390,
+              "slot": 6,
+              "verified": true
+            },
+            "kept": {
+              "index": 1386,
+              "slot": 2,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "4aad8fb42dbbe5bec2deb47b241c80bccc3d93a8df4b7e1bbbcf044915bebb19",
+          "controllerPassed": false,
+          "actualEtf": "258687452eeab8b0b5b23cec0be6418c40314a88c25a35b2ec0aba80f2ff950a",
+          "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568"
+        },
+        "strict-n1": {
+          "rows": 138,
+          "exact": 41,
+          "categories": {
+            "exact": 41,
+            "{heap_words,2}": 39,
+            "{heap_words,3}": 1,
+            "{heap_words,4}": 43,
+            "{heap_words,6}": 8,
+            "{heap_words,7}": 2,
+            "{heap_words,8}": 2,
+            "{heap_words,5}": 2
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1394,
+              "slot": 2,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1393,
+              "slot": 1,
+              "verified": true
+            },
+            "kept": {
+              "index": 1398,
+              "slot": 6,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "e0b24422aaf687463e711dc216d11474cf2be6eb97122b836c90774a3ef1c467",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568"
+        },
+        "strict-n2": {
+          "rows": 138,
+          "exact": 41,
+          "categories": {
+            "exact": 41,
+            "{heap_words,2}": 39,
+            "{heap_words,3}": 1,
+            "{heap_words,4}": 43,
+            "{heap_words,6}": 8,
+            "{heap_words,7}": 2,
+            "{heap_words,8}": 2,
+            "{heap_words,5}": 2
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1394,
+              "slot": 2,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1393,
+              "slot": 1,
+              "verified": true
+            },
+            "kept": {
+              "index": 1398,
+              "slot": 6,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "e0b24422aaf687463e711dc216d11474cf2be6eb97122b836c90774a3ef1c467",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "6b13cd27c4fe7a2e595acf6d62981f869f7ba5429da0c649db3d2e18c81bb568"
+        }
+      },
+      "metadata": {
+        "managed-n1": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,4}": 46,
+            "{heap_words,2}": 46
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1421,
+              "slot": 5,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1420,
+              "slot": 4,
+              "verified": true
+            },
+            "kept": {
+              "index": 1425,
+              "slot": 1,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "4aad8fb42dbbe5bec2deb47b241c80bccc3d93a8df4b7e1bbbcf044915bebb19",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075"
+        },
+        "managed-n2": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,4}": 46,
+            "{heap_words,2}": 46
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1421,
+              "slot": 5,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1420,
+              "slot": 4,
+              "verified": true
+            },
+            "kept": {
+              "index": 1425,
+              "slot": 1,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "4aad8fb42dbbe5bec2deb47b241c80bccc3d93a8df4b7e1bbbcf044915bebb19",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075"
+        },
+        "beam-n1": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,1}": 46,
+            "{heap_words,-1}": 46
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1391,
+              "slot": 7,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1390,
+              "slot": 6,
+              "verified": true
+            },
+            "kept": {
+              "index": 1386,
+              "slot": 2,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "4aad8fb42dbbe5bec2deb47b241c80bccc3d93a8df4b7e1bbbcf044915bebb19",
+          "controllerPassed": false,
+          "actualEtf": "258687452eeab8b0b5b23cec0be6418c40314a88c25a35b2ec0aba80f2ff950a",
+          "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075"
+        },
+        "beam-n2": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,1}": 46,
+            "{heap_words,-1}": 46
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1391,
+              "slot": 7,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1390,
+              "slot": 6,
+              "verified": true
+            },
+            "kept": {
+              "index": 1386,
+              "slot": 2,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "4aad8fb42dbbe5bec2deb47b241c80bccc3d93a8df4b7e1bbbcf044915bebb19",
+          "controllerPassed": false,
+          "actualEtf": "258687452eeab8b0b5b23cec0be6418c40314a88c25a35b2ec0aba80f2ff950a",
+          "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075"
+        },
+        "strict-n1": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,4}": 46,
+            "{heap_words,2}": 46
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1394,
+              "slot": 2,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1393,
+              "slot": 1,
+              "verified": true
+            },
+            "kept": {
+              "index": 1398,
+              "slot": 6,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "e0b24422aaf687463e711dc216d11474cf2be6eb97122b836c90774a3ef1c467",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075"
+        },
+        "strict-n2": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,4}": 46,
+            "{heap_words,2}": 46
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1394,
+              "slot": 2,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1393,
+              "slot": 1,
+              "verified": true
+            },
+            "kept": {
+              "index": 1398,
+              "slot": 6,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "e0b24422aaf687463e711dc216d11474cf2be6eb97122b836c90774a3ef1c467",
+          "controllerPassed": false,
+          "actualEtf": "8628dd3a5147506cdc1f94d5afaf99f33eef5a1f2e434ff88a38e8157f6d26f2",
+          "oracleEtf": "ac0596608cf9d404c6e5008aa0cb6699566fce72fca374639c81c5bdfd7c1075"
+        }
+      },
+      "dynamic": {
+        "managed-n1": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,-4}": 92
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1421,
+              "slot": 5,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1420,
+              "slot": 4,
+              "verified": true
+            },
+            "kept": {
+              "index": 1425,
+              "slot": 1,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "4aad8fb42dbbe5bec2deb47b241c80bccc3d93a8df4b7e1bbbcf044915bebb19",
+          "controllerPassed": false,
+          "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+          "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba"
+        },
+        "managed-n2": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,-4}": 92
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1421,
+              "slot": 5,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1420,
+              "slot": 4,
+              "verified": true
+            },
+            "kept": {
+              "index": 1425,
+              "slot": 1,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "4aad8fb42dbbe5bec2deb47b241c80bccc3d93a8df4b7e1bbbcf044915bebb19",
+          "controllerPassed": false,
+          "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+          "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba"
+        },
+        "beam-n1": {
+          "rows": 138,
+          "exact": 138,
+          "categories": {
+            "exact": 138
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1386,
+              "slot": 2,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1392,
+              "slot": 0,
+              "verified": true
+            },
+            "kept": {
+              "index": 1388,
+              "slot": 4,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "4aad8fb42dbbe5bec2deb47b241c80bccc3d93a8df4b7e1bbbcf044915bebb19",
+          "controllerPassed": true,
+          "actualEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+          "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba"
+        },
+        "beam-n2": {
+          "rows": 138,
+          "exact": 138,
+          "categories": {
+            "exact": 138
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1386,
+              "slot": 2,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1392,
+              "slot": 0,
+              "verified": true
+            },
+            "kept": {
+              "index": 1388,
+              "slot": 4,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "4aad8fb42dbbe5bec2deb47b241c80bccc3d93a8df4b7e1bbbcf044915bebb19",
+          "controllerPassed": true,
+          "actualEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba",
+          "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba"
+        },
+        "strict-n1": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,-4}": 92
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1394,
+              "slot": 2,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1393,
+              "slot": 1,
+              "verified": true
+            },
+            "kept": {
+              "index": 1398,
+              "slot": 6,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "e0b24422aaf687463e711dc216d11474cf2be6eb97122b836c90774a3ef1c467",
+          "controllerPassed": false,
+          "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+          "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba"
+        },
+        "strict-n2": {
+          "rows": 138,
+          "exact": 46,
+          "categories": {
+            "exact": 46,
+            "{heap_words,-4}": 92
+          },
+          "observerPassed": true,
+          "workerHomes": {
+            "$initial_call": {
+              "index": 1394,
+              "slot": 2,
+              "verified": true
+            },
+            "$ancestors": {
+              "index": 1393,
+              "slot": 1,
+              "verified": true
+            },
+            "kept": {
+              "index": 1398,
+              "slot": 6,
+              "verified": true
+            },
+            "$process_label": {
+              "index": 560,
+              "slot": 0,
+              "verified": true
+            }
+          },
+          "runtimeSha256": "e0b24422aaf687463e711dc216d11474cf2be6eb97122b836c90774a3ef1c467",
+          "controllerPassed": false,
+          "actualEtf": "c19d2607ad85851e6f27b3f9ae4704209f0b5ffd58e3cc82f21eac58fdd7a51b",
+          "oracleEtf": "d6fed584a962ad502a9fbbe2c28824f393adc9ccf8b41de2ec687fa21214adba"
+        }
+      }
+    }
+  }
+}

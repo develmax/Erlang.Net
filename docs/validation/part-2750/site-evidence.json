@@ -1,0 +1,782 @@
+{
+  "seq1": {
+    "assemblies": {
+      "Erlang.Beam.Format.dll": "d524eebeea164fc5af82ca266721d2a89c02f5a509745da67d53b220e01f3bf7",
+      "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+      "Erlang.Compiler.dll": "ebe389a0095c92872980fbe0944c08bdf30dc6c9f9bb9ead02847dd3a059f345",
+      "Erlang.Differential.dll": "7409b4856e4384d540c065ad92b0972a62a0bd3d880a6b8260d228f537ee4c90",
+      "Erlang.HaltProbe.dll": "15096d4707aa0556396d39a0ae1560b88d027d4a89054dc0781ab2e6187fe182",
+      "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+      "Erlang.NifNativeBackend.dll": "7fa7dc445860b98d64133b9ff80f361f7feac1571a9f9b8c2b814ce286384609",
+      "Erlang.Otp.Behaviours.dll": "9958fd2b389c1bd179fa58fd208cf7f3ff02ea6e701be09db4fd6a108bb172ac",
+      "Erlang.Otp.Kernel.dll": "01e7da33fb5bdd9f6b02620b0e1ece09daa9e3bfc6307a416e9b557172768de3",
+      "Erlang.Otp.Stdlib.dll": "0879dbf16ab8de46f73dd0f9f19077ec5d8b23dd03c4def05d06b8f4308d5ccc",
+      "Erlang.PortProbe.dll": "1ab9d46a168adf2245441e4df8d8ac7e07baabe1dc1a943252d1cce4401bf33d",
+      "Erlang.Runtime.Beam.dll": "de1a63843c9d960cdcfa6cc399f88ac1bc832c3c6205d67bc776296d1d54ddc8",
+      "Erlang.Runtime.Bundle.dll": "24d4ae85fc47f34dd9f92bd87c08332c14f3158d3351880317930516accf91cf",
+      "Erlang.Runtime.Clr.dll": "acba4dc690575febd43db266b7d3a7ee1cf94b0cc6b34171febf22246360ad7f",
+      "Erlang.Runtime.dll": "22c6c2e44f829def68786110f81a78ce438c72f5493f077f3dca91974b4a490f",
+      "Erlang.Serialization.dll": "32014d7d72aa0a8474ce7719c7c1395562fec6e0e51271427f12aa9f2494e7c2",
+      "Erlang.Style.dll": "9da346935f7218dc6f4166581e189ee7d4f9a4b6714cf7a03dd0dafb47932ed0",
+      "Erlang.Terms.dll": "b8d44232354d2cf0c12bca6411a753006a840417794aa6ea48f5fa8d16f9b9e3",
+      "Erlang.Tests.dll": "97664cd0b7557cb503ae03a9ad98f8b4c5eff4b37f181ae920796fe6606bb77f",
+      "Erlang.Tool.dll": "288033b5738aeebff0a4804571f72c2c0f7f4f8e6a30c35d38cc54987c8259b8"
+    },
+    "profiles": {
+      "actors": {
+        "cases": {
+          "fresh": {
+            "deltas": 39,
+            "differences": {
+              "beam": [],
+              "managed": []
+            },
+            "end": {
+              "beam": [
+                3,
+                376,
+                986,
+                610,
+                0,
+                43,
+                112,
+                130
+              ],
+              "managed": [
+                3,
+                376,
+                986,
+                610,
+                0,
+                43,
+                112,
+                130
+              ],
+              "otp1": [
+                3,
+                376,
+                986,
+                610,
+                0,
+                43,
+                112,
+                130
+              ],
+              "otp2": [
+                3,
+                376,
+                986,
+                610,
+                0,
+                43,
+                112,
+                130
+              ]
+            },
+            "hashes": {
+              "beam": "f9682a221e3d4ee713339720f9f4c2307d72bdfc851c32bfc649f30c90307a6c",
+              "managed": "f9682a221e3d4ee713339720f9f4c2307d72bdfc851c32bfc649f30c90307a6c",
+              "otp1": "f9682a221e3d4ee713339720f9f4c2307d72bdfc851c32bfc649f30c90307a6c",
+              "otp2": "f9682a221e3d4ee713339720f9f4c2307d72bdfc851c32bfc649f30c90307a6c"
+            },
+            "start": {
+              "beam": [
+                3,
+                233,
+                233,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "managed": [
+                3,
+                233,
+                233,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "otp1": [
+                3,
+                233,
+                233,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "otp2": [
+                3,
+                233,
+                233,
+                0,
+                0,
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "medium": {
+            "deltas": 39,
+            "differences": {
+              "beam": [],
+              "managed": []
+            },
+            "end": {
+              "beam": [
+                3,
+                610,
+                610,
+                0,
+                0,
+                143,
+                0,
+                400
+              ],
+              "managed": [
+                3,
+                610,
+                610,
+                0,
+                0,
+                143,
+                0,
+                400
+              ],
+              "otp1": [
+                3,
+                610,
+                610,
+                0,
+                0,
+                143,
+                0,
+                400
+              ],
+              "otp2": [
+                3,
+                610,
+                610,
+                0,
+                0,
+                143,
+                0,
+                400
+              ]
+            },
+            "hashes": {
+              "beam": "abea6accf99ae621a0b99d737a26e0c2da45e110c54ee0d1f74b9ac32d56bea6",
+              "managed": "abea6accf99ae621a0b99d737a26e0c2da45e110c54ee0d1f74b9ac32d56bea6",
+              "otp1": "abea6accf99ae621a0b99d737a26e0c2da45e110c54ee0d1f74b9ac32d56bea6",
+              "otp2": "abea6accf99ae621a0b99d737a26e0c2da45e110c54ee0d1f74b9ac32d56bea6"
+            },
+            "start": {
+              "beam": [
+                3,
+                610,
+                610,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "managed": [
+                3,
+                610,
+                610,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "otp1": [
+                3,
+                610,
+                610,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "otp2": [
+                3,
+                610,
+                610,
+                0,
+                0,
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "reserved": {
+            "deltas": 39,
+            "differences": {
+              "beam": [],
+              "managed": []
+            },
+            "end": {
+              "beam": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                0,
+                0,
+                808
+              ],
+              "managed": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                0,
+                0,
+                808
+              ],
+              "otp1": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                0,
+                0,
+                808
+              ],
+              "otp2": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                0,
+                0,
+                808
+              ]
+            },
+            "hashes": {
+              "beam": "8b0b449f3443e4ccea4ed6573edc64969999c68970ca2ce3727ae73b29c856dc",
+              "managed": "8b0b449f3443e4ccea4ed6573edc64969999c68970ca2ce3727ae73b29c856dc",
+              "otp1": "8b0b449f3443e4ccea4ed6573edc64969999c68970ca2ce3727ae73b29c856dc",
+              "otp2": "8b0b449f3443e4ccea4ed6573edc64969999c68970ca2ce3727ae73b29c856dc"
+            },
+            "start": {
+              "beam": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "managed": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "otp1": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "otp2": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                0,
+                0,
+                2
+              ]
+            }
+          }
+        },
+        "matrix": "7e2b3b2640bba272db067416b38f96c0cb5f87358abce19324cad0232c695629",
+        "status": "equal"
+      },
+      "sites": {
+        "cases": {
+          "calls": {
+            "deltas": 39,
+            "differences": {
+              "beam": [],
+              "managed": []
+            },
+            "hashes": {
+              "beam": "c43a63f764cbd83209f1897f0c201da8a767e602b06670d996b7fbeed63ab9ca",
+              "managed": "c43a63f764cbd83209f1897f0c201da8a767e602b06670d996b7fbeed63ab9ca",
+              "otp1": "c43a63f764cbd83209f1897f0c201da8a767e602b06670d996b7fbeed63ab9ca",
+              "otp2": "c43a63f764cbd83209f1897f0c201da8a767e602b06670d996b7fbeed63ab9ca"
+            }
+          },
+          "sites": {
+            "hashes": {
+              "beam": "3af3dd328f0fbbe8309c466d234b3fdcdd28c48fc0c3819e856579748e7edfd6",
+              "managed": "3af3dd328f0fbbe8309c466d234b3fdcdd28c48fc0c3819e856579748e7edfd6",
+              "otp1": "3af3dd328f0fbbe8309c466d234b3fdcdd28c48fc0c3819e856579748e7edfd6",
+              "otp2": "3af3dd328f0fbbe8309c466d234b3fdcdd28c48fc0c3819e856579748e7edfd6"
+            },
+            "identical": true
+          }
+        },
+        "matrix": "ae6415e4ed8d69d2a0fd26b6de8c81b7ea0841dd5744c11d74af6fff3fc4fc5c",
+        "status": "equal"
+      }
+    },
+    "source": "68b4da35d22322b442116f5d4aa4dc278f6a4617bdc85cb9625c46d449340102"
+  },
+  "seqdiag1": {
+    "assemblies": {
+      "Erlang.Beam.Format.dll": "d524eebeea164fc5af82ca266721d2a89c02f5a509745da67d53b220e01f3bf7",
+      "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+      "Erlang.Compiler.dll": "ebe389a0095c92872980fbe0944c08bdf30dc6c9f9bb9ead02847dd3a059f345",
+      "Erlang.Differential.dll": "7409b4856e4384d540c065ad92b0972a62a0bd3d880a6b8260d228f537ee4c90",
+      "Erlang.HaltProbe.dll": "15096d4707aa0556396d39a0ae1560b88d027d4a89054dc0781ab2e6187fe182",
+      "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+      "Erlang.NifNativeBackend.dll": "7fa7dc445860b98d64133b9ff80f361f7feac1571a9f9b8c2b814ce286384609",
+      "Erlang.Otp.Behaviours.dll": "9958fd2b389c1bd179fa58fd208cf7f3ff02ea6e701be09db4fd6a108bb172ac",
+      "Erlang.Otp.Kernel.dll": "01e7da33fb5bdd9f6b02620b0e1ece09daa9e3bfc6307a416e9b557172768de3",
+      "Erlang.Otp.Stdlib.dll": "0879dbf16ab8de46f73dd0f9f19077ec5d8b23dd03c4def05d06b8f4308d5ccc",
+      "Erlang.PortProbe.dll": "1ab9d46a168adf2245441e4df8d8ac7e07baabe1dc1a943252d1cce4401bf33d",
+      "Erlang.Runtime.Beam.dll": "de1a63843c9d960cdcfa6cc399f88ac1bc832c3c6205d67bc776296d1d54ddc8",
+      "Erlang.Runtime.Bundle.dll": "24d4ae85fc47f34dd9f92bd87c08332c14f3158d3351880317930516accf91cf",
+      "Erlang.Runtime.Clr.dll": "acba4dc690575febd43db266b7d3a7ee1cf94b0cc6b34171febf22246360ad7f",
+      "Erlang.Runtime.dll": "22c6c2e44f829def68786110f81a78ce438c72f5493f077f3dca91974b4a490f",
+      "Erlang.Serialization.dll": "32014d7d72aa0a8474ce7719c7c1395562fec6e0e51271427f12aa9f2494e7c2",
+      "Erlang.Style.dll": "9da346935f7218dc6f4166581e189ee7d4f9a4b6714cf7a03dd0dafb47932ed0",
+      "Erlang.Terms.dll": "b8d44232354d2cf0c12bca6411a753006a840417794aa6ea48f5fa8d16f9b9e3",
+      "Erlang.Tests.dll": "97664cd0b7557cb503ae03a9ad98f8b4c5eff4b37f181ae920796fe6606bb77f",
+      "Erlang.Tool.dll": "288033b5738aeebff0a4804571f72c2c0f7f4f8e6a30c35d38cc54987c8259b8"
+    },
+    "profiles": {
+      "cold": {
+        "cases": {
+          "fresh": {
+            "deltas": 39,
+            "differences": {
+              "beam": [
+                {
+                  "actual": 6,
+                  "fn": "seq2",
+                  "n": 7,
+                  "otp": 15
+                },
+                {
+                  "actual": 17,
+                  "fn": "seq3",
+                  "n": 9,
+                  "otp": 11
+                },
+                {
+                  "actual": 7,
+                  "fn": "seq3",
+                  "n": 11,
+                  "otp": 12
+                },
+                {
+                  "actual": 12,
+                  "fn": "zero",
+                  "n": 12,
+                  "otp": 3
+                }
+              ],
+              "managed": [
+                {
+                  "actual": 6,
+                  "fn": "seq2",
+                  "n": 7,
+                  "otp": 15
+                },
+                {
+                  "actual": 17,
+                  "fn": "seq3",
+                  "n": 9,
+                  "otp": 11
+                },
+                {
+                  "actual": 7,
+                  "fn": "seq3",
+                  "n": 11,
+                  "otp": 12
+                },
+                {
+                  "actual": 12,
+                  "fn": "zero",
+                  "n": 12,
+                  "otp": 3
+                }
+              ]
+            },
+            "end": {
+              "beam": [
+                3,
+                376,
+                986,
+                610,
+                0,
+                43,
+                112,
+                130
+              ],
+              "managed": [
+                3,
+                376,
+                986,
+                610,
+                0,
+                43,
+                112,
+                130
+              ],
+              "otp1": [
+                3,
+                233,
+                609,
+                376,
+                0,
+                86,
+                136,
+                98
+              ],
+              "otp2": [
+                3,
+                233,
+                609,
+                376,
+                0,
+                86,
+                136,
+                98
+              ]
+            },
+            "hashes": {
+              "beam": "f9682a221e3d4ee713339720f9f4c2307d72bdfc851c32bfc649f30c90307a6c",
+              "managed": "f9682a221e3d4ee713339720f9f4c2307d72bdfc851c32bfc649f30c90307a6c",
+              "otp1": "940fe3dee03f2f8d9ad6aa05d7c8fca13c017cc09415f6bafab26b344f9ada4f",
+              "otp2": "940fe3dee03f2f8d9ad6aa05d7c8fca13c017cc09415f6bafab26b344f9ada4f"
+            },
+            "start": {
+              "beam": [
+                3,
+                233,
+                233,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "managed": [
+                3,
+                233,
+                233,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "otp1": [
+                3,
+                233,
+                233,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "otp2": [
+                3,
+                233,
+                233,
+                0,
+                0,
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "medium": {
+            "deltas": 39,
+            "differences": {
+              "beam": [],
+              "managed": []
+            },
+            "end": {
+              "beam": [
+                3,
+                610,
+                610,
+                0,
+                0,
+                143,
+                0,
+                400
+              ],
+              "managed": [
+                3,
+                610,
+                610,
+                0,
+                0,
+                143,
+                0,
+                400
+              ],
+              "otp1": [
+                3,
+                610,
+                1597,
+                987,
+                0,
+                143,
+                0,
+                400
+              ],
+              "otp2": [
+                3,
+                610,
+                1597,
+                987,
+                0,
+                143,
+                0,
+                400
+              ]
+            },
+            "hashes": {
+              "beam": "abea6accf99ae621a0b99d737a26e0c2da45e110c54ee0d1f74b9ac32d56bea6",
+              "managed": "abea6accf99ae621a0b99d737a26e0c2da45e110c54ee0d1f74b9ac32d56bea6",
+              "otp1": "c18c103acaf4caddd5ddbf7cc36ce68bc7de84ccb485aaebda1766e9a0310df6",
+              "otp2": "c18c103acaf4caddd5ddbf7cc36ce68bc7de84ccb485aaebda1766e9a0310df6"
+            },
+            "start": {
+              "beam": [
+                3,
+                610,
+                610,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "managed": [
+                3,
+                610,
+                610,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "otp1": [
+                3,
+                610,
+                610,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "otp2": [
+                3,
+                610,
+                610,
+                0,
+                0,
+                0,
+                0,
+                2
+              ]
+            }
+          },
+          "reserved": {
+            "deltas": 39,
+            "differences": {
+              "beam": [],
+              "managed": []
+            },
+            "end": {
+              "beam": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                0,
+                0,
+                808
+              ],
+              "managed": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                0,
+                0,
+                808
+              ],
+              "otp1": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                5,
+                0,
+                811
+              ],
+              "otp2": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                5,
+                0,
+                811
+              ]
+            },
+            "hashes": {
+              "beam": "8b0b449f3443e4ccea4ed6573edc64969999c68970ca2ce3727ae73b29c856dc",
+              "managed": "8b0b449f3443e4ccea4ed6573edc64969999c68970ca2ce3727ae73b29c856dc",
+              "otp1": "549b7c327bafc3f42255a821005dad6290497ae6245dc7b4d111158cd5d56f22",
+              "otp2": "549b7c327bafc3f42255a821005dad6290497ae6245dc7b4d111158cd5d56f22"
+            },
+            "start": {
+              "beam": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "managed": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "otp1": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              "otp2": [
+                3,
+                17731,
+                17731,
+                0,
+                0,
+                0,
+                0,
+                2
+              ]
+            }
+          }
+        },
+        "matrix": "6d9616df82894864eef3eb9d406c6ea77e285e2a3b7a3e5ead0a32a6d0eb376b",
+        "status": "different"
+      },
+      "unreserved": {
+        "cases": {
+          "calls": {
+            "deltas": 39,
+            "differences": {
+              "beam": [
+                {
+                  "actual": 11,
+                  "fn": "seq2",
+                  "n": 5,
+                  "otp": 5
+                },
+                {
+                  "actual": 17,
+                  "fn": "seq3",
+                  "n": 9,
+                  "otp": 6
+                }
+              ],
+              "managed": [
+                {
+                  "actual": 11,
+                  "fn": "seq2",
+                  "n": 5,
+                  "otp": 5
+                },
+                {
+                  "actual": 17,
+                  "fn": "seq3",
+                  "n": 9,
+                  "otp": 6
+                }
+              ]
+            },
+            "hashes": {
+              "beam": "aea8cc3b0c9cd825aa39a472795f576b5db42e64c2def1e1013ac579a2c16618",
+              "managed": "aea8cc3b0c9cd825aa39a472795f576b5db42e64c2def1e1013ac579a2c16618",
+              "otp1": "c43a63f764cbd83209f1897f0c201da8a767e602b06670d996b7fbeed63ab9ca",
+              "otp2": "c43a63f764cbd83209f1897f0c201da8a767e602b06670d996b7fbeed63ab9ca"
+            }
+          },
+          "sites": {
+            "hashes": {
+              "beam": "3af3dd328f0fbbe8309c466d234b3fdcdd28c48fc0c3819e856579748e7edfd6",
+              "managed": "3af3dd328f0fbbe8309c466d234b3fdcdd28c48fc0c3819e856579748e7edfd6",
+              "otp1": "3af3dd328f0fbbe8309c466d234b3fdcdd28c48fc0c3819e856579748e7edfd6",
+              "otp2": "3af3dd328f0fbbe8309c466d234b3fdcdd28c48fc0c3819e856579748e7edfd6"
+            },
+            "identical": true
+          }
+        },
+        "matrix": "19ed5c58fc8d82e69e32344a814f3a70c3667ab723fba7d9811387313d9f7138",
+        "status": "different"
+      }
+    },
+    "source": "700149340f5893ec12b0ca3f80a4dc8f56b7ad1ca1ec277c587cdc9b33c61619"
+  }
+}

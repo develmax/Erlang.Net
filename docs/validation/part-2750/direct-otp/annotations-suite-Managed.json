@@ -1,0 +1,273 @@
+{
+  "mode": "Managed",
+  "ManagedOnly": false,
+  "images": [
+    {
+      "Name": "erl_anno_SUITE",
+      "Digest": "BD7EAC391A9DB81DA0F2160449B9F11D36849C4BF3DD9F949559760481796F4E",
+      "Dependencies": [
+        "dict",
+        "erl_anno",
+        "erl_parse",
+        "erlang",
+        "io",
+        "lists"
+      ]
+    },
+    {
+      "Name": "epp",
+      "Digest": "5DBA7F8AFFDC9FE14A549383B20F658AB59575426E2ABCA94D19062F7C505616",
+      "Dependencies": [
+        "code",
+        "erl_anno",
+        "erl_eval",
+        "erl_features",
+        "erl_lint",
+        "erl_parse",
+        "erl_scan",
+        "erlang",
+        "erts_internal",
+        "file",
+        "filename",
+        "io",
+        "io_lib",
+        "lists",
+        "maps",
+        "os",
+        "proplists",
+        "string",
+        "unicode"
+      ]
+    },
+    {
+      "Name": "io_lib",
+      "Digest": "09E8E663D41D1D882529E56A1E20858C4D8CD7421B0362FC2119D32EB81A7D03",
+      "Dependencies": [
+        "code",
+        "epp",
+        "erl_scan",
+        "erlang",
+        "io",
+        "io_lib_format",
+        "io_lib_fread",
+        "io_lib_pretty",
+        "lists",
+        "maps",
+        "records",
+        "string",
+        "unicode"
+      ]
+    },
+    {
+      "Name": "eval_bits",
+      "Digest": "B8C6F4039287827BBAAC4A9D0D80DE1016D21FEAA24E880AEE77A9AE48060641",
+      "Dependencies": [
+        "erl_bits",
+        "erl_eval",
+        "erlang",
+        "lists"
+      ]
+    },
+    {
+      "Name": "erl_parse",
+      "Digest": "59806B5CF03EE36BE9425B4065A723CBE86B64B4C315E5FB5E9B94C4F9095584",
+      "Dependencies": [
+        "epp",
+        "erl_anno",
+        "erl_internal",
+        "erl_scan",
+        "erlang",
+        "eval_bits",
+        "io_lib",
+        "lists",
+        "maps",
+        "proplists",
+        "unicode"
+      ]
+    }
+  ],
+  "owners": [
+    {
+      "Module": "dict",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "aa929ccd-6411-460f-8ac7-ebeb9b52b121"
+        }
+      ]
+    },
+    {
+      "Module": "erl_anno",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "aa929ccd-6411-460f-8ac7-ebeb9b52b121"
+        }
+      ]
+    },
+    {
+      "Module": "erl_bits",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "aa929ccd-6411-460f-8ac7-ebeb9b52b121"
+        }
+      ]
+    },
+    {
+      "Module": "erl_internal",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "aa929ccd-6411-460f-8ac7-ebeb9b52b121"
+        }
+      ]
+    },
+    {
+      "Module": "erlang",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "aa929ccd-6411-460f-8ac7-ebeb9b52b121"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "e817d7f8-9077-4726-aa4b-a9fcfd30c393"
+        }
+      ]
+    },
+    {
+      "Module": "lists",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "aa929ccd-6411-460f-8ac7-ebeb9b52b121"
+        }
+      ]
+    },
+    {
+      "Module": "maps",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "aa929ccd-6411-460f-8ac7-ebeb9b52b121"
+        }
+      ]
+    },
+    {
+      "Module": "proplists",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "aa929ccd-6411-460f-8ac7-ebeb9b52b121"
+        }
+      ]
+    },
+    {
+      "Module": "unicode",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "aa929ccd-6411-460f-8ac7-ebeb9b52b121"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "e817d7f8-9077-4726-aa4b-a9fcfd30c393"
+        }
+      ]
+    },
+    {
+      "Module": "unicode_util",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "aa929ccd-6411-460f-8ac7-ebeb9b52b121"
+        }
+      ]
+    }
+  ],
+  "total": 12,
+  "passed": 12,
+  "cases": [
+    {
+      "Function": "new",
+      "Match": true,
+      "actual": "{value,ok}"
+    },
+    {
+      "Function": "is_anno",
+      "Match": true,
+      "actual": "{value,ok}"
+    },
+    {
+      "Function": "generated",
+      "Match": true,
+      "actual": "{value,ok}"
+    },
+    {
+      "Function": "end_location",
+      "Match": true,
+      "actual": "{value,ok}"
+    },
+    {
+      "Function": "file",
+      "Match": true,
+      "actual": "{value,ok}"
+    },
+    {
+      "Function": "line",
+      "Match": true,
+      "actual": "{value,ok}"
+    },
+    {
+      "Function": "location",
+      "Match": true,
+      "actual": "{value,ok}"
+    },
+    {
+      "Function": "record",
+      "Match": true,
+      "actual": "{value,ok}"
+    },
+    {
+      "Function": "text",
+      "Match": true,
+      "actual": "{value,ok}"
+    },
+    {
+      "Function": "bad",
+      "Match": true,
+      "actual": "{value,ok}"
+    },
+    {
+      "Function": "parse_abstract",
+      "Match": true,
+      "actual": "{value,ok}"
+    },
+    {
+      "Function": "mapfold_anno",
+      "Match": true,
+      "actual": "{value,ok}"
+    }
+  ]
+}

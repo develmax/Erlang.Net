@@ -39,7 +39,8 @@ public sealed class MatchSpecProgram
         against,
         mode,
         actions,
-        null
+        null,
+        copyResult: mode == MatchSpecRunMode.Test
     );
 
     internal MatchSpecResult RunNative419(ProcessContext context, Term against)
@@ -48,7 +49,18 @@ public sealed class MatchSpecProgram
             against,
             MatchSpecRunMode.Production,
             null,
-            CanonicalMatchSpecGuards.Invoke
+            CanonicalMatchSpecGuards.Invoke,
+            copyResult: true
+        );
+
+    internal MatchSpecResult RunSelection(ProcessContext context, Term against, bool copyResult)
+        => RunCore(
+            context,
+            against,
+            MatchSpecRunMode.Production,
+            null,
+            null,
+            copyResult
         );
 
     private MatchSpecResult RunCore(
@@ -56,7 +68,8 @@ public sealed class MatchSpecProgram
         Term against,
         MatchSpecRunMode mode,
         IMatchSpecTraceActions? actions,
-        Func<ProcessContext, string, Term[], Term>? pureGuards
+        Func<ProcessContext, string, Term[], Term>? pureGuards,
+        bool copyResult
     )
     {
         if (mode is not MatchSpecRunMode.Test and not MatchSpecRunMode.Production)
@@ -119,6 +132,10 @@ public sealed class MatchSpecProgram
                 continue;
             // Both dialects substitute 'EXIT' at the failing body expression, including inside message/1.
             state.CatchBodyOperations = true;
+            // OTP-29.2.1 erl_db_util.c:2254,3098-3104. Guards use the
+            // pseudo-process. Only ERTS_PAM_COPY_RESULT switches the
+            // body to the current process, including nested expressions.
+            state.CopyResult = copyResult;
             Term value = Term.A(ErlangBooleanAtoms.True);
             foreach (Term body in Cons.Items(clause.Items[2]))
                 value = Evaluate(body, state, 0);
@@ -157,6 +174,7 @@ public sealed class MatchSpecProgram
         public bool ReturnTrace;
         public bool ExceptionTrace;
         public bool CatchBodyOperations;
+        public bool CopyResult;
     }
 
     private static bool Matches(
@@ -341,6 +359,13 @@ public sealed class MatchSpecProgram
 
             return result;
         }
+        if (state.CopyResult && IntegerArithmeticReductions.Evaluate(
+            state.Context,
+            name,
+            arguments,
+            instruction: false
+        ) is { } integer)
+            return integer;
         if (arguments.Length == 1 && MatchSpecOperations.Unary.Contains(name))
             return ErlangOperatorValues.Unary(name, arguments[0]);
         if (arguments.Length == 2 && MatchSpecOperations.Binary.Contains(name))

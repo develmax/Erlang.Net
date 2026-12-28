@@ -63,6 +63,22 @@ internal sealed class NativeAllocationArena(string allocator)
         }
     }
 
+    // Only a selected, entirely live BIF fragment can join the process
+    // heap. Mailbox fragments and old-generation returns have other owners.
+    internal void AbsorbFragment(ProcessTermHeap owner, ProcessTermSlab slab, nint address)
+    {
+        if (!owner.IsAbsorbingFragment(slab) || !slab.Cells.MatchesFragment(this, address))
+            throw new InvalidOperationException(AllocatorGatherNames.Membership);
+        lock (gate)
+        {
+            ulong bytes = (ulong)slab.Cells.Length * (ulong)IntPtr.Size;
+            if (!spans.TryGetValue(address, out Entry span) || span.Bytes != bytes ||
+                span.Type != AllocatorGatherNames.FragmentType)
+                throw new InvalidOperationException(AllocatorGatherNames.Membership);
+            spans[address] = span with { Type = AllocatorGatherNames.HeapType };
+        }
+    }
+
     internal unsafe nint Shrink(nint address, nuint bytes, bool promote)
     {
         lock (gate)

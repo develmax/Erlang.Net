@@ -19,6 +19,11 @@ internal static class RuntimeWorkingDirectoryServer
             || !Has(GenServerLibraryNames.Module, Invoke, 3) || !Has(GenLibraryNames.Module, Invoke, 4))
             throw new InvalidOperationException(MissingSupport);
 
+        if (options.AllowWorkingDirectoryChanges && (!Has(FileNameEncodingNames.Module, Change, 1)
+            || !Has(LocalFileNames.Module, Change, 1) || !Has(LocalFileNames.Module, Request, 0)
+            || !Has(LocalFileNames.Module, Request, 1)))
+            throw new InvalidOperationException(NeedLocalDirectory);
+
         if (metadata && PrimFileMetadata.Exports.Any(item =>
             !Has(PrimFileEncodingNames.ModuleName, item.Name, item.Arity)
             || !Has(FileNameEncodingNames.Module, item.Name, item.Arity)))
@@ -96,6 +101,13 @@ internal static class RuntimeWorkingDirectoryServer
 
     private static async ValueTask<Term> LocalRequest(ProcessContext context, Pid from, TupleTerm request)
     {
+        if (context.Runtime.FileDirectory != null && request.Items is [Atom { Name: Change }, var directory])
+            return await context.Runtime.Modules.Call(
+                context,
+                LocalFileNames.Module,
+                Change,
+                directory
+            );
         if (request.Items is [Atom { Name: LocalFileNames.Open }, var name, var modes])
         {
             if (modes is not Cons and not Nil) return Failure(LocalFileNames.Invalid);
@@ -174,11 +186,12 @@ internal static class RuntimeWorkingDirectoryServer
         }
     }
 
-    private static Term Read(ProcessContext context, Term? drive)
+    internal static Term Read(ProcessContext context, Term? drive)
     {
+        var location = context.Runtime.FileDirectory?.Current;
         Term result;
         if (drive is null)
-            result = PrimFilePlatformOperations.GetCwd(context.Cancellation);
+            result = location?.Read(null, context.Cancellation) ?? PrimFilePlatformOperations.GetCwd(context.Cancellation);
         else
         {
             if (drive is not Cons)
@@ -191,7 +204,8 @@ internal static class RuntimeWorkingDirectoryServer
                 return Failure(BadDrive);
             if (!OperatingSystem.IsWindows())
                 return Failure(Unsupported);
-            result = PrimFileWindowsOperations.GetDeviceCwd((char)index, context.Cancellation);
+            result = location?.Read((char)index, context.Cancellation)
+                ?? PrimFileWindowsOperations.GetDeviceCwd((char)index, context.Cancellation);
         }
 
         if (result is not TupleTerm { Items: [Atom { Name: Success }, BitString bytes] })

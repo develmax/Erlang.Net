@@ -8,9 +8,14 @@ internal static class DirectOtpNames
     internal const string RejectTraversal = "--test-traversal-otp";
     internal const string RejectControl = "--test-control-otp";
     internal const string RejectCompiler = "--test-compiler-otp";
+    internal const string RejectData = "--test-data-otp";
+    internal const string DataInputs = "tools/Compiler/Erlang.CompilerPasses/DirectOtp/data-inputs.json";
     internal const string CompilerInputs = "tools/Compiler/Erlang.CompilerPasses/DirectOtp/compiler-inputs.json";
     internal const string RejectLibrary = "--test-library-otp";
     internal const string LibraryInputs = "tools/Compiler/Erlang.CompilerPasses/DirectOtp/library-inputs.json";
+    internal const string RuntimeCompilerBinary = "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtpCompilerBinary.cs";
+    internal const string RuntimeBinary = "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtpBinary.cs";
+    internal const string RuntimeBinaryLayout = "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtpBinaryLayout.cs";
     internal const string RuntimeLibrary = "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtpLibrary.cs";
     internal const string RejectManager = "--test-manager-otp";
     internal const string ManagerInputs = "tools/Compiler/Erlang.CompilerPasses/DirectOtp/manager-inputs.json";

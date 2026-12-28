@@ -22,10 +22,13 @@ library_capture(Root,Output) ->
               [length(Modules),length(Cases),Errors,Counts]).
 
 library_process(Root,Row) ->
+    library_process(Root,Row,fun library_cases/1).
+
+library_process(Root,Row,Generate) ->
     Parent = self(),
     {Pid,Ref} = spawn_monitor(fun() ->
         process_flag(trap_exit,true),
-        Parent ! {self(),library_module(Root,Row)}
+        Parent ! {self(),library_module(Root,Row,Generate)}
     end),
     receive
         {Pid,Result} ->
@@ -35,7 +38,7 @@ library_process(Root,Row) ->
     end.
 
 library_module(Root,#{<<"Input">> := Input, <<"Closure">> := Graph,
-                      <<"Functions">> := Functions}) ->
+                      <<"Functions">> := Functions},Generate) ->
     {M,Image,Sha,Exports,Imports,_} = pin(Root,Input),
     {M,Bytes,_} = code:get_object_code(M),
     {ok,{M,[{abstract_code,{raw_abstract_v1,[{attribute,_,file,{File,_}}|_]}}]}} =
@@ -47,7 +50,7 @@ library_module(Root,#{<<"Input">> := Input, <<"Closure">> := Graph,
     Bodies = Functions ++ maps:get(<<"PrivateFunctions">>,Graph),
     Resolved = lists:usort(lists:append([maps:get(<<"RegistryCalls">>,Fun) || Fun <- Bodies])),
     Resolved = lists:sort([mfa(Owner,F,A) || {Owner,F,A} <- library_imports(M,Imports)]),
-    Cases = library_cases(M),
+    Cases = Generate(M),
     Exports = lists:usort([{F,length(Args)} || {_,_,F,Args,_} <- Cases]),
     Exports = lists:usort([{F,length(Args)} || {_,_,F,Args,{value,_}} <- Cases]),
     io:format("~p ~p~n",[M,length(Cases)]),
@@ -58,6 +61,10 @@ library_module(Root,#{<<"Input">> := Input, <<"Closure">> := Graph,
 library_locals(M,Input,Graph,Bytes) ->
     {ok,{M,[{locals,Functions}]}} = beam_lib:chunks(Bytes,[locals]),
     Locals = lists:usort([fa(F,A) || {F,A} <- Functions]),
+    ok = assembler_projections(M,Locals),
+    ok = sharing_projections(M,Locals),
+    ok = ssa_projections(M,Locals),
+    ok = call_type_projections(M,Locals),
     Folded = maps:get(<<"Folded">>,Input,[]),
     Private = maps:get(<<"PrivateFunctions">>,Graph),
     Folded = lists:sort([Name || #{<<"Mfa">> := Name} <- Private, not lists:member(Name,Locals)]),
@@ -97,6 +104,38 @@ library_callbacks(M,Input,Bytes) ->
 library_imports(M,Imports) ->
     Metadata = [{erlang,get_module_info,A} || A <- [1,2]],
     {Inline,Extra} = case M of
+        xmerl ->
+            {[{erlang,exit,1}],[{erlang,hd,1}]};
+        xmerl_validate ->
+            {[{erlang,'=:=',2},{erlang,exit,1},{erlang,length,1},{erlang,throw,1}],
+             [{erlang,setelement,3}]};
+        xmerl_lib ->
+            {[{erlang,'=:=',2},{erlang,'>=',2},{erlang,error,1}],
+             [{erlang,'-',2},{erlang,setelement,3}]};
+        xmerl_otpsgml -> {[],[{erlang,setelement,3}]};
+        xmerl_uri -> {[{erlang,tuple_size,1}],[]};
+        xmerl_xml_indent ->
+            {[{erlang,'=:=',2},{erlang,error,1},{erlang,is_integer,1}],[]};
+        xmerl_xpath_scan -> {[{erlang,exit,1}],[]};
+        xmerl_ucs ->
+            {[{erlang,'=:=',2},{erlang,'=/=',2},{erlang,'>=',2},
+              {erlang,error,1},{erlang,exit,1}],[]};
+        asn1ct_name -> {[{erlang,error,1},{erlang,exit,1}],[{erlang,send,2}]};
+        rec_env -> {[{erlang,throw,1}],[{erlang,trunc,1}]};
+        versions -> {[{erlang,error,1},{erlang,error,2}],[{erlang,tl,1}]};
+        beam_call_types ->
+            {[{erlang,'=:=',2},{erlang,abs,1},{erlang,'bsr',2},{erlang,error,1}],
+             [{erlang,is_boolean,1},{erlang,setelement,3}]};
+        beam_ssa ->
+            {[{erlang,'=:=',2},{erlang,error,1}],
+             [{erlang,'not',1},{erlang,setelement,3},{maps,get,3},{maps,put,3}]};
+        beam_ssa_ss ->
+            {[{erlang,error,1},{erlang,throw,1}],[{maps,get,3}]};
+        beam_dict ->
+            {[{erlang,'=:=',2},{erlang,error,1}],[{erlang,setelement,3}]};
+        beam_types ->
+            {[{erlang,'=/=',2},{erlang,'=:=',2},{erlang,error,1},{erlang,map_size,1},{maps,from_list,1}],
+             [{erlang,'<',2},{erlang,'=<',2},{erlang,'bnot',1},{erlang,setelement,3},{erlang,tl,1}]};
         graph ->
             {[{erlang,'=:=',2},{erlang,'=/=',2},{erlang,error,1},{erlang,raise,3},{erlang,throw,1}],
              [{erlang,setelement,3},{maps,get,3}]};
@@ -119,6 +158,17 @@ library_imports(M,Imports) ->
 library_calls(M,Inputs) ->
     [{direct,M,F,Args,call(M,F,Args)} || {F,Args} <- Inputs].
 
+library_cases(xmerl_ucs = M) -> ucs_cases(M);
+library_cases(xmerl_lib = M) -> xml_library_cases(M);
+library_cases(xmerl_uri = M) -> uri_cases(M);
+library_cases(xmerl_xpath_scan = M) -> xpath_cases(M);
+library_cases(M) when M =:= xmerl_html; M =:= xmerl_xml; M =:= xmerl_sgml;
+                      M =:= xmerl_otpsgml; M =:= xmerl_xml_indent ->
+    xml_render_cases(M);
+library_cases(beam_ssa_ss = M) -> sharing_cases(M);
+library_cases(beam_ssa = M) -> ssa_cases(M);
+library_cases(beam_dict = M) -> assembler_cases(M);
+library_cases(beam_types = M) -> types_cases(M);
 library_cases(graph = M) -> graph_cases(M);
 library_cases(prettypr = M) -> prettypr_cases(M);
 library_cases(asn1ct_eval_ext = M) ->

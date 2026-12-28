@@ -1,0 +1,1003 @@
+{
+  "atomOrderChecks": [
+    {
+      "ambient": {
+        "exact": 3247,
+        "failures": 50,
+        "reportSha256": "0B9EB14F1C94F0A4F6FF9498BAFB577ABFC517DA00126A9EE4B5B834E9795930",
+        "total": 3297
+      },
+      "exactReportSha256": "4AD2898A42C022A73D1DCEA2BC829D3EC697E9C973076BA34588314B9BE2D25F",
+      "initialAtomOrder": [
+        "c",
+        "b",
+        "a",
+        "d",
+        "e"
+      ],
+      "mode": "Managed"
+    },
+    {
+      "ambient": {
+        "exact": 3252,
+        "failures": 45,
+        "reportSha256": "E90AAAF3FFE80E64945785449FDA8EE7BB14319AAF3422292A9A0CB287E1F45D",
+        "total": 3297
+      },
+      "exactReportSha256": "367A47089815842947B55B34C36792F36FF7DA666129E29804B50E81F74ABB01",
+      "initialAtomOrder": [
+        "c",
+        "b",
+        "a",
+        "d",
+        "e"
+      ],
+      "mode": "Beam"
+    },
+    {
+      "ambient": {
+        "exact": 3247,
+        "failures": 50,
+        "reportSha256": "F47D02E616693FDA7459D9E0773BF0698DE33F3337113A128288C933019999C3",
+        "total": 3297
+      },
+      "exactReportSha256": "1AEEE70C19E2E8E0911D8D1CF240C5883314491F54567643E27BD0A5FCD5091D",
+      "initialAtomOrder": [
+        "c",
+        "b",
+        "a",
+        "d",
+        "e"
+      ],
+      "mode": "Isolated"
+    }
+  ],
+  "directCaptureSha256": "492B04F189485007F069E4266370A2BED3876BC0C874F346DB1034407F8A0AF5",
+  "erts": "17.1.4",
+  "manifestSha256": "80F3E88CCD3F0AE5901420848BB62EBE5A58F05854B03440923430CAFED6E4BC",
+  "mfaCount": 83,
+  "modes": [
+    {
+      "managedDependencies": [
+        "erlang",
+        "lists",
+        "maps",
+        "ordsets",
+        "queue",
+        "sets"
+      ],
+      "selectedAssemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "372696b6-c189-48a5-be18-428ebd41dbda"
+        }
+      ],
+      "ManagedOnly": true,
+      "allocatedProcessBytes": 256297272,
+      "exceptions": 631,
+      "graphAtomOrder": [
+        "c",
+        "b",
+        "a",
+        "d",
+        "e"
+      ],
+      "individuallySelected": 2,
+      "kinds": {
+        "direct": 3283,
+        "graph_fold": 14
+      },
+      "mode": "Managed",
+      "moduleCount": 2,
+      "passed": 3297,
+      "peakWorkingSetBytes": 126836736,
+      "refused": 8,
+      "results": 3297,
+      "total": 3297,
+      "traces": 631,
+      "typeAtomOrder": null
+    },
+    {
+      "managedDependencies": [
+        "erlang",
+        "lists",
+        "maps",
+        "ordsets",
+        "queue",
+        "sets"
+      ],
+      "selectedAssemblies": [],
+      "ManagedOnly": false,
+      "allocatedProcessBytes": 4416166752,
+      "exceptions": 631,
+      "graphAtomOrder": [
+        "c",
+        "b",
+        "a",
+        "d",
+        "e"
+      ],
+      "individuallySelected": 0,
+      "kinds": {
+        "direct": 3283,
+        "graph_fold": 14
+      },
+      "mode": "Beam",
+      "moduleCount": 2,
+      "passed": 3297,
+      "peakWorkingSetBytes": 190763008,
+      "refused": 0,
+      "results": 3297,
+      "total": 3297,
+      "traces": 631,
+      "typeAtomOrder": null
+    },
+    {
+      "managedDependencies": [
+        "erlang",
+        "lists",
+        "maps",
+        "ordsets",
+        "queue",
+        "sets"
+      ],
+      "selectedAssemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "76d8c1c8-014e-4ca4-beb6-a4f287c749db"
+        }
+      ],
+      "ManagedOnly": true,
+      "allocatedProcessBytes": 256304464,
+      "exceptions": 631,
+      "graphAtomOrder": [
+        "c",
+        "b",
+        "a",
+        "d",
+        "e"
+      ],
+      "individuallySelected": 2,
+      "kinds": {
+        "direct": 3283,
+        "graph_fold": 14
+      },
+      "mode": "Isolated",
+      "moduleCount": 2,
+      "passed": 3297,
+      "peakWorkingSetBytes": 127053824,
+      "refused": 8,
+      "results": 3297,
+      "total": 3297,
+      "traces": 631,
+      "typeAtomOrder": null
+    }
+  ],
+  "moduleCount": 2,
+  "modules": [
+    {
+      "beamSha256": "A0159FC29CF9B6EC21981CF72AACFE96E4644E6612A0EA855C317623BA514AEB",
+      "callbackEntries": [
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 0,
+          "Name": "-del_vertex/2-fun-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 1,
+          "Name": "-del_vertex/2-fun-1-"
+        },
+        {
+          "Arity": 4,
+          "Free": 1,
+          "Index": 2,
+          "Name": "-source_vertices/1-fun-0-"
+        },
+        {
+          "Arity": 4,
+          "Free": 1,
+          "Index": 3,
+          "Name": "-sink_vertices/1-fun-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 4,
+          "Name": "-del_edges/2-fun-0-"
+        },
+        {
+          "Arity": 3,
+          "Free": 0,
+          "Index": 5,
+          "Name": "-no_edges/1-fun-0-"
+        },
+        {
+          "Arity": 3,
+          "Free": 0,
+          "Index": 6,
+          "Name": "-edges/1-fun-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 7,
+          "Name": "-queue_out_neighbours/3-fun-0-"
+        },
+        {
+          "Arity": 3,
+          "Free": 0,
+          "Index": 8,
+          "Name": "inout"
+        },
+        {
+          "Arity": 3,
+          "Free": 0,
+          "Index": 9,
+          "Name": "in"
+        },
+        {
+          "Arity": 3,
+          "Free": 0,
+          "Index": 10,
+          "Name": "out"
+        },
+        {
+          "Arity": 3,
+          "Free": 1,
+          "Index": 11,
+          "Name": "-arborescence_root/1-fun-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 12,
+          "Name": "-condensation/1-fun-1-"
+        },
+        {
+          "Arity": 5,
+          "Free": 3,
+          "Index": 13,
+          "Name": "-condensation/1-fun-2-"
+        },
+        {
+          "Arity": 5,
+          "ClauseName": "-revpreorders/4-inlined-0-",
+          "Free": 3,
+          "Index": 14,
+          "Name": "-revpreorders/4-fun-0-"
+        },
+        {
+          "Arity": 4,
+          "Free": 2,
+          "Index": 15,
+          "Name": "-subgraph/4-fun-0-"
+        },
+        {
+          "Arity": 4,
+          "Free": 2,
+          "Index": 16,
+          "Name": "-subgraph/4-fun-2-"
+        },
+        {
+          "Arity": 3,
+          "Free": 1,
+          "Index": 17,
+          "Name": "-condense/5-fun-0-"
+        },
+        {
+          "Arity": 4,
+          "Free": 2,
+          "Index": 18,
+          "Name": "-condense/5-fun-1-"
+        },
+        {
+          "Arity": 5,
+          "ClauseName": "-condense/5-inlined-0-",
+          "Free": 2,
+          "Index": 19,
+          "Name": "-condense/5-fun-2-"
+        },
+        {
+          "Arity": 3,
+          "Free": 1,
+          "Index": 20,
+          "Name": "-subgraph/4-fun-1-"
+        },
+        {
+          "Arity": 3,
+          "Free": 1,
+          "Index": 21,
+          "Name": "-condensation/1-fun-0-"
+        }
+      ],
+      "directDependencies": [
+        "erlang",
+        "lists",
+        "maps",
+        "ordsets",
+        "queue",
+        "sets"
+      ],
+      "dynamicCalls": [
+        "CFun/2",
+        "EFun/2",
+        "F/2",
+        "F/2",
+        "Fun/3",
+        "NFun/2",
+        "SF/3",
+        "SF/3",
+        "VFun/2"
+      ],
+      "entries": [
+        {
+          "calls": 49,
+          "exceptionStacks": 28,
+          "exercises": ["direct"],
+          "mfa": "add_edge/3",
+          "values": 21
+        },
+        {
+          "calls": 49,
+          "exceptionStacks": 28,
+          "exercises": ["direct"],
+          "mfa": "add_edge/4",
+          "values": 21
+        },
+        {
+          "calls": 8,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "add_vertex/1",
+          "values": 7
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "add_vertex/2",
+          "values": 35
+        },
+        {
+          "calls": 35,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "add_vertex/3",
+          "values": 35
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "arborescence_root/1",
+          "values": 7
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "components/1",
+          "values": 7
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "condensation/1",
+          "values": 7
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "cyclic_strong_components/1",
+          "values": 7
+        },
+        {
+          "calls": 29,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "del_edge/2",
+          "values": 28
+        },
+        {
+          "calls": 15,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "del_edges/2",
+          "values": 14
+        },
+        {
+          "calls": 49,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "del_edges/3",
+          "values": 49
+        },
+        {
+          "calls": 49,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "del_path/3",
+          "values": 49
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "del_vertex/2",
+          "values": 35
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "del_vertices/2",
+          "values": 35
+        },
+        {
+          "calls": 8,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "edges/1",
+          "values": 7
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "edges/2",
+          "values": 35
+        },
+        {
+          "calls": 49,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "edges/3",
+          "values": 49
+        },
+        {
+          "calls": 15,
+          "exceptionStacks": 1,
+          "exercises": ["direct","graph_fold"],
+          "mfa": "fold_vertices/3",
+          "values": 14
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "get_cycle/2",
+          "values": 35
+        },
+        {
+          "calls": 49,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "get_path/3",
+          "values": 49
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "get_short_cycle/2",
+          "values": 35
+        },
+        {
+          "calls": 49,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "get_short_path/3",
+          "values": 49
+        },
+        {
+          "calls": 29,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "has_edge/2",
+          "values": 28
+        },
+        {
+          "calls": 49,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "has_edge/3",
+          "values": 49
+        },
+        {
+          "calls": 49,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "has_path/3",
+          "values": 49
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "has_vertex/2",
+          "values": 35
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "in_degree/2",
+          "values": 35
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "in_edges/2",
+          "values": 35
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "in_neighbours/2",
+          "values": 35
+        },
+        {
+          "calls": 8,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "info/1",
+          "values": 7
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_acyclic/1",
+          "values": 7
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_arborescence/1",
+          "values": 7
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "is_tree/1",
+          "values": 7
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "loop_vertices/1",
+          "values": 7
+        },
+        {
+          "calls": 1,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "new/0",
+          "values": 1
+        },
+        {
+          "calls": 11,
+          "exceptionStacks": 6,
+          "exercises": ["direct"],
+          "mfa": "new/1",
+          "values": 5
+        },
+        {
+          "calls": 8,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "no_edges/1",
+          "values": 7
+        },
+        {
+          "calls": 8,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "no_vertices/1",
+          "values": 7
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "out_degree/2",
+          "values": 35
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "out_edges/2",
+          "values": 35
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "out_neighbours/2",
+          "values": 35
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "postorder/1",
+          "values": 7
+        },
+        {
+          "calls": 35,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "postorder/2",
+          "values": 35
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "preorder/1",
+          "values": 7
+        },
+        {
+          "calls": 35,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "preorder/2",
+          "values": 35
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "reachable/2",
+          "values": 35
+        },
+        {
+          "calls": 35,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "reachable_via_neighbours/2",
+          "values": 35
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "reaching/2",
+          "values": 35
+        },
+        {
+          "calls": 35,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "reaching_via_neighbours/2",
+          "values": 35
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "reverse_postorder/1",
+          "values": 7
+        },
+        {
+          "calls": 35,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "reverse_postorder/2",
+          "values": 35
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "roots/1",
+          "values": 7
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "sink_vertices/1",
+          "values": 7
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "source_vertices/1",
+          "values": 7
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "strong_components/1",
+          "values": 7
+        },
+        {
+          "calls": 35,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "subgraph/2",
+          "values": 35
+        },
+        {
+          "calls": 90,
+          "exceptionStacks": 50,
+          "exercises": ["direct"],
+          "mfa": "subgraph/3",
+          "values": 40
+        },
+        {
+          "calls": 7,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "topsort/1",
+          "values": 7
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 23,
+          "exercises": ["direct"],
+          "mfa": "vertex/2",
+          "values": 13
+        },
+        {
+          "calls": 35,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "vertex/3",
+          "values": 35
+        },
+        {
+          "calls": 8,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "vertices/1",
+          "values": 7
+        },
+        {
+          "calls": 8,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "vertices_with_labels/1",
+          "values": 7
+        }
+      ],
+      "generatedSha256": "830EC1B442C518D441A0476AEFDE2011EDDAD31DE59719F2E4AE6A230A1A9E7F",
+      "inlineDeclarations": [],
+      "module": "graph",
+      "privateBodies": 50,
+      "registryCalls": [
+        "erlang:++/2",
+        "erlang:+/2",
+        "erlang:--/2",
+        "erlang:-/2",
+        "erlang:is_map_key/2",
+        "erlang:length/1",
+        "erlang:map_get/2",
+        "erlang:map_size/1",
+        "erlang:setelement/3",
+        "lists:append/1",
+        "lists:foldl/3",
+        "lists:keysearch/3",
+        "lists:member/2",
+        "lists:reverse/1",
+        "maps:find/2",
+        "maps:fold/3",
+        "maps:get/3",
+        "maps:keys/1",
+        "maps:remove/2",
+        "maps:to_list/1",
+        "ordsets:add_element/2",
+        "ordsets:is_element/2",
+        "queue:in/2",
+        "queue:new/0",
+        "queue:out/1",
+        "sets:add_element/2",
+        "sets:is_element/2",
+        "sets:new/0"
+      ],
+      "releaseCallbacks": 22,
+      "sourceSha256": "54AB6535B39F6B1AE1943AEFAF7B2BB9AF905CFCE6E31E0C866E7EB9908AD63A",
+      "stackFile": "graph.erl"
+    },
+    {
+      "beamSha256": "133EEA1ABE6D1097B464125A1AFBB910B31EB1F52D297EDA3CE510B585FEAEF9",
+      "callbackEntries": [
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 0,
+          "Name": "-horizontal/1-fun-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 0,
+          "Index": 1,
+          "Name": "above"
+        }
+      ],
+      "directDependencies": [
+        "erlang",
+        "lists"
+      ],
+      "dynamicCalls": [
+        "F/2"
+      ],
+      "entries": [
+        {
+          "calls": 36,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "above/2",
+          "values": 36
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "beside/2",
+          "values": 36
+        },
+        {
+          "calls": 530,
+          "exceptionStacks": 137,
+          "exercises": ["direct"],
+          "mfa": "best/3",
+          "values": 393
+        },
+        {
+          "calls": 6,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "break/1",
+          "values": 6
+        },
+        {
+          "calls": 1,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "empty/0",
+          "values": 1
+        },
+        {
+          "calls": 6,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "floating/1",
+          "values": 6
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 20,
+          "exercises": ["direct"],
+          "mfa": "floating/3",
+          "values": 16
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "follow/2",
+          "values": 36
+        },
+        {
+          "calls": 6,
+          "exceptionStacks": 2,
+          "exercises": ["direct"],
+          "mfa": "follow/3",
+          "values": 4
+        },
+        {
+          "calls": 53,
+          "exceptionStacks": 15,
+          "exercises": ["direct"],
+          "mfa": "format/1",
+          "values": 38
+        },
+        {
+          "calls": 159,
+          "exceptionStacks": 45,
+          "exercises": ["direct"],
+          "mfa": "format/2",
+          "values": 114
+        },
+        {
+          "calls": 530,
+          "exceptionStacks": 167,
+          "exercises": ["direct"],
+          "mfa": "format/3",
+          "values": 363
+        },
+        {
+          "calls": 36,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "nest/2",
+          "values": 36
+        },
+        {
+          "calls": 17,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "null_text/1",
+          "values": 17
+        },
+        {
+          "calls": 6,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "par/1",
+          "values": 6
+        },
+        {
+          "calls": 6,
+          "exceptionStacks": 2,
+          "exercises": ["direct"],
+          "mfa": "par/2",
+          "values": 4
+        },
+        {
+          "calls": 6,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "sep/1",
+          "values": 6
+        },
+        {
+          "calls": 17,
+          "exceptionStacks": 8,
+          "exercises": ["direct"],
+          "mfa": "text/1",
+          "values": 9
+        },
+        {
+          "calls": 17,
+          "exceptionStacks": 8,
+          "exercises": ["direct"],
+          "mfa": "text_par/1",
+          "values": 9
+        },
+        {
+          "calls": 102,
+          "exceptionStacks": 66,
+          "exercises": ["direct"],
+          "mfa": "text_par/2",
+          "values": 36
+        }
+      ],
+      "generatedSha256": "30A8478428B0F18F8CD7803CD58181643E60CC4399FC59C07BD3058B3A7F6B4A",
+      "inlineDeclarations": [],
+      "module": "prettypr",
+      "privateBodies": 30,
+      "registryCalls": [
+        "erlang:+/2",
+        "erlang:-/1",
+        "erlang:-/2",
+        "erlang:hd/1",
+        "erlang:rem/2",
+        "lists:reverse/1"
+      ],
+      "releaseCallbacks": 2,
+      "sourceSha256": "7A17E45DC53C38499AEF654291FA44824EEB719729858F6D312C23BBD8683145",
+      "stackFile": "prettypr.erl"
+    }
+  ],
+  "negativeGeneratorCases": 135,
+  "otp": "29.2.1",
+  "privateBodies": 80,
+  "sdk": "10.0.400",
+  "sourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f"
+}

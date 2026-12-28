@@ -8,4 +8,7 @@ internal sealed record BeamStructure(
     BeamCodeHeader Code,
     IReadOnlyList<Term> Literals,
     int BytesOutsideForm
-);
+)
+{
+    internal IReadOnlyList<BeamLambdaEntry>? PreparedLambdas { get; init; }
+}

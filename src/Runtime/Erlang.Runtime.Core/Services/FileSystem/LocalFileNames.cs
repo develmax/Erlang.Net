@@ -76,7 +76,7 @@ internal static class LocalFileNames
     ];
     internal static readonly (string Name, int Arity)[] Paths =
     [
-        (ReadFile, 1), (WriteFile, 2), (WriteFile, 3), (Delete, 1), (DelDir, 1), (Rename, 2),
+        (ReadFile, 1), (WriteFile, 2), (Delete, 1), (DelDir, 1), (Rename, 2),
         (WriteInfo, 2), (WriteInfo, 3)
     ];
 }

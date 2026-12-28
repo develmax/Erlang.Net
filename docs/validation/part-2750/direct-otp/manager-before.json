@@ -1,0 +1,665 @@
+{
+  "otp": "29.2.1",
+  "erts": "17.1.4",
+  "comparisons": [
+    {
+      "comparison": "Raw ETS ordering and embedded escript frames",
+      "generatorManifestSha256": "1590271F523609122A3C670CAB61C039F5B299FCD9FAACAA8E3BD11B7C328620",
+      "captureSha256": "263B905AFC5649A64186E28F659445D2483FAF2419DBCDFCBE420E1EA151F0FC",
+      "modes": [
+        {
+          "mode": "Managed",
+          "rawSha256": "D6BA1D5CF258EEB86DD2EE7CF401516C468B9E01B352AC66DD3FFFF90BB7A260",
+          "calls": 1224,
+          "passed": 1210,
+          "valuesOrReasons": 1214,
+          "guestExceptions": 449,
+          "completeStacks": 445,
+          "mismatches": [
+            {
+              "Module": "asn1ct_table",
+              "Function": "lookup",
+              "args": "[direct_otp_asn1_missing,item]",
+              "expected": "{exception,error,badarg,[{ets,lookup,[undefined,item],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{asn1ct_table,lookup,2,[{file,[97,115,110,49,99,116,95,116,97,98,108,101,46,101,114,108]},{line,55}]}]}",
+              "actual": "{exception,error,badarg,[{ets,lookup,[undefined,item],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]}]}"
+            },
+            {
+              "Module": "asn1ct_table",
+              "Function": "match",
+              "args": "[direct_otp_asn1_missing,{item,'$1'}]",
+              "expected": "{exception,error,badarg,[{ets,match,[undefined,{item,'$1'}],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{asn1ct_table,match,2,[{file,[97,115,110,49,99,116,95,116,97,98,108,101,46,101,114,108]},{line,57}]}]}",
+              "actual": "{exception,error,badarg,[{ets,match,[undefined,{item,'$1'}],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]}]}"
+            },
+            {
+              "Module": "asn1ct_table",
+              "Function": "insert",
+              "args": "[direct_otp_asn1_missing,{key,value}]",
+              "expected": "{exception,error,badarg,[{ets,insert,[undefined,{key,value}],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{asn1ct_table,insert,2,[{file,[97,115,110,49,99,116,95,116,97,98,108,101,46,101,114,108]},{line,53}]}]}",
+              "actual": "{exception,error,badarg,[{ets,insert,[undefined,{key,value}],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]}]}"
+            },
+            {
+              "Module": "asn1ct_table",
+              "Function": "delete",
+              "args": "[direct_otp_asn1_missing]",
+              "expected": "{exception,error,badarg,[{ets,delete,[bad_table],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{asn1ct_table,delete,1,[{file,[97,115,110,49,99,116,95,116,97,98,108,101,46,101,114,108]},{line,73}]}]}",
+              "actual": "{exception,error,badarg,[{ets,delete,[bad_table],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]}]}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters,42]",
+              "expected": "{value,{ok,[{received,4},{sent,18}]}}",
+              "actual": "{value,{ok,[{sent,18},{received,4}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,1},{lost,4722366482869645213699},{42.0,[{sent,18},{received,4}]},{42,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{sent,18},{received,4}]},{<<112,101,101,114>>,[{sent,18},{received,4}]}]}}",
+              "actual": "{value,{ok,[{seen,1},{lost,4722366482869645213699},{42.0,[{sent,18},{received,4}]},{42,[{sent,18},{received,4}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{sent,18},{received,4}]},{<<112,101,101,114>>,[{sent,18},{received,4}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{sent,18},{received,4}]},{42,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{sent,18},{received,4}]},{<<112,101,101,114>>,[{sent,18},{received,4}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{sent,18},{received,4}]},{42,[{sent,18},{received,4}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{sent,18},{received,4}]},{<<112,101,101,114>>,[{sent,18},{received,4}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters,42]",
+              "expected": "{value,{ok,[{received,4},{sent,18}]}}",
+              "actual": "{value,{ok,[{sent,18},{received,4}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{sent,0},{received,0}]},{42,[{sent,0},{received,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,0},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,0},{42.0,[{sent,0},{received,0}]},{42,[{sent,0},{received,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,7},{lost,0},{1,[{received,5}]},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,7},{lost,0},{1,[{received,5}]},{42.0,[{sent,0},{received,0}]},{42,[{sent,0},{received,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,0},{1,[{received,0}]},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,0},{1,[{received,0}]},{42.0,[{sent,0},{received,0}]},{42,[{sent,0},{received,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_missing_counters,seen]",
+              "expected": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]},{capture_escript__escript__1798__369324__419411__291,call,3,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,99,97,112,116,117,114,101,46,101,115,99,114,105,112,116]},{line,92}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,counter_sequence,0,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,189}]},{capture_escript__escript__1798__369324__419411__291,manager_module,2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,53}]},{capture_escript__escript__1798__369324__419411__291,'-manager_capture/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,12}]}]}}},[{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]}]}",
+              "actual": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]}]}}},[{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]}]}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_missing_counters,seen]",
+              "expected": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]},{capture_escript__escript__1798__369324__419411__291,call,3,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,99,97,112,116,117,114,101,46,101,115,99,114,105,112,116]},{line,92}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,counter_sequence,0,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,189}]},{capture_escript__escript__1798__369324__419411__291,manager_module,2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,53}]},{capture_escript__escript__1798__369324__419411__291,'-manager_capture/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,12}]}]}}},[{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]}]}",
+              "actual": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]}]}}},[{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]}]}"
+            }
+          ]
+        },
+        {
+          "mode": "Beam",
+          "rawSha256": "DB7158864B90BE3311DC135C6260DC238F617BFBAD42F875EF5A576ABC21AE1A",
+          "calls": 1224,
+          "passed": 1208,
+          "valuesOrReasons": 1208,
+          "guestExceptions": 449,
+          "completeStacks": 449,
+          "mismatches": [
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters,{peer,5}]",
+              "expected": "{value,{ok,[{sent,18},{received,4}]}}",
+              "actual": "{value,{ok,[{received,4},{sent,18}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters,{peer,2}]",
+              "expected": "{value,{ok,[{received,4},{sent,18}]}}",
+              "actual": "{value,{ok,[{sent,18},{received,4}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters,42]",
+              "expected": "{value,{ok,[{received,4},{sent,18}]}}",
+              "actual": "{value,{ok,[{sent,18},{received,4}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters,42.0]",
+              "expected": "{value,{ok,[{sent,18},{received,4}]}}",
+              "actual": "{value,{ok,[{received,4},{sent,18}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,1},{lost,4722366482869645213699},{42.0,[{sent,18},{received,4}]},{42,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{sent,18},{received,4}]},{<<112,101,101,114>>,[{sent,18},{received,4}]}]}}",
+              "actual": "{value,{ok,[{seen,1},{lost,4722366482869645213699},{42,[{sent,18},{received,4}]},{42.0,[{received,4},{sent,18}]},{{peer,2},[{sent,18},{received,4}]},{{peer,5},[{received,4},{sent,18}]},{<<112,101,101,114>>,[{sent,18},{received,4}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{sent,18},{received,4}]},{42,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{sent,18},{received,4}]},{<<112,101,101,114>>,[{sent,18},{received,4}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42,[{sent,18},{received,4}]},{42.0,[{received,4},{sent,18}]},{{peer,2},[{sent,18},{received,4}]},{{peer,5},[{received,4},{sent,18}]},{<<112,101,101,114>>,[{sent,18},{received,4}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters,{peer,5}]",
+              "expected": "{value,{ok,[{sent,18},{received,4}]}}",
+              "actual": "{value,{ok,[{received,4},{sent,18}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters,{peer,2}]",
+              "expected": "{value,{ok,[{received,4},{sent,18}]}}",
+              "actual": "{value,{ok,[{sent,18},{received,4}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters,42]",
+              "expected": "{value,{ok,[{received,4},{sent,18}]}}",
+              "actual": "{value,{ok,[{sent,18},{received,4}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters,42.0]",
+              "expected": "{value,{ok,[{sent,18},{received,4}]}}",
+              "actual": "{value,{ok,[{received,4},{sent,18}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42,[{sent,0},{received,0}]},{42.0,[{received,0},{sent,0}]},{{peer,2},[{sent,0},{received,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,0},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,0},{42,[{sent,0},{received,0}]},{42.0,[{received,0},{sent,0}]},{{peer,2},[{sent,0},{received,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,7},{lost,0},{1,[{received,5}]},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,7},{lost,0},{1,[{received,5}]},{42,[{sent,0},{received,0}]},{42.0,[{received,0},{sent,0}]},{{peer,2},[{sent,0},{received,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,0},{1,[{received,0}]},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,0},{1,[{received,0}]},{42,[{sent,0},{received,0}]},{42.0,[{received,0},{sent,0}]},{{peer,2},[{sent,0},{received,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_missing_counters,seen]",
+              "expected": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]},{capture_escript__escript__1798__369324__419411__291,call,3,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,99,97,112,116,117,114,101,46,101,115,99,114,105,112,116]},{line,92}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,counter_sequence,0,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,189}]},{capture_escript__escript__1798__369324__419411__291,manager_module,2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,53}]},{capture_escript__escript__1798__369324__419411__291,'-manager_capture/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,12}]}]}}},[{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]}]}",
+              "actual": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]}]}}},[{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]}]}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_missing_counters,seen]",
+              "expected": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]},{capture_escript__escript__1798__369324__419411__291,call,3,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,99,97,112,116,117,114,101,46,101,115,99,114,105,112,116]},{line,92}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,counter_sequence,0,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,189}]},{capture_escript__escript__1798__369324__419411__291,manager_module,2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,53}]},{capture_escript__escript__1798__369324__419411__291,'-manager_capture/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,12}]}]}}},[{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]}]}",
+              "actual": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]}]}}},[{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]}]}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "comparison": "Retained ETS caller locations on the same raw capture",
+      "generatorManifestSha256": "7849A1034DD8B9B16A3B5CFB36255C425088441DBAFD6D12F4B08E64BAA7F504",
+      "captureSha256": "263B905AFC5649A64186E28F659445D2483FAF2419DBCDFCBE420E1EA151F0FC",
+      "modes": [
+        {
+          "mode": "Managed",
+          "rawSha256": "B87FF0D05ED933B6272EBB21597FCDFCFC5D86D880689690354C77708A8D7A7F",
+          "calls": 1224,
+          "passed": 1212,
+          "valuesOrReasons": 1212,
+          "guestExceptions": 449,
+          "completeStacks": 449,
+          "mismatches": [
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters,<<112,101,101,114>>]",
+              "expected": "{value,{ok,[{sent,18},{received,4}]}}",
+              "actual": "{value,{ok,[{received,4},{sent,18}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters,42.0]",
+              "expected": "{value,{ok,[{sent,18},{received,4}]}}",
+              "actual": "{value,{ok,[{received,4},{sent,18}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,1},{lost,4722366482869645213699},{42.0,[{sent,18},{received,4}]},{42,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{sent,18},{received,4}]},{<<112,101,101,114>>,[{sent,18},{received,4}]}]}}",
+              "actual": "{value,{ok,[{seen,1},{lost,4722366482869645213699},{42.0,[{received,4},{sent,18}]},{42,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{sent,18},{received,4}]},{<<112,101,101,114>>,[{received,4},{sent,18}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{sent,18},{received,4}]},{42,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{sent,18},{received,4}]},{<<112,101,101,114>>,[{sent,18},{received,4}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{received,4},{sent,18}]},{42,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{sent,18},{received,4}]},{<<112,101,101,114>>,[{received,4},{sent,18}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters,<<112,101,101,114>>]",
+              "expected": "{value,{ok,[{sent,18},{received,4}]}}",
+              "actual": "{value,{ok,[{received,4},{sent,18}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters,42.0]",
+              "expected": "{value,{ok,[{sent,18},{received,4}]}}",
+              "actual": "{value,{ok,[{received,4},{sent,18}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{received,0},{sent,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,0},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,0},{42.0,[{received,0},{sent,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,7},{lost,0},{1,[{received,5}]},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,7},{lost,0},{1,[{received,5}]},{42.0,[{received,0},{sent,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,0},{1,[{received,0}]},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,0},{1,[{received,0}]},{42.0,[{received,0},{sent,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_missing_counters,seen]",
+              "expected": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]},{capture_escript__escript__1798__369324__419411__291,call,3,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,99,97,112,116,117,114,101,46,101,115,99,114,105,112,116]},{line,92}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,counter_sequence,0,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,189}]},{capture_escript__escript__1798__369324__419411__291,manager_module,2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,53}]},{capture_escript__escript__1798__369324__419411__291,'-manager_capture/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,12}]}]}}},[{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]}]}",
+              "actual": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]}]}}},[{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]}]}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_missing_counters,seen]",
+              "expected": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]},{capture_escript__escript__1798__369324__419411__291,call,3,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,99,97,112,116,117,114,101,46,101,115,99,114,105,112,116]},{line,92}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,counter_sequence,0,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,189}]},{capture_escript__escript__1798__369324__419411__291,manager_module,2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,53}]},{capture_escript__escript__1798__369324__419411__291,'-manager_capture/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,12}]}]}}},[{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]}]}",
+              "actual": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]}]}}},[{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]}]}"
+            }
+          ]
+        },
+        {
+          "mode": "Beam",
+          "rawSha256": "D78EC0699E83F46209780F9CFAC618003A7218C08CD2CF238C18D81CCEE8B3FD",
+          "calls": 1224,
+          "passed": 1208,
+          "valuesOrReasons": 1208,
+          "guestExceptions": 449,
+          "completeStacks": 449,
+          "mismatches": [
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters,{peer,5}]",
+              "expected": "{value,{ok,[{sent,18},{received,4}]}}",
+              "actual": "{value,{ok,[{received,4},{sent,18}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters,{peer,2}]",
+              "expected": "{value,{ok,[{received,4},{sent,18}]}}",
+              "actual": "{value,{ok,[{sent,18},{received,4}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters,<<112,101,101,114>>]",
+              "expected": "{value,{ok,[{sent,18},{received,4}]}}",
+              "actual": "{value,{ok,[{received,4},{sent,18}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters,42]",
+              "expected": "{value,{ok,[{received,4},{sent,18}]}}",
+              "actual": "{value,{ok,[{sent,18},{received,4}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,1},{lost,4722366482869645213699},{42.0,[{sent,18},{received,4}]},{42,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{sent,18},{received,4}]},{<<112,101,101,114>>,[{sent,18},{received,4}]}]}}",
+              "actual": "{value,{ok,[{seen,1},{lost,4722366482869645213699},{42.0,[{sent,18},{received,4}]},{42,[{sent,18},{received,4}]},{{peer,2},[{sent,18},{received,4}]},{{peer,5},[{received,4},{sent,18}]},{<<112,101,101,114>>,[{received,4},{sent,18}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{sent,18},{received,4}]},{42,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{sent,18},{received,4}]},{<<112,101,101,114>>,[{sent,18},{received,4}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{sent,18},{received,4}]},{42,[{sent,18},{received,4}]},{{peer,2},[{sent,18},{received,4}]},{{peer,5},[{received,4},{sent,18}]},{<<112,101,101,114>>,[{received,4},{sent,18}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters,{peer,5}]",
+              "expected": "{value,{ok,[{sent,18},{received,4}]}}",
+              "actual": "{value,{ok,[{received,4},{sent,18}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters,{peer,2}]",
+              "expected": "{value,{ok,[{received,4},{sent,18}]}}",
+              "actual": "{value,{ok,[{sent,18},{received,4}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters,<<112,101,101,114>>]",
+              "expected": "{value,{ok,[{sent,18},{received,4}]}}",
+              "actual": "{value,{ok,[{received,4},{sent,18}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters,42]",
+              "expected": "{value,{ok,[{received,4},{sent,18}]}}",
+              "actual": "{value,{ok,[{sent,18},{received,4}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{sent,0},{received,0}]},{42,[{sent,0},{received,0}]},{{peer,2},[{sent,0},{received,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,0},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,0},{42.0,[{sent,0},{received,0}]},{42,[{sent,0},{received,0}]},{{peer,2},[{sent,0},{received,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,7},{lost,0},{1,[{received,5}]},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,7},{lost,0},{1,[{received,5}]},{42.0,[{sent,0},{received,0}]},{42,[{sent,0},{received,0}]},{{peer,2},[{sent,0},{received,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,0},{1,[{received,0}]},{42.0,[{sent,0},{received,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{sent,0},{received,0}]},{<<112,101,101,114>>,[{sent,0},{received,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,0},{1,[{received,0}]},{42.0,[{sent,0},{received,0}]},{42,[{sent,0},{received,0}]},{{peer,2},[{sent,0},{received,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_missing_counters,seen]",
+              "expected": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]},{capture_escript__escript__1798__369324__419411__291,call,3,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,99,97,112,116,117,114,101,46,101,115,99,114,105,112,116]},{line,92}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,counter_sequence,0,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,189}]},{capture_escript__escript__1798__369324__419411__291,manager_module,2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,53}]},{capture_escript__escript__1798__369324__419411__291,'-manager_capture/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,12}]}]}}},[{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]}]}",
+              "actual": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]}]}}},[{megaco_stats,get_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,115}]}]}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_missing_counters,seen]",
+              "expected": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]},{capture_escript__escript__1798__369324__419411__291,call,3,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,99,97,112,116,117,114,101,46,101,115,99,114,105,112,116]},{line,92}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,'-manager_sequence/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,97}]},{capture_escript__escript__1798__369324__419411__291,counter_sequence,0,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,189}]},{capture_escript__escript__1798__369324__419411__291,manager_module,2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,53}]},{capture_escript__escript__1798__369324__419411__291,'-manager_capture/2-lc$^0/1-0-',2,[{file,[116,111,111,108,115,47,86,97,108,105,100,97,116,105,111,110,47,69,114,108,97,110,103,46,68,105,114,101,99,116,79,116,112,67,111,109,112,97,116,105,98,105,108,105,116,121,47,109,97,110,97,103,101,114,95,99,97,112,116,117,114,101,46,104,114,108]},{line,12}]}]}}},[{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]}]}",
+              "actual": "{exception,error,{case_clause,{'EXIT',{badarg,[{ets,lookup,[direct_otp_missing_counters,seen],[{error_info,#{cause=>id,module=>erl_stdlib_errors}}]},{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]}]}}},[{megaco_stats,reset_stats,2,[{file,[109,101,103,97,99,111,95,115,116,97,116,115,46,101,114,108]},{line,161}]}]}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "comparison": "Per-VM counter sequence and guest prefix",
+      "generatorManifestSha256": "7849A1034DD8B9B16A3B5CFB36255C425088441DBAFD6D12F4B08E64BAA7F504",
+      "captureSha256": "A2C83343D92AC362133C69DB741820F339BDF5D8DA05E8E36A7958124505FBFF",
+      "modes": [
+        {
+          "mode": "Managed",
+          "rawSha256": "8625E34883BA5EE78F25A0AB0CE03D1F985091D759839212A1496C793AF847E4",
+          "calls": 1224,
+          "passed": 1224,
+          "valuesOrReasons": 1224,
+          "guestExceptions": 449,
+          "completeStacks": 449,
+          "mismatches": []
+        },
+        {
+          "mode": "Beam",
+          "rawSha256": "B5AEA6F1DB0CDE5E104D10A90EFD2CE61DCCBCE7A6A4E9D325447DBBC22B9CA7",
+          "calls": 1224,
+          "passed": 1224,
+          "valuesOrReasons": 1224,
+          "guestExceptions": 449,
+          "completeStacks": 449,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "comparison": "Nested lists, large integers and a changed order of numerically equal handles",
+      "generatorManifestSha256": "A04F44455B032A32C889AF9874B68ABA7ACFDF145F6736E8EB6AA3FDE35BAE20",
+      "captureSha256": "63703DE46DD9A2F2EE1C27AFA56C2E81992AE28EC06B57B79E7B98662C8C7C16",
+      "modes": [
+        {
+          "mode": "Managed",
+          "rawSha256": "4B7DBF3946B66BB8B18829887B6E08DE375FBCE0D3368E872772F6CBE97CE455",
+          "calls": 1238,
+          "passed": 1229,
+          "valuesOrReasons": 1232,
+          "guestExceptions": 454,
+          "completeStacks": 451,
+          "mismatches": [
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,1},{lost,4722366482869645213699},{42,[{received,4},{sent,18}]},{42.0,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{received,4},{sent,18}]},{<<112,101,101,114>>,[{received,4},{sent,18}]}]}}",
+              "actual": "{value,{ok,[{seen,1},{lost,4722366482869645213699},{42.0,[{received,4},{sent,18}]},{42,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{received,4},{sent,18}]},{<<112,101,101,114>>,[{received,4},{sent,18}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42,[{received,4},{sent,18}]},{42.0,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{received,4},{sent,18}]},{<<112,101,101,114>>,[{received,4},{sent,18}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{received,4},{sent,18}]},{42,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{received,4},{sent,18}]},{<<112,101,101,114>>,[{received,4},{sent,18}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42,[{received,0},{sent,0}]},{42.0,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{received,0},{sent,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,0},{42,[{received,0},{sent,0}]},{42.0,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,0},{42.0,[{received,0},{sent,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,7},{lost,0},{1,[{received,5}]},{42,[{received,0},{sent,0}]},{42.0,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}",
+              "actual": "{value,{ok,[{seen,7},{lost,0},{1,[{received,5}]},{42.0,[{received,0},{sent,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,0},{1,[{received,0}]},{42,[{received,0},{sent,0}]},{42.0,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,0},{1,[{received,0}]},{42.0,[{received,0},{sent,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "random",
+              "Function": "uniform_s",
+              "args": "[145542856500486309361890238449330649728809442059217056345945587654749356876225241259209611218744456911185381599558875746375475103914048669297745718921773427823433158419120765536610198213840157598554853892256499754024901966411683189991501042476088459679727981986945418043202748661248211748339825091903351744676279304293991165443043691726770700206972879550908196640425338921571293316568559870845121133328067132170701239967995835212682384168881471395081720829376174989450825971966494657064899340276140769794081777796371143547287807483740385375334659668424882133140661394443058747655483603144141890006567217223554270198636103730385125376,{1,2,3}]",
+              "expected": "{exception,error,badarith,[{random,uniform_s,2,[{file,[114,97,110,100,111,109,46,101,114,108]},{line,233}]}]}",
+              "actual": "{exception,error,badarith,[{erlang,'*',[0.03381877363047378,145542856500486309361890238449330649728809442059217056345945587654749356876225241259209611218744456911185381599558875746375475103914048669297745718921773427823433158419120765536610198213840157598554853892256499754024901966411683189991501042476088459679727981986945418043202748661248211748339825091903351744676279304293991165443043691726770700206972879550908196640425338921571293316568559870845121133328067132170701239967995835212682384168881471395081720829376174989450825971966494657064899340276140769794081777796371143547287807483740385375334659668424882133140661394443058747655483603144141890006567217223554270198636103730385125376],[{error_info,#{module=>erl_erts_errors}}]},{random,uniform_s,2,[{file,[114,97,110,100,111,109,46,101,114,108]},{line,233}]}]}"
+            },
+            {
+              "Module": "random",
+              "Function": "uniform_s",
+              "args": "[145542856500486309361890238449330649728809442059217056345945587654749356876225241259209611218744456911185381599558875746375475103914048669297745718921773427823433158419120765536610198213840157598554853892256499754024901966411683189991501042476088459679727981986945418043202748661248211748339825091903351744676279304293991165443043691726770700206972879550908196640425338921571293316568559870845121133328067132170701239967995835212682384168881471395081720829376174989450825971966494657064899340276140769794081777796371143547287807483740385375334659668424882133140661394443058747655483603144141890006567217223554270198636103730385125376,{0,0,0}]",
+              "expected": "{exception,error,badarith,[{random,uniform_s,2,[{file,[114,97,110,100,111,109,46,101,114,108]},{line,233}]}]}",
+              "actual": "{exception,error,badarith,[{erlang,'*',[0.0,145542856500486309361890238449330649728809442059217056345945587654749356876225241259209611218744456911185381599558875746375475103914048669297745718921773427823433158419120765536610198213840157598554853892256499754024901966411683189991501042476088459679727981986945418043202748661248211748339825091903351744676279304293991165443043691726770700206972879550908196640425338921571293316568559870845121133328067132170701239967995835212682384168881471395081720829376174989450825971966494657064899340276140769794081777796371143547287807483740385375334659668424882133140661394443058747655483603144141890006567217223554270198636103730385125376],[{error_info,#{module=>erl_erts_errors}}]},{random,uniform_s,2,[{file,[114,97,110,100,111,109,46,101,114,108]},{line,233}]}]}"
+            },
+            {
+              "Module": "random",
+              "Function": "uniform",
+              "args": "[145542856500486309361890238449330649728809442059217056345945587654749356876225241259209611218744456911185381599558875746375475103914048669297745718921773427823433158419120765536610198213840157598554853892256499754024901966411683189991501042476088459679727981986945418043202748661248211748339825091903351744676279304293991165443043691726770700206972879550908196640425338921571293316568559870845121133328067132170701239967995835212682384168881471395081720829376174989450825971966494657064899340276140769794081777796371143547287807483740385375334659668424882133140661394443058747655483603144141890006567217223554270198636103730385125376]",
+              "expected": "{exception,error,badarith,[{random,uniform,1,[{file,[114,97,110,100,111,109,46,101,114,108]},{line,195}]}]}",
+              "actual": "{exception,error,badarith,[{erlang,'*',[0.900978853609284,145542856500486309361890238449330649728809442059217056345945587654749356876225241259209611218744456911185381599558875746375475103914048669297745718921773427823433158419120765536610198213840157598554853892256499754024901966411683189991501042476088459679727981986945418043202748661248211748339825091903351744676279304293991165443043691726770700206972879550908196640425338921571293316568559870845121133328067132170701239967995835212682384168881471395081720829376174989450825971966494657064899340276140769794081777796371143547287807483740385375334659668424882133140661394443058747655483603144141890006567217223554270198636103730385125376],[{error_info,#{module=>erl_erts_errors}}]},{random,uniform,1,[{file,[114,97,110,100,111,109,46,101,114,108]},{line,195}]}]}"
+            }
+          ]
+        },
+        {
+          "mode": "Beam",
+          "rawSha256": "0E86844CDD5E46FF8A379726D47C83D7EC9622BCBE85E42E91937DEF6CAFDB85",
+          "calls": 1238,
+          "passed": 1232,
+          "valuesOrReasons": 1232,
+          "guestExceptions": 454,
+          "completeStacks": 454,
+          "mismatches": [
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,1},{lost,4722366482869645213699},{42,[{received,4},{sent,18}]},{42.0,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{received,4},{sent,18}]},{<<112,101,101,114>>,[{received,4},{sent,18}]}]}}",
+              "actual": "{value,{ok,[{seen,1},{lost,4722366482869645213699},{42.0,[{received,4},{sent,18}]},{42,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{received,4},{sent,18}]},{<<112,101,101,114>>,[{received,4},{sent,18}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42,[{received,4},{sent,18}]},{42.0,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{received,4},{sent,18}]},{<<112,101,101,114>>,[{received,4},{sent,18}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{received,4},{sent,18}]},{42,[{received,4},{sent,18}]},{{peer,2},[{received,4},{sent,18}]},{{peer,5},[{received,4},{sent,18}]},{<<112,101,101,114>>,[{received,4},{sent,18}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42,[{received,0},{sent,0}]},{42.0,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,4722366482869645213699},{42.0,[{received,0},{sent,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,0},{42,[{received,0},{sent,0}]},{42.0,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,0},{42.0,[{received,0},{sent,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "reset_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,7},{lost,0},{1,[{received,5}]},{42,[{received,0},{sent,0}]},{42.0,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}",
+              "actual": "{value,{ok,[{seen,7},{lost,0},{1,[{received,5}]},{42.0,[{received,0},{sent,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            },
+            {
+              "Module": "megaco_stats",
+              "Function": "get_stats",
+              "args": "[direct_otp_counters]",
+              "expected": "{value,{ok,[{seen,0},{lost,0},{1,[{received,0}]},{42,[{received,0},{sent,0}]},{42.0,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}",
+              "actual": "{value,{ok,[{seen,0},{lost,0},{1,[{received,0}]},{42.0,[{received,0},{sent,0}]},{42,[{received,0},{sent,0}]},{{peer,2},[{received,0},{sent,0}]},{{peer,5},[{received,0},{sent,0}]},{<<112,101,101,114>>,[{received,0},{sent,0}]}]}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "comparison": "Checked native handle and counter sequences and source float conversion",
+      "generatorManifestSha256": "E286AE3E7555B07626236033B5821D7D3D592543EF839AAAFF79C1D1504D212C",
+      "captureSha256": "DED323AC9BD88885D886191F763787E845BB83618118E1F6E8D5EF74E589DD1D",
+      "modes": [
+        {
+          "mode": "Managed",
+          "rawSha256": "5779D2AAD5ECD3A18E85584E61EAF9B3DD2DF94B5D1906FD6018332D1F93E27D",
+          "calls": 1238,
+          "passed": 1238,
+          "valuesOrReasons": 1238,
+          "guestExceptions": 454,
+          "completeStacks": 454,
+          "mismatches": []
+        },
+        {
+          "mode": "Beam",
+          "rawSha256": "D1A0C3F131C183A7B67F921982461FB4F4820A0777D52943BF44CB8CB7595BA6",
+          "calls": 1238,
+          "passed": 1238,
+          "valuesOrReasons": 1238,
+          "guestExceptions": 454,
+          "completeStacks": 454,
+          "mismatches": []
+        }
+      ]
+    }
+  ],
+  "harness": {
+    "beforeSha256": "1F7003FA106414ED53AF21D5CFD7A1920DC3BC4FF0441BF9AB8A0B753ACFCE0B",
+    "case": "runtime/manager-otp/transitive-selections",
+    "selected": 14,
+    "passed": 13,
+    "cause": "The omission argument exception identifies the modules parameter. Its message does not include the child name."
+  }
+}

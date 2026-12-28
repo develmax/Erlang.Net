@@ -2,6 +2,21 @@ namespace Erlang;
 
 internal sealed partial class ProcessTermHeap
 {
+    // The guest max_heap_size check and the physical copy start with
+    // the same full-sweep class, before dead words are reclaimed. The
+    // stack includes the saved return addresses as well as the Y slots.
+    internal ulong FullSweepDestination(ulong allocated, int continuations)
+    {
+        lock (Gate)
+        {
+            ulong before = allocated + (ulong)(ManagedStackWords + BeamStackWords + continuations + ProcessMemoryLayout.ReservedHeapWords);
+            ulong size = Math.Max(MinimumHeapWords, ProcessRuntime.HeapClasses.Next(before));
+
+            return growOnNextSweep && size == (ulong)YoungCapacityWords
+                ? ProcessRuntime.HeapClasses.Next(size, oneClassLarger: true) : size;
+        }
+    }
+
     private sealed partial class Evacuation
     {
         private int packedIndex = -1;
@@ -9,6 +24,7 @@ internal sealed partial class ProcessTermHeap
         private bool deferGrowth;
 
         internal bool PacksProcessHeap => packedIndex >= 0 && !packsYoung;
+
         internal bool Resized => packedIndex >= 0 && packedSize != firstYoungSize;
 
         private int DestinationSize(int index)
@@ -58,11 +74,8 @@ internal sealed partial class ProcessTermHeap
                 return PackInto(indices, first, firstYoungSize);
             }
             ulong reserve = (ulong)(ProcessMemoryLayout.ReservedHeapWords + continuations);
-            ulong before = (ulong)(heap.occupiedWords + heap.ManagedStackWords + heap.BeamStackWords) + reserve;
             ulong after = (ulong)liveAndStack + requested + reserve;
-            ulong size = Math.Max(heap.MinimumHeapWords, ProcessRuntime.HeapClasses.Next(before));
-            if (size == (ulong)heap.YoungCapacityWords && heap.growOnNextSweep)
-                size = ProcessRuntime.HeapClasses.Next(size, oneClassLarger: true);
+            ulong size = heap.FullSweepDestination((ulong)heap.occupiedWords, continuations);
             if (size > ProcessTermNames.LastFibonacciSlabWords) return false;
             firstYoungSize = (int)size;
             if (size < after)

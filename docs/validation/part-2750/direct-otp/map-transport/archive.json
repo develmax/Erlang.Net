@@ -1,0 +1,216 @@
+{
+  "hostAmbient": [
+    {
+      "profile": "Compiler",
+      "mode": "Managed",
+      "passed": 3247,
+      "total": 3297,
+      "results": 3247,
+      "exceptions": 631,
+      "traces": 631,
+      "rawSha256": "9835BC8ED16C942383D40342D05B4B9D446AA085795B3EB212DB70824ADFDC2D"
+    },
+    {
+      "profile": "Compiler",
+      "mode": "Beam",
+      "passed": 3252,
+      "total": 3297,
+      "results": 3252,
+      "exceptions": 631,
+      "traces": 631,
+      "rawSha256": "3D603D1A038FF89293D1BE3A98DAD1644D578F8D214172437313B040E68B6B5B"
+    },
+    {
+      "profile": "Compiler",
+      "mode": "Isolated",
+      "passed": 3247,
+      "total": 3297,
+      "results": 3247,
+      "exceptions": 631,
+      "traces": 631,
+      "rawSha256": "FDD788D87BC32A4474053D2D266ACD492E081CDF47680F3E35087DEF5B97EE85"
+    },
+    {
+      "profile": "Types",
+      "mode": "Managed",
+      "passed": 3923,
+      "total": 3924,
+      "results": 3924,
+      "exceptions": 267,
+      "traces": 266,
+      "rawSha256": "51251767E07C0F94B44A7B6EDDE8F0B32CAA8EC1F876D3D8DEB7AB73099436E4"
+    },
+    {
+      "profile": "Types",
+      "mode": "Beam",
+      "passed": 3924,
+      "total": 3924,
+      "results": 3924,
+      "exceptions": 267,
+      "traces": 267,
+      "rawSha256": "FF280F8A39AC562271AFA4319DAD11BB95AFB753A793AAD572AA93C37A683D3A"
+    },
+    {
+      "profile": "Types",
+      "mode": "Isolated",
+      "passed": 3923,
+      "total": 3924,
+      "results": 3924,
+      "exceptions": 267,
+      "traces": 266,
+      "rawSha256": "56A6631A1A35D2FFE6AE29FF40A4CD7A8E20B0C6B4C4BE29EA9668B987FA72B9"
+    }
+  ],
+  "directTransport": [
+    {
+      "profile": "compiler",
+      "mode": "Managed",
+      "encoding": "wire",
+      "exit": 0,
+      "rawSha256": "57C5F36DB339A0FBBBC57E5096E818BD3B81758AEB9DB413D5DC0CFBCEECA44D",
+      "path": "compiler-Managed-wire.json",
+      "sha256": "234248FDD10AFE6C0A4418E23A4F9D0430DDB93AC73BF5D37FA6A787EC2E4483"
+    },
+    {
+      "profile": "compiler",
+      "mode": "Managed",
+      "encoding": "canonical",
+      "exit": 1,
+      "rawSha256": "6A85B1ABBE91A1E3E851F6686822ACE84461A1D2CC02B263C8718FA072BE7604",
+      "path": "compiler-Managed-canonical.json",
+      "sha256": "0820332CC3B430021F4C38E0A6C5021C1F34254576E69A52CD1A94DEED9CF569"
+    },
+    {
+      "profile": "compiler",
+      "mode": "Managed",
+      "encoding": "changed",
+      "exit": 2,
+      "reason": "Transported ETF terms differ from the original capture"
+    },
+    {
+      "profile": "compiler",
+      "mode": "Beam",
+      "encoding": "wire",
+      "exit": 0,
+      "rawSha256": "1A52FCE536DA05067356A9B0ADC8339B2FC97494357F847A4D4B542F13CBA0D2",
+      "path": "compiler-Beam-wire.json",
+      "sha256": "69E719E1C41CF187396CFFD93C2EF33FF8E54F362222525BAE29607AEEBDF004"
+    },
+    {
+      "profile": "compiler",
+      "mode": "Beam",
+      "encoding": "canonical",
+      "exit": 1,
+      "rawSha256": "2826C3F481654402C29195165252755C78BD9A79BDBA1FA7052C948390B996CE",
+      "path": "compiler-Beam-canonical.json",
+      "sha256": "B2447458E79FB0A47AAD29A58FCFFD0454CA27305B3B88633B9DEABC66989CC7"
+    },
+    {
+      "profile": "compiler",
+      "mode": "Beam",
+      "encoding": "changed",
+      "exit": 2,
+      "reason": "Transported ETF terms differ from the original capture"
+    },
+    {
+      "profile": "compiler",
+      "mode": "Isolated",
+      "encoding": "wire",
+      "exit": 0,
+      "rawSha256": "5DBBD3E6F2E705C0C101DD4A7C32B9D2BA9E49DDBB9B4EE2F98C8D5F154905C2",
+      "path": "compiler-Isolated-wire.json",
+      "sha256": "BAFFD479AF6DE72EAD4C2B8A4E3A0134C07EED43AC7AA58C2EA8B7D4AE5BF72D"
+    },
+    {
+      "profile": "compiler",
+      "mode": "Isolated",
+      "encoding": "canonical",
+      "exit": 1,
+      "rawSha256": "C539FDF4DE094F5DECB029DEC182C822FC31E538F4D888957B4F83A8341C3627",
+      "path": "compiler-Isolated-canonical.json",
+      "sha256": "F11F5DABAC271E132980B713FAE8B48B4298E9AE7B7BC0D7F14D72C5A7453843"
+    },
+    {
+      "profile": "compiler",
+      "mode": "Isolated",
+      "encoding": "changed",
+      "exit": 2,
+      "reason": "Transported ETF terms differ from the original capture"
+    },
+    {
+      "profile": "types",
+      "mode": "Managed",
+      "encoding": "wire",
+      "exit": 0,
+      "rawSha256": "BE027FAC69FD54C5F2A48E022A6AFD385915213AF15B7E7B2DB759EA2A33B98F",
+      "path": "types-Managed-wire.json",
+      "sha256": "9A81AA88BCA0EA69F93C1F64BBFCBB104F9F1B1135E28E958186E6505386CB45"
+    },
+    {
+      "profile": "types",
+      "mode": "Managed",
+      "encoding": "canonical",
+      "exit": 0,
+      "rawSha256": "7FC1BA2119470274A167C35AC141D70393A2F7BEFECE83054476BF1BDD9CD519",
+      "path": "types-Managed-canonical.json",
+      "sha256": "AE06DC8927442E257857C437CC1DAA8C68E84CDFB1D054B681E6B393A47A2309"
+    },
+    {
+      "profile": "types",
+      "mode": "Managed",
+      "encoding": "changed",
+      "exit": 2,
+      "reason": "Transported ETF terms differ from the original capture"
+    },
+    {
+      "profile": "types",
+      "mode": "Beam",
+      "encoding": "wire",
+      "exit": 0,
+      "rawSha256": "A2946FEDE22BAF9F23B8044617A0D7BB2614AE9C1756CDF1E1511D2AFAD3561E",
+      "path": "types-Beam-wire.json",
+      "sha256": "AA5F01A393CEE8822E3EB0489D0EAD00D5DD7291CFE0CCED35B20EEEE644B9E2"
+    },
+    {
+      "profile": "types",
+      "mode": "Beam",
+      "encoding": "canonical",
+      "exit": 0,
+      "rawSha256": "5D99D4C6B9A3166D8A105A051DCE66CEED0726364F53CEC8238B94ECE56342C6",
+      "path": "types-Beam-canonical.json",
+      "sha256": "E603CEDF32D64097BECE6F4C2CA5E97982F4B800ADEB349256CE9B150813E2A0"
+    },
+    {
+      "profile": "types",
+      "mode": "Beam",
+      "encoding": "changed",
+      "exit": 2,
+      "reason": "Transported ETF terms differ from the original capture"
+    },
+    {
+      "profile": "types",
+      "mode": "Isolated",
+      "encoding": "wire",
+      "exit": 0,
+      "rawSha256": "39F4678C34AD9124BF38FC483FDB30A690853C98C2029FC143A49B0CF70CD44E",
+      "path": "types-Isolated-wire.json",
+      "sha256": "5D51FF7C2FD996771370312AFFE38FABCEE32722B92E1D5916B159609B1D46D6"
+    },
+    {
+      "profile": "types",
+      "mode": "Isolated",
+      "encoding": "canonical",
+      "exit": 0,
+      "rawSha256": "DCF5BAA7FA964D595326A09647393290ACC7AC61A3DF16BEAB06FE49A9FE18DE",
+      "path": "types-Isolated-canonical.json",
+      "sha256": "6CA3162400438019DF20C0A5522145E38F316725EDD30E1E0A2C4AB808313F9A"
+    },
+    {
+      "profile": "types",
+      "mode": "Isolated",
+      "encoding": "changed",
+      "exit": 2,
+      "reason": "Transported ETF terms differ from the original capture"
+    }
+  ]
+}

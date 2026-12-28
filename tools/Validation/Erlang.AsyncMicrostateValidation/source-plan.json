@@ -425,8 +425,8 @@
     {
       "Path": "tools/Validation/Erlang.AsyncMicrostateValidation/collect.py",
       "HashMode": "Raw",
-      "Sha256": "69FEC84E95EC4557648CE0E5AA19171ECE3173720080669A5F015BAEC0E40723",
-      "Bytes": 19610
+      "Sha256": "5E79CE55DD8318312D8D0138E438072EB24F633BED126F52427A99A42A0C264E",
+      "Bytes": 20777
     },
     {
       "Path": "tools/Validation/Erlang.AsyncMicrostateValidation/fixtures/async_cross_port1307.erl",
@@ -574,9 +574,9 @@
     },
     {
       "Path": "tools/Validation/Erlang.AsyncMicrostateValidation/AsyncGateControlNames.cs",
-      "Sha256": "2D5BE9F85186779AE2CF1A4513A4DDF8B2389399D39912A2458C5FD90F072414",
+      "Sha256": "D344EDB235F96CCD425E0F3D0BC511023B3DD230E6A15643805B982A86E7CAF5",
       "HashMode": "TextLF",
-      "Bytes": 3419
+      "Bytes": 3627
     },
     {
       "Path": "tools/Validation/Erlang.AsyncMicrostateValidation/AsyncPendingRpcCaseNames.cs",
@@ -592,15 +592,27 @@
     },
     {
       "Path": "tools/Validation/Erlang.AsyncMicrostateValidation/PendingRpcGateControls.cs",
-      "Sha256": "7FEAA3C9ECE2AF98CA4EAE78B3018D64E622404C542BF0B298D8FC97AEBD3ABA",
+      "Sha256": "332F81580687B01B68EAF278B3503CADE70788064879D7E228A6528F3104FB68",
       "HashMode": "TextLF",
-      "Bytes": 20776
+      "Bytes": 24836
     },
     {
       "Path": "tools/Validation/Erlang.AsyncMicrostateValidation/PendingRpcMatrixChecks.cs",
       "Sha256": "D3248AB2433DC2D6F28C8F29FCCB203089192559E68FEC3EB34BB5E69077B7D2",
       "HashMode": "TextLF",
       "Bytes": 25147
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/RuntimeDriverFrontend.Retirement.cs",
+      "HashMode": "TextLF",
+      "Sha256": "6206098E777ABDA606240F91AECCEBCCC23D6A65856F531DF293F63265FE8551",
+      "Bytes": 4141
+    },
+    {
+      "Path": "src/Runtime/Erlang.Runtime.Core/Native/Drivers/RuntimeDriverFrontend.Supervision.cs",
+      "HashMode": "TextLF",
+      "Sha256": "965FBB76A141AA1D95DF75200C3F51B0C575CE12894F61FB2104F3A2E9E27106",
+      "Bytes": 1345
     }
   ],
   "Cases": [

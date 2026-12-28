@@ -20,7 +20,12 @@ public sealed partial class ModuleRegistry
         Integer[] inlineIntegers360 = code.CaptureInlineIntegerTemplates360();
         Term[] roots = code.Structure.Literals.Concat(templates.Select(entry => (Term)entry.Value))
             .Concat(inlineIntegers360).Concat(recordDefaults).ToArray();
-        ModuleLiteralDomain domain = ModuleLiteralDomain.Prepare800(this, runtime, roots);
+        ModuleLiteralDomain domain = ModuleLiteralDomain.PrepareBeam800(
+            this,
+            runtime,
+            roots,
+            code
+        );
         try
         {
             var actualTemplates = templates.Select((entry, index) => new KeyValuePair<int, TupleTerm>(

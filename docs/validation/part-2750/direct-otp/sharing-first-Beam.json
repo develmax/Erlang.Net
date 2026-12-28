@@ -1,0 +1,927 @@
+{
+  "mode": "Beam",
+  "graphAtomOrder": null,
+  "typeAtomOrder": null,
+  "ManagedOnly": false,
+  "moduleCount": 2,
+  "individuallySelected": 0,
+  "refused": 0,
+  "kinds": {
+    "direct": 2088,
+    "graph_fold": 1
+  },
+  "total": 2089,
+  "passed": 2089,
+  "results": 2089,
+  "exceptions": 237,
+  "traces": 237,
+  "entries": [
+    {
+      "module": "beam_ssa_ss",
+      "function": "new",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "new",
+      "arity": 3,
+      "total": 38,
+      "passed": 38,
+      "results": 38,
+      "exceptions": 19,
+      "traces": 19
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "merge_in_args",
+      "arity": 3,
+      "total": 314,
+      "passed": 314,
+      "results": 314,
+      "exceptions": 9,
+      "traces": 9
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "initialize_in_args",
+      "arity": 1,
+      "total": 3,
+      "passed": 3,
+      "results": 3,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "meet_in_args",
+      "arity": 1,
+      "total": 153,
+      "passed": 153,
+      "results": 153,
+      "exceptions": 17,
+      "traces": 17
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "size",
+      "arity": 1,
+      "total": 19,
+      "passed": 19,
+      "results": 19,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "variables",
+      "arity": 1,
+      "total": 19,
+      "passed": 19,
+      "results": 19,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "get_status",
+      "arity": 2,
+      "total": 90,
+      "passed": 90,
+      "results": 90,
+      "exceptions": 12,
+      "traces": 12
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "add_var",
+      "arity": 3,
+      "total": 117,
+      "passed": 117,
+      "results": 117,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "set_status",
+      "arity": 3,
+      "total": 124,
+      "passed": 124,
+      "results": 124,
+      "exceptions": 13,
+      "traces": 13
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "merge",
+      "arity": 2,
+      "total": 116,
+      "passed": 116,
+      "results": 116,
+      "exceptions": 33,
+      "traces": 33
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "forward_status",
+      "arity": 2,
+      "total": 110,
+      "passed": 110,
+      "results": 110,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "derive_from",
+      "arity": 3,
+      "total": 66,
+      "passed": 66,
+      "results": 66,
+      "exceptions": 1,
+      "traces": 1
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "embed_in",
+      "arity": 3,
+      "total": 127,
+      "passed": 127,
+      "results": 127,
+      "exceptions": 47,
+      "traces": 47
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "extract",
+      "arity": 4,
+      "total": 157,
+      "passed": 157,
+      "results": 157,
+      "exceptions": 25,
+      "traces": 25
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "set_call_result",
+      "arity": 4,
+      "total": 45,
+      "passed": 45,
+      "results": 45,
+      "exceptions": 24,
+      "traces": 24
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "phi",
+      "arity": 4,
+      "total": 124,
+      "passed": 124,
+      "results": 124,
+      "exceptions": 7,
+      "traces": 7
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "prune",
+      "arity": 3,
+      "total": 267,
+      "passed": 267,
+      "results": 267,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "beam_ssa_ss",
+      "function": "prune_by_add",
+      "arity": 2,
+      "total": 136,
+      "passed": 136,
+      "results": 136,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "graph",
+      "function": "add_edge",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "add_edge",
+      "arity": 4,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "add_vertex",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "add_vertex",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "add_vertex",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "arborescence_root",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "components",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "condensation",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "cyclic_strong_components",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "del_edge",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "del_edges",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "del_edges",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "del_path",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "del_vertex",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "del_vertices",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "edges",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "edges",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "edges",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "fold_vertices",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "get_cycle",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "get_path",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "get_short_cycle",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "get_short_path",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "has_edge",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "has_edge",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "has_path",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "has_vertex",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "in_degree",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "in_edges",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "in_neighbours",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "info",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "is_acyclic",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "is_arborescence",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "is_tree",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "loop_vertices",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "new",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "new",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "no_edges",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "no_vertices",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "out_degree",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "out_edges",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "out_neighbours",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "postorder",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "postorder",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "preorder",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "preorder",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "reachable",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "reachable_via_neighbours",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "reaching",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "reaching_via_neighbours",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "reverse_postorder",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "reverse_postorder",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "roots",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "sink_vertices",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "source_vertices",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "strong_components",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "subgraph",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "subgraph",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "topsort",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "vertex",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "vertex",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "vertices",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "graph",
+      "function": "vertices_with_labels",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    }
+  ],
+  "owners": [
+    {
+      "Module": "beam_ssa_ss",
+      "backend": "Beam",
+      "InputSha256": "5F5FDD02F346B570884DF2EB4EAC3FF68F2731D9D7E57AD54560F479520A09EB",
+      "assemblies": []
+    },
+    {
+      "Module": "erlang",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "310b06e3-513d-4e8c-b95b-41313b667638"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "16bcc458-c087-4a2b-a5f4-b91279a5506d"
+        }
+      ]
+    },
+    {
+      "Module": "graph",
+      "backend": "Beam",
+      "InputSha256": "A0159FC29CF9B6EC21981CF72AACFE96E4644E6612A0EA855C317623BA514AEB",
+      "assemblies": []
+    },
+    {
+      "Module": "lists",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "310b06e3-513d-4e8c-b95b-41313b667638"
+        }
+      ]
+    },
+    {
+      "Module": "maps",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "310b06e3-513d-4e8c-b95b-41313b667638"
+        }
+      ]
+    },
+    {
+      "Module": "ordsets",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "310b06e3-513d-4e8c-b95b-41313b667638"
+        }
+      ]
+    },
+    {
+      "Module": "queue",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "310b06e3-513d-4e8c-b95b-41313b667638"
+        }
+      ]
+    },
+    {
+      "Module": "sets",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "310b06e3-513d-4e8c-b95b-41313b667638"
+        }
+      ]
+    }
+  ],
+  "allocatedProcessBytes": 3994794680,
+  "peakWorkingSetBytes": 339812352,
+  "failures": []
+}

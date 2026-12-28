@@ -138,6 +138,7 @@ internal sealed class InventoryReport
             }),
             EmbeddedImages,
             StrictStartup = inputs.Registrations.Strict,
+            StartupProfiles = inputs.Registrations.Profiles,
             GeneratedManifestSha256 = inputs.Translations.ManifestSha256,
             Scope = new
             {

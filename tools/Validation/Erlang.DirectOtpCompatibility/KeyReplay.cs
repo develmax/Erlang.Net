@@ -13,10 +13,13 @@ internal static class KeyReplay
         {
             KeyCheckNames.Prefix => (PrefixApi, PrefixTotal, PrefixErrors),
             KeyCheckNames.Tails => (TailsApi, TailsTotal, TailsErrors),
+            KeyCheckNames.FlatMap => (FlatMapApi, FlatMapTotal, FlatMapErrors),
+            KeyCheckNames.MapFoldLeft => (MapFoldLeftApi, MapFoldLeftTotal, MapFoldLeftErrors),
+            KeyCheckNames.Sublist => (SublistApi, SublistTotal, SublistErrors),
             KeyCheckNames.Run => (Api, Total, Errors),
             _ => throw new InvalidDataException(Invalid)
         };
-        bool callbacks = args[0] == KeyCheckNames.Tails;
+        bool callbacks = args[0] is KeyCheckNames.Tails or KeyCheckNames.FlatMap or KeyCheckNames.MapFoldLeft;
         var selected = original
             ? RuntimeModuleSelection.Beam(Lists, File.ReadAllBytes(Path.Combine(args[3], ListsImage)))
             : RuntimeModuleSelection.Managed(Lists);
@@ -39,9 +42,19 @@ internal static class KeyReplay
                 throw new InvalidDataException(WrongOwner + name);
         }
 
+        var bytes = File.ReadAllBytes(args[1]);
+        string? required = args[0] switch
+        {
+            KeyCheckNames.FlatMap => FlatMapDigest,
+            KeyCheckNames.MapFoldLeft => MapFoldLeftDigest,
+            KeyCheckNames.Sublist => SublistDigest,
+            _ => null
+        };
+        if (required is not null && Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)) != required)
+            throw new InvalidDataException(Invalid);
         var capture = callbacks
-            ? TraversalCapture.Read(args[1], library: true)
-            : ExternalTermFormat.Decode(File.ReadAllBytes(args[1]));
+            ? TraversalCapture.Read(bytes, library: true)
+            : ExternalTermFormat.Decode(bytes);
         if (capture is not TupleTerm { Items: [BitString digest, var rows] }
             || Encoding.ASCII.GetString(digest.ToArray()) != ListsDigest)
             throw new InvalidDataException(Invalid);
@@ -52,17 +65,20 @@ internal static class KeyReplay
         var observed = await DirectObservation.Observe(runtime, cases, false);
         if (!original)
             runtime.AssertManagedOnly();
-        var groups = observed.GroupBy(row => row.Probe.Function).OrderBy(group => group.Key, StringComparer.Ordinal);
+        var groups = observed.GroupBy(row => (row.Probe.Function, Arity: row.Probe.Arguments.Length))
+            .OrderBy(group => group.Key.Function, StringComparer.Ordinal).ThenBy(group => group.Key.Arity);
         var entries = groups.Select(group => new
         {
-            function = group.Key,
+            function = group.Key.Function,
+            arity = group.Key.Arity,
             total = group.Count(),
             passed = group.Count(item => item.Match),
             results = group.Count(item => item.SameResult),
             exceptions = group.Count(item => item.Probe.Exception),
             traces = group.Count(item => item.SameTrace)
         });
-        var failed = groups.SelectMany(group => group.Where(item => !item.Match).Take(2))
+        int limit = required is null ? 2 : total;
+        var failed = groups.SelectMany(group => group.Where(item => !item.Match).Take(limit))
             .Select(item => new
             {
                 item.Probe.Function,

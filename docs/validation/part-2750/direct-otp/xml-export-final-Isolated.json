@@ -1,0 +1,1406 @@
+{
+  "mode": "Isolated",
+  "graphAtomOrder": null,
+  "typeAtomOrder": null,
+  "ManagedOnly": true,
+  "moduleCount": 10,
+  "individuallySelected": 10,
+  "refused": 22,
+  "kinds": {
+    "direct": 1432,
+    "xml_rules": 1395,
+    "xml_entity": 12,
+    "xml_transform": 3
+  },
+  "total": 2842,
+  "passed": 2842,
+  "results": 2842,
+  "exceptions": 349,
+  "traces": 349,
+  "entries": [
+    {
+      "module": "xmerl",
+      "function": "export",
+      "arity": 2,
+      "total": 109,
+      "passed": 109,
+      "results": 109,
+      "exceptions": 39,
+      "traces": 39
+    },
+    {
+      "module": "xmerl",
+      "function": "export",
+      "arity": 3,
+      "total": 166,
+      "passed": 166,
+      "results": 166,
+      "exceptions": 28,
+      "traces": 28
+    },
+    {
+      "module": "xmerl",
+      "function": "export_content",
+      "arity": 2,
+      "total": 64,
+      "passed": 64,
+      "results": 64,
+      "exceptions": 29,
+      "traces": 29
+    },
+    {
+      "module": "xmerl",
+      "function": "export_element",
+      "arity": 2,
+      "total": 175,
+      "passed": 175,
+      "results": 175,
+      "exceptions": 49,
+      "traces": 49
+    },
+    {
+      "module": "xmerl",
+      "function": "export_element",
+      "arity": 3,
+      "total": 325,
+      "passed": 325,
+      "results": 325,
+      "exceptions": 37,
+      "traces": 37
+    },
+    {
+      "module": "xmerl",
+      "function": "export_simple",
+      "arity": 2,
+      "total": 96,
+      "passed": 96,
+      "results": 96,
+      "exceptions": 33,
+      "traces": 33
+    },
+    {
+      "module": "xmerl",
+      "function": "export_simple",
+      "arity": 3,
+      "total": 112,
+      "passed": 112,
+      "results": 112,
+      "exceptions": 64,
+      "traces": 64
+    },
+    {
+      "module": "xmerl",
+      "function": "export_simple_content",
+      "arity": 2,
+      "total": 76,
+      "passed": 76,
+      "results": 76,
+      "exceptions": 27,
+      "traces": 27
+    },
+    {
+      "module": "xmerl",
+      "function": "export_simple_element",
+      "arity": 2,
+      "total": 192,
+      "passed": 192,
+      "results": 192,
+      "exceptions": 37,
+      "traces": 37
+    },
+    {
+      "module": "xmerl",
+      "function": "callbacks",
+      "arity": 1,
+      "total": 13,
+      "passed": 13,
+      "results": 13,
+      "exceptions": 6,
+      "traces": 6
+    },
+    {
+      "module": "xmerl_validate",
+      "function": "validate",
+      "arity": 2,
+      "total": 1407,
+      "passed": 1407,
+      "results": 1407,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_html",
+      "function": "#xml-inheritance#",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_html",
+      "function": "#text#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_html",
+      "function": "#cdata#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_html",
+      "function": "#comment#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_html",
+      "function": "#root#",
+      "arity": 4,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_html",
+      "function": "#element#",
+      "arity": 5,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_html",
+      "function": "p",
+      "arity": 4,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_otpsgml",
+      "function": "#xml-inheritance#",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_otpsgml",
+      "function": "#text#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_otpsgml",
+      "function": "#cdata#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_otpsgml",
+      "function": "#root#",
+      "arity": 4,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_otpsgml",
+      "function": "#element#",
+      "arity": 5,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_otpsgml",
+      "function": "p",
+      "arity": 4,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_sgml",
+      "function": "#xml-inheritance#",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_sgml",
+      "function": "#text#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_sgml",
+      "function": "#cdata#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_sgml",
+      "function": "#root#",
+      "arity": 4,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_sgml",
+      "function": "#element#",
+      "arity": 5,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_xml",
+      "function": "#xml-inheritance#",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_xml",
+      "function": "#text#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_xml",
+      "function": "#cdata#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_xml",
+      "function": "#comment#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_xml",
+      "function": "#root#",
+      "arity": 4,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_xml",
+      "function": "#element#",
+      "arity": 5,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_xml_indent",
+      "function": "#xml-inheritance#",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_xml_indent",
+      "function": "#text#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_xml_indent",
+      "function": "#comment#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_xml_indent",
+      "function": "#root#",
+      "arity": 4,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_xml_indent",
+      "function": "#element#",
+      "arity": 5,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "export_text",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "flatten_text",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "export_comment",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "export_cdata",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "export_attribute",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "to_lower",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "is_name",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "is_ncname",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "start_tag",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "end_tag",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "empty_tag",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "expand_element",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "normalize_element",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "start_tag",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "empty_tag",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "markup",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "expand_element",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "normalize_element",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "expand_content",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "normalize_content",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "expand_attributes",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "is_empty_data",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "remove_whitespace",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "simplify_content",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "expand_content",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "normalize_content",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "expand_attributes",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "is_char",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "is_letter",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "is_namechar",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "markup",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "find_attribute",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "simplify_element",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "is_facet",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "is_builtin_simple_type",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "is_xsd_string",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "detect_charset",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "detect_charset",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "mapxml",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "foldxml",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_lib",
+      "function": "mapfoldxml",
+      "arity": 3,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "to_ucs2be",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "to_ucs2le",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "to_ucs4be",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "to_ucs4le",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "to_utf16be",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "to_utf16le",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "to_utf8",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "is_ascii",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "is_bmpchar",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "is_iso10646",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "is_iso646_basic",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "is_latin1",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "is_unicode",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "is_visible_ascii",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "is_visible_latin1",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "from_latin9",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "from_utf8",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "from_ucs2be",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "from_ucs2le",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "from_ucs4be",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "from_ucs4le",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "from_utf16be",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "from_utf16le",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "from_ucs2be",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "from_ucs2le",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "from_ucs4be",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "from_ucs4le",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "from_utf16be",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "from_utf16le",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "to_unicode",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_ucs",
+      "function": "is_incharset",
+      "arity": 2,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_text",
+      "function": "#xml-inheritance#",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_text",
+      "function": "#text#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_text",
+      "function": "#cdata#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_text",
+      "function": "#comment#",
+      "arity": 1,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_text",
+      "function": "#root#",
+      "arity": 4,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "xmerl_text",
+      "function": "#element#",
+      "arity": 5,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    }
+  ],
+  "owners": [
+    {
+      "Module": "erlang",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2d5e9fe6-1053-4642-aae2-83582737d8a0"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "74da7c42-bf4a-4bba-b57d-e304fe4c98e4"
+        }
+      ]
+    },
+    {
+      "Module": "error_logger",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Kernel, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "67e6cfdd-24e9-4152-a3de-7b5bb8ecf46d"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "74da7c42-bf4a-4bba-b57d-e304fe4c98e4"
+        }
+      ]
+    },
+    {
+      "Module": "ets",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2d5e9fe6-1053-4642-aae2-83582737d8a0"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "74da7c42-bf4a-4bba-b57d-e304fe4c98e4"
+        }
+      ]
+    },
+    {
+      "Module": "lists",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2d5e9fe6-1053-4642-aae2-83582737d8a0"
+        }
+      ]
+    },
+    {
+      "Module": "logger",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Kernel, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "67e6cfdd-24e9-4152-a3de-7b5bb8ecf46d"
+        }
+      ]
+    },
+    {
+      "Module": "logger_config",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2d5e9fe6-1053-4642-aae2-83582737d8a0"
+        }
+      ]
+    },
+    {
+      "Module": "persistent_term",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "74da7c42-bf4a-4bba-b57d-e304fe4c98e4"
+        }
+      ]
+    },
+    {
+      "Module": "xmerl",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2d5e9fe6-1053-4642-aae2-83582737d8a0"
+        }
+      ]
+    },
+    {
+      "Module": "xmerl_html",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2d5e9fe6-1053-4642-aae2-83582737d8a0"
+        }
+      ]
+    },
+    {
+      "Module": "xmerl_lib",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2d5e9fe6-1053-4642-aae2-83582737d8a0"
+        }
+      ]
+    },
+    {
+      "Module": "xmerl_otpsgml",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2d5e9fe6-1053-4642-aae2-83582737d8a0"
+        }
+      ]
+    },
+    {
+      "Module": "xmerl_sgml",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2d5e9fe6-1053-4642-aae2-83582737d8a0"
+        }
+      ]
+    },
+    {
+      "Module": "xmerl_text",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2d5e9fe6-1053-4642-aae2-83582737d8a0"
+        }
+      ]
+    },
+    {
+      "Module": "xmerl_ucs",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2d5e9fe6-1053-4642-aae2-83582737d8a0"
+        }
+      ]
+    },
+    {
+      "Module": "xmerl_validate",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2d5e9fe6-1053-4642-aae2-83582737d8a0"
+        }
+      ]
+    },
+    {
+      "Module": "xmerl_xml",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2d5e9fe6-1053-4642-aae2-83582737d8a0"
+        }
+      ]
+    },
+    {
+      "Module": "xmerl_xml_indent",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "2d5e9fe6-1053-4642-aae2-83582737d8a0"
+        }
+      ]
+    }
+  ],
+  "allocatedProcessBytes": 452842048,
+  "peakWorkingSetBytes": 98512896,
+  "failures": []
+}

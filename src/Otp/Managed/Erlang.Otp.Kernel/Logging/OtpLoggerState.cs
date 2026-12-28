@@ -39,6 +39,13 @@ internal sealed class OtpLoggerState
         ModuleLevels[module] = level;
     }
 
+    internal bool Allow(Term level)
+    {
+        int severity = OtpLoggerTerms.Severity(level);
+        lock (Gate)
+            return severity <= OtpLoggerTerms.Severity(OtpLoggerTerms.Get(Primary, OtpLoggerNames.Level), true);
+    }
+
     public bool Allow(Term level, Atom module, out bool cached)
     {
         int severity = OtpLoggerTerms.Severity(level);

@@ -1,0 +1,428 @@
+{
+  "mode": "Managed",
+  "ManagedOnly": true,
+  "moduleCount": 1,
+  "individuallySelected": 1,
+  "refused": 2,
+  "kinds": {
+    "direct": 1642
+  },
+  "total": 1642,
+  "passed": 1618,
+  "results": 1642,
+  "exceptions": 470,
+  "traces": 446,
+  "entries": [
+    {
+      "module": "prettypr",
+      "function": "empty",
+      "arity": 0,
+      "total": 1,
+      "passed": 1,
+      "results": 1,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "text",
+      "arity": 1,
+      "total": 17,
+      "passed": 17,
+      "results": 17,
+      "exceptions": 8,
+      "traces": 8
+    },
+    {
+      "module": "prettypr",
+      "function": "null_text",
+      "arity": 1,
+      "total": 17,
+      "passed": 17,
+      "results": 17,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "text_par",
+      "arity": 1,
+      "total": 17,
+      "passed": 17,
+      "results": 17,
+      "exceptions": 8,
+      "traces": 8
+    },
+    {
+      "module": "prettypr",
+      "function": "text_par",
+      "arity": 2,
+      "total": 102,
+      "passed": 102,
+      "results": 102,
+      "exceptions": 66,
+      "traces": 66
+    },
+    {
+      "module": "prettypr",
+      "function": "above",
+      "arity": 2,
+      "total": 36,
+      "passed": 36,
+      "results": 36,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "beside",
+      "arity": 2,
+      "total": 36,
+      "passed": 36,
+      "results": 36,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "follow",
+      "arity": 2,
+      "total": 36,
+      "passed": 36,
+      "results": 36,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "follow",
+      "arity": 3,
+      "total": 6,
+      "passed": 6,
+      "results": 6,
+      "exceptions": 2,
+      "traces": 2
+    },
+    {
+      "module": "prettypr",
+      "function": "nest",
+      "arity": 2,
+      "total": 36,
+      "passed": 36,
+      "results": 36,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "break",
+      "arity": 1,
+      "total": 6,
+      "passed": 6,
+      "results": 6,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "floating",
+      "arity": 1,
+      "total": 6,
+      "passed": 6,
+      "results": 6,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "floating",
+      "arity": 3,
+      "total": 36,
+      "passed": 36,
+      "results": 36,
+      "exceptions": 20,
+      "traces": 20
+    },
+    {
+      "module": "prettypr",
+      "function": "sep",
+      "arity": 1,
+      "total": 6,
+      "passed": 6,
+      "results": 6,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "par",
+      "arity": 1,
+      "total": 6,
+      "passed": 6,
+      "results": 6,
+      "exceptions": 0,
+      "traces": 0
+    },
+    {
+      "module": "prettypr",
+      "function": "par",
+      "arity": 2,
+      "total": 6,
+      "passed": 6,
+      "results": 6,
+      "exceptions": 2,
+      "traces": 2
+    },
+    {
+      "module": "prettypr",
+      "function": "format",
+      "arity": 1,
+      "total": 53,
+      "passed": 52,
+      "results": 53,
+      "exceptions": 15,
+      "traces": 14
+    },
+    {
+      "module": "prettypr",
+      "function": "format",
+      "arity": 2,
+      "total": 159,
+      "passed": 156,
+      "results": 159,
+      "exceptions": 45,
+      "traces": 42
+    },
+    {
+      "module": "prettypr",
+      "function": "best",
+      "arity": 3,
+      "total": 530,
+      "passed": 520,
+      "results": 530,
+      "exceptions": 137,
+      "traces": 127
+    },
+    {
+      "module": "prettypr",
+      "function": "format",
+      "arity": 3,
+      "total": 530,
+      "passed": 520,
+      "results": 530,
+      "exceptions": 167,
+      "traces": 157
+    }
+  ],
+  "owners": [
+    {
+      "Module": "erlang",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "afd7b0db-4e6e-42f9-9b5f-21f63787c6d5"
+        },
+        {
+          "AssemblyName": "Erlang.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "4163bfd3-ff21-4c96-8d5f-7ee86d2ad04c"
+        }
+      ]
+    },
+    {
+      "Module": "lists",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "afd7b0db-4e6e-42f9-9b5f-21f63787c6d5"
+        }
+      ]
+    },
+    {
+      "Module": "prettypr",
+      "backend": "Managed",
+      "InputSha256": null,
+      "assemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "afd7b0db-4e6e-42f9-9b5f-21f63787c6d5"
+        }
+      ]
+    }
+  ],
+  "allocatedProcessBytes": 141411192,
+  "peakWorkingSetBytes": 97394688,
+  "failures": [
+    {
+      "Module": "prettypr",
+      "Function": "format",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false}]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C1/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C47/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "format",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},0]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C2/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C84/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "format",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},7]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C3/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C85/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "format",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},80]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C4/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C86/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "best",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},0,0]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C5/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C323/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "format",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},0,0]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C6/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C324/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "best",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},1,1]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C7/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C325/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "format",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},1,1]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C8/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C326/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "best",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},4,3]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C9/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C327/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "format",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},4,3]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C10/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C328/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "best",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},5,5]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C11/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C329/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "format",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},5,5]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C12/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C330/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "best",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},10,9]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C13/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C331/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "format",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},10,9]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C14/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C332/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "best",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},20,12]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C15/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C333/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "format",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},20,12]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C16/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C334/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "best",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},80,65]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C17/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C335/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "format",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},80,65]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C18/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C336/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "best",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},-1,-1]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C19/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C337/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "format",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},-1,-1]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C20/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C338/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "best",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},8.5,5]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C21/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C339/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "format",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},8.5,5]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C22/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C340/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "best",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},bad,wrong]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C23/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C341/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]}]}"
+    },
+    {
+      "Module": "prettypr",
+      "Function": "format",
+      "args": "[{sep,[{text,[5,104,101,108,108,111]},{text,[5,118,97,108,117,101]}|bad],0,false},bad,wrong]",
+      "expected": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C24/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}",
+      "actual": "{exception,error,function_clause,[{prettypr,foldr1,[#Fun\u003C342/2\u003E,bad],[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1278}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,foldr1,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1281}]},{prettypr,expand_sep,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,1261}]},{prettypr,rewrite,2,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,907}]},{prettypr,format,3,[{file,[112,114,101,116,116,121,112,114,46,101,114,108]},{line,553}]}]}"
+    }
+  ]
+}

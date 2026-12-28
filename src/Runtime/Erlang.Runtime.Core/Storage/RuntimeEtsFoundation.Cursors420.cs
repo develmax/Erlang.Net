@@ -40,7 +40,13 @@ internal sealed partial class RuntimeEtsFoundation
                 MatchSpecProgram program = MatchSpecCompiler.Compile(specification, MatchSpecDialect.Table).Program ?? throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.None);
                 var bounds = EtsCursorPattern.Analyze(specification, options.KeyPosition);
                 if (bounds.Kind == EtsCursorBoundness.Impossible) return Term.A(EtsCursorNames.End);
-                state = new() { Tid = identifier, Chunk = chunk, Executable = new EtsCompiledExecutable(program), Initial = true, Bounds = bounds, BoundSingle = bounds.Kind == EtsCursorBoundness.Bound, Reverse = function == EtsCursorNames.SelectReverse ? 1 : 0, EndCondition = bounds.Kind == EtsCursorBoundness.Partial ? (function == EtsCursorNames.SelectReverse ? bounds.Least! : bounds.Most!) : Nil.Value };
+                state = EtsCursorState.Begin(
+                    identifier,
+                    bounds,
+                    program,
+                    function == EtsCursorNames.SelectReverse,
+                    chunk
+                );
             }
             else state = ParseCursor420(
                 context,
@@ -48,24 +54,12 @@ internal sealed partial class RuntimeEtsFoundation
                 options.Kind,
                 out retainedProgram
             );
-            using var execution = state.Executable.Acquire638(context);
-            EtsCursorSnapshot snapshot = CaptureCursor420(
+
+            return await ScanCursor420(
                 context,
                 admitted,
                 state,
                 options
-            );
-
-            return options.Kind == EtsCoreTableKind.OrderedSet ? await RunTreeCursor420(
-                context,
-                state,
-                snapshot,
-                execution
-            ) : await RunHashCursor420(
-                context,
-                state,
-                snapshot,
-                execution
             );
         }
         finally
@@ -74,6 +68,37 @@ internal sealed partial class RuntimeEtsFoundation
             // continuation and retain it between user calls.
             retainedProgram?.Dispose();
         }
+    }
+
+    private async ValueTask<Term> ScanCursor420(
+        ProcessContext context,
+        RuntimeEtsFoundationTable admitted,
+        EtsCursorState state,
+        RuntimeEtsCoreOptions options
+    )
+    {
+        if (state.Bounds?.Kind == EtsCursorBoundness.Impossible)
+            return state.CountOnly ? Term.I(0) : Nil.Value;
+
+        using var execution = state.Executable.Acquire638(context);
+        EtsCursorSnapshot snapshot = CaptureCursor420(
+            context,
+            admitted,
+            state,
+            options
+        );
+
+        return options.Kind == EtsCoreTableKind.OrderedSet ? await RunTreeCursor420(
+            context,
+            state,
+            snapshot,
+            execution
+        ) : await RunHashCursor420(
+            context,
+            state,
+            snapshot,
+            execution
+        );
     }
 
     private static EtsCursorState ParseCursor420(
@@ -124,26 +149,38 @@ internal sealed partial class RuntimeEtsFoundation
     )
     {
         RuntimeEtsReadLease?[] leases;
+        var sources = new List<RuntimeEtsObjectSlot>();
         int[] slots, positions;
         Term handle;
         int extent;
         lock (gate)
         {
             // Initial name resolution cannot switch generation while compilation/copy runs.
-            var table = CoreResolve407(context, admitted.Handle, false);
+            var table = CoreResolve407(context, admitted.Handle, state.Mutation is not null);
             if (!ReferenceEquals(table, admitted)) throw new RuntimeEtsCoreFailure(RuntimeEtsCoreCause.Id);
             var index = table.Primary420 ?? throw new InvalidOperationException(EtsIndexNames.InvalidIndex);
             handle = table.Handle;
             extent = index.BucketCount;
-            var payloads = new List<RuntimeEtsStoredObject>();
             var locations = new List<int>();
             if (options.Kind == EtsCoreTableKind.OrderedSet)
             {
                 slots = Array.Empty<int>();
-                foreach (var group in index.Ordered) foreach (var row in group.Rows)
+                if (state.BoundSingle)
                 {
-                    payloads.Add(row.Payload);
-                    locations.Add(0);
+                    // A direct ordered lookup must not copy unrelated rows.
+                    if (CoreKeyGroup420(table, state.Bounds!.Least!, context.Cancellation) is { } group)
+                    {
+                        sources.Add(group.Rows[0]);
+                        locations.Add(0);
+                    }
+                }
+                else
+                {
+                    foreach (var entry in index.Ordered)
+                    {
+                        sources.Add(entry.Rows[0]);
+                        locations.Add(0);
+                    }
                 }
             }
             else
@@ -171,18 +208,18 @@ internal sealed partial class RuntimeEtsFoundation
                 }
                 foreach (int slot in slots) foreach (var group in index.Buckets[slot]) for (int i = group.Rows.Length - 1; i >= 0; i--)
                 {
-                    payloads.Add(group.Rows[i].Payload);
+                    sources.Add(group.Rows[i]);
                     locations.Add(slot);
                 }
             }
             positions = locations.ToArray();
-            leases = new RuntimeEtsReadLease?[payloads.Count];
+            leases = new RuntimeEtsReadLease?[sources.Count];
             try
             {
                 for (int i = 0; i < leases.Length; i++)
                 {
                     context.Cancellation.ThrowIfCancellationRequested();
-                    leases[i] = payloads[i].Acquire();
+                    leases[i] = sources[i].Payload.Acquire();
                 }
             }
             catch (Exception error)
@@ -207,7 +244,15 @@ internal sealed partial class RuntimeEtsFoundation
             EtsSelectRows.Release(leases, failure);
         }
         var rows = new EtsCursorRow[materialized.Length];
-        for (int i = 0; i < rows.Length; i++) rows[i] = new(positions[i], CoreKey407(materialized[i], options.KeyPosition), materialized[i]);
+        for (int i = 0; i < rows.Length; i++)
+        {
+            rows[i] = new(
+                positions[i],
+                CoreKey407(materialized[i], options.KeyPosition),
+                materialized[i],
+                state.Mutation is null ? null : sources[i]
+            );
+        }
 
         return new(
             options.Kind,
@@ -221,6 +266,34 @@ internal sealed partial class RuntimeEtsFoundation
     private static ReferenceTerm CursorProgram420(ProcessContext context, EtsCursorState state)
      => state.Reference ??= context.Runtime.PublishMatchSpec419(context, new EtsCompiledProgram(state.Executable));
 
+    private static void VisitRow(
+        ProcessContext context,
+        EtsCursorState state,
+        EtsCompiledDispatch execution,
+        EtsCursorRow row,
+        ref EtsScanWork work,
+        ref Term accumulator,
+        ref long got
+    )
+    {
+        var result = execution.RunCursor638(context, row.Row, state.CopyResult);
+        work.Visit(result.Matched && state.Mutation is { Replacing: true });
+        if (!result.Matched) return;
+        if (state.Mutation is { } mutation)
+        {
+            mutation.Stage(row.Source ?? throw new InvalidOperationException(EtsIndexNames.InvalidIndex), result.Value);
+        }
+        else if (state.CountOnly)
+        {
+            if (result.Value is Atom { Name: ErlangBooleanAtoms.True }) got++;
+        }
+        else
+        {
+            accumulator = new Cons(result.Value, accumulator);
+            got++;
+        }
+    }
+
     private static async ValueTask<Term> RunHashCursor420(
         ProcessContext context,
         EtsCursorState state,
@@ -230,9 +303,9 @@ internal sealed partial class RuntimeEtsFoundation
     {
         Term accumulator = state.Accumulator;
         long got = state.Count, next = state.Initial ? -1 : state.Slot;
-        int reductions = 0;
         bool skip = !state.Initial && (next < 0 || state.Chunk != 0 && got >= state.Chunk);
         bool bound = state.Initial && state.Bounds?.HashKeys is not null;
+        var work = new EtsScanWork(tree: false, bound, state.Mutation is { Replacing: true });
         if (!skip)
         {
             int row = 0;
@@ -243,25 +316,30 @@ internal sealed partial class RuntimeEtsFoundation
                 while (row < snapshot.Rows.Length && snapshot.Rows[row].Slot == slot)
                 {
                     context.Cancellation.ThrowIfCancellationRequested();
-                    var result = execution.RunCursor638(context, snapshot.Rows[row++].Row);
-                    if (result.Matched)
-                    {
-                        accumulator = new Cons(result.Value, accumulator);
-                        got++;
-                    }
-                    if (++reductions == EtsCursorNames.ScanBudget)
-                    {
-                        reductions = 0;
-                        await Task.Yield();
-                    }
+                    VisitRow(
+                        context,
+                        state,
+                        execution,
+                        snapshot.Rows[row++],
+                        ref work,
+                        ref accumulator,
+                        ref got
+                    );
                 }
                 if (!bound && state.Chunk != 0 && got >= state.Chunk)
                 {
                     next = bucket + 1 < snapshot.ScanSlots.Length ? snapshot.ScanSlots[bucket + 1] : -1;
                     break;
                 }
+
+                // A bucket is indivisible. End-of-table and a completed
+                // chunk both take precedence over a hash continuation.
+                if (work.AtLimit && bucket + 1 < snapshot.ScanSlots.Length)
+                    await work.Continue(context);
             }
         }
+        work.Finish(context);
+        if (state.CountOnly) return Term.I(got);
         if (state.Chunk == 0) return accumulator;
         Term rest = Nil.Value;
         long restCount = 0;
@@ -306,7 +384,7 @@ internal sealed partial class RuntimeEtsFoundation
         Term accumulator = state.Accumulator;
         long got = state.Count;
         Term? last = null;
-        int reductions = 0;
+        var work = new EtsScanWork(tree: true, state.BoundSingle, state.Mutation is { Replacing: true });
         bool firstSlice = state.Initial;
         for (int scan = 0; scan < snapshot.Rows.Length; scan++)
         {
@@ -314,7 +392,6 @@ internal sealed partial class RuntimeEtsFoundation
             var row = snapshot.Rows[forward ? scan : snapshot.Rows.Length - 1 - scan];
             if (state.Initial)
             {
-                if (state.BoundSingle && TermOrder.Compare(row.Key, state.Bounds!.Least!) != 0) continue;
                 if (state.Bounds?.Kind == EtsCursorBoundness.Partial)
                 {
                     Term start = forward ? state.Bounds.Least! : state.Bounds.Most!;
@@ -333,15 +410,18 @@ internal sealed partial class RuntimeEtsFoundation
                 int end = EtsCursorPattern.PartlyCompare(state.EndCondition, row.Key);
                 if (forward ? end < 0 : end > 0) break;
             }
-            var result = execution.RunCursor638(context, row.Row);
-            if (result.Matched)
-            {
-                accumulator = new Cons(result.Value, accumulator);
-                got++;
-            }
+            VisitRow(
+                context,
+                state,
+                execution,
+                row,
+                ref work,
+                ref accumulator,
+                ref got
+            );
             if (state.Initial && state.BoundSingle) break;
             if (state.Chunk != 0 && got == state.Chunk) break;
-            if (++reductions == EtsCursorNames.ScanBudget)
+            if (work.AtLimit)
             {
                 // Native resumed traversals deliberately clear sc.end_condition.
                 // The supplied raw bound is examined only at a budget trap,
@@ -352,10 +432,15 @@ internal sealed partial class RuntimeEtsFoundation
                     if (forward ? end < 0 : end > 0) break;
                 }
                 firstSlice = false;
-                reductions = 0;
-                await Task.Yield();
+                await work.Continue(context);
             }
         }
+        // Only a nonempty multi-key chunk traps to ets:reverse/3.
+        if (state.Chunk != 0 && !state.BoundSingle && got != 0)
+            await work.Continue(context);
+        else
+            work.Finish(context);
+        if (state.CountOnly) return Term.I(got);
         if (state.Chunk == 0) return accumulator;
         if (state.Initial && state.BoundSingle) return accumulator is Nil ? Term.A(EtsCursorNames.End) : Term.Tuple(accumulator, Term.A(EtsCursorNames.End));
         Term continuation;

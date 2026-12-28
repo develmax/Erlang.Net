@@ -2,9 +2,15 @@ using System.Text.Json;
 using Erlang;
 using static MapFoldNames;
 
+bool toList = args is [MapToListNames.Run or MapToListNames.Ambient, _, _];
+bool ambient = toList && args[0] == MapToListNames.Ambient;
+if (toList)
+    args = args[1..];
+string operation = toList ? MapToListNames.ToList : Fold;
+int arity = toList ? MapToListNames.Arity : FoldArity;
 if (args is not [_, Managed or Original or Isolated])
 {
-    Console.Error.WriteLine(Usage);
+    Console.Error.WriteLine(toList ? MapToListNames.Usage : Usage);
 
     return 2;
 }
@@ -43,8 +49,8 @@ await using var runtime = await ProcessRuntime.CreateWithOptionsAsync(
 void CheckSelection()
 {
     if (runtime.ManagedOnly == beam
-        || (runtime.Modules.SourceOwner(Maps, Fold, FoldArity) is PreparedBeamImage) != beam
-        || !runtime.Modules.HasExport(Maps, Fold, FoldArity))
+        || (runtime.Modules.SourceOwner(Maps, operation, arity) is PreparedBeamImage) != beam
+        || !runtime.Modules.HasExport(Maps, operation, arity))
         throw new InvalidDataException(Owner);
     var owner = runtime.LibrarySelection.Modules.Single(item => item.Module == Maps);
     if (beam
@@ -56,8 +62,10 @@ void CheckSelection()
 }
 
 CheckSelection();
-var cases = MapFoldCase.Read(runtime, File.ReadAllBytes(args[0]));
-var observations = await MapFoldObservation.Run(runtime, cases);
+var cases = toList
+    ? MapToListCapture.Read(runtime, File.ReadAllBytes(args[0]), ambient)
+    : MapFoldCase.Read(runtime, File.ReadAllBytes(args[0]));
+var observations = await MapFoldObservation.Run(runtime, cases, operation);
 CheckSelection();
 CheckEnvironment();
 var report = new

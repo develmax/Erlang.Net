@@ -1,0 +1,61 @@
+{
+  "exit": 0,
+  "seconds": 275.638,
+  "cpuSecondsLowerBound": 269.015625,
+  "affinity": 84,
+  "checks": {
+    "managed": {
+      "summary": {
+        "Backend": "Managed",
+        "Cases": "123",
+        "Passed": true,
+        "OS": "Microsoft Windows 10.0.19045",
+        "RuntimeSha256": "3F80562FDAC5E8F1FCDB35CC8B453369E8EE005243ABA6B6C8FBC403AD7CFAA3"
+      },
+      "receipt": {
+        "Passed": true,
+        "WholePrimaryScenarios": 21,
+        "CompleteErrorStacksEqual": true
+      }
+    },
+    "original": {
+      "summary": {
+        "Backend": "OriginalBeam",
+        "Cases": "124",
+        "Passed": true,
+        "OS": "Microsoft Windows 10.0.19045",
+        "RuntimeSha256": "3F80562FDAC5E8F1FCDB35CC8B453369E8EE005243ABA6B6C8FBC403AD7CFAA3"
+      },
+      "receipt": {
+        "Passed": true,
+        "WholePrimaryScenarios": 21,
+        "CompleteErrorStacksEqual": true
+      }
+    }
+  },
+  "transfer": [
+    {
+      "Type": "set",
+      "Sha256": "855DADED31A7E105FD294758A0F6AF1EAD70A911D7935E5A8AECB1FB6AD4624E",
+      "Passed": true
+    },
+    {
+      "Type": "bag",
+      "Sha256": "C151D8618356BE85BF4201C265A244615D3AF1DF8CA1F2D80E953B856D79465C",
+      "Passed": true
+    },
+    {
+      "Type": "duplicate_bag",
+      "Sha256": "E20A84946190601CA79599CFC073C4F06A6B2B9ED696385F708E27BFFC32A0F5",
+      "Passed": true
+    }
+  ],
+  "review": {
+    "Passed": true,
+    "Scenario": "growth-and-fixed-collection"
+  },
+  "portableDelete": true,
+  "runtime": "3f80562fdac5e8f1fcdb35cc8b453369e8ee005243aba6b6c8fbc403ad7cfaa3",
+  "runner": "bd68f8c640b844dcaa32bb5e3e2dd333445f5b7d0264fb423694a81f3f91c2ef",
+  "delete": "8dbc14267f1fdce92931f27e30bd0f2c21f3a8680f9ea4571ee4c2f08adb04dc"
+}

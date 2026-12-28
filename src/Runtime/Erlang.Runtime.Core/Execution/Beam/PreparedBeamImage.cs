@@ -50,6 +50,7 @@ public sealed partial class PreparedBeamImage : ISourceLocalFunctionResolver, ID
             )
         ).ToArray()));
         literals800?.BindImage800(owner, ExecutionIdentity.Image);
+        literals800?.BindBeamFunctions(this);
         if (literals800 is not null && recordDefaults313 is not null)
             ExecutionIdentity.Image.BindNativeRecordDefaults313(new(
                 ExecutionIdentity.Image,

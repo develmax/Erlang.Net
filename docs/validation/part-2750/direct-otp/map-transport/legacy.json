@@ -1,0 +1,52 @@
+[
+  {
+    "profile": "compiler",
+    "bytes": 896215,
+    "originalSha256": "492B04F189485007F069E4266370A2BED3876BC0C874F346DB1034407F8A0AF5",
+    "recapturedSha256": "492B04F189485007F069E4266370A2BED3876BC0C874F346DB1034407F8A0AF5",
+    "managed": 3297,
+    "total": 3297,
+    "traces": 631,
+    "exceptions": 631
+  },
+  {
+    "profile": "types",
+    "bytes": 567773,
+    "originalSha256": "780F144B943CD19DDB3EE233645A5684F49438F61B937FF74C5916DEA13FD625",
+    "recapturedSha256": "780F144B943CD19DDB3EE233645A5684F49438F61B937FF74C5916DEA13FD625",
+    "managed": 3924,
+    "total": 3924,
+    "traces": 267,
+    "exceptions": 267
+  },
+  {
+    "profile": "assembler",
+    "bytes": 1058419,
+    "originalSha256": "DADB748331B146B2456A8304EE7CA2065D1D90D206977C84D94ADC752DEF835D",
+    "recapturedSha256": "DADB748331B146B2456A8304EE7CA2065D1D90D206977C84D94ADC752DEF835D",
+    "managed": 852,
+    "total": 852,
+    "traces": 313,
+    "exceptions": 313
+  },
+  {
+    "profile": "data",
+    "bytes": 1254454,
+    "originalSha256": "B64F23DEE9F294C6CE5513726F6F35ECD47CAE364F41129A9DC3ACA26ADBDE02",
+    "recapturedSha256": "B64F23DEE9F294C6CE5513726F6F35ECD47CAE364F41129A9DC3ACA26ADBDE02",
+    "managed": 10369,
+    "total": 10369,
+    "traces": 1713,
+    "exceptions": 1713
+  },
+  {
+    "profile": "library",
+    "bytes": 820701,
+    "originalSha256": "EA24B57DBED261C4C58C6707DB5C94574C7C8532ECA10B100D89F8969871FFEA",
+    "recapturedSha256": "EA24B57DBED261C4C58C6707DB5C94574C7C8532ECA10B100D89F8969871FFEA",
+    "managed": 6257,
+    "total": 6257,
+    "traces": 420,
+    "exceptions": 420
+  }
+]

@@ -4,6 +4,18 @@ public sealed partial class ProcessContext
 {
     private BeamSourceLocationCache? beamSourceLocations154;
 
+    // A stack sample can read immutable decoder metadata from any thread.
+    // Only an active actor saving a trace may allocate from its own cache.
+    internal Term CaptureFrameLocation(ErlangExecutionFrame frame)
+    {
+        Term entry = frame.SourceLocation ?? Nil.Value;
+        if (RuntimeActorExecutionTurn.IsOwnedBy(this) && beamSourceLocations154 is { } cache
+            && BeamLineRecipe.Find(entry) is not null)
+            return cache.Get154(entry);
+
+        return entry;
+    }
+
     internal BeamSourceLocationCache AcquireBeamSourceLocations154()
     {
         ProcessTermHeap heap = TermHeap506;

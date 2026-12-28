@@ -1,0 +1,1032 @@
+{
+  "Partial": true,
+  "SelectedCount": 170,
+  "TotalCount": 11141,
+  "Blocks": [],
+  "ExactCases": [
+    "HOST/apply-last416/actual-registry-error-replacements-may-return-sync-and-async",
+    "compiler/beam/allocates-only-for-guarded-module-tail-apply",
+    "compiler/beam/generator-follows-apply-and-make-fun-exports",
+    "compiler/beam/owns-apply-frame-after-list-and-tuple-entry",
+    "compiler/dynamic-apply-tail-frames-and-deep-transfer",
+    "compiler/dynamic-apply477-selected-host-bindings",
+    "compiler/operators/apply-argument-export",
+    "compiler/static-apply-three-resolution-effects-and-source-frames",
+    "host/static-known-apply-onload-evaluation-and-routing",
+    "mfa/erlang:apply/2",
+    "mfa/erlang:apply/3",
+    "mfa/erlang:hibernate/0",
+    "mfa/erlang:hibernate/3",
+    "mfa/proc_lib:hibernate/3",
+    "oracle/compiled-module/apply-invalid-function-precedes-cap",
+    "oracle/compiled-module/apply-invalid-module-precedes-cap",
+    "oracle/compiled-module/apply-tail416-native-canonical84-full-typed-raw",
+    "oracle/compiled-module/apply1023-improper-badarg",
+    "oracle/compiled-module/apply1023-undef",
+    "oracle/compiled-module/apply1024-improper-system-limit",
+    "oracle/compiled-module/apply1024-system-limit",
+    "oracle/compiled-module/apply256-undef",
+    "oracle/compiled-module/dynamic-apply477-whole-values-and-stacks",
+    "oracle/compiled-module/erlang-apply-forwarded-frame-badarg-direct-and-dynamic",
+    "oracle/compiled-module/erlang-apply-forwarded-frame-explicit-raise-preserves-all-classes-and-empty-stack",
+    "oracle/compiled-module/erlang-apply-forwarded-frame-improper-arguments-keeps-apply-frame",
+    "oracle/compiled-module/erlang-apply-forwarded-frame-invalid-function-keeps-apply-frame",
+    "oracle/compiled-module/erlang-apply-forwarded-frame-invalid-module-keeps-apply-frame",
+    "oracle/compiled-module/erlang-apply-forwarded-frame-undef-direct-and-dynamic",
+    "oracle/compiled-module/erlang-basic-apply-badarity",
+    "oracle/compiled-module/erlang-basic-apply-badfun",
+    "oracle/compiled-module/erlang-basic-apply-list-precedence",
+    "oracle/compiled-module/erlang-basic-apply-mfa-errors",
+    "oracle/compiled-module/erlang-basic-apply-throw",
+    "oracle/compiled-module/erlang-basic-apply-tuple-rejection",
+    "oracle/compiled-module/erlang-basic-export-apply-2",
+    "oracle/compiled-module/erlang-basic-export-apply-3",
+    "oracle/compiled-module/erlang-dist-ctrl-put-data-atom-binary-tail-iolist-apply",
+    "oracle/compiled-module/erlang-dist-ctrl-put-data-atom-empty-binary-apply",
+    "oracle/compiled-module/erlang-dist-ctrl-put-data-atom-improper-iolist-apply",
+    "oracle/compiled-module/erlang-dist-ctrl-put-data-atom-nonbinary-bitstring-apply",
+    "oracle/compiled-module/erlang-dist-ctrl-put-data-ordinary-reference-iolist-apply",
+    "oracle/compiled-module/erlang-function-builtin-special-apply",
+    "oracle/compiled-module/erlang-hibernate-arity-255-waits-before-undef",
+    "oracle/compiled-module/erlang-hibernate-arity-256-after-wake",
+    "oracle/compiled-module/erlang-hibernate-arity-256-waits-before-undef",
+    "oracle/compiled-module/erlang-hibernate-arity-limit-257",
+    "oracle/compiled-module/erlang-hibernate-arity-limit-258",
+    "oracle/compiled-module/erlang-hibernate-invalid-10",
+    "oracle/compiled-module/erlang-hibernate-invalid-7",
+    "oracle/compiled-module/erlang-hibernate-invalid-8",
+    "oracle/compiled-module/erlang-hibernate-invalid-9",
+    "oracle/compiled-module/erlang-hibernate-killed-idle",
+    "oracle/compiled-module/erlang-hibernate-long-improper-arity-precedence",
+    "oracle/compiled-module/erlang-hibernate-missing-export-after-wake",
+    "oracle/compiled-module/erlang-hibernate-pending-message-order",
+    "oracle/compiled-module/erlang-hibernate-three-clears-handlers-after",
+    "oracle/compiled-module/erlang-hibernate-three-queued",
+    "oracle/compiled-module/erlang-hibernate-three-repeated",
+    "oracle/compiled-module/erlang-hibernate-three-transfer",
+    "oracle/compiled-module/erlang-hibernate-trap-exit-message-wakes",
+    "oracle/compiled-module/erlang-hibernate-zero-after-retained",
+    "oracle/compiled-module/erlang-hibernate-zero-idle",
+    "oracle/compiled-module/erlang-hibernate-zero-queued",
+    "oracle/compiled-module/erlang-load-nif-indirect-apply-argument-failure-before-bif",
+    "oracle/compiled-module/erlang-load-nif-indirect-apply-argument-order",
+    "oracle/compiled-module/erlang-load-nif-indirect-apply-improper-path-before-validation",
+    "oracle/compiled-module/erlang-load-nif-indirect-apply-invalid-path",
+    "oracle/compiled-module/erlang-load-nif-indirect-apply-missing-path",
+    "oracle/compiled-module/erlang-load-nif-indirect-apply-opaque-map-and-fun-arguments",
+    "oracle/compiled-module/erlang-record-predicate-genuinely-dynamic-apply-big-size",
+    "oracle/compiled-module/erlang-record-predicate-positive-big-static-apply-effects",
+    "oracle/compiled-module/expr-list-apply-export",
+    "oracle/compiled-module/fullsweep_default_snapshot",
+    "oracle/compiled-module/fullsweep_process_domain",
+    "oracle/compiled-module/fullsweep_request_forms",
+    "oracle/compiled-module/fullsweep_spawn_forms",
+    "oracle/compiled-module/proc-lib-lifecycle-hibernate-invalid-guard",
+    "oracle/compiled-module/proc-lib-lifecycle-hibernate-real-message-resume",
+    "oracle/compiled-module/process-error-handler-exported-dynamic-apply",
+    "oracle/compiler-diagnostic/apply-sibling-forward",
+    "queue/higher-compiled-apply-badarity-and-rear-expansion-frames",
+    "runtime/allocator-control/concurrent-retirement-reuse-and-owner-isolation",
+    "runtime/allocator-control/ets-threshold-batch-storage-and-independent-retirement",
+    "runtime/allocator-control/fixed-schedule-cancel-reconfigure-and-close",
+    "runtime/allocator-control/hibernation-shrink-keeps-root-handles-and-neighbour",
+    "runtime/allocator-control/native-heap-copy-promotion-and-fragment-ownership",
+    "runtime/allocator-control/nif-driver-threshold-resize-and-bulk-retirement",
+    "runtime/allocator-control/nonmoving-sweep-reclassifies-heap-before-repromotion",
+    "runtime/allocator-control/search-scratch-hit-growth-cancellation-and-retirement",
+    "runtime/allocator-control/shared-atomic-and-counter-carriers-with-live-reconfiguration",
+    "runtime/allocator-control/shared-binary-leases-shrink-and-abandoned-replacement",
+    "runtime/allocator-control/shared-pairs-tables-snapshot-and-retirement",
+    "runtime/allocator-control/typed-request-and-backend-capability",
+    "runtime/allocator519/linear-heap-slab-search",
+    "runtime/atomics586/shutdown-retains-backing-until-owned-heap-retires",
+    "runtime/beam/apply381/badarg-frame-and-typed-register-rejections",
+    "runtime/beam/apply381/native-and-awaited-host-calls",
+    "runtime/bif-contract489/append_element",
+    "runtime/bif-contract489/delete_element",
+    "runtime/bif-contract489/insert_element",
+    "runtime/bif-contract489/list_to_tuple",
+    "runtime/bif-contract489/make_tuple2",
+    "runtime/bif-contract489/make_tuple3",
+    "runtime/bif-contract489/setelement",
+    "runtime/bitstring-comparison139/actual-heap-module-stale-foreign",
+    "runtime/copying-gc/bif-fragments-at-young-boundary",
+    "runtime/copying-gc/entry-handoff-clauses-and-owned-errors",
+    "runtime/copying-gc/erase-promoted-pairs-and-young-contraction",
+    "runtime/copying-gc/exception-argument-aliases-and-formatters",
+    "runtime/copying-gc/exceptions-with-caller-frames",
+    "runtime/copying-gc/explicit-self-wrapper-and-call-frame-cost",
+    "runtime/copying-gc/major-live-words-and-resizing-cost",
+    "runtime/copying-gc/managed-callback-results-survive-nested-collections",
+    "runtime/copying-gc/minor-promotion-and-resizing-cost",
+    "runtime/copying-gc/multiple-collections-during-exceptions",
+    "runtime/copying-gc/nested-rethrow-after-copying",
+    "runtime/copying-gc/portable-callback-packet-and-sender-heap",
+    "runtime/copying-gc/repeated-light-bif-failures-and-send",
+    "runtime/copying-gc/saved-traces-and-depth-bounds",
+    "runtime/copying-gc/spawn-argument-spines-and-shared-tails",
+    "runtime/copying-gc/spawn-root-handoff-and-dictionary-snapshot",
+    "runtime/counters603/ordinary-owner-exit-preserves-independent-live-heap",
+    "runtime/counters680/ordinary-dictionary-counter-survives-real-hibernate-and-retires",
+    "runtime/fullsweep-zero-real-major-collection",
+    "runtime/genuine-vm686/active-native-mfa-vm-close-joins-real-heap",
+    "runtime/genuine-vm686/native-counter-in-real-hibernate-arguments",
+    "runtime/genuine-vm686/native-exit-reason-after-source-heap-retirement",
+    "runtime/genuine-vm686/native-uncaught-throw-reason-after-source-heap-retirement",
+    "runtime/heap/tuple-apply-tail-removes-the-callers-frame",
+    "runtime/heap/tuple-badarg-and-next-sweep",
+    "runtime/heap/tuple-last-and-only-continuations",
+    "runtime/heap/tuple-maximum-heap-stack-and-deferred-growth",
+    "runtime/heap/tuple-placement-snapshot-and-shared-children",
+    "runtime/heap/tuple-repeated-boxes-through-static-dynamic-and-apply",
+    "runtime/hibernate-apply-resumes-first-beam-allocation-at-spawn-minimum",
+    "runtime/hibernate-in-place-active-caller-and-callee-borrows",
+    "runtime/hibernate-in-place-admitted-message-preserves-arena",
+    "runtime/hibernate-in-place-beam-returns-tail-forms-alias-and-throw",
+    "runtime/hibernate-in-place-managed-stack-dictionary-gc-wake-and-kill",
+    "runtime/hibernate-relocation-preserves-or-rejects-live-roots",
+    "runtime/library390/float/heap-retains",
+    "runtime/mailbox-actual-off-heap-value-and-host-escape",
+    "runtime/mailbox-actual-on-heap-value-and-host-escape",
+    "runtime/mailbox601/default-process-info-private-reply-no-owned-heap",
+    "runtime/match634/native-fragment-links-offheap-and-extent-refusal",
+    "runtime/ordinary-binary-move/hibernate-slices-independent-headers-and-pins",
+    "runtime/ordinary-binary-move/hibernate-unpublished-recipient-retirement",
+    "runtime/owned-guest506/blocked-source-descriptor-does-not-hold-heap-gate",
+    "runtime/proc-lib-hibernate-bounded-sweep-then-resume-budget",
+    "runtime/proc-lib-hibernate-live-argument-arena-and-resume",
+    "runtime/proc-lib-hibernate-owned-guest-under-managed-root",
+    "runtime/proc-lib-hibernate-preserves-queued-messages-and-minor-count",
+    "runtime/proc-lib-hibernate-readonly-binary-limits-logger-and-retirement",
+    "runtime/proc-lib-hibernate-resume-reuses-owned-x-arguments",
+    "runtime/proc-lib-hibernate-warning-relocation-and-release",
+    "runtime/process-code-queued-death-and-heap-function-boundaries",
+    "runtime/process-flag/heap-minima-concurrent-consistent-read",
+    "runtime/process-flag/heap-minima-destination-and-binary-sweeps",
+    "runtime/process-flag/heap-minima-source-and-destination-peak",
+    "runtime/process-flag/heap-minima-vm-floor-errors-and-snapshot",
+    "runtime/spawn-policy/full-table-before-monitor-alias-and-signal-preservation",
+    "runtime/spawn-policy/live-vheap-mask-all-local-arities",
+    "runtime/spawn-policy/minimum-admission-and-alias-reservation",
+    "runtime/spawn-policy/options-before-mfa-and-wrapper-locations",
+    "runtime/statistics-external-identifiers-real-cross-heap-node-lease-host-escape",
+    "runtime/statistics-process-heap-bits-physical-inline-birth-and-reclaim",
+    "runtime/statistics-process-heap-bits-preserve-small-reference-shape",
+    "runtime/statistics-process-heap-bits-transfer-detached-escape-and-bits",
+    "runtime/statistics-self-on-heap-send-real-same-graph-no-pin-no-refcount-inflation"
+  ],
+  "Passed": 170,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/copying-gc/spawn-root-handoff-and-dictionary-snapshot",
+      "Status": "Passed",
+      "Milliseconds": 3406
+    },
+    {
+      "Name": "runtime/copying-gc/erase-promoted-pairs-and-young-contraction",
+      "Status": "Passed",
+      "Milliseconds": 3215
+    },
+    {
+      "Name": "runtime/copying-gc/major-live-words-and-resizing-cost",
+      "Status": "Passed",
+      "Milliseconds": 432
+    },
+    {
+      "Name": "runtime/copying-gc/minor-promotion-and-resizing-cost",
+      "Status": "Passed",
+      "Milliseconds": 301
+    },
+    {
+      "Name": "runtime/copying-gc/explicit-self-wrapper-and-call-frame-cost",
+      "Status": "Passed",
+      "Milliseconds": 281
+    },
+    {
+      "Name": "runtime/copying-gc/entry-handoff-clauses-and-owned-errors",
+      "Status": "Passed",
+      "Milliseconds": 149
+    },
+    {
+      "Name": "runtime/copying-gc/managed-callback-results-survive-nested-collections",
+      "Status": "Passed",
+      "Milliseconds": 150
+    },
+    {
+      "Name": "runtime/copying-gc/portable-callback-packet-and-sender-heap",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "runtime/copying-gc/saved-traces-and-depth-bounds",
+      "Status": "Passed",
+      "Milliseconds": 1195
+    },
+    {
+      "Name": "runtime/copying-gc/bif-fragments-at-young-boundary",
+      "Status": "Passed",
+      "Milliseconds": 926
+    },
+    {
+      "Name": "runtime/copying-gc/repeated-light-bif-failures-and-send",
+      "Status": "Passed",
+      "Milliseconds": 1226
+    },
+    {
+      "Name": "runtime/copying-gc/multiple-collections-during-exceptions",
+      "Status": "Passed",
+      "Milliseconds": 690
+    },
+    {
+      "Name": "runtime/copying-gc/exception-argument-aliases-and-formatters",
+      "Status": "Passed",
+      "Milliseconds": 593
+    },
+    {
+      "Name": "runtime/copying-gc/exceptions-with-caller-frames",
+      "Status": "Passed",
+      "Milliseconds": 584
+    },
+    {
+      "Name": "runtime/copying-gc/nested-rethrow-after-copying",
+      "Status": "Passed",
+      "Milliseconds": 599
+    },
+    {
+      "Name": "runtime/copying-gc/spawn-argument-spines-and-shared-tails",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "runtime/mailbox601/default-process-info-private-reply-no-owned-heap",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "runtime/atomics586/shutdown-retains-backing-until-owned-heap-retires",
+      "Status": "Passed",
+      "Milliseconds": 336
+    },
+    {
+      "Name": "runtime/ordinary-binary-move/hibernate-slices-independent-headers-and-pins",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "runtime/ordinary-binary-move/hibernate-unpublished-recipient-retirement",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "runtime/spawn-policy/live-vheap-mask-all-local-arities",
+      "Status": "Passed",
+      "Milliseconds": 246
+    },
+    {
+      "Name": "runtime/spawn-policy/options-before-mfa-and-wrapper-locations",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "runtime/spawn-policy/minimum-admission-and-alias-reservation",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "runtime/spawn-policy/full-table-before-monitor-alias-and-signal-preservation",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "oracle/compiled-module/apply-tail416-native-canonical84-full-typed-raw",
+      "Status": "Passed",
+      "Milliseconds": 363
+    },
+    {
+      "Name": "HOST/apply-last416/actual-registry-error-replacements-may-return-sync-and-async",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "oracle/compiled-module/dynamic-apply477-whole-values-and-stacks",
+      "Status": "Passed",
+      "Milliseconds": 637
+    },
+    {
+      "Name": "compiler/dynamic-apply477-selected-host-bindings",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "runtime/library390/float/heap-retains",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "runtime/process-code-queued-death-and-heap-function-boundaries",
+      "Status": "Passed",
+      "Milliseconds": 140
+    },
+    {
+      "Name": "runtime/proc-lib-hibernate-owned-guest-under-managed-root",
+      "Status": "Passed",
+      "Milliseconds": 1935
+    },
+    {
+      "Name": "runtime/proc-lib-hibernate-live-argument-arena-and-resume",
+      "Status": "Passed",
+      "Milliseconds": 640
+    },
+    {
+      "Name": "runtime/proc-lib-hibernate-preserves-queued-messages-and-minor-count",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "runtime/proc-lib-hibernate-bounded-sweep-then-resume-budget",
+      "Status": "Passed",
+      "Milliseconds": 447
+    },
+    {
+      "Name": "runtime/hibernate-relocation-preserves-or-rejects-live-roots",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "runtime/proc-lib-hibernate-resume-reuses-owned-x-arguments",
+      "Status": "Passed",
+      "Milliseconds": 208
+    },
+    {
+      "Name": "runtime/proc-lib-hibernate-warning-relocation-and-release",
+      "Status": "Passed",
+      "Milliseconds": 1555
+    },
+    {
+      "Name": "runtime/proc-lib-hibernate-readonly-binary-limits-logger-and-retirement",
+      "Status": "Passed",
+      "Milliseconds": 541
+    },
+    {
+      "Name": "runtime/hibernate-in-place-managed-stack-dictionary-gc-wake-and-kill",
+      "Status": "Passed",
+      "Milliseconds": 273
+    },
+    {
+      "Name": "runtime/hibernate-in-place-admitted-message-preserves-arena",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "runtime/hibernate-in-place-beam-returns-tail-forms-alias-and-throw",
+      "Status": "Passed",
+      "Milliseconds": 198
+    },
+    {
+      "Name": "runtime/hibernate-in-place-active-caller-and-callee-borrows",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "runtime/hibernate-apply-resumes-first-beam-allocation-at-spawn-minimum",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "mfa/erlang:apply/2",
+      "Status": "Passed",
+      "Milliseconds": 159
+    },
+    {
+      "Name": "mfa/erlang:apply/3",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "mfa/erlang:hibernate/0",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "mfa/erlang:hibernate/3",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "mfa/proc_lib:hibernate/3",
+      "Status": "Passed",
+      "Milliseconds": 178
+    },
+    {
+      "Name": "compiler/operators/apply-argument-export",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/beam/generator-follows-apply-and-make-fun-exports",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "compiler/beam/owns-apply-frame-after-list-and-tuple-entry",
+      "Status": "Passed",
+      "Milliseconds": 1495
+    },
+    {
+      "Name": "compiler/beam/allocates-only-for-guarded-module-tail-apply",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "oracle/compiled-module/expr-list-apply-export",
+      "Status": "Passed",
+      "Milliseconds": 132
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-basic-export-apply-2",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-basic-export-apply-3",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-basic-apply-badfun",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-basic-apply-badarity",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-basic-apply-list-precedence",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-basic-apply-mfa-errors",
+      "Status": "Passed",
+      "Milliseconds": 158
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-basic-apply-throw",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-basic-apply-tuple-rejection",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-function-builtin-special-apply",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-record-predicate-positive-big-static-apply-effects",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-record-predicate-genuinely-dynamic-apply-big-size",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-zero-queued",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-zero-idle",
+      "Status": "Passed",
+      "Milliseconds": 177
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-zero-after-retained",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-three-transfer",
+      "Status": "Passed",
+      "Milliseconds": 146
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-three-queued",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-three-clears-handlers-after",
+      "Status": "Passed",
+      "Milliseconds": 131
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-three-repeated",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-invalid-7",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-invalid-8",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-invalid-9",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-invalid-10",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-arity-limit-257",
+      "Status": "Passed",
+      "Milliseconds": 115
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-arity-limit-258",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-long-improper-arity-precedence",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-missing-export-after-wake",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-arity-256-after-wake",
+      "Status": "Passed",
+      "Milliseconds": 131
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-pending-message-order",
+      "Status": "Passed",
+      "Milliseconds": 112
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-trap-exit-message-wakes",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-killed-idle",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-arity-255-waits-before-undef",
+      "Status": "Passed",
+      "Milliseconds": 143
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-hibernate-arity-256-waits-before-undef",
+      "Status": "Passed",
+      "Milliseconds": 165
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-dist-ctrl-put-data-atom-empty-binary-apply",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-dist-ctrl-put-data-atom-binary-tail-iolist-apply",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-dist-ctrl-put-data-atom-improper-iolist-apply",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-dist-ctrl-put-data-atom-nonbinary-bitstring-apply",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-dist-ctrl-put-data-ordinary-reference-iolist-apply",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-apply-forwarded-frame-badarg-direct-and-dynamic",
+      "Status": "Passed",
+      "Milliseconds": 148
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-apply-forwarded-frame-undef-direct-and-dynamic",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-apply-forwarded-frame-invalid-module-keeps-apply-frame",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-apply-forwarded-frame-invalid-function-keeps-apply-frame",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-apply-forwarded-frame-improper-arguments-keeps-apply-frame",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-apply-forwarded-frame-explicit-raise-preserves-all-classes-and-empty-stack",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-indirect-apply-invalid-path",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-indirect-apply-missing-path",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-indirect-apply-opaque-map-and-fun-arguments",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-indirect-apply-improper-path-before-validation",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-indirect-apply-argument-order",
+      "Status": "Passed",
+      "Milliseconds": 140
+    },
+    {
+      "Name": "oracle/compiled-module/erlang-load-nif-indirect-apply-argument-failure-before-bif",
+      "Status": "Passed",
+      "Milliseconds": 103
+    },
+    {
+      "Name": "oracle/compiled-module/process-error-handler-exported-dynamic-apply",
+      "Status": "Passed",
+      "Milliseconds": 220
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-hibernate-invalid-guard",
+      "Status": "Passed",
+      "Milliseconds": 193
+    },
+    {
+      "Name": "oracle/compiled-module/proc-lib-lifecycle-hibernate-real-message-resume",
+      "Status": "Passed",
+      "Milliseconds": 144
+    },
+    {
+      "Name": "oracle/compiled-module/apply-invalid-function-precedes-cap",
+      "Status": "Passed",
+      "Milliseconds": 157
+    },
+    {
+      "Name": "oracle/compiled-module/apply-invalid-module-precedes-cap",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "oracle/compiled-module/apply1023-improper-badarg",
+      "Status": "Passed",
+      "Milliseconds": 171
+    },
+    {
+      "Name": "oracle/compiled-module/apply1023-undef",
+      "Status": "Passed",
+      "Milliseconds": 165
+    },
+    {
+      "Name": "oracle/compiled-module/apply1024-improper-system-limit",
+      "Status": "Passed",
+      "Milliseconds": 159
+    },
+    {
+      "Name": "oracle/compiled-module/apply1024-system-limit",
+      "Status": "Passed",
+      "Milliseconds": 148
+    },
+    {
+      "Name": "oracle/compiled-module/apply256-undef",
+      "Status": "Passed",
+      "Milliseconds": 131
+    },
+    {
+      "Name": "oracle/compiler-diagnostic/apply-sibling-forward",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "host/static-known-apply-onload-evaluation-and-routing",
+      "Status": "Passed",
+      "Milliseconds": 1663
+    },
+    {
+      "Name": "runtime/allocator-control/typed-request-and-backend-capability",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "runtime/allocator-control/ets-threshold-batch-storage-and-independent-retirement",
+      "Status": "Passed",
+      "Milliseconds": 177
+    },
+    {
+      "Name": "runtime/allocator-control/shared-atomic-and-counter-carriers-with-live-reconfiguration",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "runtime/allocator-control/nif-driver-threshold-resize-and-bulk-retirement",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "runtime/allocator-control/native-heap-copy-promotion-and-fragment-ownership",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "runtime/allocator-control/hibernation-shrink-keeps-root-handles-and-neighbour",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "runtime/allocator-control/nonmoving-sweep-reclassifies-heap-before-repromotion",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "runtime/heap/tuple-placement-snapshot-and-shared-children",
+      "Status": "Passed",
+      "Milliseconds": 1308
+    },
+    {
+      "Name": "runtime/heap/tuple-badarg-and-next-sweep",
+      "Status": "Passed",
+      "Milliseconds": 4403
+    },
+    {
+      "Name": "runtime/heap/tuple-last-and-only-continuations",
+      "Status": "Passed",
+      "Milliseconds": 802
+    },
+    {
+      "Name": "runtime/heap/tuple-repeated-boxes-through-static-dynamic-and-apply",
+      "Status": "Passed",
+      "Milliseconds": 397
+    },
+    {
+      "Name": "runtime/heap/tuple-apply-tail-removes-the-callers-frame",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "runtime/heap/tuple-maximum-heap-stack-and-deferred-growth",
+      "Status": "Passed",
+      "Milliseconds": 3030
+    },
+    {
+      "Name": "runtime/allocator-control/shared-binary-leases-shrink-and-abandoned-replacement",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "runtime/allocator-control/search-scratch-hit-growth-cancellation-and-retirement",
+      "Status": "Passed",
+      "Milliseconds": 281
+    },
+    {
+      "Name": "runtime/allocator-control/fixed-schedule-cancel-reconfigure-and-close",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "runtime/allocator-control/shared-pairs-tables-snapshot-and-retirement",
+      "Status": "Passed",
+      "Milliseconds": 99
+    },
+    {
+      "Name": "runtime/allocator-control/concurrent-retirement-reuse-and-owner-isolation",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "oracle/compiled-module/fullsweep_process_domain",
+      "Status": "Passed",
+      "Milliseconds": 146
+    },
+    {
+      "Name": "oracle/compiled-module/fullsweep_spawn_forms",
+      "Status": "Passed",
+      "Milliseconds": 135
+    },
+    {
+      "Name": "oracle/compiled-module/fullsweep_request_forms",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "oracle/compiled-module/fullsweep_default_snapshot",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "runtime/fullsweep-zero-real-major-collection",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "queue/higher-compiled-apply-badarity-and-rear-expansion-frames",
+      "Status": "Passed",
+      "Milliseconds": 230
+    },
+    {
+      "Name": "compiler/static-apply-three-resolution-effects-and-source-frames",
+      "Status": "Passed",
+      "Milliseconds": 376
+    },
+    {
+      "Name": "compiler/dynamic-apply-tail-frames-and-deep-transfer",
+      "Status": "Passed",
+      "Milliseconds": 3841
+    },
+    {
+      "Name": "runtime/beam/apply381/native-and-awaited-host-calls",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "runtime/beam/apply381/badarg-frame-and-typed-register-rejections",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "runtime/bif-contract489/setelement",
+      "Status": "Passed",
+      "Milliseconds": 1945
+    },
+    {
+      "Name": "runtime/bif-contract489/insert_element",
+      "Status": "Passed",
+      "Milliseconds": 1917
+    },
+    {
+      "Name": "runtime/bif-contract489/delete_element",
+      "Status": "Passed",
+      "Milliseconds": 1954
+    },
+    {
+      "Name": "runtime/bif-contract489/append_element",
+      "Status": "Passed",
+      "Milliseconds": 278
+    },
+    {
+      "Name": "runtime/bif-contract489/list_to_tuple",
+      "Status": "Passed",
+      "Milliseconds": 301
+    },
+    {
+      "Name": "runtime/bif-contract489/make_tuple2",
+      "Status": "Passed",
+      "Milliseconds": 295
+    },
+    {
+      "Name": "runtime/bif-contract489/make_tuple3",
+      "Status": "Passed",
+      "Milliseconds": 1319
+    },
+    {
+      "Name": "runtime/allocator519/linear-heap-slab-search",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "runtime/process-flag/heap-minima-vm-floor-errors-and-snapshot",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "runtime/process-flag/heap-minima-destination-and-binary-sweeps",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "runtime/process-flag/heap-minima-source-and-destination-peak",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "runtime/process-flag/heap-minima-concurrent-consistent-read",
+      "Status": "Passed",
+      "Milliseconds": 127
+    },
+    {
+      "Name": "runtime/owned-guest506/blocked-source-descriptor-does-not-hold-heap-gate",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "runtime/counters680/ordinary-dictionary-counter-survives-real-hibernate-and-retires",
+      "Status": "Passed",
+      "Milliseconds": 200
+    },
+    {
+      "Name": "runtime/genuine-vm686/active-native-mfa-vm-close-joins-real-heap",
+      "Status": "Passed",
+      "Milliseconds": 150
+    },
+    {
+      "Name": "runtime/genuine-vm686/native-counter-in-real-hibernate-arguments",
+      "Status": "Passed",
+      "Milliseconds": 132
+    },
+    {
+      "Name": "runtime/genuine-vm686/native-uncaught-throw-reason-after-source-heap-retirement",
+      "Status": "Passed",
+      "Milliseconds": 129
+    },
+    {
+      "Name": "runtime/genuine-vm686/native-exit-reason-after-source-heap-retirement",
+      "Status": "Passed",
+      "Milliseconds": 128
+    },
+    {
+      "Name": "runtime/match634/native-fragment-links-offheap-and-extent-refusal",
+      "Status": "Passed",
+      "Milliseconds": 183
+    },
+    {
+      "Name": "runtime/counters603/ordinary-owner-exit-preserves-independent-live-heap",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "runtime/bitstring-comparison139/actual-heap-module-stale-foreign",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "runtime/mailbox-actual-on-heap-value-and-host-escape",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "runtime/mailbox-actual-off-heap-value-and-host-escape",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "runtime/statistics-self-on-heap-send-real-same-graph-no-pin-no-refcount-inflation",
+      "Status": "Passed",
+      "Milliseconds": 635
+    },
+    {
+      "Name": "runtime/statistics-external-identifiers-real-cross-heap-node-lease-host-escape",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "runtime/statistics-process-heap-bits-preserve-small-reference-shape",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "runtime/statistics-process-heap-bits-physical-inline-birth-and-reclaim",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "runtime/statistics-process-heap-bits-transfer-detached-escape-and-bits",
+      "Status": "Passed",
+      "Milliseconds": 42
+    }
+  ]
+}

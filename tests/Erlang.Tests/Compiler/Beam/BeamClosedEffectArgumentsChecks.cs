@@ -99,7 +99,13 @@ internal static class BeamClosedEffectArgumentsChecks
         }
 
         object header = Call(Type("BeamStructureReader"), "ReadCode", chunks["Code"]);
-        var atoms = (IReadOnlyList<string?>)Call(Type("BeamStructureReader"), "ReadAtoms", chunks["AtU8"]);
+        // Structural inspection has no owning VM in which to register atoms.
+        var atoms = (IReadOnlyList<string?>)Call(
+            Type("BeamStructureReader"),
+            "ReadAtoms",
+            chunks["AtU8"],
+            null
+        );
         object literalHeader = New("BeamCursor", chunks["LitT"]);
         int capacity = (int)Call(literalHeader, "ReadInt32");
         var table = (ReadOnlyMemory<byte>)Call(literalHeader, "Read", Property(literalHeader, "Remaining"));

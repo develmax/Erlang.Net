@@ -227,6 +227,40 @@
       LogicalName="Erlang.Tests.LocalFiles.raw_file_io_inflate.beam" />
     <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/ram_file.beam"
       LogicalName="Erlang.Tests.LocalFiles.ram_file.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/disk_log_1.beam"
+      LogicalName="Erlang.Tests.LocalFiles.disk_log_1.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/disk_log.beam"
+      LogicalName="Erlang.Tests.LocalFiles.disk_log.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/disk_log_server.beam"
+      LogicalName="Erlang.Tests.LocalFiles.disk_log_server.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/disk_log_sup.beam"
+      LogicalName="Erlang.Tests.LocalFiles.disk_log_sup.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/wrap_log_reader.beam"
+      LogicalName="Erlang.Tests.LocalFiles.wrap_log_reader.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Erts.Beam/Otp/ebin/prim_zip.beam"
+      LogicalName="Erlang.Tests.Archives.prim_zip.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Erts.Beam/Otp/ebin/erl_prim_loader.beam"
+      LogicalName="Erlang.Tests.Archives.erl_prim_loader.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/code.beam"
+      LogicalName="Erlang.Tests.LoaderBoot.code.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/code_server.beam"
+      LogicalName="Erlang.Tests.LoaderBoot.code_server.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/orddict.beam"
+      LogicalName="Erlang.Tests.LoaderBoot.orddict.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/dict.beam"
+      LogicalName="Erlang.Tests.LoaderBoot.dict.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/zip.beam"
+      LogicalName="Erlang.Tests.Archives.zip.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/erl_tar.beam"
+      LogicalName="Erlang.Tests.Archives.erl_tar.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/io_lib_pretty.beam"
+      LogicalName="Erlang.Tests.Archives.io_lib_pretty.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/erl_scan.beam"
+      LogicalName="Erlang.Tests.Archives.erl_scan.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/epp.beam"
+      LogicalName="Erlang.Tests.Archives.epp.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/erl_features.beam"
+      LogicalName="Erlang.Tests.Archives.erl_features.beam" />
     <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/io.beam"
       LogicalName="Erlang.Tests.LocalFiles.io.beam" />
     <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/rand.beam"
@@ -852,5 +886,11 @@
   <ItemGroup>
     <Compile Include="../../tools/Compiler/Erlang.CompilerPasses/PassClosure.cs" Link="Compiler/Beam/PassClosure.cs" />
     <Compile Include="../../tools/Compiler/Erlang.CompilerPasses/PassGenerationDiagnostics.cs" Link="Compiler/Beam/PassGenerationDiagnostics.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Kernel.Beam/Otp/ebin/logger_filters.beam"
+                      LogicalName="Erlang.Tests.LocalLevels.logger_filters.beam" />
+    <EmbeddedResource Include="../../src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/erl_posix_msg.beam"
+                      LogicalName="Erlang.Tests.FileMessages.erl_posix_msg.beam" />
   </ItemGroup>
 </Project>

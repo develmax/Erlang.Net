@@ -173,6 +173,8 @@ internal sealed partial class OwnedTermInvocation : IDisposable
         var carrier = (IOwnedControlTransfer)error;
         if (parent is null)
             return carrier.TransferTerms506(Export);
+        if (error is ProcessHibernateTransfer { GuestArguments641: true } && EntersVmHibernateRoot())
+            return carrier.TransferTerms506(HoldVmHibernateControl);
 
         return carrier.TransferTerms506(parent.HoldControl506);
     }

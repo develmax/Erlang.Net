@@ -1,0 +1,8 @@
+{"prior.beam",
+ [{outer,[{call_ext_only,3,{extfunc,erlang,make_tuple,3}}]},
+  {invoke,[{call_ext_only,3,{extfunc,erlang,make_tuple,3}}]},
+  {invoke_list,[{call_ext_only,3,{extfunc,erlang,apply,3}}]}]}
+{"tuple_alias.beam",
+ [{outer,[{call_ext_only,3,{extfunc,erlang,make_tuple,3}}]},
+  {invoke,[{apply_last,3,0}]},
+  {invoke_list,[{call_ext_only,3,{extfunc,erlang,apply,3}}]}]}

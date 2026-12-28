@@ -18,33 +18,66 @@ internal sealed partial class ProcessTermHeap
         => value is Integer && runtime.IsSharingLiteral425(value);
 
     internal Integer CreateInteger559(BigInteger value, ProcessTermConstruction construction)
+        => EncodeInteger(value, construction ?? throw new ArgumentNullException(nameof(construction)));
+
+    // Called under Gate inside the publication of a single register. No
+    // graph traversal or externally supplied source is needed for a number.
+    internal Integer CreateArithmeticInteger(BigInteger value)
+        => EncodeInteger(value, null);
+
+    private static int IntegerDigits(BigInteger value)
     {
-        if (IsSmallInteger559(value))
-            return new Integer(value);
         long bits = BigInteger.Abs(value).GetBitLength();
         long count = checked((bits + BoxedIntegerNames.DigitBits - 1) / BoxedIntegerNames.DigitBits);
         if (count > BoxedIntegerNames.MaximumDigits)
             throw new ErlangException(ErlangErrorReasons.SystemLimit);
+
+        return (int)count;
+    }
+
+    private static nuint[] IntegerPayload(BigInteger value)
+    {
+        var digits = new nuint[IntegerDigits(value)];
         byte[] bytes = BigInteger.Abs(value).ToByteArray(isUnsigned: true, isBigEndian: false);
-        var digits = new nuint[(int)count];
         for (int index = 0; index < bytes.Length; index++)
             digits[index / BoxedIntegerNames.DigitBytes] |=
                 (nuint)bytes[index] << ((index % BoxedIntegerNames.DigitBytes) * BoxedIntegerNames.ByteBits);
-        ProcessTermSequence payload = AllocateEncoded526(
-            [],
-            [BoxedIntegerNames.Header(digits.Length, value.Sign < 0)],
-            digits
-        );
+
+        return digits;
+    }
+
+    private Integer EncodeInteger(BigInteger value, ProcessTermConstruction? construction)
+    {
+        if (IsSmallInteger559(value))
+            return new Integer(value);
+        if (!Monitor.IsEntered(Gate))
+            throw new InvalidOperationException(CellStorageNames.GateRequired);
+        var digits = IntegerPayload(value);
+        ProcessTermSlab? fragment = null;
+        if (construction is null)
+        {
+            EnsureInitialCapacity();
+            fragment = ReserveBifStorage(digits.Length + BoxedIntegerNames.HeaderWords, 0, fragmentOnly: true)
+                ?? throw new ErlangException(ErlangErrorReasons.SystemLimit);
+        }
+        ProcessTermSequence? payload = null;
         try
         {
+            payload = AllocateEncoded526(
+                [],
+                [BoxedIntegerNames.Header(digits.Length, value.Sign < 0)],
+                digits,
+                fragment: fragment
+            );
             var result = new Integer(payload);
-            construction.Publish(result);
+            construction?.Publish(result);
 
             return result;
         }
         catch
         {
-            ReleaseRegisteredHeader526(payload);
+            if (payload is not null) ReleaseRegisteredHeader526(payload);
+            if (fragment is not null) RefreshFragmentStorage();
             throw;
         }
     }

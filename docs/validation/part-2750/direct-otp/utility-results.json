@@ -1,0 +1,512 @@
+{
+  "directCaptureSha256": "32DD2632B684EB4F06F1CAC3A8B9AAC29B999B3DCD3A9B7288E0A052F5A018B9",
+  "errors": 1827,
+  "erts": "17.1.4",
+  "manifestSha256": "484849FFEC757D40BC81EE224FE95BD6616BC12952FB3352A43F5DE13EE959B8",
+  "mfaCount": 31,
+  "modes": [
+    {
+      "managedDependencies": [
+        "erlang",
+        "lists",
+        "maps",
+        "math",
+        "rand",
+        "string",
+        "unicode",
+        "unicode_util"
+      ],
+      "selectedAssemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "3a0a4717-9bf6-44fa-bcf0-7ecec07ee9f5"
+        }
+      ],
+      "ManagedOnly": true,
+      "allocatedProcessBytes": 1074320240,
+      "exceptions": 1827,
+      "graphAtomOrder": null,
+      "individuallySelected": 3,
+      "kinds": {
+        "direct": 5040,
+        "utility_bind": 12,
+        "utility_keys": 6
+      },
+      "mode": "Managed",
+      "moduleCount": 3,
+      "passed": 5058,
+      "peakWorkingSetBytes": 98955264,
+      "refused": 10,
+      "results": 5058,
+      "total": 5058,
+      "traces": 1827,
+      "typeAtomOrder": null
+    },
+    {
+      "managedDependencies": [
+        "erlang",
+        "lists",
+        "maps",
+        "math",
+        "rand",
+        "string",
+        "unicode",
+        "unicode_util"
+      ],
+      "selectedAssemblies": [],
+      "ManagedOnly": false,
+      "allocatedProcessBytes": 7549591432,
+      "exceptions": 1827,
+      "graphAtomOrder": null,
+      "individuallySelected": 0,
+      "kinds": {
+        "direct": 5040,
+        "utility_bind": 12,
+        "utility_keys": 6
+      },
+      "mode": "Beam",
+      "moduleCount": 3,
+      "passed": 5058,
+      "peakWorkingSetBytes": 236253184,
+      "refused": 0,
+      "results": 5058,
+      "total": 5058,
+      "traces": 1827,
+      "typeAtomOrder": null
+    },
+    {
+      "managedDependencies": [
+        "erlang",
+        "lists",
+        "maps",
+        "math",
+        "rand",
+        "string",
+        "unicode",
+        "unicode_util"
+      ],
+      "selectedAssemblies": [
+        {
+          "AssemblyName": "Erlang.Otp.Stdlib, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "ModuleVersionId": "26385615-ba3f-4da4-9dae-e0400f589df4"
+        }
+      ],
+      "ManagedOnly": true,
+      "allocatedProcessBytes": 1073889464,
+      "exceptions": 1827,
+      "graphAtomOrder": null,
+      "individuallySelected": 3,
+      "kinds": {
+        "direct": 5040,
+        "utility_bind": 12,
+        "utility_keys": 6
+      },
+      "mode": "Isolated",
+      "moduleCount": 3,
+      "passed": 5058,
+      "peakWorkingSetBytes": 99549184,
+      "refused": 10,
+      "results": 5058,
+      "total": 5058,
+      "traces": 1827,
+      "typeAtomOrder": null
+    }
+  ],
+  "moduleCount": 3,
+  "modules": [
+    {
+      "beamSha256": "E362FFE2245C77F5E26F652CC68E335396935043509FDC4F871F98F3F0C3071D",
+      "callbackEntries": [
+        {
+          "Arity": 1,
+          "Free": 1,
+          "Index": 0,
+          "Name": "-start/0-fun-0-"
+        }
+      ],
+      "directDependencies": [
+        "erlang",
+        "lists"
+      ],
+      "dynamicCalls": [],
+      "entries": [
+        {
+          "calls": 55,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "all/1",
+          "values": 55
+        },
+        {
+          "calls": 1,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "clear/0",
+          "values": 1
+        },
+        {
+          "calls": 57,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "curr/1",
+          "values": 57
+        },
+        {
+          "calls": 52,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "new/1",
+          "values": 52
+        },
+        {
+          "calls": 54,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "next/1",
+          "values": 54
+        },
+        {
+          "calls": 55,
+          "exceptionStacks": 6,
+          "exercises": ["direct"],
+          "mfa": "prev/1",
+          "values": 49
+        },
+        {
+          "calls": 2,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "start/0",
+          "values": 2
+        }
+      ],
+      "generatedSha256": "6176029420B8B8DF11AC0C92DD2834BFC0359CCEA313D904915A7DF70562BC4D",
+      "inlineDeclarations": [],
+      "module": "asn1ct_name",
+      "privateBodies": 12,
+      "registryCalls": [
+        "erlang:+/2",
+        "erlang:-/2",
+        "erlang:atom_to_list/1",
+        "erlang:get/1",
+        "erlang:list_to_atom/1",
+        "erlang:list_to_integer/1",
+        "erlang:monitor/2",
+        "erlang:put/2",
+        "erlang:self/0",
+        "erlang:send/2",
+        "erlang:spawn_link/1",
+        "lists:concat/1",
+        "lists:keydelete/3",
+        "lists:keyfind/3",
+        "lists:reverse/1"
+      ],
+      "releaseCallbacks": 1,
+      "sourceSha256": "067B4F60C27F9F8A5301762FE4CE139C7DA8330EB51226643C54213FAA9E8260",
+      "stackFile": "asn1ct_name.erl"
+    },
+    {
+      "beamSha256": "37D06F15B4FB6052E78EE38BD4E0C7A22F68723F10A55ADDF9ECFA88238A70C0",
+      "callbackEntries": [
+        {
+          "Arity": 3,
+          "Free": 2,
+          "Index": 0,
+          "Name": "-bind_recursive/4-anonymous-1-"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 1,
+          "Name": "-new_key/1-anonymous-0-"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 2,
+          "Name": "-new_keys/2-anonymous-0-"
+        },
+        {
+          "Arity": 4,
+          "Free": 3,
+          "Index": 3,
+          "Name": "-bind_recursive/4-anonymous-0-"
+        }
+      ],
+      "directDependencies": [
+        "erlang",
+        "lists",
+        "maps",
+        "rand"
+      ],
+      "dynamicCalls": [
+        "F/1",
+        "F/1",
+        "F/1",
+        "F/2"
+      ],
+      "entries": [
+        {
+          "calls": 135,
+          "exceptionStacks": 54,
+          "exercises": ["direct"],
+          "mfa": "bind/3",
+          "values": 81
+        },
+        {
+          "calls": 45,
+          "exceptionStacks": 28,
+          "exercises": ["direct"],
+          "mfa": "bind_list/3",
+          "values": 17
+        },
+        {
+          "calls": 13,
+          "exceptionStacks": 0,
+          "exercises": ["direct","utility_bind"],
+          "mfa": "bind_recursive/4",
+          "values": 13
+        },
+        {
+          "calls": 48,
+          "exceptionStacks": 40,
+          "exercises": ["direct"],
+          "mfa": "delete/2",
+          "values": 8
+        },
+        {
+          "calls": 1,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "empty/0",
+          "values": 1
+        },
+        {
+          "calls": 48,
+          "exceptionStacks": 37,
+          "exercises": ["direct"],
+          "mfa": "get/2",
+          "values": 11
+        },
+        {
+          "calls": 48,
+          "exceptionStacks": 28,
+          "exercises": ["direct"],
+          "mfa": "is_defined/2",
+          "values": 20
+        },
+        {
+          "calls": 12,
+          "exceptionStacks": 6,
+          "exercises": ["direct"],
+          "mfa": "is_empty/1",
+          "values": 6
+        },
+        {
+          "calls": 12,
+          "exceptionStacks": 7,
+          "exercises": ["direct"],
+          "mfa": "keys/1",
+          "values": 5
+        },
+        {
+          "calls": 48,
+          "exceptionStacks": 29,
+          "exercises": ["direct"],
+          "mfa": "lookup/2",
+          "values": 19
+        },
+        {
+          "calls": 3,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "new_key/1",
+          "values": 3
+        },
+        {
+          "calls": 3,
+          "exceptionStacks": 1,
+          "exercises": ["direct","utility_keys"],
+          "mfa": "new_key/2",
+          "values": 2
+        },
+        {
+          "calls": 8,
+          "exceptionStacks": 1,
+          "exercises": ["direct"],
+          "mfa": "new_keys/2",
+          "values": 7
+        },
+        {
+          "calls": 8,
+          "exceptionStacks": 3,
+          "exercises": ["direct","utility_keys"],
+          "mfa": "new_keys/3",
+          "values": 5
+        },
+        {
+          "calls": 12,
+          "exceptionStacks": 7,
+          "exercises": ["direct"],
+          "mfa": "size/1",
+          "values": 5
+        },
+        {
+          "calls": 12,
+          "exceptionStacks": 7,
+          "exercises": ["direct"],
+          "mfa": "to_list/1",
+          "values": 5
+        }
+      ],
+      "generatedSha256": "2D256C956A3B2D505559B550E47CF46509E255EF9E4954B01090BBD399F92D5D",
+      "inlineDeclarations": [
+        "concat/2",
+        "generate/2",
+        "start_range/1"
+      ],
+      "module": "rec_env",
+      "privateBodies": 18,
+      "registryCalls": [
+        "erlang:*/2",
+        "erlang:++/2",
+        "erlang:+/2",
+        "erlang:-/2",
+        "erlang:is_map_key/2",
+        "erlang:map_size/1",
+        "erlang:max/2",
+        "erlang:trunc/1",
+        "lists:sort/1",
+        "maps:find/2",
+        "maps:keys/1",
+        "maps:merge/2",
+        "maps:put/3",
+        "maps:take/2",
+        "maps:to_list/1",
+        "rand:export_seed/0",
+        "rand:seed/2",
+        "rand:uniform/1"
+      ],
+      "releaseCallbacks": 4,
+      "sourceSha256": "5299191E93A10249D63FF770C38F81184BFAEDF5CC461206E6F798D1E6F29F50",
+      "stackFile": "rec_env.erl"
+    },
+    {
+      "beamSha256": "BB5E3F4761B875996E9CF55888305C9F7A2674CF8EC1F6D854C81C9412079D6C",
+      "callbackEntries": [],
+      "directDependencies": [
+        "erlang",
+        "lists",
+        "string",
+        "unicode"
+      ],
+      "dynamicCalls": [],
+      "entries": [
+        {
+          "calls": 91,
+          "exceptionStacks": 50,
+          "exercises": ["direct"],
+          "mfa": "branch/1",
+          "values": 41
+        },
+        {
+          "calls": 82,
+          "exceptionStacks": 66,
+          "exercises": ["direct"],
+          "mfa": "branch_base/1",
+          "values": 16
+        },
+        {
+          "calls": 70,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "check/1",
+          "values": 70
+        },
+        {
+          "calls": 1078,
+          "exceptionStacks": 943,
+          "exercises": ["direct"],
+          "mfa": "compare/2",
+          "values": 135
+        },
+        {
+          "calls": 22,
+          "exceptionStacks": 0,
+          "exercises": ["direct"],
+          "mfa": "list_check/1",
+          "values": 22
+        },
+        {
+          "calls": 538,
+          "exceptionStacks": 448,
+          "exercises": ["direct"],
+          "mfa": "list_compare/2",
+          "values": 90
+        },
+        {
+          "calls": 22,
+          "exceptionStacks": 16,
+          "exercises": ["direct"],
+          "mfa": "list_to_string/1",
+          "values": 6
+        },
+        {
+          "calls": 2423,
+          "exceptionStacks": 50,
+          "exercises": ["direct"],
+          "mfa": "string_to_list/1",
+          "values": 2373
+        }
+      ],
+      "generatedSha256": "653BBBAAF95BC55AD268DB7345517B0599331D5F7B023967A3AE44565EC07F6B",
+      "inlineDeclarations": [],
+      "module": "versions",
+      "privateBodies": 14,
+      "registryCalls": [
+        "erlang:+/2",
+        "erlang:integer_to_binary/1",
+        "erlang:tl/1",
+        "lists:reverse/1",
+        "string:is_empty/1",
+        "string:split/3",
+        "string:to_integer/1",
+        "unicode:characters_to_binary/1"
+      ],
+      "releaseCallbacks": 0,
+      "sourceSha256": "3D94E68132B5D07279173D9283DA79144E1A99D2FF0F01C729DFFCB977E043F9",
+      "stackFile": "versions.erl"
+    }
+  ],
+  "negativeGeneratorCases": 175,
+  "otp": "29.2.1",
+  "otpInputs": {
+    "captureSha256": "32DD2632B684EB4F06F1CAC3A8B9AAC29B999B3DCD3A9B7288E0A052F5A018B9",
+    "cases": [
+      {
+        "calls": 162,
+        "name": "compare"
+      },
+      {
+        "calls": 13,
+        "name": "branch_base"
+      },
+      {
+        "calls": 20,
+        "name": "branch"
+      }
+    ],
+    "errors": 1827,
+    "suiteCalls": 195,
+    "suiteImageSha256": "21F38FE265A72950893DB9DBC7B2B2FEE6E66CFCA99B21E388968DD9810D30C9",
+    "suiteSourceSha256": "BE79FE77163421293104AB83F045F0F1988A4D117BC1999CD726634A34C295F2",
+    "tableSha256": "B0B0646089B2AA34479DFE359BE31E1C5C116D48ECAAC62E5B414EC518B620C5",
+    "tableVersions": 2299,
+    "total": 5058,
+    "warnings": 0
+  },
+  "privateBodies": 44,
+  "sdk": "10.0.400",
+  "sourceCommit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "total": 5058
+}

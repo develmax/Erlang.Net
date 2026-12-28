@@ -13,7 +13,7 @@ internal static class OwnedDictionaryKeys
             ))
             return result;
 
-        return Cons.From(context.Dictionary.Keys);
+        return Cons.From(context.Dictionary.SnapshotForBif().Select(pair => pair.Key));
     }
 
     internal static Term Matching(ProcessContext context, Term expectedValue)
@@ -27,6 +27,8 @@ internal static class OwnedDictionaryKeys
             ))
             return result;
 
-        return Cons.From(context.Dictionary.Where(pair => pair.Value.Equals(expectedValue)).Select(pair => pair.Key));
+        return Cons.From(context.Dictionary.SnapshotForBif()
+            .Where(pair => pair.Value.Equals(expectedValue))
+            .Select(pair => pair.Key));
     }
 }

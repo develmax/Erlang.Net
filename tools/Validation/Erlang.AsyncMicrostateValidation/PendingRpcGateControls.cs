@@ -44,6 +44,49 @@ internal static class PendingRpcGateControls
         });
     }
 
+    // Capture the real port while the correlated response is held and
+    // before the only intentional kill. Stacks from Task exceptions can
+    // identify the waiter (CloseRows), not the producer of the fault.
+    private static Func<IOException?> RetainPort(RuntimeDriverFrontend frontend, Term port)
+    {
+        object gate = Field(frontend, AsyncChildRollbackNames.GateField);
+        var registry = (NativeDriverPortRegistry)Field(frontend, AsyncChildRollbackNames.RegistryField);
+        var native = (Dictionary<ErlDriverPortIdentity, NativeDriverPortRow>)Field(
+            registry,
+            AsyncChildRollbackNames.NativeRowsField
+        );
+        NativeDriverPortRow row;
+        lock (gate)
+        {
+            row = native.Values.Single(r => r.Identity.Equals(port));
+            Require(
+                row.OpenResultKnown && row.OpenSucceeded && !row.Closing && !row.PhysicallyStopped
+                && !row.Closed1311.Task.IsCompleted && !row.Stopped.Task.IsCompleted,
+                AsyncGateControlNames.OpenPort
+            );
+        }
+
+        // ChildPhysicallySettled publishes the same instance to both
+        // tasks after child exit. A native ACK always releases the driver
+        // reference, even when normal logical or physical close fails.
+        return () =>
+        {
+            lock (gate)
+            {
+                if (!row.Closing || !row.PhysicallyStopped || row.NativeReferenceReleased
+                    || row.LogicalStopReceived1311 || row.LogicalClosePublished1311
+                    || native.ContainsKey(row.Native) || row.Links.Count != 0
+                    || row.Closed1311.Task.Exception?.InnerExceptions is not [IOException failure]
+                    || row.Stopped.Task.Exception?.InnerExceptions is not [Exception stopped]
+                    || !ReferenceEquals(failure, stopped) || failure.InnerException is not null
+                    || failure.Message != DriverParentWireNames.Closed)
+                    return null;
+
+                return failure;
+            }
+        };
+    }
+
     internal static async Task<object> Run(JsonElement input, string mode)
     {
         if (mode is not (AsyncGateControlNames.Unarmed or AsyncGateControlNames.WrongOperation
@@ -67,6 +110,7 @@ internal static class PendingRpcGateControls
         var expectedFailures = new List<string>();
         var expectedLeaves = new HashSet<Exception>(ReferenceEqualityComparer.Instance);
         bool actualKillIssued = false, joinedBeforeManualRelease = false;
+        Func<IOException?>? retainedPort = null;
         int childPid = 0, actualCompletionContinuations = 0;
         string? childImageSha256 = null;
         string? wrongReplyType = null, wrongReplyEtf = null, wrongReplyBytesSha256 = null;
@@ -108,7 +152,24 @@ internal static class PendingRpcGateControls
                 && error.InnerException is { } inner && ExpectedTransport(inner);
         }
 
-        async Task Join(Func<Task> action)
+        IOException? ReclaimedPort()
+        {
+            if (!death || !actualKillIssued || !joinedBeforeManualRelease || child is null
+                || !child.PhysicalExit.IsCompletedSuccessfully || !child.PhysicalCleanup.IsCompletedSuccessfully)
+                return null;
+
+            return retainedPort?.Invoke();
+        }
+
+        bool ExpectedRetirement(Exception error)
+        {
+            if (error is AggregateException group)
+                return group.InnerExceptions.Count != 0 && group.InnerExceptions.All(ExpectedRetirement);
+
+            return ReferenceEquals(error, ReclaimedPort()) || ExpectedTransport(error);
+        }
+
+        async Task Join(Func<Task> action, bool retirement = false)
         {
             try
             {
@@ -119,7 +180,7 @@ internal static class PendingRpcGateControls
                 bool expected = false;
                 try
                 {
-                    expected = ExpectedTransport(error);
+                    expected = retirement ? ExpectedRetirement(error) : ExpectedTransport(error);
                 }
                 catch (Exception classifier)
                 {
@@ -281,6 +342,7 @@ internal static class PendingRpcGateControls
                         // Exact Process instance was admitted from this frontend and image above.
                         Require(!process.HasExited && process.Id == childPid,
                             AsyncGateControlNames.ChildIdentity);
+                        retainedPort = RetainPort(frontend, port);
                         actualKillIssued = true;
                         process.Kill(entireProcessTree: true);
                         await child.PhysicalExit.WaitAsync(RemoteMsaccNegativeNames.Deadline);
@@ -340,13 +402,15 @@ internal static class PendingRpcGateControls
      _ = await original.WaitAsync(RemoteMsaccNegativeNames.Deadline);
  });
             if (producer is not null) await Join(() => producer.Completion.WaitAsync(RemoteMsaccNegativeNames.Deadline));
-            if (runtime is not null) await Join(() => runtime.DisposeAsync().AsTask().WaitAsync(RemoteMsaccNegativeNames.Deadline));
+            if (runtime is not null)
+                await Join(() => runtime.DisposeAsync().AsTask().WaitAsync(RemoteMsaccNegativeNames.Deadline), retirement: true);
             if (child is not null)
             {
                 await Join(() => child.PhysicalExit.WaitAsync(RemoteMsaccNegativeNames.Deadline));
                 await Join(() => child.PhysicalCleanup.WaitAsync(RemoteMsaccNegativeNames.Deadline));
             }
-            if (controller is not null) await Join(() => controller.DisposeAsync().AsTask().WaitAsync(RemoteMsaccNegativeNames.Deadline));
+            if (controller is not null)
+                await Join(() => controller.DisposeAsync().AsTask().WaitAsync(RemoteMsaccNegativeNames.Deadline), retirement: true);
         }
         if (primary is not null || cleanupFailures.Count != 0)
         {
@@ -368,6 +432,24 @@ internal static class PendingRpcGateControls
                 AsyncGateControlNames.FinalDrain
             );
 
+        IOException? reclamation = null;
+        if (death)
+        {
+            // Exercise the actual fault on both schedules, even if CloseRows
+            // did not have to await the stopped task. Never accept a new
+            // exception by message or use this proof for the original RPC.
+            reclamation = ReclaimedPort() ?? throw new InvalidOperationException(AsyncGateControlNames.Reclamation);
+            var unrelated = new IOException(DriverParentWireNames.Closed);
+            Require(
+                !ExpectedTransport(reclamation) && ExpectedRetirement(reclamation)
+                && !ExpectedRetirement(unrelated)
+                && !ExpectedRetirement(new AggregateException(reclamation, unrelated))
+                && !ExpectedRetirement(new AggregateException())
+                && ExpectedRetirement(new AggregateException(pendingFailure!, reclamation)),
+                AsyncGateControlNames.Reclamation
+            );
+        }
+
         return new
         {
             Passed = true,
@@ -385,6 +467,8 @@ internal static class PendingRpcGateControls
             ActualPendingCompletionContinuations = actualCompletionContinuations,
             ReachedActualResponse = envelope is not null,
             ExpectedOwnedTransportFailures = expectedFailures.ToArray(),
+            PortReclamationFault = reclamation?.ToString(),
+            PortReclamationVerified = reclamation is not null,
             ChildPhysicalExit = child!.PhysicalExit.IsCompletedSuccessfully,
             ChildPhysicalCleanup = child.PhysicalCleanup.IsCompletedSuccessfully,
             Scope = AsyncGateControlNames.FaultScope

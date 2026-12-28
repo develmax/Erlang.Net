@@ -2,6 +2,31 @@ using Erlang;
 using System.Text.Json;
 using static DirectCheckNames;
 
+if (args is [AnnotationCheckNames.RunSuite, var folder, Managed or Original, var repository])
+    return await AnnotationSuiteReplay.RunCases(folder, args[2], repository);
+
+if (args is [LanguageCheckNames.Run, _, Managed or Isolated] or [LanguageCheckNames.Run, _, Original, _])
+{
+    if (args[2] == Isolated)
+        IsolatedAssemblyCheck();
+    int status = await LanguageReplay.Run(args);
+    if (args[2] == Isolated)
+        IsolatedAssemblyCheck();
+
+    return status;
+}
+
+if (args is [FreadCheckNames.Run, _, Managed or Isolated] or [FreadCheckNames.Run, _, Original, _])
+{
+    if (args[2] == Isolated)
+        IsolatedAssemblyCheck();
+    int status = await FreadReplay.Run(args);
+    if (args[2] == Isolated)
+        IsolatedAssemblyCheck();
+
+    return status;
+}
+
 if (args is [MonitorCheckNames.Run, _, Managed or Isolated] or [MonitorCheckNames.Run, _, Original, _])
 {
     if (args[2] == Isolated)
@@ -13,7 +38,7 @@ if (args is [MonitorCheckNames.Run, _, Managed or Isolated] or [MonitorCheckName
     return status;
 }
 
-if (args is [KeyCheckNames.Run or KeyCheckNames.Prefix or KeyCheckNames.Tails, _, Managed or Isolated] or [KeyCheckNames.Run or KeyCheckNames.Prefix or KeyCheckNames.Tails, _, Original, _])
+if (args is [KeyCheckNames.Run or KeyCheckNames.Prefix or KeyCheckNames.Tails or KeyCheckNames.FlatMap or KeyCheckNames.MapFoldLeft or KeyCheckNames.Sublist, _, Managed or Isolated] or [KeyCheckNames.Run or KeyCheckNames.Prefix or KeyCheckNames.Tails or KeyCheckNames.FlatMap or KeyCheckNames.MapFoldLeft or KeyCheckNames.Sublist, _, Original, _])
 {
     if (args[2] == Isolated)
         IsolatedAssemblyCheck();
@@ -27,17 +52,18 @@ if (args is [KeyCheckNames.Run or KeyCheckNames.Prefix or KeyCheckNames.Tails, _
 if (args is [LinkedCheckNames.Admission, var mixed])
     return await LinkedAdmission.Check(mixed);
 
-bool ambientAtoms = args is [CompilerCheckNames.Ambient, _, Managed or Isolated]
-    or [CompilerCheckNames.Ambient, _, Original, _];
+byte[]? incoming = CaptureTransport.Extract(ref args);
+bool ambientAtoms = args is [CompilerCheckNames.Ambient or TypeCheckNames.Ambient, _, Managed or Isolated]
+    or [CompilerCheckNames.Ambient or TypeCheckNames.Ambient, _, Original, _];
 if (ambientAtoms)
-    args[0] = CompilerCheckNames.Run;
+    args[0] = args[0] == CompilerCheckNames.Ambient ? CompilerCheckNames.Run : TypeCheckNames.Run;
 
-if (args is [LinkedCheckNames.Run or ControlCheckNames.Run or ServiceCheckNames.Run or ServerCheckNames.Run or ManagerCheckNames.Run or LibraryCheckNames.Run or CompilerCheckNames.Run, _, Managed or Isolated]
-    or [LinkedCheckNames.Run or ControlCheckNames.Run or ServiceCheckNames.Run or ServerCheckNames.Run or ManagerCheckNames.Run or LibraryCheckNames.Run or CompilerCheckNames.Run, _, Original, _])
+if (args is [LinkedCheckNames.Run or ControlCheckNames.Run or ServiceCheckNames.Run or ServerCheckNames.Run or ManagerCheckNames.Run or LibraryCheckNames.Run or CompilerCheckNames.Run or TypeCheckNames.Run or AssemblerCheckNames.Run or SharingCheckNames.Run or SsaCheckNames.Run or CallTypeCheckNames.Run or AnnotationCheckNames.Run or UtilityCheckNames.Run or XmlExportCheckNames.Run or DataCheckNames.Run, _, Managed or Isolated]
+    or [LinkedCheckNames.Run or ControlCheckNames.Run or ServiceCheckNames.Run or ServerCheckNames.Run or ManagerCheckNames.Run or LibraryCheckNames.Run or CompilerCheckNames.Run or TypeCheckNames.Run or AssemblerCheckNames.Run or SharingCheckNames.Run or SsaCheckNames.Run or CallTypeCheckNames.Run or AnnotationCheckNames.Run or UtilityCheckNames.Run or XmlExportCheckNames.Run or DataCheckNames.Run, _, Original, _])
 {
     if (args[2] == Isolated)
         IsolatedAssemblyCheck();
-    int status = await LinkedReplay.Run(args, ambientAtoms);
+    int status = await LinkedReplay.Run(args, ambientAtoms, incoming);
     if (args[2] == Isolated)
         IsolatedAssemblyCheck();
 
@@ -54,6 +80,8 @@ if (traversal)
 if (args is not ([_, Managed or Isolated] or [_, Original or Connected, _]) && !(traversal && args is [_, OriginalLists, _]))
 {
     Console.Error.WriteLine(Usage);
+    Console.Error.WriteLine(KeyCheckNames.FlatMapUsage);
+    Console.Error.WriteLine(KeyCheckNames.TraversalUsage);
 
     return 2;
 }

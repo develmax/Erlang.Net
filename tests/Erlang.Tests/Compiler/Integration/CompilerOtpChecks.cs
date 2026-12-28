@@ -9,6 +9,8 @@ internal static partial class CompilerOtpChecks
     internal static void Register(Action<string, Func<Task>> test)
     {
         test(Owners, VerifyOwners);
+        RegisterCallTypes(test);
+        RegisterUtilities(test);
         test(Width, () => Run(VerifyWidth));
         test(Choice, () => Run(VerifyChoice));
         test(Nesting, () => Run(VerifyIndent));
@@ -30,9 +32,28 @@ internal static partial class CompilerOtpChecks
 
     private static Task<ProcessRuntime> Create()
     {
-        var options = M.Compiler.Select(name => RuntimeModuleSelection.Managed(name, M.Required(name))).ToList();
+        string[] selected = [.. M.Compiler, M.Name_beam_bounds, M.Name_erl_bifs];
+        var options = selected.Select(name => RuntimeModuleSelection.Managed(name, M.Required(name))).ToList();
         var dependencies = options.SelectMany(item => item.Dependencies).ToHashSet(StringComparer.Ordinal);
-        dependencies.ExceptWith(M.Compiler);
+        dependencies.ExceptWith(selected);
+        if (dependencies.Remove(SofsNames.Module))
+        {
+            options.Add(RuntimeModuleSelection.Managed(SofsNames.Module, [DigraphLibraryNames.Graph]));
+            options.Add(RuntimeModuleSelection.Managed(DigraphLibraryNames.Graph, DigraphLibraryNames.GraphDependencies));
+            dependencies.UnionWith(DigraphLibraryNames.GraphDependencies);
+        }
+        if (dependencies.Remove(RandLibraryNames.Module))
+        {
+            options.Add(RuntimeModuleSelection.Managed(RandLibraryNames.Module, RandLibraryNames.Required));
+            dependencies.UnionWith(RandLibraryNames.Required);
+        }
+        if (dependencies.Remove(StringFloatNativeNames.Module))
+        {
+            dependencies.Remove(UnicodeNativeNames.Module);
+            dependencies.Add(LibrarySelectionNames.UnicodeUtilityModule);
+            options.Add(RuntimeModuleSelection.Managed(StringFloatNativeNames.Module, LibrarySelectionNames.StringDependencies));
+            options.Add(RuntimeModuleSelection.Managed(UnicodeNativeNames.Module, LibrarySelectionNames.UnicodeDependencies));
+        }
         foreach (string name in dependencies.Order(StringComparer.Ordinal))
             options.Add(RuntimeModuleSelection.Managed(name));
 

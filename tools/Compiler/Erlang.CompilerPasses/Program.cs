@@ -3,7 +3,7 @@ using Erlang.Compiler.Passes;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-if (args is [DirectOtpNames.Inspect or DirectOtpNames.Generate or DirectOtpNames.Check or DirectOtpNames.Reject or DirectOtpNames.RejectLinked or DirectOtpNames.RejectTraversal or DirectOtpNames.RejectControl or DirectOtpNames.RejectService or DirectOtpNames.RejectServer or DirectOtpNames.RejectManager or DirectOtpNames.RejectLibrary or DirectOtpNames.RejectCompiler, ..])
+if (args is [DirectOtpNames.Inspect or DirectOtpNames.Generate or DirectOtpNames.Check or DirectOtpNames.Reject or DirectOtpNames.RejectLinked or DirectOtpNames.RejectTraversal or DirectOtpNames.RejectControl or DirectOtpNames.RejectService or DirectOtpNames.RejectServer or DirectOtpNames.RejectManager or DirectOtpNames.RejectLibrary or DirectOtpNames.RejectCompiler or DirectOtpNames.RejectData, ..])
     return DirectOtpProgram.Run(args);
 
 if (args is ["--primordial-atoms", var atomInputs, var outputFile])

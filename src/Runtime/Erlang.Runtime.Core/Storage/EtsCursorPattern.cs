@@ -99,81 +99,43 @@ internal static class EtsCursorPattern
         return 0;
     }
 
+    // do_partly_bound_can_match_lesser/greater descend tuples and lists.
+    // Keep the pending siblings off the host stack, including long list tails.
     private static bool Extreme(Term a, Term b, bool greater)
     {
-        bool done = false;
-
-        return Extreme(
-            a,
-            b,
-            greater,
-            ref done
-        );
-    }
-
-    private static bool Extreme(
-        Term a,
-        Term b,
-        bool greater,
-        ref bool done
-    )
-    {
-        if (Hole(a))
+        var pending = new Stack<(Term Left, Term Right)>();
+        pending.Push((a, b));
+        while (pending.TryPop(out var pair))
         {
-            done = true;
-
-            return !Hole(b);
-        }
-        if (Hole(b))
-        {
-            done = true;
-
-            return false;
-        }
-        if (ReferenceEquals(a, b)) return false;
-        if (a.GetType() != b.GetType())
-        {
-            done = true;
-            int compare = TermOrder.Compare(a, b);
-
-            return greater ? compare > 0 : compare < 0;
-        }
-        if (a is TupleTerm left && b is TupleTerm right)
-        {
-            int size = left.Items.Count.CompareTo(right.Items.Count);
-            if (size != 0) return greater ? size > 0 : size < 0;
-            for (int i = 0; i < left.Items.Count; i++)
+            var (left, right) = pair;
+            if (Hole(left)) return !Hole(right);
+            if (Hole(right)) return false;
+            if (ReferenceEquals(left, right)) continue;
+            if (left is TupleTerm first && right is TupleTerm second)
             {
-                bool result = Extreme(
-                    left.Items[i],
-                    right.Items[i],
-                    greater,
-                    ref done
-                );
-                if (result || done) return result;
+                int size = first.Items.Count.CompareTo(second.Items.Count);
+                if (size != 0)
+                {
+                    // A false arity test returns without setting *done in OTP.
+                    if (greater ? size > 0 : size < 0) return true;
+                    continue;
+                }
+                for (int i = first.Items.Count - 1; i >= 0; i--)
+                    pending.Push((first.Items[i], second.Items[i]));
             }
-
-            return false;
+            else if (left is Cons x && right is Cons y)
+            {
+                pending.Push((x.Tail, y.Tail));
+                pending.Push((x.Head, y.Head));
+            }
+            else
+            {
+                int order = TermOrder.Compare(left, right);
+                if (order != 0 || left.GetType() != right.GetType())
+                    return greater ? order > 0 : order < 0;
+            }
         }
-        if (a is Cons first && b is Cons second)
-        {
-            bool result = Extreme(
-                first.Head,
-                second.Head,
-                greater,
-                ref done
-            );
 
-            return result || done ? result : Extreme(
-                first.Tail,
-                second.Tail,
-                greater,
-                ref done
-            );
-        }
-        int order = TermOrder.Compare(a, b);
-        if (order != 0) done = true;
-
-        return greater ? order > 0 : order < 0;
+        return false;
     }
 }

@@ -38,20 +38,78 @@ public sealed partial class ModuleRegistry
             }
         });
 
-    internal void InstallManagedInitArgument()
+    internal void InstallManagedInitArgument(bool exposeArguments, bool exposeExtensions, bool exposeBootFiles)
         => InstallPreloaded(registry =>
+        {
             registry.RegisterReviewedManagedLibrary789(
                 InitializationNames.Module,
                 InitializationNames.GetArgument,
                 1,
-                async (context, arguments) =>
-                {
-                    var request = Term.Tuple(Term.A(InitializationNames.GetArgument), arguments[0]);
-                    context.Runtime.Send(context.Runtime.InitializationPid, Term.Tuple(context.Self, request));
-                    var response = await context.ReceiveAsync(message =>
-                        message is TupleTerm { Items: [Atom { Name: InitializationNames.Module }, _] } reply ? reply : null);
+                (context, arguments) => Ask(
+                    context,
+                    Term.Tuple(Term.A(InitializationNames.GetArgument), arguments[0])
+                )
+            );
+            if (exposeArguments)
+                registry.RegisterReviewedManagedLibrary789(
+                    InitializationNames.Module,
+                    InitializationNames.GetArguments,
+                    0,
+                    (context, _) => Ask(context, Term.A(InitializationNames.GetArguments))
+                );
 
-                    return response!.Items[1];
-                }
-            ));
+            if (exposeBootFiles)
+            {
+                registry.RegisterReviewedManagedLibrary789(
+                    InitializationNames.Module,
+                    InitializationNames.CodePathChoice,
+                    0,
+                    async (context, _) =>
+                    {
+                        Term option = await Ask(context, Term.Tuple(
+                            Term.A(InitializationNames.GetArgument),
+                            Term.A(InitializationNames.CodePathChoice)
+                        ));
+                        var relaxed = Term.Tuple(
+                            Term.A(InitializationNames.Success),
+                            Term.List(Term.List(Term.String(InitializationNames.Relaxed)))
+                        );
+
+                        return Term.A(option.Equals(relaxed) ? InitializationNames.Relaxed : InitializationNames.Strict);
+                    }
+                );
+                registry.RegisterReviewedManagedLibrary789(
+                    InitializationNames.Module,
+                    InitializationNames.FetchLoaded,
+                    0,
+                    (context, _) => Ask(context, Term.A(InitializationNames.FetchLoaded))
+                );
+            }
+
+            if (exposeExtensions)
+            {
+                // Both public init functions return literal extensions in OTP 29.2.1.
+                registry.RegisterReviewedManagedLibrary789(
+                    InitializationNames.Module,
+                    LocalLoaderNames.ArchiveExtension,
+                    0,
+                    (_, _) => ValueTask.FromResult(Term.String(LocalLoaderNames.Ez))
+                );
+                registry.RegisterReviewedManagedLibrary789(
+                    InitializationNames.Module,
+                    LocalLoaderNames.BinaryExtension,
+                    0,
+                    (_, _) => ValueTask.FromResult(Term.String(LocalLoaderNames.Beam))
+                );
+            }
+
+            static async ValueTask<Term> Ask(ProcessContext context, Term request)
+            {
+                context.Runtime.Send(context.Runtime.InitializationPid, Term.Tuple(context.Self, request));
+                var response = await context.ReceiveAsync(message =>
+                    message is TupleTerm { Items: [Atom { Name: InitializationNames.Module }, _] } reply ? reply : null);
+
+                return response!.Items[1];
+            }
+        });
 }

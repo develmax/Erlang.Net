@@ -38,6 +38,11 @@ internal sealed partial class OwnedTermInvocation
         spawnMfa = (module, function);
     }
 
+    // Hibernation has already materialized and consumed the list spine.
+    // Use the same verified three-frame handoff once all X roots exist.
+    internal void PrepareResumedMfa(string module, string function)
+        => spawnMfa = (module, function);
+
     internal void AdmitSpawnMfaRegisters(BeamLinkedFunction function, IReadOnlyList<Term> arguments)
     {
         // The normal VM MFA path is root -> CallInto506 -> selected guest.

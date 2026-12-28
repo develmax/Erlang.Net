@@ -103,7 +103,7 @@ internal static class EtsIndexChecks
                 Rows(0, EtsIndexTestNames.Rows)
             );
             int first = Extent(storage, table);
-            Require(first >= EtsIndexTestNames.Rows);
+            Require(first == EtsIndexTestNames.Rows);
             var actual = new HashSet<Term>();
             for (int slot = 0; slot < first; slot++) foreach (var row in Cons.Items(await Call(
                 runtime,
@@ -152,7 +152,30 @@ internal static class EtsIndexChecks
                 table,
                 Term.A(EtsIndexTestNames.False)
             );
-            Require(Extent(storage, table) >= EtsIndexTestNames.Rows + EtsIndexTestNames.More);
+            // Releasing fixation and replacing an existing row do not split buckets.
+            Require(Extent(storage, table) == first);
+            _ = await Call(
+                runtime,
+                context,
+                EtsIndexTestNames.Insert,
+                table,
+                Rows(0, 1)
+            );
+            Require(Extent(storage, table) == first);
+
+            // OTP 29.2.1 erl_db_hash.c catches up by at most five slots per new key.
+            int keyToInsert = EtsIndexTestNames.Rows + EtsIndexTestNames.More;
+            foreach (int expected in new[] { 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 311 })
+            {
+                _ = await Call(
+                    runtime,
+                    context,
+                    EtsIndexTestNames.Insert,
+                    table,
+                    Rows(keyToInsert++, 1)
+                );
+                Require(Extent(storage, table) == expected);
+            }
             bool raw = false;
             try
             {

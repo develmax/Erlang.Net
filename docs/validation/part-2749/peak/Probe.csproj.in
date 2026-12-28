@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <AssemblyName>Erlang.Tests</AssemblyName><OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs;PromotionNames.cs" />
+    <Reference Include="Erlang.Runtime"><HintPath>$(RuntimeAssemblies)/Erlang.Runtime.dll</HintPath></Reference>
+    <Reference Include="Erlang.Runtime.Beam"><HintPath>$(RuntimeAssemblies)/Erlang.Runtime.Beam.dll</HintPath></Reference>
+    <Reference Include="Erlang.Terms"><HintPath>$(RuntimeAssemblies)/Erlang.Terms.dll</HintPath></Reference>
+    <Reference Include="Erlang.Beam.Format"><HintPath>$(RuntimeAssemblies)/Erlang.Beam.Format.dll</HintPath></Reference>
+    <Reference Include="Erlang.Serialization"><HintPath>$(RuntimeAssemblies)/Erlang.Serialization.dll</HintPath></Reference>
+    <Reference Include="Erlang.Otp.Kernel"><HintPath>$(RuntimeAssemblies)/Erlang.Otp.Kernel.dll</HintPath></Reference>
+    <Reference Include="Erlang.Otp.Stdlib"><HintPath>$(RuntimeAssemblies)/Erlang.Otp.Stdlib.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

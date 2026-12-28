@@ -44,6 +44,31 @@ internal sealed unsafe partial class NativeTermCellBuffer : IDisposable
         GC.KeepAlive(this);
     }
 
+    internal void AbsorbFragment(ProcessTermHeap owner, ProcessTermSlab slab)
+    {
+        if (storage is null || !ReferenceEquals(slab.Cells, this))
+            throw new InvalidOperationException(AllocatorGatherNames.Membership);
+        storage.AbsorbFragment(owner, slab, (nint)pointer);
+        GC.KeepAlive(this);
+    }
+
+    internal bool MatchesFragment(NativeAllocationArena arena, nint address)
+        => address != 0 && ReferenceEquals(storage, arena) && address == (nint)pointer;
+
+    internal bool TryTrimYoung(ProcessTermHeap owner, ProcessTermSlab slab, int size)
+    {
+        if (!owner.IsTrimmingYoung(slab) || !ReferenceEquals(slab.Cells, this) || pointer == null ||
+            size <= 0 || size >= Length)
+            return false;
+        for (int i = size; i < Length; i++)
+        {
+            if (kinds[i] != CellStorageNames.EmptyKind || pointer[i] != 0)
+                return false;
+        }
+
+        return TryShrinkAllocation(size, false);
+    }
+
     internal Term? this[int index]
     {
         get

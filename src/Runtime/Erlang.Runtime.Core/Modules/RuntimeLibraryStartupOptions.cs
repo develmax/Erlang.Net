@@ -27,6 +27,13 @@ public sealed class RuntimeLibraryStartupOptions
     /// <summary>Start a local file_server_2 with host file reads and explicitly selected descriptor modules.</summary>
     public bool StartLocalFileServer { get; init; }
 
+    /// <summary>
+    /// Give the managed local file server and raw descriptors a per-runtime working
+    /// directory. Relative paths use that directory without changing the host process.
+    /// Requires StartLocalFileServer. This grants no additional write permissions.
+    /// </summary>
+    public bool AllowWorkingDirectoryChanges { get; init; }
+
     /// <summary>Additionally allow local writes, deletion, rename and empty-directory removal. This is not a sandbox.</summary>
     public bool AllowLocalFileWrites { get; init; }
 

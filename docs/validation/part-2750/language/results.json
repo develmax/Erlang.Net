@@ -1,0 +1,110 @@
+[
+  {
+    "mode": "Managed",
+    "profile": "release",
+    "digest": "F5B85B7D16770A0242EBB1784CF78EF91162D5FF0B086BA5E9C896E7121DAC49",
+    "observations": 2298,
+    "equal": 2298,
+    "exceptions": 601,
+    "traces": 601,
+    "rejections": 30,
+    "workload": {
+      "Workers": 4,
+      "Calls": 212,
+      "StateReads": 16,
+      "AllocatedBytes": 80237536,
+      "BeforeHeapBytes": 24848032,
+      "AfterHeapBytes": 16069672
+    }
+  },
+  {
+    "mode": "Beam",
+    "profile": "release",
+    "digest": "F5B85B7D16770A0242EBB1784CF78EF91162D5FF0B086BA5E9C896E7121DAC49",
+    "observations": 2298,
+    "equal": 2298,
+    "exceptions": 601,
+    "traces": 601,
+    "rejections": 0,
+    "workload": {
+      "Workers": 4,
+      "Calls": 212,
+      "StateReads": 16,
+      "AllocatedBytes": 430056864,
+      "BeforeHeapBytes": 45240032,
+      "AfterHeapBytes": 43538672
+    }
+  },
+  {
+    "mode": "Managed",
+    "profile": "test_features",
+    "digest": "B9FC2797093704456BEEF13D279EA203C982921AC5B023410CB782448157EEA6",
+    "observations": 2450,
+    "equal": 2450,
+    "exceptions": 637,
+    "traces": 637,
+    "rejections": 30,
+    "workload": {
+      "Workers": 4,
+      "Calls": 212,
+      "StateReads": 16,
+      "AllocatedBytes": 374883872,
+      "BeforeHeapBytes": 25800992,
+      "AfterHeapBytes": 20545376
+    }
+  },
+  {
+    "mode": "Beam",
+    "profile": "test_features",
+    "digest": "B9FC2797093704456BEEF13D279EA203C982921AC5B023410CB782448157EEA6",
+    "observations": 2450,
+    "equal": 2450,
+    "exceptions": 637,
+    "traces": 637,
+    "rejections": 0,
+    "workload": {
+      "Workers": 4,
+      "Calls": 212,
+      "StateReads": 16,
+      "AllocatedBytes": 1134654416,
+      "BeforeHeapBytes": 50312368,
+      "AfterHeapBytes": 59513920
+    }
+  },
+  {
+    "mode": "Isolated",
+    "profile": "release",
+    "digest": "F5B85B7D16770A0242EBB1784CF78EF91162D5FF0B086BA5E9C896E7121DAC49",
+    "observations": 2298,
+    "equal": 2298,
+    "exceptions": 601,
+    "traces": 601,
+    "rejections": 30,
+    "workload": {
+      "Workers": 4,
+      "Calls": 212,
+      "StateReads": 16,
+      "AllocatedBytes": 80233664,
+      "BeforeHeapBytes": 24945176,
+      "AfterHeapBytes": 20903976
+    }
+  },
+  {
+    "mode": "Isolated",
+    "profile": "test_features",
+    "digest": "B9FC2797093704456BEEF13D279EA203C982921AC5B023410CB782448157EEA6",
+    "observations": 2450,
+    "equal": 2450,
+    "exceptions": 637,
+    "traces": 637,
+    "rejections": 30,
+    "workload": {
+      "Workers": 4,
+      "Calls": 212,
+      "StateReads": 16,
+      "AllocatedBytes": 374878800,
+      "BeforeHeapBytes": 24729776,
+      "AfterHeapBytes": 24307640
+    }
+  }
+]

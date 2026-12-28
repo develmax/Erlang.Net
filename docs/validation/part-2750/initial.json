@@ -1,0 +1,108 @@
+{
+  "coverage": {
+    "Host": "10.0.11",
+    "Assemblies": {
+      "Erlang.Beam.Format.dll": "d524eebeea164fc5af82ca266721d2a89c02f5a509745da67d53b220e01f3bf7",
+      "Erlang.Beam.Zlib.dll": "a5c671df194c4e15d9bc3e05d475890df5faed1a5293b9587579730317d7f811",
+      "Erlang.Compiler.dll": "ebe389a0095c92872980fbe0944c08bdf30dc6c9f9bb9ead02847dd3a059f345",
+      "Erlang.Differential.dll": "7409b4856e4384d540c065ad92b0972a62a0bd3d880a6b8260d228f537ee4c90",
+      "Erlang.HaltProbe.dll": "15096d4707aa0556396d39a0ae1560b88d027d4a89054dc0781ab2e6187fe182",
+      "Erlang.Nif.WindowsVariadic.dll": "e98321094338ba6a833cc287fadb0f2649a0893e8ff98268009e83a316ca4443",
+      "Erlang.NifNativeBackend.dll": "7fa7dc445860b98d64133b9ff80f361f7feac1571a9f9b8c2b814ce286384609",
+      "Erlang.Otp.Behaviours.dll": "9958fd2b389c1bd179fa58fd208cf7f3ff02ea6e701be09db4fd6a108bb172ac",
+      "Erlang.Otp.Kernel.dll": "01e7da33fb5bdd9f6b02620b0e1ece09daa9e3bfc6307a416e9b557172768de3",
+      "Erlang.Otp.Stdlib.dll": "0879dbf16ab8de46f73dd0f9f19077ec5d8b23dd03c4def05d06b8f4308d5ccc",
+      "Erlang.PortProbe.dll": "1ab9d46a168adf2245441e4df8d8ac7e07baabe1dc1a943252d1cce4401bf33d",
+      "Erlang.Runtime.Beam.dll": "de1a63843c9d960cdcfa6cc399f88ac1bc832c3c6205d67bc776296d1d54ddc8",
+      "Erlang.Runtime.Bundle.dll": "24d4ae85fc47f34dd9f92bd87c08332c14f3158d3351880317930516accf91cf",
+      "Erlang.Runtime.Clr.dll": "acba4dc690575febd43db266b7d3a7ee1cf94b0cc6b34171febf22246360ad7f",
+      "Erlang.Runtime.dll": "22c6c2e44f829def68786110f81a78ce438c72f5493f077f3dca91974b4a490f",
+      "Erlang.Serialization.dll": "32014d7d72aa0a8474ce7719c7c1395562fec6e0e51271427f12aa9f2494e7c2",
+      "Erlang.Style.dll": "9da346935f7218dc6f4166581e189ee7d4f9a4b6714cf7a03dd0dafb47932ed0",
+      "Erlang.Terms.dll": "b8d44232354d2cf0c12bca6411a753006a840417794aa6ea48f5fa8d16f9b9e3",
+      "Erlang.Tests.dll": "97664cd0b7557cb503ae03a9ad98f8b4c5eff4b37f181ae920796fe6606bb77f",
+      "Erlang.Tool.dll": "288033b5738aeebff0a4804571f72c2c0f7f4f8e6a30c35d38cc54987c8259b8",
+      "Humanizer.dll": "0e9520cb7869a955182bd7e8ef648a1319a050a44d435ce6dff33a5eadb5f092",
+      "Microsoft.CodeAnalysis.CSharp.dll": "5315c70f62181fce90d342f0114152b518f0631eb1bbc628217aa395ba7c61ba",
+      "Microsoft.CodeAnalysis.CSharp.Workspaces.dll": "3a2ca6e36cbd85456dbf40b2f90abaee8c2bf12bf0fe906ec70bfdd8a1d62097",
+      "Microsoft.CodeAnalysis.dll": "157f9c4251433c85eece20ed7427f294c52df13a7cfa25e5c4af8b581a4d353d",
+      "Microsoft.CodeAnalysis.Workspaces.dll": "115b242e4673d8f341eb4027b3e5b850cf92d1101d4bfc7bdf136ab2fa8afd1d",
+      "System.Composition.AttributedModel.dll": "ffea10b3a34e3dc40d724129e84a94ea0fccb1e31acca5ff90daf34ea719fa8c",
+      "System.Composition.Hosting.dll": "20e4b7462fd13dc5899c47da0a1f334b54e631e9a267b015770061dddd183e9b",
+      "System.Composition.Runtime.dll": "45d7618eea953f99e5cbc92d7f7f6534b56e1db2024ad4b87adde5d09a804dac",
+      "System.Composition.TypedParts.dll": "6fc1d48c62c3362a03350693d3f7f28c72f1af2a9a06e6e0808cefdd50684ce0"
+    },
+    "Catalog": "5235614bb6f9237d9bf49ef8f93c4dbd033dcb76dad139454f357f9328e4726a",
+    "Lanes": {
+      "platform": {
+        "Blocks": [
+          "compiler",
+          "native",
+          "otp",
+          "ports-distribution",
+          "processes"
+        ],
+        "Passed": 8292,
+        "Failed": 1,
+        "Report": "7a4c2c5856b5326e35c6cdb605b703757a3e564564dc5dcf643725397b12292c"
+      },
+      "terms": {
+        "Blocks": [
+          "terms"
+        ],
+        "Passed": 1773,
+        "Failed": 0,
+        "Report": "f6cdad9be74c4e9c2e15b48698c5a5715c7843fd8379bdca09878d0723e20258"
+      },
+      "tooling": {
+        "Blocks": [
+          "tooling"
+        ],
+        "Passed": 1341,
+        "Failed": 1,
+        "Report": "4f9d7470a92b7199b40fbb201db3dd69dfa275ccbd0074b38ad8f9f1c156bf7a"
+      }
+    },
+    "Total": 11408,
+    "Failed": [
+      "HOST/library420/ets-index-authoritative-buckets-growth-freeze-and-key-lookup",
+      "compiler/beam/rematerializes-private-singletons-after-call-effects"
+    ],
+    "Report": "e7c667f21c04ac8964618eca905c8a77acc3f3d5dbeb49603d1f1aac101bde7d"
+  },
+  "failed": [
+    {
+      "Name": "HOST/library420/ets-index-authoritative-buckets-growth-freeze-and-key-lookup",
+      "Status": "Failed",
+      "Error": [
+        "System.InvalidOperationException: ETS primary bucket/fixation owner differs",
+        "   at Erlang.Tests.EtsIndexChecks.Require(Boolean value) in tests/Erlang.Tests/Runtime/Storage/Ets/Traversal/EtsIndexChecks.cs:line 13",
+        "   at Erlang.Tests.EtsIndexChecks.<>c__DisplayClass10_0.<<Buckets>b__0>d.MoveNext() in tests/Erlang.Tests/Runtime/Storage/Ets/Traversal/EtsIndexChecks.cs:line 155",
+        "--- End of stack trace from previous location ---",
+        "   at Erlang.Tests.RuntimeNodeFoundationHostActor.<>c__DisplayClass9_0`1.<<InvokeAsync>b__0>d.MoveNext() in tests/Erlang.Tests/Runtime/Execution/RuntimeNodeFoundationHostActor.cs:line 43",
+        "--- End of stack trace from previous location ---",
+        "   at Erlang.Tests.RuntimeNodeFoundationHostActor.InvokeAsync[T](Func`2 command) in tests/Erlang.Tests/Runtime/Execution/RuntimeNodeFoundationHostActor.cs:line 51",
+        "   at Erlang.Tests.EtsIndexChecks.Buckets() in tests/Erlang.Tests/Runtime/Storage/Ets/Traversal/EtsIndexChecks.cs:line 96",
+        "   at Erlang.Tests.EtsIndexChecks.Buckets() in tests/Erlang.Tests/Runtime/Storage/Ets/Traversal/EtsIndexChecks.cs:line 96",
+        "   at Erlang.Tests.EtsIndexChecks.Buckets() in tests/Erlang.Tests/Runtime/Storage/Ets/Traversal/EtsIndexChecks.cs:line 96",
+        "   at Program.<Main>$(String[] args) in tests/Erlang.Tests/Harness/Program.cs:line 18700"
+      ],
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/beam/rematerializes-private-singletons-after-call-effects",
+      "Status": "Failed",
+      "Error": [
+        "System.InvalidOperationException: Sequence contains no matching element",
+        "   at System.Linq.ThrowHelper.ThrowNoMatchException()",
+        "   at Erlang.Tests.BeamBinaryHostAccess.Call(Object owner, String method, Object[] values) in tests/Erlang.Tests/Compiler/Beam/Binary/BeamBinaryHostAccess.cs:line 41",
+        "   at Erlang.Tests.BeamClosedEffectArgumentsChecks.ReadInstructions(ReadOnlyMemory`1 image) in tests/Erlang.Tests/Compiler/Beam/BeamClosedEffectArgumentsChecks.cs:line 102",
+        "   at Erlang.Tests.BeamClosedEffectArgumentsChecks.Run() in tests/Erlang.Tests/Compiler/Beam/BeamClosedEffectArgumentsChecks.cs:line 51",
+        "   at Program.<>c.<<Main>$>b__0_418() in tests/Erlang.Tests/Harness/Program.cs:line 13599",
+        "   at Program.<Main>$(String[] args) in tests/Erlang.Tests/Harness/Program.cs:line 18700"
+      ],
+      "Milliseconds": 97
+    }
+  ],
+  "source": "Initial test failures with repository-relative paths."
+}

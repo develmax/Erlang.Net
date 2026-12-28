@@ -36,12 +36,25 @@ internal sealed partial class ModuleLiteralDomain
     internal Task Retirement800 => retired.Task;
 
     internal static ModuleLiteralDomain Prepare800(ModuleRegistry registry, ProcessRuntime runtime, IReadOnlyList<Term> source)
+        => PrepareBeam800(
+            registry,
+            runtime,
+            source,
+            null
+        );
+
+    internal static ModuleLiteralDomain PrepareBeam800(
+        ModuleRegistry registry,
+        ProcessRuntime runtime,
+        IReadOnlyList<Term> source,
+        BeamLinkedCode? code
+    )
     {
         var domain = new ModuleLiteralDomain(registry, runtime);
         try
         {
             registry.OwnModuleLiteral800(domain);
-            domain.Build800(source);
+            domain.Build800(source, code);
 
             return domain;
         }
@@ -56,7 +69,7 @@ internal sealed partial class ModuleLiteralDomain
         }
     }
 
-    private void Build800(IReadOnlyList<Term> source)
+    private void Build800(IReadOnlyList<Term> source, BeamLinkedCode? code)
     {
         Term[] input = source.ToArray();
         RequireSupported800(input);
@@ -84,6 +97,7 @@ internal sealed partial class ModuleLiteralDomain
                 );
                 roots.RetainLocalGraph507(actual[index]);
             }
+            if (code is not null) BuildBeamFunctions(code, custody);
             sealedBlocks = heap.CaptureModuleLiteralBlocks800(this);
         }
         // Disposal of the construction frame drops the old CLR preparation
@@ -265,6 +279,7 @@ internal sealed partial class ModuleLiteralDomain
             await readersDrained.Task.ConfigureAwait(false);
             roots.Dispose();
             await heap.RetireAsync().ConfigureAwait(false);
+            ReleaseBeamFunctions();
             // Native completion must not require acquiring M: a documented
             // dormant direct shutdown may still retain that metadata gate.
             retired.TrySetResult();

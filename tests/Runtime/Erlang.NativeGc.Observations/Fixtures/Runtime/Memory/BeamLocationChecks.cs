@@ -25,9 +25,11 @@ internal static class BeamLocationChecks
         Require(CallStatic(recipe, BeamLocationNames.FindMethod, decoded) is not null);
         Require(CallStatic(recipe, BeamLocationNames.FindMethod, equal) is null);
         await Check(decoded);
+        await Check(equal);
+        await Check(decoded, instruction: true);
     }
 
-    private static async Task Check(Term a)
+    private static async Task Check(Term a, bool instruction = false)
     {
         await using var runtime = OwnedGuestRuntimeFactory.Create();
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
@@ -72,6 +74,13 @@ internal static class BeamLocationChecks
      Term? detachedTrace = null;
      try
      {
+         if (instruction)
+             CheckInstruction(
+                 context,
+                 scope,
+                 heap,
+                 a
+             );
          Call(scope, BeamLocationNames.SetLocationMethod, a);
          object frame = Field(scope, BeamLocationNames.FrameField)!;
          var slots = (IDictionary)Field(scope, BeamLocationNames.SlotsField)!;
@@ -219,6 +228,59 @@ internal static class BeamLocationChecks
 
      return Task.FromResult<Term>(Nil.Value);
  });
+    }
+
+    private static void CheckInstruction(
+        ProcessContext context,
+        object scope,
+        object heap,
+        Term decoded
+    )
+    {
+        object frame = Field(scope, BeamLocationNames.FrameField)!;
+        var slots = (IDictionary)Field(scope, BeamLocationNames.SlotsField)!;
+        Call(scope, BeamLocationNames.InstructionMethod, decoded);
+        object chain = Call(context, BeamLocationNames.ExecutionChainMethod)!;
+        Require(ReferenceEquals(Get(chain, BeamLocationNames.SourceLocationProperty), decoded));
+        Require(slots.Count == 0);
+        Call(
+            heap,
+            BeamLocationNames.CollectMethod,
+            true,
+            BeamLocationNames.MajorGeneration
+        );
+        Require(slots.Count == 0);
+        Require(ReferenceEquals(Get(Call(context, BeamLocationNames.ExecutionChainMethod)!, BeamLocationNames.SourceLocationProperty), decoded));
+
+        Term Capture()
+        {
+            var saved = (ErlangException)CallStatic(
+                Core.GetType(BeamLocationNames.ExceptionCaptureType)!,
+                BeamLocationNames.CaptureSourceMethod,
+                context,
+                new ErlangException(Term.A(BeamLocationNames.Reason)),
+                chain,
+                null,
+                false
+            )!;
+            var entry = (TupleTerm)Cons.Items(saved.StackTraceTerm).Single();
+
+            return entry.Items[BeamLocationNames.LocationIndex];
+        }
+
+        Term first = Capture();
+        Require(slots.Count == BeamLocationNames.OneEntry);
+        Require(ReferenceEquals(Call(frame, BeamLocationNames.ReadMethod, slots[decoded]!), first));
+        Require(!ReferenceEquals(decoded, first) && decoded.Equals(first));
+        Call(
+            heap,
+            BeamLocationNames.CollectMethod,
+            true,
+            BeamLocationNames.MajorGeneration
+        );
+        Require(ReferenceEquals(Capture(), first) && first.Equals(decoded));
+        Require(ReferenceEquals(Get(chain, BeamLocationNames.SourceLocationProperty), decoded));
+        Require(slots.Count == BeamLocationNames.OneEntry);
     }
 
     private static Term Location(string file, int line) => Term.List(

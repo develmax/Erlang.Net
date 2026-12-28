@@ -2,6 +2,8 @@ namespace Erlang;
 
 public sealed partial class ProcessRuntime
 {
+    internal VmDirectory? FileDirectory { get; private set; }
+
     public RuntimeLibrarySelectionSnapshot LibrarySelection { get; private set; } = RuntimeLibrarySelectionSnapshot.Empty;
 
     public static Task<ProcessRuntime> CreateAsync(
@@ -55,6 +57,9 @@ public sealed partial class ProcessRuntime
             if (options.DriverFrontend is not null)
                 throw new ManagedOnlyViolationException(ManagedOnlyDiagnostics.ExternalDriver);
         }
+        foreach (var choice in libraries.Modules)
+            choice.VerifyBootFile();
+
         var observer = libraryStartupObserver.Value;
         var runtime = new ProcessRuntime(new ProcessRuntimeOptions
         {
@@ -67,6 +72,8 @@ public sealed partial class ProcessRuntime
         RuntimeLibraryPreparedSelection? plan = null;
         try
         {
+            if (options.AllowWorkingDirectoryChanges)
+                runtime.FileDirectory = VmDirectory.Capture(cancellation);
             if (options.DriverFrontend is { } driverFrontend)
             {
                 // The runtime is still exclusively factory-owned. Await actual
@@ -102,7 +109,9 @@ public sealed partial class ProcessRuntime
                 LocalFileSupport.Register(libraries, registry, options);
                 if (libraries.Modules.Any(choice => choice.Module == NetKernelNativeNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     registry.InstallManagedUnicodeIoFlag();
-                if (libraries.Modules.Any(choice => choice.Module == CodeLibraryDependencies.Loader && choice.Backend == RuntimeModuleBackend.Managed))
+                if (libraries.Modules.Any(choice => choice.LocalArchiveLoader))
+                    ManagedLocalLoader.Register(registry);
+                else if (libraries.Modules.Any(choice => choice.Module == CodeLibraryDependencies.Loader && choice.Backend == RuntimeModuleBackend.Managed))
                     LocalDirectoryLoader.Register(registry);
                 if (libraries.Modules.Any(choice => choice.Module == ReNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     ManagedFilenameRegex.Register(registry);
@@ -110,11 +119,30 @@ public sealed partial class ProcessRuntime
                     ManagedZlib.Register(registry);
                 if (libraries.Modules.Any(choice => choice.Module == InitializationNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                 {
-                    runtime.initializer.CaptureHomeArgument();
-                    registry.InstallManagedInitArgument();
+                    bool exposeArguments = libraries.Modules.Any(choice => choice.InitArguments);
+                    bool exposeBootFiles = libraries.Modules.Any(choice => choice.BootFiles);
+                    runtime.initializer.CaptureHomeArgument(exposeArguments, exposeBootFiles);
+                    registry.InstallManagedInitArgument(
+                        exposeArguments,
+                        libraries.Modules.Any(choice => choice.LoaderEnvironment),
+                        exposeBootFiles
+                    );
                 }
                 if (libraries.Modules.Any(choice => choice.Module == ErlAnnoNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.ErlAnno);
+                if (libraries.Modules.FirstOrDefault(choice => choice.Module == ErlFeatureNames.Module
+                    && choice.Backend == RuntimeModuleBackend.Managed) is { } features)
+                {
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.ErlFeatures);
+                    if (features.Dependencies.Contains(ErlFeatureNames.BeamLibrary, StringComparer.Ordinal))
+                        RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.ErlFeatureInspection);
+                }
+                if (libraries.Modules.Any(choice => choice.Module == ErlScannerNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.ErlScanKeywords);
+                if (libraries.Modules.Any(choice => choice.Module == EppSourceNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.EppSource);
+                if (libraries.Modules.Any(choice => choice.ScanMetadata))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.ErlScanMetadata);
                 if (libraries.Modules.Any(choice => choice.Module == PosixMessageNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.PosixMessage);
                 if (libraries.Modules.Any(choice => choice.Module == OtpInternalNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
@@ -125,6 +153,10 @@ public sealed partial class ProcessRuntime
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Calendar);
                 if (libraries.Modules.Any(choice => choice.Module == RandLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Rand);
+                if (libraries.Modules.Any(choice => choice.Module == TarLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Tar);
+                if (libraries.Modules.Any(choice => choice.Module == ZipLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Zip);
                 if (libraries.Modules.Any(choice => choice.Module == DigraphLibraryNames.Graph && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Digraph);
                 if (libraries.Modules.Any(choice => choice.Module == DigraphLibraryNames.Utilities && choice.Backend == RuntimeModuleBackend.Managed))
@@ -162,7 +194,11 @@ public sealed partial class ProcessRuntime
                     registry.InstallManagedErrorLoggerPrimitive();
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.ErrorLogger);
                 }
-                if (libraries.Modules.Any(choice => choice.Module == LoggerLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                if (libraries.Modules.Any(choice => choice.LocalLogger))
+                {
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.LocalLogger);
+                }
+                else if (libraries.Modules.Any(choice => choice.Module == LoggerLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                 {
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Logger);
                 }
@@ -170,10 +206,28 @@ public sealed partial class ProcessRuntime
                 {
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.Application);
                 }
+                if (libraries.Modules.Any(choice => choice.Module == KernelSafeLibraryNames.Controller && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.ApplicationEnvironment);
+                if (libraries.Modules.Any(choice => choice.Module == KernelSafeLibraryNames.Kernel && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.KernelSafe);
+                if (libraries.Modules.Any(choice => choice.FormatScan && choice.Module == IoLibraryDependencies.Formatter))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.IoLibScan);
+                if (libraries.Modules.Any(choice => choice.FormatScan && choice.Module == IoFormatScanNames.Formatter))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.IoLibFormatScan);
+                if (libraries.Modules.Any(choice => choice.FormatText && choice.Module == IoLibraryDependencies.Formatter))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.IoLibText);
+                if (libraries.Modules.Any(choice => choice.FormatAtoms))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.IoLibFormatWriter);
+                else if (libraries.Modules.Any(choice => choice.FormatText && choice.Module == IoFormatScanNames.Formatter))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.IoLibFormatText);
+                if (libraries.Modules.Any(choice => choice.WriteTerms))
+                    RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.IoLibWriter);
                 if (libraries.Modules.Any(choice => choice.FileIoRequests))
                 {
                     registry.InstallManagedIoPrimitive(false);
                     RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.FileIoRequests);
+                    if (libraries.Modules.Any(choice => choice.ArchiveIoRequests))
+                        RuntimeManagedLibraries.Register(registry, RuntimeManagedLibraryStage456.ArchiveIoRequests);
                 }
                 else if (libraries.Modules.Any(choice => choice.Module == IoModuleNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                 {
@@ -270,13 +324,24 @@ public sealed partial class ProcessRuntime
             {
                 cancellation.ThrowIfCancellationRequested();
                 registry.PublishStartupLibraries(plan);
+                if (plan.Images.ContainsKey(InitializationNames.Module))
+                    runtime.initializer.EnableBeamArgumentRequests();
                 if (libraries.Modules.Any(choice => choice.Module == RandLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
                     RuntimeManagedLibraries.RegisterStdlibFunctions(runtime, RuntimeManagedLibraryStage456.Rand);
+                if (libraries.Modules.Any(choice => choice.Module == PrimZipNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    _ = PrimZipFunctions.Register(runtime);
+                if (libraries.Modules.Any(choice => choice.LocalArchiveLoader))
+                    _ = LocalLoaderFunctions.Register(runtime);
+                if (libraries.Modules.Any(choice => choice.Module == TarLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.RegisterStdlibFunctions(runtime, RuntimeManagedLibraryStage456.Tar);
+                if (libraries.Modules.Any(choice => choice.Module == ZipLibraryNames.Module && choice.Backend == RuntimeModuleBackend.Managed))
+                    RuntimeManagedLibraries.RegisterStdlibFunctions(runtime, RuntimeManagedLibraryStage456.Zip);
             }).AsTask();
             await setup.WaitAsync(cancellation).ConfigureAwait(false);
             runtime.LibrarySelection = plan!.Images.Count == 0 && plan.ClrImages.Count == 0
                 ? runtime.Modules.CaptureStartupLibraries(plan)
                 : await runtime.FinishStartupLibraries(plan, cancellation).ConfigureAwait(false);
+            runtime.initializer.CaptureBootFiles(libraries, runtime.LibrarySelection);
             cancellation.ThrowIfCancellationRequested();
             if (options.StartWorkingDirectoryServer || options.StartFileMetadataServer || options.StartDirectoryServer || options.StartLocalFileServer)
                 RuntimeWorkingDirectoryServer.Start(runtime, options);

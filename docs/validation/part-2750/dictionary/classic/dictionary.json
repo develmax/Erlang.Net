@@ -1,0 +1,38 @@
+{
+  "oracle": "515eb41cdda58c0a0498a3d5e2a203fc443724ed473da3e27cf35b7c391984ba",
+  "worker": "04ab274f8e0df351a3f930e411ed8cefb7e951844ad8515bc19ee8d23fd0cb3d",
+  "profiles": {
+    "mixed": {
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "d524eebeea164fc5af82ca266721d2a89c02f5a509745da67d53b220e01f3bf7",
+        "Erlang.Otp.Kernel.dll": "01e7da33fb5bdd9f6b02620b0e1ece09daa9e3bfc6307a416e9b557172768de3",
+        "Erlang.Otp.Stdlib.dll": "0879dbf16ab8de46f73dd0f9f19077ec5d8b23dd03c4def05d06b8f4308d5ccc",
+        "Erlang.Runtime.dll": "22c6c2e44f829def68786110f81a78ce438c72f5493f077f3dca91974b4a490f",
+        "Erlang.Serialization.dll": "32014d7d72aa0a8474ce7719c7c1395562fec6e0e51271427f12aa9f2494e7c2",
+        "Erlang.Terms.dll": "b8d44232354d2cf0c12bca6411a753006a840417794aa6ea48f5fa8d16f9b9e3"
+      },
+      "input": "78ffa042465de315cf3b6a2da97b99c20e40e8cc69c57071d71f8e84111156fd",
+      "expected": "66b46b0e32d606cbfbcd5cd2b541236902aaa477e64d52eca682d97d15fd9236",
+      "actual": "66b46b0e32d606cbfbcd5cd2b541236902aaa477e64d52eca682d97d15fd9236",
+      "calls": 1635,
+      "mismatches": {},
+      "processInfoMatches": 314
+    },
+    "strict": {
+      "assemblies": {
+        "Erlang.Beam.Format.dll": "9dd7a1cf69a00d3fb2dae0dc3cd40afcb02f5dd7bac56d16817c598c18a24d50",
+        "Erlang.Otp.Kernel.dll": "ba470eb33eb1d76d182c45bb6038f0893bcd2f754089a426fc272dc0ac7bc34a",
+        "Erlang.Otp.Stdlib.dll": "07b45576e028ad00ab021073717c744499b260eab4c167823893fac515cc50de",
+        "Erlang.Runtime.dll": "bf2fccf7c2a730d533bf1ad6712ab42424d311cf40bf667597d1019bbc098ccc",
+        "Erlang.Serialization.dll": "e3dae9203a1eef68c07e5aec566f0b556937dfe2157dbb68d1112a9d82ac1a8f",
+        "Erlang.Terms.dll": "e174bc3df491b9940e0fc521e760ecb2fb224cc90a3076b18bc7d84d66576a1b"
+      },
+      "input": "78ffa042465de315cf3b6a2da97b99c20e40e8cc69c57071d71f8e84111156fd",
+      "expected": "66b46b0e32d606cbfbcd5cd2b541236902aaa477e64d52eca682d97d15fd9236",
+      "actual": "66b46b0e32d606cbfbcd5cd2b541236902aaa477e64d52eca682d97d15fd9236",
+      "calls": 1635,
+      "mismatches": {},
+      "processInfoMatches": 314
+    }
+  }
+}

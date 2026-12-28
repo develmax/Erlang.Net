@@ -1,0 +1,712 @@
+{
+  "Commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "Modules": [
+    {
+      "Application": "stdlib",
+      "Exports": [
+        "fread/2",
+        "fread/3"
+      ],
+      "Headers": [],
+      "Image": "src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/io_lib_fread.beam",
+      "ImageSha256": "FCCEF9612CF4F6B27725460F40246B3A513DE05ABDC0427CA715A12F6095AB7B",
+      "Imports": [
+        "erlang:-/1",
+        "erlang:-/2",
+        "erlang:*/2",
+        "erlang:+/2",
+        "erlang:++/2",
+        "erlang:abs/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:is_integer/3",
+        "erlang:length/1",
+        "erlang:list_to_atom/1",
+        "erlang:list_to_float/1",
+        "erlang:list_to_integer/1",
+        "erlang:list_to_integer/2",
+        "lists:reverse/1"
+      ],
+      "Module": "io_lib_fread",
+      "Origin": "lib/stdlib/src/io_lib_fread.erl",
+      "Sha256": "D66C2E6B4617BCBD7C497D46830947A90903851C0B1D07AD8369CA0D3004EED3",
+      "Source": "src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/io_lib_fread.erl",
+      "StackFile": "io_lib_fread.erl"
+    },
+    {
+      "Application": "xmerl",
+      "Exports": [
+        "callbacks/1",
+        "export/2",
+        "export/3",
+        "export_content/2",
+        "export_element/2",
+        "export_element/3",
+        "export_simple/2",
+        "export_simple/3",
+        "export_simple_content/2",
+        "export_simple_element/2"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/xmerl/include/xmerl.hrl",
+          "Request": "xmerl.hrl",
+          "Sha256": "FA0240043D63ACBAB4D4F0FD5A1CDC271B094CF859AA6763E0148A68D07C78CF",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/include/xmerl.hrl"
+        },
+        {
+          "Origin": "lib/xmerl/src/xmerl_internal.hrl",
+          "Request": "xmerl_internal.hrl",
+          "Sha256": "1EF4605DAC7362232EDF5E73B18CEEC6E0BA37849AD1296DA6C81163DF4D3711",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_internal.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl.beam",
+      "ImageSha256": "020E01B72697C31B1A6E7A165CE2781060CC5E701584B8700D8BC828C2F97E8A",
+      "Imports": [
+        "erlang:+/2",
+        "erlang:apply/3",
+        "erlang:exit/1",
+        "erlang:function_exported/3",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:length/1",
+        "lists:member/2",
+        "lists:reverse/1",
+        "xmerl_lib:expand_attributes/3",
+        "xmerl_lib:expand_content/1",
+        "xmerl_lib:expand_content/3",
+        "xmerl_lib:expand_element/1"
+      ],
+      "Module": "xmerl",
+      "Origin": "lib/xmerl/src/xmerl.erl",
+      "Sha256": "84A47E78165E17D738F9446331FF98BA3670DF685612EC1196042D19BF4C6794",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl.erl",
+      "StackFile": "xmerl.erl"
+    },
+    {
+      "Application": "xmerl",
+      "Exports": [
+        "#cdata#/1",
+        "#comment#/1",
+        "#element#/5",
+        "#root#/4",
+        "#text#/1",
+        "#xml-inheritance#/0",
+        "p/4"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/xmerl/include/xmerl.hrl",
+          "Request": "xmerl.hrl",
+          "Sha256": "FA0240043D63ACBAB4D4F0FD5A1CDC271B094CF859AA6763E0148A68D07C78CF",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/include/xmerl.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl_html.beam",
+      "ImageSha256": "2D87012E0934A23CD83CC9F033AB8CB5D3FC0E22A38C2437B57F3FE1169CB286",
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "xmerl_lib:end_tag/1",
+        "xmerl_lib:export_comment/1",
+        "xmerl_lib:export_text/1",
+        "xmerl_lib:find_attribute/2",
+        "xmerl_lib:is_empty_data/1",
+        "xmerl_lib:start_tag/2"
+      ],
+      "Module": "xmerl_html",
+      "Origin": "lib/xmerl/src/xmerl_html.erl",
+      "Sha256": "3294214863729C690C350E59FA4FAAD7661951130D476153F8E0EBD2D661FBFE",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_html.erl",
+      "StackFile": "xmerl_html.erl"
+    },
+    {
+      "Application": "xmerl",
+      "CallbackFingerprint": "CBAE2528B88929CF283E7C94285FD4B0",
+      "Callbacks": [
+        {
+          "Name": "-mapxml/2-fun-0-",
+          "Arity": 2,
+          "Index": 0,
+          "Free": 1
+        },
+        {
+          "Name": "-foldxml/3-fun-0-",
+          "Arity": 3,
+          "Index": 1,
+          "Free": 1
+        },
+        {
+          "Name": "-mapfoldxml/3-fun-0-",
+          "Arity": 3,
+          "Index": 2,
+          "Free": 1
+        }
+      ],
+      "Exports": [
+        "detect_charset/1",
+        "detect_charset/2",
+        "empty_tag/1",
+        "empty_tag/2",
+        "end_tag/1",
+        "expand_attributes/1",
+        "expand_attributes/3",
+        "expand_content/1",
+        "expand_content/3",
+        "expand_element/1",
+        "expand_element/3",
+        "export_attribute/1",
+        "export_cdata/1",
+        "export_comment/1",
+        "export_text/1",
+        "find_attribute/2",
+        "flatten_text/1",
+        "foldxml/3",
+        "is_builtin_simple_type/1",
+        "is_char/1",
+        "is_empty_data/1",
+        "is_facet/1",
+        "is_letter/1",
+        "is_name/1",
+        "is_namechar/1",
+        "is_ncname/1",
+        "is_xsd_string/1",
+        "mapfoldxml/3",
+        "mapxml/2",
+        "markup/2",
+        "markup/3",
+        "normalize_content/1",
+        "normalize_content/3",
+        "normalize_element/1",
+        "normalize_element/3",
+        "remove_whitespace/1",
+        "simplify_content/1",
+        "simplify_element/1",
+        "start_tag/1",
+        "start_tag/2",
+        "to_lower/1"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/xmerl/include/xmerl.hrl",
+          "Request": "xmerl.hrl",
+          "Sha256": "FA0240043D63ACBAB4D4F0FD5A1CDC271B094CF859AA6763E0148A68D07C78CF",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/include/xmerl.hrl"
+        },
+        {
+          "Origin": "lib/xmerl/include/xmerl_xsd.hrl",
+          "Request": "xmerl_xsd.hrl",
+          "Sha256": "852F257A67375F62BFE29AE2459FD57AE152DEDF3FD043D188A4626179FFCE36",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/include/xmerl_xsd.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl_lib.beam",
+      "ImageSha256": "348D2A829CA2F2B0F0DCFD31C5D43F0F7395C0AE0C2CDDFC7C5455852F49F71C",
+      "Imports": [
+        "erlang:++/2",
+        "erlang:+/2",
+        "erlang:=:=/2",
+        "erlang:>=/2",
+        "erlang:atom_to_list/1",
+        "erlang:binary_to_list/1",
+        "erlang:element/2",
+        "erlang:error/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:integer_to_list/1",
+        "erlang:list_to_atom/1",
+        "lists:flatten/1",
+        "lists:foldl/3",
+        "lists:keysearch/3",
+        "lists:map/2",
+        "lists:mapfoldl/3",
+        "lists:reverse/1",
+        "xmerl_ucs:from_ucs4be/1",
+        "xmerl_ucs:from_ucs4le/1",
+        "xmerl_ucs:from_utf16be/1",
+        "xmerl_ucs:from_utf16le/1",
+        "xmerl_ucs:from_utf8/1"
+      ],
+      "Module": "xmerl_lib",
+      "Origin": "lib/xmerl/src/xmerl_lib.erl",
+      "Sha256": "302F7228BBFE32E4A335F07B4C5DA33A1945C9A91F2897D521F39B0CD816DD48",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_lib.erl",
+      "StackFile": "xmerl_lib.erl"
+    },
+    {
+      "Application": "xmerl",
+      "Exports": [
+        "#cdata#/1",
+        "#element#/5",
+        "#root#/4",
+        "#text#/1",
+        "#xml-inheritance#/0",
+        "p/4"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/xmerl/include/xmerl.hrl",
+          "Request": "xmerl.hrl",
+          "Sha256": "FA0240043D63ACBAB4D4F0FD5A1CDC271B094CF859AA6763E0148A68D07C78CF",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/include/xmerl.hrl"
+        },
+        {
+          "Origin": "lib/xmerl/src/xmerl_internal.hrl",
+          "Request": "xmerl_internal.hrl",
+          "Sha256": "1EF4605DAC7362232EDF5E73B18CEEC6E0BA37849AD1296DA6C81163DF4D3711",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_internal.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl_otpsgml.beam",
+      "ImageSha256": "345C61BAB4BEB4F9C2266F22C7C158CA85B6AFE130639FD4A8DDACC04E2D38EA",
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "error_logger:warning_msg/2",
+        "xmerl_lib:export_text/1",
+        "xmerl_lib:is_empty_data/1",
+        "xmerl_lib:markup/3",
+        "xmerl_lib:start_tag/2"
+      ],
+      "Module": "xmerl_otpsgml",
+      "Origin": "lib/xmerl/src/xmerl_otpsgml.erl",
+      "Sha256": "1A809399684E1C872C1D77E3A49F74014DA4283268533300F320CC7CF9F30BBD",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_otpsgml.erl",
+      "StackFile": "xmerl_otpsgml.erl"
+    },
+    {
+      "Application": "xmerl",
+      "Exports": [
+        "#cdata#/1",
+        "#element#/5",
+        "#root#/4",
+        "#text#/1",
+        "#xml-inheritance#/0"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/xmerl/include/xmerl.hrl",
+          "Request": "xmerl.hrl",
+          "Sha256": "FA0240043D63ACBAB4D4F0FD5A1CDC271B094CF859AA6763E0148A68D07C78CF",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/include/xmerl.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl_sgml.beam",
+      "ImageSha256": "FE4A8102F159E0E12F975B847FB042F1D3D4B1A4037EB9C8F7D5AF6F9EF681FF",
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "xmerl_lib:export_text/1",
+        "xmerl_lib:find_attribute/2",
+        "xmerl_lib:markup/3"
+      ],
+      "Module": "xmerl_sgml",
+      "Origin": "lib/xmerl/src/xmerl_sgml.erl",
+      "Sha256": "EA12E8BB5A6930793C3C90DB5AA7E8DD6F0F81D333456F8491445B3B64007831",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_sgml.erl",
+      "StackFile": "xmerl_sgml.erl"
+    },
+    {
+      "Application": "xmerl",
+      "CallbackFingerprint": "ECAC9C9766CA5629927FDD3997B0B8A3",
+      "Callbacks": [
+        {
+          "Name": "to_ucs4be",
+          "Arity": 1,
+          "Index": 0,
+          "Free": 0
+        },
+        {
+          "Name": "to_ucs4le",
+          "Arity": 1,
+          "Index": 1,
+          "Free": 0
+        },
+        {
+          "Name": "to_ucs2be",
+          "Arity": 1,
+          "Index": 2,
+          "Free": 0
+        },
+        {
+          "Name": "to_ucs2le",
+          "Arity": 1,
+          "Index": 3,
+          "Free": 0
+        },
+        {
+          "Name": "to_utf16be",
+          "Arity": 1,
+          "Index": 4,
+          "Free": 0
+        },
+        {
+          "Name": "to_utf16le",
+          "Arity": 1,
+          "Index": 5,
+          "Free": 0
+        },
+        {
+          "Name": "to_utf8",
+          "Arity": 1,
+          "Index": 6,
+          "Free": 0
+        },
+        {
+          "Name": "is_iso646_basic",
+          "Arity": 1,
+          "Index": 7,
+          "Free": 0
+        },
+        {
+          "Name": "is_unicode",
+          "Arity": 1,
+          "Index": 8,
+          "Free": 0
+        },
+        {
+          "Name": "is_latin1",
+          "Arity": 1,
+          "Index": 9,
+          "Free": 0
+        },
+        {
+          "Name": "is_ascii",
+          "Arity": 1,
+          "Index": 10,
+          "Free": 0
+        }
+      ],
+      "Exports": [
+        "from_latin9/1",
+        "from_ucs2be/1",
+        "from_ucs2be/2",
+        "from_ucs2le/1",
+        "from_ucs2le/2",
+        "from_ucs4be/1",
+        "from_ucs4be/2",
+        "from_ucs4le/1",
+        "from_ucs4le/2",
+        "from_utf16be/1",
+        "from_utf16be/2",
+        "from_utf16le/1",
+        "from_utf16le/2",
+        "from_utf8/1",
+        "is_ascii/1",
+        "is_bmpchar/1",
+        "is_incharset/2",
+        "is_iso10646/1",
+        "is_iso646_basic/1",
+        "is_latin1/1",
+        "is_unicode/1",
+        "is_visible_ascii/1",
+        "is_visible_latin1/1",
+        "to_ucs2be/1",
+        "to_ucs2le/1",
+        "to_ucs4be/1",
+        "to_ucs4le/1",
+        "to_unicode/2",
+        "to_utf16be/1",
+        "to_utf16le/1",
+        "to_utf8/1"
+      ],
+      "Headers": [],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl_ucs.beam",
+      "ImageSha256": "4544F0125500CC25C5D5B6DAB9D5068BF73953A3D997181FE5507D1616596A50",
+      "Imports": [
+        "erlang:+/2",
+        "erlang:-/2",
+        "erlang:=/=/2",
+        "erlang:=:=/2",
+        "erlang:>=/2",
+        "erlang:band/2",
+        "erlang:binary_to_list/1",
+        "erlang:bor/2",
+        "erlang:bsl/2",
+        "erlang:bsr/2",
+        "erlang:error/1",
+        "erlang:exit/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:list_to_binary/1",
+        "error_logger:error_msg/2",
+        "lists:all/2",
+        "lists:flatmap/2",
+        "lists:reverse/1",
+        "lists:reverse/2"
+      ],
+      "Module": "xmerl_ucs",
+      "Origin": "lib/xmerl/src/xmerl_ucs.erl",
+      "Sha256": "164B6FDC2DA3317178FC5BF888FC7662BE125B67079C6C161C5A03D6BDED13B7",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_ucs.erl",
+      "StackFile": "xmerl_ucs.erl"
+    },
+    {
+      "Application": "xmerl",
+      "Exports": [
+        "parse/1",
+        "resolve/2"
+      ],
+      "Headers": [],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl_uri.beam",
+      "ImageSha256": "F5476549F364883188856FA0B664165E849AE4B888FBFAA6CA0E247CDF7F6EAE",
+      "Imports": [
+        "erlang:*/2",
+        "erlang:++/2",
+        "erlang:+/2",
+        "erlang:-/2",
+        "erlang:bor/2",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:list_to_atom/1",
+        "erlang:list_to_integer/1",
+        "erlang:tuple_size/1",
+        "lists:append/1",
+        "lists:reverse/1",
+        "string:tokens/2"
+      ],
+      "Module": "xmerl_uri",
+      "Origin": "lib/xmerl/src/xmerl_uri.erl",
+      "Sha256": "67270AAECE7679D0DB572D6DE87C4CB2FD86CC2E1C418EC19D4A4576A48A8D77",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_uri.erl",
+      "StackFile": "xmerl_uri.erl"
+    },
+    {
+      "Application": "xmerl",
+      "CallbackFingerprint": "ED868C658C65149A2040EBC239D339D0",
+      "Callbacks": [
+        {
+          "Arity": 2,
+          "Free": 1,
+          "Index": 0,
+          "Name": "-valid_attributes/3-fun-0-",
+          "ClauseName": "-valid_attributes/3-inlined-1-"
+        },
+        {
+          "Arity": 4,
+          "Free": 2,
+          "Index": 1,
+          "Name": "-valid_attributes/3-fun-1-",
+          "ClauseName": "-valid_attributes/3-inlined-2-"
+        },
+        {
+          "Arity": 3,
+          "Free": 1,
+          "Index": 2,
+          "Name": "-valid_attributes/3-fun-2-",
+          "ClauseName": "-valid_attributes/3-inlined-0-"
+        },
+        {
+          "Arity": 2,
+          "Free": 1,
+          "Index": 3,
+          "Name": "-valid_nmtoken_value/2-fun-0-"
+        },
+        {
+          "Arity": 3,
+          "Free": 2,
+          "Index": 4,
+          "Name": "-test_attribute_value/4-fun-1-"
+        },
+        {
+          "Arity": 3,
+          "Free": 2,
+          "Index": 5,
+          "Name": "-test_attribute_value/4-fun-0-"
+        },
+        {
+          "Arity": 3,
+          "Free": 0,
+          "Index": 6,
+          "Name": "-test_attribute_value/4-fun-2-"
+        },
+        {
+          "Arity": 4,
+          "Free": 3,
+          "Index": 7,
+          "Name": "-test_attribute_value/4-fun-3-"
+        },
+        {
+          "Arity": 3,
+          "Free": 0,
+          "Index": 8,
+          "Name": "-test_attribute_value/4-fun-4-"
+        },
+        {
+          "Arity": 1,
+          "Free": 0,
+          "Index": 9,
+          "Name": "-valid_contents/5-fun-0-"
+        }
+      ],
+      "Exports": [
+        "validate/2"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/xmerl/include/xmerl.hrl",
+          "Request": "xmerl.hrl",
+          "Sha256": "FA0240043D63ACBAB4D4F0FD5A1CDC271B094CF859AA6763E0148A68D07C78CF",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/include/xmerl.hrl"
+        },
+        {
+          "Origin": "lib/xmerl/src/xmerl_internal.hrl",
+          "Request": "xmerl_internal.hrl",
+          "Sha256": "1EF4605DAC7362232EDF5E73B18CEEC6E0BA37849AD1296DA6C81163DF4D3711",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_internal.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl_validate.beam",
+      "ImageSha256": "B97C4DF8525361A6FCCEDCB3267B03C6E8EFD683DF896CB4162E281076040386",
+      "Imports": [
+        "erlang:++/2",
+        "erlang:=:=/2",
+        "erlang:exit/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:length/1",
+        "erlang:list_to_atom/1",
+        "erlang:throw/1",
+        "ets:lookup/2",
+        "lists:dropwhile/2",
+        "lists:flatten/1",
+        "lists:foldl/3",
+        "lists:foreach/2",
+        "lists:keysearch/3",
+        "lists:member/2",
+        "lists:reverse/1",
+        "xmerl_lib:is_namechar/1"
+      ],
+      "Module": "xmerl_validate",
+      "Origin": "lib/xmerl/src/xmerl_validate.erl",
+      "Sha256": "ADF16CA552FA443B26C4C57F587BFCB273A1FFFFFA4A4C635FCB5BFEF2601301",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_validate.erl",
+      "StackFile": "xmerl_validate.erl"
+    },
+    {
+      "Application": "xmerl",
+      "Exports": [
+        "#cdata#/1",
+        "#comment#/1",
+        "#element#/5",
+        "#root#/4",
+        "#text#/1",
+        "#xml-inheritance#/0"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/xmerl/include/xmerl.hrl",
+          "Request": "xmerl.hrl",
+          "Sha256": "FA0240043D63ACBAB4D4F0FD5A1CDC271B094CF859AA6763E0148A68D07C78CF",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/include/xmerl.hrl"
+        },
+        {
+          "Origin": "lib/xmerl/src/xmerl_internal.hrl",
+          "Request": "xmerl_internal.hrl",
+          "Sha256": "1EF4605DAC7362232EDF5E73B18CEEC6E0BA37849AD1296DA6C81163DF4D3711",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_internal.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl_xml.beam",
+      "ImageSha256": "A1E440A99529A906FEC1AD9FF1242977A34B1F00F006DAF6E6C88537D01620EC",
+      "Imports": [
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "xmerl_lib:empty_tag/2",
+        "xmerl_lib:export_cdata/1",
+        "xmerl_lib:export_comment/1",
+        "xmerl_lib:export_text/1",
+        "xmerl_lib:markup/3"
+      ],
+      "Module": "xmerl_xml",
+      "Origin": "lib/xmerl/src/xmerl_xml.erl",
+      "Sha256": "AB31BDE2FEFAFC3CEE038EC9E3216AC49FA8C95BBC5EEF136B6A50A3DBF08874",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_xml.erl",
+      "StackFile": "xmerl_xml.erl"
+    },
+    {
+      "Application": "xmerl",
+      "Exports": [
+        "#comment#/1",
+        "#element#/5",
+        "#root#/4",
+        "#text#/1",
+        "#xml-inheritance#/0"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/xmerl/include/xmerl.hrl",
+          "Request": "xmerl.hrl",
+          "Sha256": "FA0240043D63ACBAB4D4F0FD5A1CDC271B094CF859AA6763E0148A68D07C78CF",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/include/xmerl.hrl"
+        },
+        {
+          "Origin": "lib/xmerl/src/xmerl_internal.hrl",
+          "Request": "xmerl_internal.hrl",
+          "Sha256": "1EF4605DAC7362232EDF5E73B18CEEC6E0BA37849AD1296DA6C81163DF4D3711",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_internal.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl_xml_indent.beam",
+      "ImageSha256": "0778AE55D290A15F051D382F97F59659101046824A6E56920449DFEE7AFF34C4",
+      "Imports": [
+        "erlang:*/2",
+        "erlang:++/2",
+        "erlang:+/2",
+        "erlang:=:=/2",
+        "erlang:error/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:is_integer/1",
+        "erlang:length/1",
+        "lists:duplicate/2",
+        "xmerl_lib:empty_tag/2",
+        "xmerl_lib:export_comment/1",
+        "xmerl_lib:export_text/1",
+        "xmerl_lib:markup/3"
+      ],
+      "Module": "xmerl_xml_indent",
+      "Origin": "lib/xmerl/src/xmerl_xml_indent.erl",
+      "Sha256": "C4BAF5101F4D1C716FACE109AA9C79361FA61F6ABEE9B358BD4B5745D760A654",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_xml_indent.erl",
+      "StackFile": "xmerl_xml_indent.erl"
+    },
+    {
+      "Application": "xmerl",
+      "Exports": [
+        "scan_number/1",
+        "tokens/1"
+      ],
+      "Headers": [
+        {
+          "Origin": "lib/xmerl/include/xmerl.hrl",
+          "Request": "xmerl.hrl",
+          "Sha256": "FA0240043D63ACBAB4D4F0FD5A1CDC271B094CF859AA6763E0148A68D07C78CF",
+          "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/include/xmerl.hrl"
+        }
+      ],
+      "Image": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/ebin/xmerl_xpath_scan.beam",
+      "ImageSha256": "65ACA3EBD340F1B6A92E49098DFE33295A8E44E9BDBAA6D47AB75FCC520F541E",
+      "Imports": [
+        "erlang:++/2",
+        "erlang:exit/1",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:list_to_atom/1",
+        "erlang:list_to_float/1",
+        "erlang:list_to_integer/1",
+        "lists:reverse/1",
+        "lists:sublist/3",
+        "xmerl_lib:is_letter/1",
+        "xmerl_lib:is_namechar/1"
+      ],
+      "Module": "xmerl_xpath_scan",
+      "Origin": "lib/xmerl/src/xmerl_xpath_scan.erl",
+      "Sha256": "9B9C960F0854D6FB66A4365732FECA0AD8D625BEDC74321CD787132AC46CDDC5",
+      "Source": "src/Otp/Original/Data/Erlang.Otp.Xmerl.Beam/Otp/src/xmerl_xpath_scan.erl",
+      "StackFile": "xmerl_xpath_scan.erl"
+    }
+  ],
+  "Otp": "29.2.1"
+}

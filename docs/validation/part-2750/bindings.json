@@ -1,0 +1,183 @@
+{
+  "plans": {
+    "docs/mfa-compatibility.json": {
+      "count": 5123,
+      "methods": {
+        "Raw": 5123
+      },
+      "fileSha256": "338851288fb442415f7f31928b563a32e31a8eacee74672230cb31a246d22b64"
+    },
+    "docs/native-infrastructure.json": {
+      "count": 367,
+      "methods": {
+        "Raw": 367
+      },
+      "fileSha256": "e07d3f4e23e5c4b623365eec0f776089c6dde8991a5b1a58777933245299b69a"
+    },
+    "docs/validation/part-2750/monitor-current-source.json": {
+      "count": 844,
+      "methods": {
+        "Raw": 844
+      },
+      "fileSha256": "2587071d59c0e0526b37de0e02c6abce128f1fe7abc5a8f31915d676c3db9fa6"
+    },
+    "tools/Compiler/Erlang.CompilerPasses/DirectOtp/manifest.json": {
+      "count": 250,
+      "methods": {
+        "Raw": 250
+      },
+      "fileSha256": "484849ffec757d40bc81ee224fe95bd6616bc12952fb3352a43f5de13ee959b8"
+    },
+    "tools/Native/Erlang.NifIntegratedObservations/inputs.json": {
+      "count": 195,
+      "methods": {
+        "Raw": 195
+      },
+      "fileSha256": "bf7b94fbcdcee13d201bef7e1c9fd9c8b4cfe9a514c88e0a767a01b78fdeed99"
+    },
+    "tools/Native/Erlang.NifMapFamily504Observations/source-plan.json": {
+      "count": 984,
+      "methods": {
+        "TextLF": 915,
+        "Raw": 69
+      },
+      "fileSha256": "84a80691086d6576fc28530b73b87f29e2a4721fc52f140a1304e658aa4ed33e"
+    },
+    "tools/Native/Erlang.NifMapMaterialized505Observations/source-plan.json": {
+      "count": 997,
+      "methods": {
+        "Raw": 11,
+        "TextLF": 986
+      },
+      "fileSha256": "938a9a322fc7132f8f9beaedd77788cef931fff8bd83eaabb19f59973d10b0fd"
+    },
+    "tools/Native/Erlang.NifMapReentry505Observations/source-plan.json": {
+      "count": 991,
+      "methods": {
+        "TextLF": 922,
+        "Raw": 69
+      },
+      "fileSha256": "c81f448ae4669537f8e073816c361c8981a0897e60521a8422b9278beafcf9ef"
+    },
+    "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json": {
+      "count": 6286,
+      "methods": {
+        "TextLF": 6258,
+        "BinaryExact": 28
+      },
+      "fileSha256": "96854eb8ae6db4e628d8d7285729c3f310d13a169c929fa288bd6f378f0c64f1"
+    },
+    "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json": {
+      "count": 3472,
+      "methods": {
+        "Raw": 3404,
+        "TextLF": 68
+      },
+      "fileSha256": "624028a83acf4c10a17cd547fe4f14feb40d14435ce21aa243f6158904242deb"
+    },
+    "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json": {
+      "count": 4356,
+      "methods": {
+        "Raw": 2,
+        "TextLF": 4235,
+        "BinaryExact": 119
+      },
+      "fileSha256": "0120669461e65f3ed235e4ff4871c3cbfa771445001e497414c33410548bb761"
+    },
+    "tools/Native/Erlang.NifResource529Observations/source-plan.json": {
+      "count": 5524,
+      "methods": {
+        "Raw": 5464,
+        "TextLF": 60
+      },
+      "fileSha256": "c2a06e3549ec78525af48a5544e644af16fa0161324b0e2188c3b696e906a24c"
+    },
+    "tools/Native/Erlang.NifUnixFilenameObservations/manifest.json": {
+      "count": 32,
+      "methods": {
+        "Raw": 32
+      },
+      "fileSha256": "abbe8330382d1ac4c7ee7d8a7fbf093930d62d02808a90906bc68f529cdf07a2"
+    },
+    "tools/Native/Erlang.NifVariadic526Observations/source-plan.json": {
+      "count": 1070,
+      "methods": {
+        "Raw": 1046,
+        "TextLF": 24
+      },
+      "fileSha256": "33cdc18551e0dad94f2ebbb038e69eaa664a84288561af0817360b60969d5cae"
+    },
+    "tools/Runtime/Erlang.BeamFunction542Observations/inputs.json": {
+      "count": 43,
+      "methods": {
+        "Raw": 43
+      },
+      "fileSha256": "d130858ad08c6bb92d19c50ff8532aa38be8c61d49bb2e3e592c04ed2770bf6e"
+    },
+    "tools/Runtime/Erlang.EtsDispatch540Observations/inputs.json": {
+      "count": 130,
+      "methods": {
+        "Raw": 130
+      },
+      "fileSha256": "982c44ebfe079a27171da78cf5a780b298ca2afec59099d1ca2984b229a22720"
+    },
+    "tools/Runtime/Erlang.MatchSaved634Observations/inputs.json": {
+      "count": 53,
+      "methods": {
+        "Raw": 53
+      },
+      "fileSha256": "525abe16f6517dc8c0423c7ea30869a16be4cb0cb82c9b1823ab25bb160e4308"
+    },
+    "tools/Runtime/Erlang.MonitorOriginalObservations/inputs.json": {
+      "count": 13,
+      "methods": {
+        "Raw": 13
+      },
+      "fileSha256": "b56a90e2263ae60d758a73f5988db7d042e12781b49a545c8afff7a170de2146"
+    },
+    "tools/Runtime/Erlang.NativeGc825Observations/inputs.json": {
+      "count": 214,
+      "methods": {
+        "Raw": 214
+      },
+      "fileSha256": "85234cde6cd18250e3d31deac7b44a8b6af6ff81a98f5726f5cf25edc8bab499"
+    },
+    "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json": {
+      "count": 1418,
+      "methods": {
+        "Raw": 1358,
+        "TextLF": 60
+      },
+      "fileSha256": "6792cb7057408f228ed0c5b66d09c4f86c5c6579c12ce972d0a131055d6f574f"
+    },
+    "tools/Validation/Erlang.AsyncMicrostateValidation/source-plan.json": {
+      "count": 102,
+      "methods": {
+        "Raw": 13,
+        "TextLF": 89
+      },
+      "fileSha256": "9b83b7fe1328a400ccba16137661545caf97aff34a47a74125bf9a79b72c6a60"
+    },
+    "tools/Validation/Erlang.DescriptorPollFdValidation/source-plan.json": {
+      "count": 48,
+      "methods": {
+        "Raw": 48
+      },
+      "fileSha256": "e10ba6611ca2d71057e508c690cc05421ebdb8040e9dd0d1a81199493d491079"
+    },
+    "tools/Validation/Erlang.DescriptorPollVmValidation/source-plan.json": {
+      "count": 75,
+      "methods": {
+        "Raw": 75
+      },
+      "fileSha256": "174cbd6a46a3b38e0d2126c38c5af0766af0698c944c912e6b5aa6b68bed825d"
+    }
+  },
+  "occurrences": 32587,
+  "distinct": 7222,
+  "methods": {
+    "Raw": 18823,
+    "TextLF": 13617,
+    "BinaryExact": 147
+  }
+}

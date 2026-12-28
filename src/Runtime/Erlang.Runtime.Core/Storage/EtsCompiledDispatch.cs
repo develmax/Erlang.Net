@@ -15,9 +15,9 @@ internal readonly struct EtsCompiledDispatch(
                 false
             );
 
-    internal MatchSpecResult RunCursor638(ProcessContext context, Term against)
+    internal MatchSpecResult RunCursor638(ProcessContext context, Term against, bool copyResult = true)
         => native is null
-            ? (legacy ?? throw new InvalidOperationException(EtsCompiledDispatchNames.Invalid)).Run(context, against, MatchSpecRunMode.Production)
+            ? (legacy ?? throw new InvalidOperationException(EtsCompiledDispatchNames.Invalid)).RunSelection(context, against, copyResult)
             : new(
                 true,
                 native.CopyResult634(context.Runtime, context.Cancellation),

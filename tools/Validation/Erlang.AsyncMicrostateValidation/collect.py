@@ -29,6 +29,21 @@ def package_inputs(path):
         p=(root/row["Path"]).resolve();need(p.is_relative_to(root)and p.is_file()and str(p).lower()not in seen,"Bad package member");seen.add(str(p).lower());need(sha(p)==row["Sha256"],"Package member changed");result.append(dict(Path=str(p),Sha256=sha(p)))
     need(result,"Empty package");return result
 
+def require_child_death(observation):
+    # The cleanup fault is a port ownership observation. It cannot replace
+    # the independent failures of the pending request and public operation.
+    case, = (row for row in observation["Cases"] if row["Name"] == "component-pending-rpc-gate-child-death")
+    result = case["Result"]
+    need(case["Passed"] is True and case["Primary"] is None and case["InputFailure"] is None,
+         "Unexpected child-death case failure")
+    markers = ("Passed", "ReachedActualResponse", "ActualKillIssued", "OriginalTaskJoinedBeforeManualRelease",
+               "ChildPhysicalExit", "ChildPhysicalCleanup", "PortReclamationVerified")
+    need(result["Mode"] == "child-death" and all(result.get(key) is True for key in markers),
+         "Incomplete pending reply and physical port reclamation proof")
+    need(result["ActualPendingCompletionContinuations"] == 1, "Wrong completion count")
+    for field in ("OriginalPendingFault", "OriginalPublicFault", "PortReclamationFault"):
+        need(isinstance(result.get(field), str) and result[field].strip(), "Missing child-death fault: " + field)
+
 def main():
     parser=argparse.ArgumentParser()
     for name in ["repository","admission","package","output"]:parser.add_argument("--"+name,type=Path,required=True)
@@ -148,6 +163,7 @@ def main():
         save(out/"inputs.json",setting)
         stage("observer-execute",[dotnet,"exec","--fx-version","10.0.11","--roll-forward","Disable",dll,out/"inputs.json",out/"observations.json"],cwd=repo,timeout=300)
         observation=json.loads((out/"observations.json").read_bytes());need(observation["Passed"] and [c["Name"] for c in observation["Cases"]] == list(EXPECTED_CASE_ROSTER) and all(c["Passed"]for c in observation["Cases"]) and not observation["Errors"],"Mandatory independent23 observations failed")
+        require_child_death(observation)
     except Exception as error:errors.append(dict(Stage="composition",Error=repr(error)))
     finally:
         for name,row in execution_tools.items():

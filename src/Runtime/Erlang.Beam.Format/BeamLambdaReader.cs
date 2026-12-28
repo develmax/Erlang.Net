@@ -3,8 +3,14 @@ namespace Erlang;
 internal static class BeamLambdaReader
 {
     internal static IReadOnlyList<BeamLambdaEntry> Read(BeamStructure structure)
+        => structure.PreparedLambdas ?? Read(
+            structure.Chunks.LastOrDefault(value => value.Id == BeamLambdaWire.Chunk),
+            structure.Atoms.Count,
+            structure.Code.LabelCount
+        );
+
+    internal static IReadOnlyList<BeamLambdaEntry> Read(BeamChunk? chunk, int atomCount, int labelCount)
     {
-        BeamChunk? chunk = structure.Chunks.LastOrDefault(value => value.Id == BeamLambdaWire.Chunk);
         if (chunk is null || chunk.Payload.Length == 0)
         {
             return Array.Empty<BeamLambdaEntry>();
@@ -23,8 +29,8 @@ internal static class BeamLambdaReader
             int storedIndex = cursor.ReadInt32();
             int free = cursor.ReadInt32();
             int uniqueness = cursor.ReadInt32();
-            Require(atom >= 0 && atom < structure.Atoms.Count
-                && label > 0 && label < structure.Code.LabelCount);
+            Require(atom >= 0 && atom < atomCount
+                && label > 0 && label < labelCount);
             entries[index] = new(
                 atom,
                 arity,

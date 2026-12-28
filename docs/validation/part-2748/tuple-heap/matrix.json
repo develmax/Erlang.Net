@@ -1,0 +1,191 @@
+{
+  "groups": {
+    "range": {
+      "workers": 6682,
+      "published": {
+        "capacity": 3514
+      },
+      "candidate": {},
+      "killedBeforeReady": 0,
+      "killedAfterReady": 0,
+      "split": 2776
+    },
+    "tuple_limits": {
+      "workers": 660,
+      "published": {
+        "capacity": 273,
+        "extraKill": 12,
+        "lateExit": 10,
+        "missedKill": 40
+      },
+      "candidate": {},
+      "killedBeforeReady": 131,
+      "killedAfterReady": 18,
+      "split": 79
+    },
+    "packed-0-41": {
+      "workers": 1260,
+      "published": {
+        "capacity": 37,
+        "missedKill": 15
+      },
+      "candidate": {},
+      "killedBeforeReady": 225,
+      "killedAfterReady": 0,
+      "split": 0
+    },
+    "packed-42-83": {
+      "workers": 1260,
+      "published": {
+        "capacity": 432,
+        "extraKill": 21,
+        "missedKill": 32
+      },
+      "candidate": {},
+      "killedBeforeReady": 546,
+      "killedAfterReady": 0,
+      "split": 0
+    },
+    "packed-84-125": {
+      "workers": 1260,
+      "published": {
+        "capacity": 588,
+        "extraKill": 42
+      },
+      "candidate": {},
+      "killedBeforeReady": 546,
+      "killedAfterReady": 0,
+      "split": 0
+    },
+    "repeat-0-41": {
+      "workers": 1260,
+      "published": {
+        "capacity": 152,
+        "missedKill": 32
+      },
+      "candidate": {},
+      "killedBeforeReady": 242,
+      "killedAfterReady": 0,
+      "split": 0
+    },
+    "repeat-42-83": {
+      "workers": 1260,
+      "published": {
+        "capacity": 854,
+        "missedKill": 168
+      },
+      "candidate": {},
+      "killedBeforeReady": 378,
+      "killedAfterReady": 0,
+      "split": 0
+    },
+    "repeat-84-125": {
+      "workers": 1260,
+      "published": {
+        "capacity": 668,
+        "extraKill": 26,
+        "missedKill": 92
+      },
+      "candidate": {},
+      "killedBeforeReady": 510,
+      "killedAfterReady": 0,
+      "split": 0
+    },
+    "again-spot": {
+      "workers": 420,
+      "published": {
+        "capacity": 153,
+        "extraKill": 15,
+        "lateExit": 30
+      },
+      "candidate": {},
+      "killedBeforeReady": 156,
+      "killedAfterReady": 10,
+      "split": 106
+    },
+    "filled-spot": {
+      "workers": 420,
+      "published": {
+        "capacity": 128,
+        "extraKill": 10,
+        "lateExit": 14
+      },
+      "candidate": {},
+      "killedBeforeReady": 168,
+      "killedAfterReady": 7,
+      "split": 18
+    },
+    "snapshot-spot": {
+      "workers": 420,
+      "published": {
+        "capacity": 138,
+        "extraKill": 9,
+        "lateExit": 22
+      },
+      "candidate": {},
+      "killedBeforeReady": 148,
+      "killedAfterReady": 24,
+      "split": 72
+    },
+    "shared-spot": {
+      "workers": 420,
+      "published": {
+        "capacity": 210,
+        "extraKill": 35
+      },
+      "candidate": {},
+      "killedBeforeReady": 175,
+      "killedAfterReady": 0,
+      "split": 0
+    },
+    "nested-spot": {
+      "workers": 420,
+      "published": {
+        "capacity": 210,
+        "extraKill": 34
+      },
+      "candidate": {},
+      "killedBeforeReady": 176,
+      "killedAfterReady": 0,
+      "split": 0
+    },
+    "released-spot": {
+      "workers": 420,
+      "published": {
+        "missedKill": 98
+      },
+      "candidate": {},
+      "killedBeforeReady": 168,
+      "killedAfterReady": 0,
+      "split": 0
+    }
+  },
+  "sweep": {
+    "workers": 10080,
+    "published": {
+      "capacity": 3570,
+      "extraKill": 192,
+      "lateExit": 66,
+      "missedKill": 437
+    },
+    "candidate": {},
+    "killedBeforeReady": 3438,
+    "killedAfterReady": 41,
+    "split": 196
+  },
+  "allLimits": {
+    "workers": 10296,
+    "published": {
+      "capacity": 3701,
+      "extraKill": 192,
+      "lateExit": 66,
+      "missedKill": 449
+    },
+    "candidate": {},
+    "killedBeforeReady": 3450,
+    "killedAfterReady": 41,
+    "split": 196
+  },
+  "ordinaryAndLimited": 16978,
+  "correctedRows": 7922
+}

@@ -1,0 +1,458 @@
+{
+  "otp": "29.2.1",
+  "erts": "17.1.4",
+  "missingLoggerConfig": {
+    "manifestSha256": "EF206F5DFD21316D6E1A570F5014CB0C801097ABEC84AD88FEB3648DD9DE8278",
+    "originalCaptureSourceSha256": "7EDBF1D3D1FAEE96C51BDC36D5F04915996873C0B4BDE65DD1F522B8AC646E6E",
+    "interrupted": [
+      {
+        "mode": "managed",
+        "rawSha256": "5B0BF63F9BF2A8A1395450A62D64FFB37A992A9C80841FAC6BDAA5F3583E761C",
+        "firstLine": "Unhandled exception. System.IO.InvalidDataException: Unexpected call result for (diameter_etcp_sup, start_link, 1) lifecycle {error,{already_started,<nonode@nohost.32.0>}}"
+      },
+      {
+        "mode": "beam",
+        "rawSha256": "86A4ABB9A9445E3B20AC8F0E481D7A4991527B1AE83FC0BAA98C6548EFA072EC",
+        "firstLine": "Unhandled exception. System.IO.InvalidDataException: Unexpected call result for (diameter_etcp_sup, start_link, 1) lifecycle {error,{already_started,<nonode@nohost.33.0>}}"
+      }
+    ],
+    "completed": {
+      "mode": "Managed",
+      "rawSha256": "43F7E0F6384C9AE89EEC9A37835A1DFF13BA637BA386C9D7A0060BFB106E8BB7",
+      "captureSha256": "299332965E6150F64D35D1330B899234F3ACE061295E1346A74412596F3C8BBF",
+      "total": 4263,
+      "passed": 4200,
+      "results": 4200,
+      "exceptions": 1767,
+      "traces": 1763,
+      "mismatchedEntries": [
+        {
+          "module": "alarm_handler",
+          "function": "add_alarm_handler",
+          "arity": 1,
+          "total": 5,
+          "passed": 4,
+          "results": 4,
+          "exceptions": 4,
+          "traces": 4
+        },
+        {
+          "module": "alarm_handler",
+          "function": "add_alarm_handler",
+          "arity": 2,
+          "total": 5,
+          "passed": 4,
+          "results": 4,
+          "exceptions": 4,
+          "traces": 4
+        },
+        {
+          "module": "alarm_handler",
+          "function": "clear_alarm",
+          "arity": 1,
+          "total": 3,
+          "passed": 0,
+          "results": 0,
+          "exceptions": 0,
+          "traces": 0
+        },
+        {
+          "module": "alarm_handler",
+          "function": "delete_alarm_handler",
+          "arity": 1,
+          "total": 4,
+          "passed": 2,
+          "results": 2,
+          "exceptions": 2,
+          "traces": 2
+        },
+        {
+          "module": "alarm_handler",
+          "function": "get_alarms",
+          "arity": 0,
+          "total": 1,
+          "passed": 0,
+          "results": 0,
+          "exceptions": 0,
+          "traces": 0
+        },
+        {
+          "module": "alarm_handler",
+          "function": "handle_event",
+          "arity": 2,
+          "total": 16,
+          "passed": 4,
+          "results": 4,
+          "exceptions": 4,
+          "traces": 0
+        },
+        {
+          "module": "alarm_handler",
+          "function": "set_alarm",
+          "arity": 1,
+          "total": 19,
+          "passed": 0,
+          "results": 0,
+          "exceptions": 0,
+          "traces": 0
+        },
+        {
+          "module": "diameter_etcp_sup",
+          "function": "start",
+          "arity": 0,
+          "total": 1,
+          "passed": 0,
+          "results": 0,
+          "exceptions": 0,
+          "traces": 0
+        },
+        {
+          "module": "diameter_etcp_sup",
+          "function": "start_child",
+          "arity": 1,
+          "total": 19,
+          "passed": 0,
+          "results": 0,
+          "exceptions": 0,
+          "traces": 0
+        },
+        {
+          "module": "diameter_sctp_sup",
+          "function": "start",
+          "arity": 0,
+          "total": 1,
+          "passed": 0,
+          "results": 0,
+          "exceptions": 0,
+          "traces": 0
+        },
+        {
+          "module": "diameter_tcp_sup",
+          "function": "start",
+          "arity": 0,
+          "total": 1,
+          "passed": 0,
+          "results": 0,
+          "exceptions": 0,
+          "traces": 0
+        },
+        {
+          "module": "megaco_misc_sup",
+          "function": "start",
+          "arity": 2,
+          "total": 4,
+          "passed": 2,
+          "results": 2,
+          "exceptions": 0,
+          "traces": 0
+        }
+      ],
+      "examples": [
+        {
+          "Module": "alarm_handler",
+          "Function": "add_alarm_handler",
+          "args": "[ct_master_status]",
+          "expected": "{value,{ok,[{second,2},{first,1}],[ct_master_status,alarm_handler]}}",
+          "actual": "{exception,exit,noproc,[{proc_lib,stop,3,[]}]}"
+        },
+        {
+          "Module": "alarm_handler",
+          "Function": "handle_event",
+          "args": "[{set_alarm,{first,4}},[]]",
+          "expected": "{value,{ok,[{first,4}]}}",
+          "actual": "{exception,error,undef,[{logger_config,allow,[notice],[]},{alarm_handler,handle_event,2,[{file,[97,108,97,114,109,95,104,97,110,100,108,101,114,46,101,114,108]},{line,156}]}]}"
+        },
+        {
+          "Module": "diameter_etcp_sup",
+          "Function": "start_child",
+          "args": "[ok]",
+          "expected": "{value,{observed,{start_child,[ok]}}}",
+          "actual": "{exception,error,badarg,[]}"
+        },
+        {
+          "Module": "megaco_misc_sup",
+          "Function": "start",
+          "args": "[normal,[]]",
+          "expected": "{value,{error,{bad_return,{megaco_misc_sup,init,{error,{badarg,[[]]}}}}}}",
+          "actual": "{value,{error,{undef,[{logger_config,allow,[error,proc_lib],[]},{proc_lib,init_p_do_apply,3,[{file,[112,114,111,99,95,108,105,98,46,101,114,108]},{line,333}]}]}}}"
+        }
+      ]
+    }
+  },
+  "firstWithLoggerConfig": [
+    {
+      "mode": "Managed",
+      "rawSha256": "9522D27D886BC765E3F06E28D122FA9E59A03B74C46668015295D9180F00068B",
+      "captureSha256": "98765EAEB7C8DDFAA17866204315B3007371FE2CB38670D20EE8C2F93111D43E",
+      "total": 5125,
+      "passed": 5117,
+      "results": 5125,
+      "exceptions": 2068,
+      "traces": 2060,
+      "mismatchedEntries": [
+        {
+          "module": "alarm_handler",
+          "function": "handle_event",
+          "arity": 2,
+          "total": 16,
+          "passed": 12,
+          "results": 16,
+          "exceptions": 4,
+          "traces": 0
+        },
+        {
+          "module": "logger_config",
+          "function": "get_module_level",
+          "arity": 0,
+          "total": 52,
+          "passed": 48,
+          "results": 52,
+          "exceptions": 4,
+          "traces": 0
+        }
+      ],
+      "examples": [
+        {
+          "Module": "alarm_handler",
+          "Function": "handle_event",
+          "args": "[{clear_alarm,first},[a|b]]",
+          "expected": "{exception,error,function_clause,[{lists,keydelete3,[first,1,b],[{file,[108,105,115,116,115,46,101,114,108]},{line,1396}]},{lists,keydelete3,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,1398}]},{alarm_handler,handle_event,2,[{file,[97,108,97,114,109,95,104,97,110,100,108,101,114,46,101,114,108]},{line,160}]}]}",
+          "actual": "{exception,error,function_clause,[{lists,keydelete,[first,1,[a|b]],[]},{alarm_handler,handle_event,2,[{file,[97,108,97,114,109,95,104,97,110,100,108,101,114,46,101,114,108]},{line,160}]}]}"
+        },
+        {
+          "Module": "alarm_handler",
+          "Function": "handle_event",
+          "args": "[{clear_alarm,first},bad]",
+          "expected": "{exception,error,function_clause,[{lists,keydelete3,[first,1,bad],[{file,[108,105,115,116,115,46,101,114,108]},{line,1396}]},{alarm_handler,handle_event,2,[{file,[97,108,97,114,109,95,104,97,110,100,108,101,114,46,101,114,108]},{line,160}]}]}",
+          "actual": "{exception,error,function_clause,[{lists,keydelete,[first,1,bad],[]},{alarm_handler,handle_event,2,[{file,[97,108,97,114,109,95,104,97,110,100,108,101,114,46,101,114,108]},{line,160}]}]}"
+        },
+        {
+          "Module": "logger_config",
+          "Function": "get_module_level",
+          "args": "[]",
+          "expected": "{exception,error,badarith,[{erlang,'-',[undefined,16],[{error_info,#{module=>erl_erts_errors}}]},{logger_config,'-get_module_level/0-lc$^0/1-0-',1,[{file,[108,111,103,103,101,114,95,99,111,110,102,105,103,46,101,114,108]},{line,167}]},{logger_config,get_module_level,0,[{file,[108,111,103,103,101,114,95,99,111,110,102,105,103,46,101,114,108]},{line,168}]}]}",
+          "actual": "{exception,error,badarith,[{erlang,'-',[undefined,16],[{error_info,#{module=>erl_erts_errors}}]},{logger_config,get_module_level,0,[{file,[108,111,103,103,101,114,95,99,111,110,102,105,103,46,101,114,108]},{line,167}]},{logger_config,get_module_level,0,[{file,[108,111,103,103,101,114,95,99,111,110,102,105,103,46,101,114,108]},{line,167}]}]}"
+        }
+      ]
+    },
+    {
+      "mode": "Beam",
+      "rawSha256": "F38C0E80334C7737269FA4139307BE39EABE533852C9B2ED2D2333E72ACEBA9F",
+      "captureSha256": "98765EAEB7C8DDFAA17866204315B3007371FE2CB38670D20EE8C2F93111D43E",
+      "total": 5125,
+      "passed": 5121,
+      "results": 5125,
+      "exceptions": 2068,
+      "traces": 2064,
+      "mismatchedEntries": [
+        {
+          "module": "alarm_handler",
+          "function": "handle_event",
+          "arity": 2,
+          "total": 16,
+          "passed": 12,
+          "results": 16,
+          "exceptions": 4,
+          "traces": 0
+        }
+      ],
+      "examples": [
+        {
+          "Module": "alarm_handler",
+          "Function": "handle_event",
+          "args": "[{clear_alarm,first},[a|b]]",
+          "expected": "{exception,error,function_clause,[{lists,keydelete3,[first,1,b],[{file,[108,105,115,116,115,46,101,114,108]},{line,1396}]},{lists,keydelete3,3,[{file,[108,105,115,116,115,46,101,114,108]},{line,1398}]},{alarm_handler,handle_event,2,[{file,[97,108,97,114,109,95,104,97,110,100,108,101,114,46,101,114,108]},{line,160}]}]}",
+          "actual": "{exception,error,function_clause,[{lists,keydelete,[first,1,[a|b]],[]},{alarm_handler,handle_event,2,[{file,[97,108,97,114,109,95,104,97,110,100,108,101,114,46,101,114,108]},{line,160}]}]}"
+        }
+      ]
+    }
+  ],
+  "directKeyOperations": [
+    {
+      "mode": "Managed",
+      "rawSha256": "C2008E7A8D649ED2C644C510038234E6AD0102255432ED2503656E7F10713AC9",
+      "captureSha256": "9139DA7BFA264EAC4AA177AC82F5A36EAB973FE3651D758929D2EB32C6C50275",
+      "total": 2464,
+      "passed": 684,
+      "results": 2464,
+      "exceptions": 1780,
+      "traces": 0,
+      "mismatchedEntries": [
+        {
+          "function": "keydelete",
+          "total": 308,
+          "passed": 114,
+          "results": 308,
+          "exceptions": 194,
+          "traces": 0
+        },
+        {
+          "function": "keyreplace",
+          "total": 924,
+          "passed": 228,
+          "results": 924,
+          "exceptions": 696,
+          "traces": 0
+        },
+        {
+          "function": "keystore",
+          "total": 924,
+          "passed": 228,
+          "results": 924,
+          "exceptions": 696,
+          "traces": 0
+        },
+        {
+          "function": "keytake",
+          "total": 308,
+          "passed": 114,
+          "results": 308,
+          "exceptions": 194,
+          "traces": 0
+        }
+      ],
+      "examples": [
+        {
+          "Function": "keydelete",
+          "args": "[key,0,[a,b,c|tail]]",
+          "expected": "{exception,error,function_clause,[{lists,keydelete,[key,0,[a,b,c|tail]],[{file,[108,105,115,116,115,46,101,114,108]},{line,1393}]}]}",
+          "actual": "{exception,error,function_clause,[{lists,keydelete,[key,0,[a,b,c|tail]],[]}]}"
+        },
+        {
+          "Function": "keyreplace",
+          "args": "[key,0,[a,b,c|tail],{new,1}]",
+          "expected": "{exception,error,function_clause,[{lists,keyreplace,[key,0,[a,b,c|tail],{new,1}],[{file,[108,105,115,116,115,46,101,114,108]},{line,1423}]}]}",
+          "actual": "{exception,error,function_clause,[{lists,keyreplace,[key,0,[a,b,c|tail],{new,1}],[]}]}"
+        },
+        {
+          "Function": "keystore",
+          "args": "[key,0,[a,b,c|tail],{new,1}]",
+          "expected": "{exception,error,function_clause,[{lists,keystore,[key,0,[a,b,c|tail],{new,1}],[{file,[108,105,115,116,115,46,101,114,108]},{line,1487}]}]}",
+          "actual": "{exception,error,function_clause,[{lists,keystore,[key,0,[a,b,c|tail],{new,1}],[]}]}"
+        },
+        {
+          "Function": "keytake",
+          "args": "[key,0,[a,b,c|tail]]",
+          "expected": "{exception,error,function_clause,[{lists,keytake,[key,0,[a,b,c|tail]],[{file,[108,105,115,116,115,46,101,114,108]},{line,1456}]}]}",
+          "actual": "{exception,error,function_clause,[{lists,keytake,[key,0,[a,b,c|tail]],[]}]}"
+        }
+      ]
+    },
+    {
+      "mode": "Beam",
+      "rawSha256": "6D94AF2E861D2CE4476589E69C0A0A81991228CB30A5DA80D07D20CD5504F549",
+      "captureSha256": "9139DA7BFA264EAC4AA177AC82F5A36EAB973FE3651D758929D2EB32C6C50275",
+      "total": 2464,
+      "passed": 2464,
+      "results": 2464,
+      "exceptions": 1780,
+      "traces": 1780,
+      "mismatchedEntries": [],
+      "examples": []
+    }
+  ],
+  "unorderedPersistentTerms": [
+    {
+      "mode": "Managed",
+      "rawSha256": "70D9E2FF2A5CF2CE23D5475E8C1148633F0F85D4FC050018684AD8A51FD55455",
+      "captureSha256": "98765EAEB7C8DDFAA17866204315B3007371FE2CB38670D20EE8C2F93111D43E",
+      "total": 5125,
+      "passed": 5125,
+      "results": 5125,
+      "exceptions": 2068,
+      "traces": 2068,
+      "mismatchedEntries": [],
+      "examples": []
+    },
+    {
+      "mode": "Beam",
+      "rawSha256": "86E99E920AE631A37FAC3382E977569DEC61E1338642DB962DF50557912F5B7E",
+      "captureSha256": "98765EAEB7C8DDFAA17866204315B3007371FE2CB38670D20EE8C2F93111D43E",
+      "total": 5125,
+      "passed": 5122,
+      "results": 5125,
+      "exceptions": 2068,
+      "traces": 2065,
+      "mismatchedEntries": [
+        {
+          "module": "logger_config",
+          "function": "get_module_level",
+          "arity": 0,
+          "total": 52,
+          "passed": 49,
+          "results": 52,
+          "exceptions": 4,
+          "traces": 1
+        }
+      ],
+      "examples": [
+        {
+          "Module": "logger_config",
+          "Function": "get_module_level",
+          "args": "[]",
+          "expected": "{exception,error,badarith,[{erlang,'-',[undefined,16],[{error_info,#{module=>erl_erts_errors}}]},{logger_config,'-get_module_level/0-lc$^0/1-0-',1,[{file,[108,111,103,103,101,114,95,99,111,110,102,105,103,46,101,114,108]},{line,167}]},{logger_config,get_module_level,0,[{file,[108,111,103,103,101,114,95,99,111,110,102,105,103,46,101,114,108]},{line,168}]}]}",
+          "actual": "{exception,error,badarith,[{erlang,'-',[undefined,16],[{error_info,#{module=>erl_erts_errors}}]},{logger_config,'-get_module_level/0-lc$^0/1-0-',1,[{file,[108,111,103,103,101,114,95,99,111,110,102,105,103,46,101,114,108]},{line,167}]},{logger_config,'-get_module_level/0-lc$^0/1-0-',1,[{file,[108,111,103,103,101,114,95,99,111,110,102,105,103,46,101,114,108]},{line,168}]},{logger_config,get_module_level,0,[{file,[108,111,103,103,101,114,95,99,111,110,102,105,103,46,101,114,108]},{line,168}]}]}"
+        }
+      ]
+    }
+  ],
+  "malformedMnesiaOptions": [
+    {
+      "mode": "Managed",
+      "rawSha256": "0BA78DC37316451E8C5D8E0CCCE7E2115C90E98B1E97D27717D4B79EF35FCAA6",
+      "captureSha256": "B6461B47464EBFCD41F9AB9B5AB2D63EB74390A6DAA6B347D6DDFA715014AD6A",
+      "total": 5141,
+      "passed": 5133,
+      "results": 5141,
+      "exceptions": 2079,
+      "traces": 2071,
+      "mismatchedEntries": [
+        {
+          "module": "mnesia_ext_sup",
+          "function": "start_proc",
+          "arity": 5,
+          "total": 23,
+          "passed": 15,
+          "results": 23,
+          "exceptions": 8,
+          "traces": 0
+        }
+      ],
+      "examples": [
+        {
+          "Module": "mnesia_ext_sup",
+          "Function": "start_proc",
+          "args": "[worker,gen_event,start_link,[],bad]",
+          "expected": "{exception,error,function_clause,[{proplists,get_value,[restart,bad,transient],[{file,[112,114,111,112,108,105,115,116,115,46,101,114,108]},{line,222}]},{mnesia_ext_sup,'-start_proc/5-lc$^0/1-0-',2,[{file,[109,110,101,115,105,97,95,101,120,116,95,115,117,112,46,101,114,108]},{line,45}]},{mnesia_ext_sup,start_proc,5,[{file,[109,110,101,115,105,97,95,101,120,116,95,115,117,112,46,101,114,108]},{line,46}]}]}",
+          "actual": "{exception,error,function_clause,[{proplists,get_value,[restart,bad,transient],[{file,[112,114,111,112,108,105,115,116,115,46,101,114,108]},{line,222}]},{mnesia_ext_sup,start_proc,5,[{file,[109,110,101,115,105,97,95,101,120,116,95,115,117,112,46,101,114,108]},{line,45}]}]}"
+        },
+        {
+          "Module": "mnesia_ext_sup",
+          "Function": "start_proc",
+          "args": "[worker,gen_event,start_link,[],[restart|bad]]",
+          "expected": "{exception,error,function_clause,[{proplists,get_value,[shutdown,bad,120000],[{file,[112,114,111,112,108,105,115,116,115,46,101,114,108]},{line,222}]},{mnesia_ext_sup,'-start_proc/5-lc$^0/1-0-',2,[{file,[109,110,101,115,105,97,95,101,120,116,95,115,117,112,46,101,114,108]},{line,45}]},{mnesia_ext_sup,'-start_proc/5-lc$^0/1-0-',2,[{file,[109,110,101,115,105,97,95,101,120,116,95,115,117,112,46,101,114,108]},{line,46}]},{mnesia_ext_sup,start_proc,5,[{file,[109,110,101,115,105,97,95,101,120,116,95,115,117,112,46,101,114,108]},{line,46}]}]}",
+          "actual": "{exception,error,function_clause,[{proplists,get_value,[shutdown,bad,120000],[{file,[112,114,111,112,108,105,115,116,115,46,101,114,108]},{line,222}]},{mnesia_ext_sup,start_proc,5,[{file,[109,110,101,115,105,97,95,101,120,116,95,115,117,112,46,101,114,108]},{line,45}]}]}"
+        },
+        {
+          "Module": "mnesia_ext_sup",
+          "Function": "start_proc",
+          "args": "[worker,gen_event,start_link,[],[restart,shutdown,type|bad]]",
+          "expected": "{exception,error,function_clause,[{proplists,get_value,[modules,bad,[gen_event]],[{file,[112,114,111,112,108,105,115,116,115,46,101,114,108]},{line,222}]},{mnesia_ext_sup,'-start_proc/5-lc$^0/1-0-',2,[{file,[109,110,101,115,105,97,95,101,120,116,95,115,117,112,46,101,114,108]},{line,45}]},{mnesia_ext_sup,'-start_proc/5-lc$^0/1-0-',2,[{file,[109,110,101,115,105,97,95,101,120,116,95,115,117,112,46,101,114,108]},{line,46}]},{mnesia_ext_sup,start_proc,5,[{file,[109,110,101,115,105,97,95,101,120,116,95,115,117,112,46,101,114,108]},{line,46}]}]}",
+          "actual": "{exception,error,function_clause,[{proplists,get_value,[modules,bad,[gen_event]],[{file,[112,114,111,112,108,105,115,116,115,46,101,114,108]},{line,222}]},{mnesia_ext_sup,start_proc,5,[{file,[109,110,101,115,105,97,95,101,120,116,95,115,117,112,46,101,114,108]},{line,45}]}]}"
+        }
+      ]
+    },
+    {
+      "mode": "Beam",
+      "rawSha256": "87D6597CE07CA259FB5F5C38F43136DB0A403C2E2DE1E7761967D3E21C634AC8",
+      "captureSha256": "B6461B47464EBFCD41F9AB9B5AB2D63EB74390A6DAA6B347D6DDFA715014AD6A",
+      "total": 5141,
+      "passed": 5141,
+      "results": 5141,
+      "exceptions": 2079,
+      "traces": 2079,
+      "mismatchedEntries": [],
+      "examples": []
+    }
+  ]
+}

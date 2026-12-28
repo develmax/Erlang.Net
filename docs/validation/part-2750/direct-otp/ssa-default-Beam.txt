@@ -1,0 +1,16 @@
+Unhandled exception. Erlang.ErlangException: badarg
+   at Erlang.ExternalTermFormat.Reader.Read(Int32 depth) in src/Runtime/Erlang.Serialization/ExternalTermFormat/ExternalTermFormat.cs:line 801
+   at Erlang.ExternalTermFormat.Reader.Read(Int32 depth) in src/Runtime/Erlang.Serialization/ExternalTermFormat/ExternalTermFormat.cs:line 745
+   at Erlang.ExternalTermFormat.Reader.Read(Int32 depth) in src/Runtime/Erlang.Serialization/ExternalTermFormat/ExternalTermFormat.cs:line 730
+   at Erlang.ExternalTermFormat.Reader.Read(Int32 depth) in src/Runtime/Erlang.Serialization/ExternalTermFormat/ExternalTermFormat.cs:line 745
+   at Erlang.ExternalTermFormat.Reader.Read(Int32 depth) in src/Runtime/Erlang.Serialization/ExternalTermFormat/ExternalTermFormat.cs:line 730
+   at Erlang.ExternalTermFormat.Reader.Read(Int32 depth) in src/Runtime/Erlang.Serialization/ExternalTermFormat/ExternalTermFormat.cs:line 730
+   at Erlang.ExternalTermFormat.Reader.Read(Int32 depth) in src/Runtime/Erlang.Serialization/ExternalTermFormat/ExternalTermFormat.cs:line 745
+   at Erlang.ExternalTermFormat.Reader.Read(Int32 depth) in src/Runtime/Erlang.Serialization/ExternalTermFormat/ExternalTermFormat.cs:line 730
+   at Erlang.ExternalTermFormat.Reader.Read(Int32 depth) in src/Runtime/Erlang.Serialization/ExternalTermFormat/ExternalTermFormat.cs:line 745
+   at Erlang.ExternalTermFormat.ReadMeasured(ReadOnlySpan`1 data, EtfDecodeOptions options, Int32 maxBytes, Boolean strict) in src/Runtime/Erlang.Serialization/ExternalTermFormat/ExternalTermFormat.cs:line 194
+   at Erlang.ExternalTermFormat.DecodePacket(ReadOnlySpan`1 data, EtfDecodeOptions options, Int32 maxBytes, Boolean strict) in src/Runtime/Erlang.Serialization/ExternalTermFormat/ExternalTermFormat.cs:line 159
+   at Erlang.ExternalTermFormat.Decode(ReadOnlySpan`1 data, Int32 maxBytes) in src/Runtime/Erlang.Serialization/ExternalTermFormat/ExternalTermFormat.cs:line 98
+   at LinkedReplay.Run(String[] args, Boolean ambientAtoms, Byte[] incoming) in tools/Validation/Erlang.DirectOtpCompatibility/LinkedReplay.cs:line 150
+   at Program.<Main>$(String[] args) in tools/Validation/Erlang.DirectOtpCompatibility/Program.cs:line 41
+   at Program.<Main>(String[] args)

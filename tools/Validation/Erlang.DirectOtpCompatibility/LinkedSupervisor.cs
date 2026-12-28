@@ -106,7 +106,11 @@ internal static class LinkedSupervisor
             var value = test.Kind switch
             {
                 Direct => await test.Invoke(context),
+                UtilityCheckNames.Keys or UtilityCheckNames.Bind => await UtilityReplay.Call(context, test),
+                XmlExportCheckNames.Rules or XmlExportCheckNames.EntityCase => await XmlExportReplay.Validate(context, test),
                 CompilerCheckNames.GraphFold => await CompilerCapture.FoldGraph(context, test),
+                SsaCheckNames.Callback => await SsaReplay.Call(context, test),
+                MarkupCheckNames.Transform or MarkupCheckNames.StreamCase => await MarkupReplay.Invoke(context, test),
                 Lifecycle => await StartAndStop(context, test),
                 LibraryCheckNames.Listener => await LibraryReplay.Listen(context, test),
                 Duplicate => await DuplicateName(context, test),

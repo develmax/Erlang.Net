@@ -26,9 +26,23 @@ internal sealed partial class DirectOtpTraversalGraph
 
             return null;
         }
+        if (Module == DirectOtpXmlNames.Validate && DirectOtpXmlNames.ClauseName(name) is string expected)
+        {
+            if (site.ClauseName != expected)
+                throw Unsupported(name);
+
+            return site;
+        }
         int suffix = site.Name.IndexOf(L.AnonymousSuffix, StringComparison.Ordinal);
         if (suffix < 1 && Compiler)
             suffix = site.Name.IndexOf(DirectOtpCompilerNames.LambdaSuffix, StringComparison.Ordinal);
+        if (Module == DirectOtpCallTypeNames.Module && name == DirectOtpCallTypeNames.TypesLambda)
+        {
+            if (site.ClauseName != DirectOtpCallTypeNames.TypesFailure)
+                throw Unsupported(name);
+
+            return site;
+        }
         if (suffix < 1 || site.ClauseName != site.Name[..suffix] + L.ClauseSuffix)
             throw Unsupported(name);
 
@@ -112,6 +126,8 @@ internal sealed partial class DirectOtpTraversalGraph
             if (Compiler && caller.StartsWith('-'))
             {
                 int suffix = caller.IndexOf(DirectOtpCompilerNames.LambdaSuffix, StringComparison.Ordinal);
+                if (suffix < 1 && !Data)
+                    suffix = caller.IndexOf(DirectOtpLibraryNames.AnonymousSuffix, StringComparison.Ordinal);
                 if (suffix < 1 || !sites.Any(item => issued.Contains(item.Index)
                     && DirectOtpEmitter.Mfa(item.Name, item.Arity) == caller))
                     throw Unsupported(lambda);
@@ -124,8 +140,20 @@ internal sealed partial class DirectOtpTraversalGraph
             throw Unsupported(lambda);
         var captures = Variables(clauses).Where(bindings.ContainsKey)
             .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
+        if (Module == DirectOtpUtilityNames.Environment && site.Name is DirectOtpUtilityNames.RecursiveBinder or DirectOtpUtilityNames.RecursiveValue)
+        {
+            // The release make_fun3 instructions retain [F, Env] for the
+            // binder and [F, Env, V] for the thunk stored under each key.
+            if (site.Name == DirectOtpUtilityNames.RecursiveBinder
+                ? captures is not [DirectOtpUtilityNames.OuterEnvironment, DirectOtpUtilityNames.Binder]
+                : captures is not [DirectOtpUtilityNames.OuterEnvironment, DirectOtpUtilityNames.Binder, DirectOtpUtilityNames.BoundValue])
+                throw Unsupported(lambda);
+            (captures[0], captures[1]) = (captures[1], captures[0]);
+        }
         int arity = site.Arity - site.Free;
-        if (site.Free != captures.Length || arity is not (1 or 2) && (!Compiler || arity != 3))
+        bool spawned = Compiler && !Data && Module == DirectOtpUtilityNames.NameServer
+            && arity == 0 && site.Free == 1 && site.Name == DirectOtpUtilityNames.SpawnBody;
+        if (site.Free != captures.Length || !spawned && arity is not (1 or 2) && (!Compiler || arity != 3))
             throw Unsupported(lambda);
         var extra = captures.Select(variable => new object[] { N.Variable, position, variable }).ToArray();
         var entries = new List<object>();

@@ -1,0 +1,86 @@
+{
+  "identity": {
+    "subject": "integer_identity",
+    "cases": [
+      "literal",
+      "negative",
+      "private",
+      "dynamic"
+    ],
+    "sha256": "5291385b5c056ed46ef5e9acfdb9b5b2af7282aa96c16131e77229ee761317f7"
+  },
+  "arithmetic": {
+    "subject": "integer_arithmetic",
+    "cases": [
+      "add",
+      "subtract",
+      "multiply",
+      "quotient",
+      "remainder",
+      "bit_and",
+      "bit_or",
+      "bit_xor"
+    ],
+    "sha256": "c935ac84e6e2be98f7974907754baae582e2ef1dd60ee5a0adda54c6a48cb951"
+  },
+  "ranges": {
+    "subject": "seq_big",
+    "cases": [
+      "small",
+      "up",
+      "down",
+      "multiply",
+      "negative",
+      "positive_edge",
+      "negative_edge",
+      "same"
+    ],
+    "sha256": "fac9e1853b5b623f1c1e05f8d0c5f2837d5b50947249317cc1c638e0be2a9daf"
+  },
+  "fraction": {
+    "subject": "seq_fraction",
+    "cases": [
+      "aligned_zero",
+      "aligned_value",
+      "small_tail",
+      "big_tail",
+      "negative_tail",
+      "different_width",
+      "opposite_start"
+    ],
+    "sha256": "adf8ed2dc4cf05282a4b80344455cd1854289c329cd8fc85108ec806ad913edb"
+  },
+  "pair": {
+    "subject": "integer_pair",
+    "cases": [
+      "first",
+      "last",
+      "repeat",
+      "separate"
+    ],
+    "sha256": "2046c0a3d9882d7ee11c0929300d1b4bfd007222e18215e185723f835d042a4d"
+  },
+  "private": {
+    "subject": "integer_private",
+    "cases": [
+      "first",
+      "last",
+      "repeat",
+      "separate"
+    ],
+    "sha256": "2f902830851d92850b1f93d567b48a6cbafca28d4bdc28ef9b52e8106da84994"
+  },
+  "division": {
+    "subject": "integer_div_pair",
+    "cases": [
+      "quotient",
+      "remainder",
+      "lines_q",
+      "lines_r",
+      "uses_q",
+      "uses_r",
+      "separate"
+    ],
+    "sha256": "64fc4167d1e2e7362744c9c2b78db3c18dfd24beadcdc4097f341371aeac4088"
+  }
+}

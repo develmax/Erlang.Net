@@ -5,7 +5,20 @@ namespace Erlang;
 
 public static partial class LoggerModule
 {
-    private static async ValueTask<Term> ApiLog(ProcessContext context, Term level, Term[] arguments)
+    internal static ValueTask<Term> LocalLog(ProcessContext context, IReadOnlyList<Term> arguments)
+        => ApiLog(
+            context,
+            arguments[0],
+            arguments.Skip(1).ToArray(),
+            true
+        );
+
+    private static async ValueTask<Term> ApiLog(
+        ProcessContext context,
+        Term level,
+        Term[] arguments,
+        bool local = false
+    )
     {
         Term message = arguments[0];
         Term metadata = OtpLoggerTerms.Empty;
@@ -27,6 +40,22 @@ public static partial class LoggerModule
         }
         Term[] allow = metadata is MapTerm map && map.TryGet(A(OtpLoggerNames.Mfa), out Term? mfa)
             && mfa is TupleTerm { Items: [var module, _, _] } ? [level, module] : [level];
+        if (local)
+        {
+            var state = OtpLoggerState.For(context.Runtime);
+            bool enabled = allow.Length == 1 ? state.Allow(level)
+                : allow[1] is Atom source ? state.Allow(level, source, out _)
+                : throw FunctionClause();
+            if (!enabled) return OtpLoggerTerms.Ok;
+
+            return await OtpLoggerBackend.MacroLog(
+                context,
+                OtpLoggerTerms.Empty,
+                level,
+                message,
+                metadata
+            );
+        }
         Term allowed = await Call(
             context,
             LoggerProtocol.Configuration,

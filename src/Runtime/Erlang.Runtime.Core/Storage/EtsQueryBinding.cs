@@ -15,7 +15,7 @@ internal sealed class EtsQueryBinding
         Body = Invoke;
     }
 
-    private ValueTask<Term> Invoke(ProcessContext context, IReadOnlyList<Term> arguments)
+    private async ValueTask<Term> Invoke(ProcessContext context, IReadOnlyList<Term> arguments)
     {
         if (!ReferenceEquals(context.Runtime, Runtime) || !ReferenceEquals(context.Runtime.Modules, registry))
             throw new ArgumentException(EtsQueryNames.Foreign, nameof(context));
@@ -25,7 +25,7 @@ internal sealed class EtsQueryBinding
         {
             var core = Runtime.EtsFoundation;
 
-            return ValueTask.FromResult(function switch
+            return await (function switch
             {
                 EtsQueryNames.MatchObject => core.CoreMatchObject414(context, arguments[0], arguments[1]),
                 EtsQueryNames.Count => core.CoreSelectCount414(context, arguments[0], arguments[1]),

@@ -12,11 +12,15 @@ public sealed partial class ModuleRegistry
     )
     {
         bool genuine;
+        Term[]? registers = null;
         lock (gate)
         {
             var key = (module, function, arguments.Count);
-            genuine = functions.TryGetValue(key, out var body)
-                && SelectedOwnedBinding507(key, body) is OwnedBindingKind.CompilerGuest or OwnedBindingKind.PreparedGuest;
+            var kind = functions.TryGetValue(key, out var body)
+                ? SelectedOwnedBinding507(key, body) : OwnedBindingKind.Opaque;
+            genuine = kind is OwnedBindingKind.CompilerGuest or OwnedBindingKind.PreparedGuest;
+            if (kind == OwnedBindingKind.PreparedGuest && spawnList is null && context.HasHibernateArguments)
+                registers = context.ResumeBeamHibernateArguments(body!, arguments);
         }
         if (!genuine)
             return CallLegacyVmRoot641(
@@ -46,7 +50,8 @@ public sealed partial class ModuleRegistry
                 rootedArguments.ToArray()
             ),
             null,
-            spawnList is null ? null : (module, function, spawnList)
+            spawnList is null ? null : (module, function, spawnList),
+            registers is null ? null : (module, function, registers)
         );
     }
 
@@ -149,7 +154,8 @@ public sealed partial class ModuleRegistry
         RuntimeProcessPayload? resumed,
         Func<IReadOnlyList<Term>, FunctionTerm?, ValueTask<Term>> body,
         FunctionTerm? callable,
-        (string Module, string Function, Term List)? spawn = null
+        (string Module, string Function, Term List)? spawn = null,
+        (string Module, string Function, Term[] Registers)? wake = null
     )
     {
         RuntimeProcessPayload? payload = null;
@@ -165,10 +171,22 @@ public sealed partial class ModuleRegistry
                 throw new InvalidOperationException(RuntimeProcessPayloadNames.Invalid);
             payload = RuntimeProcessPayload.Reserve641(context.Runtime, context);
             failure = new ProcessVmFailure(context, payload); // BEFORE native capture
-            root = context.EnterOwnedInvocationWithLiteral801(
-                arguments,
-                resumed?.Graph641?.LiteralRoots801
-            )!;
+            if (wake is { } target)
+            {
+                // These are already local, rooted terms. Importing the
+                // portable payload again can allocate a fresh slab before
+                // the very first allocation test of the resumed function.
+                root = context.EnterOwnedInvocation506(target.Registers)!;
+                root.PrepareResumedMfa(target.Module, target.Function);
+                context.ReleaseHibernateArguments();
+            }
+            else
+            {
+                root = context.EnterOwnedInvocationWithLiteral801(
+                    arguments,
+                    resumed?.Graph641?.LiteralRoots801
+                )!;
+            }
             FunctionTerm? rootedCallable = callable is null ? null : (FunctionTerm)(resumed is null
                 ? root.HoldGuestResult507(callable)
                 : root.HoldGuestResultWithLiteral801(callable, resumed.Graph641?.LiteralRoots801));

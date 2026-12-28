@@ -32,8 +32,18 @@ internal static class ListModuleRegistrations
             2,
             ListSuffix.Check
         );
-        Add(ListModuleNames.Sublist, 2, a => ListBasicOperations.Sublist(a[0], a[1]));
-        Add(ListModuleNames.Sublist, 3, a => ListBasicOperations.Sublist(a[0], a[2], a[1]));
+        registry.Register(
+            ListModuleNames.Module,
+            ListModuleNames.Sublist,
+            2,
+            ListSublist.Take
+        );
+        registry.Register(
+            ListModuleNames.Module,
+            ListModuleNames.Sublist,
+            3,
+            ListSublist.Range
+        );
         Add(ListModuleNames.Subtract, 2, a => ListBasicOperations.Subtract(a[0], a[1]));
         Add(ListModuleNames.Unique, 1, a => ListExtraFunctions.Unique(a[0]));
         Add(ListModuleNames.Unzip, 1, a => ListZipOperations.Unzip(a[0], 2));

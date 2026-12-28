@@ -1,0 +1,54 @@
+{
+  "Commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+  "Modules": [
+    {
+      "Application": "stdlib",
+      "Exports": [
+        "column/1",
+        "end_location/1",
+        "file/1",
+        "from_term/1",
+        "generated/1",
+        "is_anno/1",
+        "line/1",
+        "location/1",
+        "new/1",
+        "record/1",
+        "set_end_location/2",
+        "set_file/2",
+        "set_generated/2",
+        "set_line/2",
+        "set_location/2",
+        "set_record/2",
+        "set_text/2",
+        "text/1",
+        "to_term/1"
+      ],
+      "Headers": [],
+      "Image": "src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/erl_anno.beam",
+      "ImageSha256": "10A4ABA835D064318C70287ABDED31EC09309F7B30B3B19232E328A7012F2F82",
+      "Imports": [
+        "erlang:+/2",
+        "erlang:-/1",
+        "erlang:=:=/2",
+        "erlang:>=/2",
+        "erlang:error/2",
+        "erlang:get_module_info/1",
+        "erlang:get_module_info/2",
+        "erlang:is_binary/1",
+        "erlang:is_boolean/1",
+        "erlang:is_list/1",
+        "lists:keydelete/3",
+        "lists:keyfind/3",
+        "lists:keymember/3",
+        "lists:keyreplace/4"
+      ],
+      "Module": "erl_anno",
+      "Origin": "lib/stdlib/src/erl_anno.erl",
+      "Sha256": "C1230BD58705EF8F5F070BED0A516A7D919458EF3D76DA7758B518524BBAE387",
+      "Source": "src/Otp/Original/Foundation/Erlang.Otp.Stdlib.Beam/Otp/erl_anno.erl",
+      "StackFile": "erl_anno.erl"
+    }
+  ],
+  "Otp": "29.2.1"
+}

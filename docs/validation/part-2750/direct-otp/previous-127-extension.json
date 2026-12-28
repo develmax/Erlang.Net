@@ -1,0 +1,32 @@
+{
+  "manifestSha256": "8A224E77EC1DB148AC03F900DA16E9CD48B087D49EACB3CF86D9032FDF7FBCAB",
+  "previousSha256": "5E42D843F5B6AD54C0BD3A765108B75B92DE34EA65FCA9E6CE9D8499589577C6",
+  "modules": [
+    {
+      "module": "beam_ssa",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_beam_ssa.cs",
+      "sha256": "7016E3B58922CBF10DC170B8A12E47D5ED19C3622FD14EF55A17BC2421E81BFD",
+      "entrySha256": "242D09CF078E6D45A40E7048F257FD1C8C7E1D6CF19085DDA8882AB377B08D5A"
+    },
+    {
+      "module": "io_lib_fread",
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtp_io_lib_fread.cs",
+      "sha256": "ED1DE2796EABB837355F3944A2AE1814913C351F84EB554CA07A271CA4F0C9F0",
+      "entrySha256": "0BE55B94D6C00BB101FBBD401F98B9693563FC82AFB6079BE28F65D1B8F6ADE2"
+    }
+  ],
+  "shared": [
+    {
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtpCatalog.cs",
+      "sha256": "7DF000857C1843F6E6550B762869AA9C7EDA06D7FBCCD671BB767742C1DD01C9"
+    },
+    {
+      "path": "src/Otp/Managed/Erlang.Otp.Stdlib/Generated/DirectOtp/DirectOtpTerms.cs",
+      "sha256": "79960A805B4203A341029B9FA3F3D89C617774DA86AFA4359E814445CD78BB3F"
+    },
+    {
+      "path": "src/Runtime/Erlang.Runtime.Core/Modules/DirectOtpModuleNames.cs",
+      "sha256": "20293EADD7BEFA4587050FFBD05B6512E87A65776B46F23FADB753DBF5C12718"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 using Erlang;
 using Erlang.Otp;
 
-internal sealed class RegistrationCapture
+internal sealed partial class RegistrationCapture
 {
     public StrictStartup Strict { get; private set; } = new(false, []);
     public HashSet<string> Runtime { get; } = new(StringComparer.Ordinal);
@@ -36,35 +36,57 @@ internal sealed class RegistrationCapture
             if (Admits(name, names))
                 result.Requires.Add(name, Required(name, names));
         }
-        var closure = result.Requires.Keys.ToHashSet(StringComparer.Ordinal);
-        while (closure.RemoveWhere(name => !result.Requires[name].All(closure.Contains)) != 0)
-        {
-        }
-        var selection = new RuntimeLibrarySelection(closure.Select(name => RuntimeModuleSelection.Managed(name, result.Requires[name])));
-        await using (ProcessRuntime runtime = await ProcessRuntime.CreateAsync(selection))
-        {
-            foreach (var snapshot in runtime.LibrarySelection.Modules)
-            {
-                if (snapshot.Backend != RuntimeModuleBackend.Managed || snapshot.RegistryImports.Count != 0 || snapshot.InputSha256 is not null)
-                    throw new InvalidDataException(InventoryDiagnostics.StartupImage);
-                string name = snapshot.Module;
-                string[] exports = snapshot.Exports.Select(e => Key(name, e.Name, e.Arity)).ToArray();
-                if (!Registrations(runtime.Modules, name).SetEquals(exports))
-                    throw new InvalidDataException(InventoryDiagnostics.StartupExports);
-                result.Managed.UnionWith(exports);
-                result.Native.UnionWith(snapshot.NativePrimitives.Select(e => Key(name, e.Name, e.Arity)));
-                result.Assemblies.Add(name, snapshot.ManagedAssemblies.Select(x => x.AssemblyName.Split(',')[0]).Order(StringComparer.Ordinal).ToArray());
-            }
-        }
-
-        result.Strict = await StrictStartup.Check(selection);
-        if (!closure.SetEquals(result.Assemblies.Keys) || result.Strict.Available && !closure.SetEquals(result.Strict.Modules))
+        var initial = result.Requires.ToDictionary(
+            pair => pair.Key,
+            pair => RuntimeModuleSelection.Managed(pair.Key, pair.Value),
+            StringComparer.Ordinal
+        );
+        var closure = await result.Measure(
+            SelectionNames.Ordinary,
+            initial,
+            new(StringComparer.Ordinal),
+            fileServer: false
+        );
+        await result.Measure(
+            SelectionNames.Scan,
+            initial,
+            NamedChoices(SelectionNames.Scan),
+            fileServer: true
+        );
+        await result.Measure(
+            SelectionNames.Archive,
+            initial,
+            NamedChoices(SelectionNames.Archive),
+            fileServer: true
+        );
+        await result.Measure(
+            SelectionNames.Service,
+            initial,
+            NamedChoices(SelectionNames.Service),
+            fileServer: true
+        );
+        await result.Measure(
+            SelectionNames.SafeKernel,
+            initial,
+            NamedChoices(SelectionNames.SafeKernel),
+            fileServer: true
+        );
+        await result.Measure(
+            SelectionNames.Language,
+            initial,
+            NamedChoices(SelectionNames.Language),
+            fileServer: true
+        );
+        if (!SelectionNames.NeedsArchive.All(result.Assemblies.ContainsKey))
             throw new InvalidDataException(InventoryDiagnostics.StartupImage);
 
-        // Some C# wrappers require selecting helpers that have no Managed startup choice.
-        // Record their publicly registered exports separately, without loading original BEAM.
-        foreach (string name in result.Requires.Keys.Except(closure))
+        // Retain broad component probes even when a named configuration
+        // selects a smaller subset of the same public module.
+        foreach (string name in initial.Keys.Except(closure))
         {
+            if (name != IoLibrary.Name && result.Assemblies.ContainsKey(name))
+                continue;
+
             await using var runtime = new ProcessRuntime();
             await runtime.InitializeModulesAsync(registry =>
             {
